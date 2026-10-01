@@ -1,0 +1,4 @@
+method: behavioral_cloning
+demo_selection: expert_placeholder
+uncertainty_threshold: 0.2
+max_observations: 3

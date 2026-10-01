@@ -1,0 +1,14 @@
+"""Uncertainty-triggered viewpoint heuristic baseline."""
+
+from collections.abc import Sequence
+
+import numpy as np
+
+from policy.expert_policy import ExpertPolicy
+
+
+def select_heuristic_view(
+    view_ids: Sequence[int], embedding: np.ndarray, uncertainty: float, history: Sequence[int]
+) -> int:
+    """Use coverage as a proxy for information gain when uncertainty is high."""
+    return ExpertPolicy(view_ids).select(embedding, uncertainty, history)

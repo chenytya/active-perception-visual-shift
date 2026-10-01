@@ -1,0 +1,3 @@
+placeholder_dark_pixel_threshold: 100
+placeholder_confidence_with_defect: 0.95
+placeholder_confidence_without_defect: 0.55

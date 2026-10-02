@@ -33,4 +33,4 @@ Repeat across object instances, starts, and random seeds. Report mean ± standar
 2. **Robustness evaluation:** IID versus low light, occlusion, and unseen instances using the same conditions for every compared policy.
 3. **Ablations:** test only components we propose or alter. The planned BC study is vanilla BC, BC + uncertainty, BC + view history, and BC + uncertainty + view history. Keep model capacity, training demonstrations, splits, starts, and budget comparable to isolate the added inputs. Emphasize effects under distribution shift.
 
-These are analyses across the project, not three mandatory validation levels repeated in every phase. The current synthetic binary fixture is only an interface check and must not be used to support these research claims.
+The current synthetic binary fixture is an interface check, not an experimental result.

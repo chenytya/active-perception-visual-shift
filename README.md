@@ -12,7 +12,7 @@ This is our ECE 780T Robot Learning project and the research core for a possible
 | 2 — RL comparison | PPO versus BC with the same observations, actions, visual backbone, uncertainty, and evaluation protocol | Stretch after Phase 1 works |
 | 3 — Task-aware views | Compare task-agnostic and task-conditioned policies for `IDENTIFY` and `INSPECT_FEATURE` | Future, after Phases 1 and 2 |
 
-**Research questions:** (1) Do BC-selected views improve recognition, view efficiency, and movement cost relative to random and heuristic policies? (2) How do these methods and their uncertainty estimates hold up under low light, partial occlusion, and unseen object instances? (3) Later, how does PPO compare with BC in performance, robustness, sample efficiency, and training cost? (4) Later, does task conditioning change which views are useful? Phase 3 does not include manipulation or grasp execution.
+**Research questions:** (1) Do BC-selected views improve recognition, view efficiency, and movement cost relative to random and heuristic policies? (2) How do these methods and their uncertainty estimates hold up under low light, partial occlusion, and unseen object instances? (3) Later, how does PPO compare with BC in performance, robustness, sample efficiency, and training cost? (4) Later, does task conditioning change which views are useful? Phase 3 focuses on task-specific visual evidence for recognition and feature inspection.
 
 ## Planned system
 
@@ -21,22 +21,22 @@ One movable RGB camera in Isaac Sim → multi-view images → OpenCV 5 preproces
 | Component | Role |
 | --- | --- |
 | Recognizer and uncertainty estimator | Produce class probabilities, embedding, and uncertainty from current and past observations; calibrate on validation instances |
-| One-step lookahead oracle | Inspect candidate future views **in simulation only**, choosing expected uncertainty reduction minus movement cost; provide BC demonstrations and an expert reference, never deployed test-time information |
+| One-step lookahead oracle | Inspect candidate future views in simulation, choosing expected uncertainty reduction minus movement cost; provide BC demonstrations and an expert reference |
 | BC policy | Learn actions from oracle demonstrations using visual representation, uncertainty, and view history |
 | PPO policy | Phase 2 comparison using the same inputs and action interface |
 | Evaluation | Apply shared scenes, starts, budgets, classifier, uncertainty, and cost definition to each policy |
 
-Isaac Sim is accessed through an environment adapter. A budget-exhausted episode may remain uncertain and should be recorded as such instead of silently counted as a confident decision.
+Isaac Sim is accessed through an environment adapter. Record remaining uncertainty when an episode reaches its view budget.
 
 ## Evaluation
 
-Split rendered data by **3D object instance**, not by individual image. Train, validation, and unseen-test instances are disjoint. Compare policies on the same object set, starting viewpoints, discrete actions, view budget, classifier, uncertainty estimator, and movement-cost definition. Evaluate IID, low light, partial occlusion, and unseen instances over multiple instances, starts, and seeds; report mean ± standard deviation where appropriate.
+Split rendered data by **3D object instance**. Train, validation, and unseen-test instances are disjoint. Compare policies on the same object set, starting viewpoints, discrete actions, view budget, classifier, uncertainty estimator, and movement-cost definition. Evaluate IID, low light, partial occlusion, and unseen instances over multiple instances, starts, and seeds; report mean ± standard deviation where appropriate.
 
-Measure final recognition accuracy, average views, Success@K, total movement cost, uncertainty reduction per view, OOD performance drop, calibration such as Expected Calibration Error, and oracle regret or expert-action agreement where applicable. Use policy comparisons and robustness tests across the project. Ablate only components we actually change: for BC, compare vanilla BC, BC + uncertainty, BC + view history, and BC + both. Definitions and split details live in [the experiment plan](docs/experiment_plan.md).
+Measure final recognition accuracy, average views, Success@K, total movement cost, uncertainty reduction per view, OOD performance drop, calibration such as Expected Calibration Error, and oracle regret or expert-action agreement where applicable. Use policy comparisons and robustness tests across the project. The BC ablation compares vanilla BC, BC + uncertainty, BC + view history, and BC + both. Definitions and split details live in [the experiment plan](docs/experiment_plan.md).
 
 ## Current state and workstreams
 
-The existing synthetic demo is a **binary defect-inspection control-flow fixture** with numeric view IDs and a deterministic placeholder expert. It does not yet implement Isaac Sim, multiclass ResNet18, camera actions, the one-step oracle, trained BC, or PPO. The fixture remains an interface example while Phase 1 adapters are developed; its output is not research evidence.
+The existing synthetic demo is a **binary defect-inspection control-flow fixture** with numeric view IDs and a deterministic placeholder expert. The current fixture demonstrates the observation and decision interfaces. Phase 1 adds Isaac Sim, multiclass ResNet18, camera actions, a one-step oracle, and trained BC; PPO follows in Phase 2.
 
 The four workstreams are Simulation & Data (`simulation/`), Vision & Uncertainty (`vision/`), Active Perception / Imitation Learning (`policy/`), and Evaluation & Integration (`evaluation/`, `integration/`).
 
@@ -46,4 +46,4 @@ python -m integration.demo
 python -m pytest -q
 ```
 
-For the hackathon, the same core can be presented as an agentic active-vision system that chooses where to look next rather than deciding from an ambiguous fixed view. The hackathon presentation may include substantive OpenCV 5 use, meaningful AWS integration, a polished visual demo, a concrete application, quantitative comparisons, and failure-case visualizations.
+For the hackathon, the same core can be presented as an agentic active-vision system that chooses another view when the current image is ambiguous. The hackathon presentation may include substantive OpenCV 5 use, meaningful AWS integration, a polished visual demo, a concrete application, quantitative comparisons, and failure-case visualizations.

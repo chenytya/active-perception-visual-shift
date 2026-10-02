@@ -1,43 +1,44 @@
 # Learning Next-Best-View Policies under Visual Distribution Shift
 
-**A comparison of heuristic, imitation-learning, and reinforcement-learning approaches for uncertainty-aware active object recognition**
+*A comparison of heuristic, imitation-learning, and reinforcement-learning approaches for uncertainty-aware active object recognition*
 
-ECE 780T Robot Learning project and a shared research core for a possible OpenCV AI Competition 2026 submission. The question is: **How do non-learning, imitation-learning, and reinforcement-learning viewpoint-selection policies perform under visual distribution shift?** We compare policies in one controlled active object recognition setting. Active perception, next-best-view selection, Behavioral Cloning (BC), PPO, and uncertainty-aware perception are established ideas; the intended contribution is the unified protocol, systematic comparison, robustness analysis, uncertainty-aware decision making, and any clearly tested method improvements.
+This is our ECE 780T Robot Learning project and the research core for a possible OpenCV AI Competition 2026 submission. Our question is: **How do non-learning, imitation-learning, and reinforcement-learning viewpoint-selection policies perform under visual distribution shift?** We are not claiming that active perception, BC, PPO, or uncertainty estimation are new. The contribution is a controlled comparison, robustness analysis, and any tested improvements.
 
-## Research questions
+## Plan
 
-1. Under the same recognition backbone and observation budget, how do random, heuristic, and BC next-best-view policies compare on IID recognition accuracy, views, information gain, and movement cost?
-2. How do those policies perform under low light, partial occlusion, and unseen object instances, and how do uncertainty calibration and decisions change?
-3. **Phase 2 extension:** When PPO uses the same observations, actions, backbone, uncertainty, and evaluation protocol, how does it compare with BC in performance, robustness, sample efficiency, and training cost?
-4. **Phase 3 extension:** Does simple task conditioning improve viewpoint selection for `IDENTIFY` and `INSPECT_FEATURE` compared with a task-agnostic policy?
-
-See [research questions](docs/research_questions.md), [proposal](docs/proposal.md), [architecture](docs/architecture.md), and [experiment plan](docs/experiment_plan.md).
-
-## Three research phases
-
-| Phase | Scope | Status |
+| Phase | Work | Priority |
 | --- | --- | --- |
-| 1 — Core active perception | Isaac Sim single movable RGB camera; random and heuristic baselines; one-step lookahead training oracle; BC; IID and three visual shifts | Primary research and integration target |
-| 2 — Reinforcement learning | PPO under exactly the same observation/action interfaces and evaluation protocol as Phase 1; compare BC and PPO | Stretch milestone after Phase 1 is stable |
-| 3 — Task-aware perception | `IDENTIFY` and `INSPECT_FEATURE`; task-agnostic versus task-conditioned viewpoint policy | Future milestone after Phases 1 and 2 are stable |
+| 1 — Core system | Random and heuristic policies, one-step lookahead oracle for demonstrations, Behavioral Cloning (BC), IID and shift evaluation | Main project |
+| 2 — RL comparison | PPO versus BC with the same observations, actions, visual backbone, uncertainty, and evaluation protocol | Stretch after Phase 1 works |
+| 3 — Task-aware views | Compare task-agnostic and task-conditioned policies for `IDENTIFY` and `INSPECT_FEATURE` | Future, after Phases 1 and 2 |
 
-The oracle may inspect candidate next views in simulation to generate BC demonstrations and act as an expert or upper-bound reference. It is **not** a deployable test-time policy. Phase 3 changes which visual evidence is useful; it does not include manipulation or grasp execution.
+**Research questions:** (1) Do BC-selected views improve recognition, view efficiency, and movement cost relative to random and heuristic policies? (2) How do these methods and their uncertainty estimates hold up under low light, partial occlusion, and unseen object instances? (3) Later, how does PPO compare with BC in performance, robustness, sample efficiency, and training cost? (4) Later, does task conditioning change which views are useful? Phase 3 does not include manipulation or grasp execution.
 
-## Planned perception loop
+## Planned system
 
-Isaac Sim → multi-view RGB observations from **one movable camera** → OpenCV 5 preprocessing and visual quality cues → pretrained ResNet18 fine-tuned for closed-set object classification → class probabilities and visual embedding → uncertainty estimation → next-best-view policy → camera motion → new observation → `STOP` when sufficiently confident or the view budget is exhausted.
+One movable RGB camera in Isaac Sim → multi-view images → OpenCV 5 preprocessing and visual-quality cues → pretrained ResNet18 fine-tuned for closed-set object classification → class probabilities and visual embedding → uncertainty estimate → next-best-view action → camera move and new observation → `STOP` when sufficiently confident or the view budget is exhausted. Start with discrete `LEFT`, `RIGHT`, `TOP`, `BACK`, `CLOSER`, `STOP` actions.
 
-The initial discrete action set is `LEFT`, `RIGHT`, `TOP`, `BACK`, `CLOSER`, `STOP`. A task may end at the budget limit without a confident recognition decision; record this outcome explicitly. Keep the simulator behind the existing environment adapter even though Isaac Sim is the planned research platform.
+| Component | Role |
+| --- | --- |
+| Recognizer and uncertainty estimator | Produce class probabilities, embedding, and uncertainty from current and past observations; calibrate on validation instances |
+| One-step lookahead oracle | Inspect candidate future views **in simulation only**, choosing expected uncertainty reduction minus movement cost; provide BC demonstrations and an expert reference, never deployed test-time information |
+| BC policy | Learn actions from oracle demonstrations using visual representation, uncertainty, and view history |
+| PPO policy | Phase 2 comparison using the same inputs and action interface |
+| Evaluation | Apply shared scenes, starts, budgets, classifier, uncertainty, and cost definition to each policy |
+
+Keep Isaac Sim behind an environment adapter. A budget-exhausted episode may remain uncertain and should be recorded as such instead of silently counted as a confident decision.
 
 ## Evaluation
 
-Split by **3D object instance**, never by randomly splitting rendered images. Train and validation instances and unseen test instances must be disjoint. Compare policies using the same object set, starting viewpoints, action space, view budget, classifier, uncertainty estimator, and movement-cost definition; repeat across instances, starts, and seeds and report mean ± standard deviation where appropriate.
+Split rendered data by **3D object instance**, not by individual image. Train, validation, and unseen-test instances are disjoint. Compare policies on the same object set, starting viewpoints, discrete actions, view budget, classifier, uncertainty estimator, and movement-cost definition. Evaluate IID, low light, partial occlusion, and unseen instances over multiple instances, starts, and seeds; report mean ± standard deviation where appropriate.
 
-Report final recognition accuracy, average views, Success@K, total camera movement cost, information gain or uncertainty reduction per view, OOD performance drop, uncertainty calibration (for example Expected Calibration Error), and oracle regret or expert-action agreement where applicable. Evaluate IID, low light, partial occlusion, and unseen instances. Use three **analyses**, not three validation levels repeated mechanically for every phase: policy comparison; robustness evaluation; and ablations only for proposed or modified components. The planned BC ablation is vanilla BC, BC + uncertainty, BC + view history, and BC + both.
+Measure final recognition accuracy, average views, Success@K, total movement cost, uncertainty reduction per view, OOD performance drop, calibration such as Expected Calibration Error, and oracle regret or expert-action agreement where applicable. Use policy comparisons and robustness tests across the project. Ablate only components we actually change: for BC, compare vanilla BC, BC + uncertainty, BC + view history, and BC + both. Definitions and split details live in [the experiment plan](docs/experiment_plan.md).
 
-## Current repository state
+## Current state and team workflow
 
-The existing synthetic demo is an **earlier binary defect-inspection interface fixture** with numeric viewpoint IDs, illustrative confidence, and a deterministic expert placeholder. It is neither the planned multiclass recognizer nor the Isaac Sim, discrete-action, one-step-lookahead oracle, trained BC, or PPO system. Keep it as a runnable control-flow scaffold while replacing adapters in Phase 1. Its output is not research evidence. OpenCV 5 and PyTorch are listed in `requirements.txt`; the planned ResNet18 and PPO components are not implemented yet.
+The existing synthetic demo is a **binary defect-inspection control-flow fixture** with numeric view IDs and a deterministic placeholder expert. It does not yet implement Isaac Sim, multiclass ResNet18, camera actions, the one-step oracle, trained BC, or PPO. Keep the fixture while Phase 1 replaces the adapters; its output is not research evidence.
+
+The four workstreams are Simulation & Data (`simulation/`), Vision & Uncertainty (`vision/`), Active Perception / Imitation Learning (`policy/`), and Evaluation & Integration (`evaluation/`, `integration/`). `main` holds stable demo-ready milestones; `develop` is the integration branch; each contributor works on a `feature/*` branch and opens a PR into `develop`. Teammate approval is optional. Write repository content and issues in English.
 
 ```bash
 python -m pip install -r requirements.txt
@@ -45,17 +46,4 @@ python -m integration.demo
 python -m pytest -q
 ```
 
-## Repository and team workflow
-
-| Directory | Responsibility |
-| --- | --- |
-| `simulation/` | Simulation & Data; object-instance splits and camera observations |
-| `vision/` | Vision & Uncertainty; recognition backbone, probabilities, embeddings, calibration |
-| `policy/` | Active Perception / Imitation Learning; expert demonstrations and BC; future PPO |
-| `evaluation/` | Evaluation & Integration; baselines, matched comparisons, metrics, shifts |
-| `integration/` | Controller, stopping rules, and demo |
-| `docs/`, `configs/`, `scripts/`, `tests/` | Research plan, settings, entry points, and checks |
-
-`main` is for stable, demo-ready milestones; `develop` is the team integration branch. Each contributor starts a `feature/*` branch from `develop` and opens a pull request back to `develop`. Teammate approval is optional. Stable milestones may later move from `develop` to `main`. All repository content, code comments, issues, and commit messages are in English.
-
-The hackathon framing uses the same research core as an agentic active-vision system that chooses where to look next when a fixed view is ambiguous. The later submission should add substantive OpenCV 5 and meaningful AWS integration, a polished interactive or visual demo, a real-world application, quantitative comparisons, and failure-case visualization. AWS and UI work do not block the research core; see [hackathon positioning](docs/hackathon.md).
+For the hackathon, the same core can be presented as an agentic active-vision system that chooses where to look next rather than deciding from an ambiguous fixed view. A later submission should add substantive OpenCV 5 use, meaningful AWS integration, a polished visual demo, a concrete application, quantitative comparisons, and failure-case visualizations. AWS and UI are not blockers for the course research loop; check official competition rules before submission.

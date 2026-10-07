@@ -1,6 +1,10 @@
 backbone: resnet18
 pretrained: true
 task: multiclass_classification
+num_classes: 6
+class_names_source:
+  file: configs/experiment.yaml
+  key: class_names
 outputs: [class_probabilities, penultimate_embedding]
 embedding_dim: 512
 uncertainty_method: predictive_entropy

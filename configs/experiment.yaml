@@ -1,12 +1,14 @@
 max_views: 4
 count_initial_view: true
 conditions: [iid_normal, low_light, partial_occlusion, unseen_object_instance]
-random_seeds: TBD
+random_seeds: [20261007, 20261008, 20261009, 20261010, 20261011, 20261012, 20261013, 20261014, 20261015, 20261016]
+collection_config: configs/collection_v2.yaml
 success_at_k: [1, 2, 4]
 movement_cost:
   definition: TBD
   parameters: TBD
 split_strategy: by_object_instance
+class_names: [mug, bottle, can, bowl, camera, laptop]
 manifests:
   train_instances: data/manifests/train_instances.json
   val_instances: data/manifests/val_instances.json

@@ -9,8 +9,28 @@ outputs: [class_probabilities, penultimate_embedding]
 embedding_dim: 512
 uncertainty_method: predictive_entropy
 secondary_uncertainty: one_minus_max_probability
-calibration: TBD
+calibration: temperature_scaling_validation_only
 view_fusion: TBD
+input:
+  image_size: 224
+  color_order: RGB
+  resize: full_frame_bilinear
+  mean: [0.485, 0.456, 0.406]
+  std: [0.229, 0.224, 0.225]
+training:
+  seed: 42
+  batch_size: 64
+  num_workers: 0
+  head_epochs: 5
+  finetune_epochs: 25
+  head_lr: 0.001
+  backbone_lr: 0.00001
+  finetune_head_lr: 0.0001
+  weight_decay: 0.0001
+  patience: 7
+  pretrained: true
+  amp: true
+  cpu_threads: 4
 legacy_test_fixture:
   dark_pixel_threshold: 100
   confidence_with_defect: 0.95

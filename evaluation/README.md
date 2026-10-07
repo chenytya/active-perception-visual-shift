@@ -1,7 +1,5 @@
 # Evaluation & Integration
 
-Phase 1 compares random, heuristic, and BC under matched object instances, starting viewpoints, legal actions, view budgets, classifier, uncertainty estimator, and movement costs. The existing fixed-view helper can remain an optional diagnostic control. Evaluate IID, low light, partial occlusion, and unseen 3D instances using instance-disjoint splits and repeated seeds. Report final recognition accuracy, average views, Success@K, movement cost, information gain, OOD drop, calibration (for example Expected Calibration Error), and oracle regret or expert-action agreement when relevant. Specify treatment of uncertain decisions and exhausted budgets. Report mean ± standard deviation where appropriate.
+Phase 1 compares random, heuristic, and BC across matched IID and shift episodes. Metrics and controls are defined in [the experiment plan](../docs/experiment_plan.md), with interfaces and defaults in [the Phase 1 specification](../docs/phase1_spec.md).
 
-Phase 2 adds PPO to the same protocol with sample efficiency and training cost. Phase 3 adds task-agnostic versus task-conditioned comparisons once earlier phases are stable. The planned ablation compares four BC input variants. See `docs/experiment_plan.md` for definitions and controls.
-
-Current metric helpers and baseline functions are partial scaffolds for the older binary synthetic demo. Phase 1 adds multiclass evaluation, calibration, and action transitions; Phase 2 adds the PPO comparison.
+`recognition_accuracy` supports multiclass labels. `inspection_accuracy` and `defect_recall` are retained legacy binary-fixture helpers. Baseline functions in `baselines/` still use legacy numeric view IDs; Phase 1 policies will use the shared named-action contract. The exact heuristic rule is TBD. `run_experiment.py` currently runs the CPU fixture, and the full metric suite is upcoming work.

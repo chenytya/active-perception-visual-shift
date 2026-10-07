@@ -1,4 +1,10 @@
 method: behavioral_cloning
-demo_selection: expert_placeholder
-uncertainty_threshold: 0.2
-max_observations: 3
+max_views: 4
+uncertainty_method: predictive_entropy
+stop_threshold: TBD
+oracle_cost_weight: TBD
+heuristic_rule: TBD
+actions: [LEFT, RIGHT, TOP, BACK, CLOSER, STOP]
+state: [visual_embedding, uncertainty, current_view, history_mask, legal_action_mask]
+legacy_test_fixture:
+  selection: numeric_view_coverage

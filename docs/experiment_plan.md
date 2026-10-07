@@ -1,5 +1,7 @@
 # Dataset and evaluation protocol
 
+Interface definitions and proposed defaults are in [phase1_spec.md](phase1_spec.md). The initial budget is four views, counting the first observation, with proposed Success@K values 1, 2, and 4.
+
 ## Data and splits
 
 Use closed-set object classes represented by multiple 3D object instances. Partition **3D instances** into disjoint training, validation, and unseen test sets, and render images within each partition. Select class coverage for each split so unseen-instance testing is still closed-set recognition. Generate multiple camera starts and repeated observations for each instance. Fix and record instance IDs, starts, lighting, occlusion settings, image processing, and random seeds.
@@ -17,7 +19,7 @@ Phase 2 adds PPO and compares PPO with BC under identical inputs, backbone, acti
 | Measure | Planned reporting |
 | --- | --- |
 | Final recognition accuracy | Correct class at termination; also report unresolved or abstained episodes separately |
-| Average number of views | Initial view plus subsequent observations; specify how `STOP` is counted as an action and how observed views are counted |
+| Average number of views | Initial view plus subsequent observations; `STOP` adds no observation |
 | Success@K | Fraction with correct, sufficiently confident recognition within K observed views; report K and threshold |
 | Total camera movement cost | Sum of predeclared transition costs |
 | Information gain | Uncertainty before minus after each newly observed view; report per view and aggregate |
@@ -25,7 +27,7 @@ Phase 2 adds PPO and compares PPO with BC under identical inputs, backbone, acti
 | Calibration | Expected Calibration Error on final class confidence, with fixed binning; report calibration by condition |
 | Oracle diagnostics | Expert-action agreement on held-out states and/or regret against the same one-step oracle objective, where applicable |
 
-Repeat across object instances, starts, and random seeds. Report mean ± standard deviation where appropriate, paired by matched episodes for policy comparisons, with per-shift results and failure cases. State how `STOP`, invalid actions, budget exhaustion, and uncertain outcomes count in every metric. Test labels provide final evaluation scores.
+Repeat across object instances, starts, and random seeds. Report mean ± standard deviation where appropriate, paired by matched episodes for policy comparisons, with per-shift results and failure cases. Report policy STOP, confidence-threshold termination, budget exhaustion, and no-legal-action termination separately, with an independent unresolved outcome flag. Test labels provide final evaluation scores.
 
 ## Validation structure and ablations
 

@@ -1,3 +1,13 @@
-placeholder_dark_pixel_threshold: 100
-placeholder_confidence_with_defect: 0.95
-placeholder_confidence_without_defect: 0.55
+backbone: resnet18
+pretrained: true
+task: multiclass_classification
+outputs: [class_probabilities, penultimate_embedding]
+embedding_dim: 512
+uncertainty_method: predictive_entropy
+secondary_uncertainty: one_minus_max_probability
+calibration: TBD
+view_fusion: TBD
+legacy_test_fixture:
+  dark_pixel_threshold: 100
+  confidence_with_defect: 0.95
+  confidence_without_defect: 0.55

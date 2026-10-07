@@ -1,15 +1,16 @@
-"""Run one synthetic inspection from image to decision or fallback."""
+"""Run the CPU synthetic fixture through the action-based recognition loop."""
 
-from integration.controller import run_inspection
+from integration.controller import run_recognition
 from policy.inference import ActiveViewPolicy
-from simulation.environment import InspectionEnvironment
-from vision.inference import InspectionVision
+from simulation.environment import ActionFixtureEnvironment
+from vision.inference import FixtureRecognizer
 
 
 def main() -> None:
-    """Print the complete placeholder pipeline result."""
-    env = InspectionEnvironment()
-    result = run_inspection(env, InspectionVision(), ActiveViewPolicy(env.view_ids))
+    # This entropy threshold belongs to the binary fixture, not the research config.
+    result = run_recognition(
+        ActionFixtureEnvironment(), FixtureRecognizer(), ActiveViewPolicy(), stop_threshold=0.25,
+    )
     print(result)
 
 

@@ -1,4 +1,4 @@
-"""Random unvisited viewpoint baseline."""
+"""Legacy numeric-view random selector; the Phase 1 action contract is in policy/."""
 
 import random
 from collections.abc import Sequence

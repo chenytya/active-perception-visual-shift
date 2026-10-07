@@ -22,21 +22,23 @@ One movable RGB camera in Isaac Sim → multi-view images → OpenCV 5 preproces
 | --- | --- |
 | Recognizer and uncertainty estimator | Produce class probabilities, embedding, and uncertainty from current and past observations; calibrate on validation instances |
 | One-step lookahead oracle | Inspect candidate future views in simulation, choosing expected uncertainty reduction minus movement cost; provide BC demonstrations and an expert reference |
-| BC policy | Learn actions from oracle demonstrations using visual representation, uncertainty, and view history |
+| BC policy | Learn discrete actions from embedding, uncertainty, current view, history, and legal-action mask |
 | PPO policy | Phase 2 comparison using the same inputs and action interface |
 | Evaluation | Apply shared scenes, starts, budgets, classifier, uncertainty, and cost definition to each policy |
 
-Isaac Sim is accessed through an environment adapter. Record remaining uncertainty when an episode reaches its view budget.
+Isaac Sim is accessed through an environment adapter. The proposed budget is four views, including the initial observation. Record the stop reason and remaining uncertainty separately; details are in the Phase 1 specification.
 
 ## Evaluation
 
 Split rendered data by **3D object instance**. Train, validation, and unseen-test instances are disjoint. Compare policies on the same object set, starting viewpoints, discrete actions, view budget, classifier, uncertainty estimator, and movement-cost definition. Evaluate IID, low light, partial occlusion, and unseen instances over multiple instances, starts, and seeds; report mean ± standard deviation where appropriate.
 
-Measure final recognition accuracy, average views, Success@K, total movement cost, uncertainty reduction per view, OOD performance drop, calibration such as Expected Calibration Error, and oracle regret or expert-action agreement where applicable. Use policy comparisons and robustness tests across the project. The BC ablation compares vanilla BC, BC + uncertainty, BC + view history, and BC + both. Definitions and split details live in [the experiment plan](docs/experiment_plan.md).
+Measure final recognition accuracy, average views, Success@K, total movement cost, uncertainty reduction per view, OOD performance drop, calibration such as Expected Calibration Error, and oracle regret or expert-action agreement where applicable. Use policy comparisons and robustness tests across the project. The BC ablation compares vanilla BC, BC + uncertainty, BC + view history, and full BC. Current view is included in every variant, and the legal-action mask is shared. Implementation contracts and proposed defaults live in [the Phase 1 specification](docs/phase1_spec.md); detailed evaluation definitions are in [the experiment plan](docs/experiment_plan.md).
 
 ## Current state and workstreams
 
-The existing synthetic demo is a **binary defect-inspection control-flow fixture** with numeric view IDs and a deterministic placeholder expert. The current fixture demonstrates the observation and decision interfaces. Phase 1 adds Isaac Sim, multiclass ResNet18, camera actions, a one-step oracle, and trained BC; PPO follows in Phase 2.
+The CPU demo adapts the earlier binary defect fixture to named actions and predictive entropy. It exercises the action-based policy state, view budget, legal-action validation, and explicit termination reasons. It retains a small two-class recognizer and deterministic fixture policy. Phase 1 will add the Isaac Sim adapter, ResNet18 recognizer, one-step oracle, and trained BC.
+
+Main configs describe the research plan with `max_views: 4` and `TBD` thresholds/costs. Legacy synthetic values are nested under `legacy_test_fixture`; the demo uses explicit fixture defaults. Empty instance-split templates are in `data/manifests/`. CPU tests run in GitHub Actions. See [CONTRIBUTING.md](CONTRIBUTING.md) for the short branch workflow.
 
 The four workstreams are Simulation & Data (`simulation/`), Vision & Uncertainty (`vision/`), Active Perception / Imitation Learning (`policy/`), and Evaluation & Integration (`evaluation/`, `integration/`).
 

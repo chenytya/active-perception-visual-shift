@@ -1,4 +1,4 @@
-"""Uncertainty-triggered viewpoint heuristic baseline."""
+"""Legacy numeric-view coverage helper; the Phase 1 heuristic rule is TBD."""
 
 from collections.abc import Sequence
 
@@ -10,5 +10,5 @@ from policy.expert_policy import ExpertPolicy
 def select_heuristic_view(
     view_ids: Sequence[int], embedding: np.ndarray, uncertainty: float, history: Sequence[int]
 ) -> int:
-    """Use coverage as a proxy for information gain when uncertainty is high."""
+    """Return a legacy fixture view using current/past numeric view history."""
     return ExpertPolicy(view_ids).select(embedding, uncertainty, history)

@@ -18,17 +18,20 @@ class BehavioralCloningModel(nn.Module):
         *,
         use_uncertainty: bool = True,
         use_history: bool = True,
+        hidden_dim: int = 32,
     ) -> None:
         super().__init__()
         if num_actions != len(ACTIONS):
             raise ValueError("num_actions must match the Phase 1 action list")
+        if type(hidden_dim) is not int or hidden_dim <= 0:
+            raise ValueError("hidden_dim must be a positive integer")
         self.use_uncertainty = use_uncertainty
         self.use_history = use_history
         self.num_actions = num_actions
         input_dim = embedding_dim + current_view_dim + int(use_uncertainty)
         if use_history:
             input_dim += history_dim
-        self.network = nn.Sequential(nn.Linear(input_dim, 32), nn.ReLU(), nn.Linear(32, num_actions))
+        self.network = nn.Sequential(nn.Linear(input_dim, hidden_dim), nn.ReLU(), nn.Linear(hidden_dim, num_actions))
 
     def forward(
         self,

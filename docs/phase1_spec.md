@@ -1,5 +1,10 @@
 # Phase 1 specification
 
+Implementation update (2026-10-08): the original interface plan below is retained
+for context. Concrete offline fusion, stopping, costs, oracle and BC choices are
+specified in [nbv_bc_design.md](nbv_bc_design.md), implemented through
+`configs/bc.yaml`, and measured in [nbv_bc_result.md](nbv_bc_result.md).
+
 ## Task and actions
 
 Closed-set active object recognition in Isaac Sim using one movable RGB camera. The ordered discrete action list is `LEFT`, `RIGHT`, `TOP`, `BACK`, `CLOSER`, `STOP`. Policies predict an action, and the simulator maps movement actions to camera poses. Action displacement, current-view encoding, and history encoding are TBD.

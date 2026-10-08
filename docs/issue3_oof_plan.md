@@ -85,7 +85,10 @@ recovery; incompatible recipes and corrupted checkpoints fail without overwritin
 - [x] Verify demonstrations retain scene/split metadata (joined from group index
   and archived bank), policy observation excludes labels/future information.
 - [x] Independent code review, full tests, actual reload/resume, inspect plots.
-- [ ] Record Issue #3 acceptance evidence, commit/push branch, verify GitHub CI.
+- [x] Record Issue #3 acceptance evidence and commit/push the feature branch.
+
+GitHub CPU verification runs after push. The final local delivery record in
+`verification/github_ci.json` records the exact checked commit, run and result.
 
 ## Issue #3 acceptance
 

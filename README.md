@@ -42,6 +42,17 @@ Main configs describe the research plan with `max_views: 4` and `TBD` thresholds
 
 The four workstreams are Simulation & Data (`simulation/`), Vision & Uncertainty (`vision/`), Active Perception / Imitation Learning (`policy/`), and Evaluation & Integration (`evaluation/`, `integration/`).
 
+### Issue #3 completion experiment
+
+[BC v2](docs/issue3_oof_training.md) generates instance-disjoint three-fold
+demonstrations, with nested calibration and frozen ImageNet feature verification.
+Nine classifier heads, twelve BC runs and 12000 matched episodes are complete.
+Training decisions increased from 351 to 6668 and now cover all six classes;
+shifted recognition accuracy declined while view counts fell. See the
+[results and Issue #3 acceptance evidence](docs/issue3_oof_result_zh.md).
+The first experiment is preserved. This remains an offline replay benchmark;
+the previously evaluated test set is explicitly a repeated benchmark.
+
 ```bash
 python -m pip install -r requirements.txt
 python -m integration.demo

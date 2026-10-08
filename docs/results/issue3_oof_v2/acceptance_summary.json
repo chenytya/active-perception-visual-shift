@@ -1,0 +1,101 @@
+{
+  "source_runtime": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\issue3_bc_oof_v2_20261008",
+  "benchmark_status": "repeated_test_benchmark",
+  "all_machine_checks_passed": true,
+  "checks": {
+    "paired_episode_identity_and_truth": true,
+    "data_unchanged_except_train_probabilities": true,
+    "split_nonoverlap": true,
+    "protocol_same_except_bank_fingerprint": true,
+    "pipeline_recipe_same_except_bank_fingerprint": true,
+    "bank_identity_bound_to_protocol": true,
+    "baselines_unchanged": true,
+    "legal_named_actions_four_view_limit_stop_no_capture": true,
+    "four_variants_three_seeds": true,
+    "frozen_validation_selection": true,
+    "decision_metadata_recoverable": true,
+    "observation_only_policy_contract": true
+  },
+  "independent_review": "Completed for core, orchestration, observation boundary, metadata joins and actual results; no remaining blocker.",
+  "baseline_equality": {
+    "front_only": {
+      "episodes": 480,
+      "identical": true,
+      "mismatched_episodes": 0,
+      "mismatch_examples": [],
+      "comparison": "Complete JSON record and trace exact equality"
+    },
+    "random": {
+      "episodes": 4800,
+      "identical": true,
+      "mismatched_episodes": 0,
+      "mismatch_examples": [],
+      "comparison": "Complete JSON record and trace exact equality"
+    },
+    "coverage": {
+      "episodes": 480,
+      "identical": true,
+      "mismatched_episodes": 0,
+      "mismatch_examples": [],
+      "comparison": "Complete JSON record and trace exact equality"
+    },
+    "oracle": {
+      "episodes": 480,
+      "identical": true,
+      "mismatched_episodes": 0,
+      "mismatch_examples": [],
+      "comparison": "Complete JSON record and trace exact equality"
+    }
+  },
+  "instances": {
+    "train": 36,
+    "val": 12,
+    "test": 12
+  },
+  "training": {
+    "v1": {
+      "states": 351,
+      "represented_groups": 29,
+      "represented_instances": 12,
+      "represented_classes": 4,
+      "action_counts": {
+        "LEFT": 65,
+        "RIGHT": 59,
+        "TOP": 25,
+        "BACK": 12,
+        "CLOSER": 150,
+        "STOP": 40
+      }
+    },
+    "v2": {
+      "states": 6668,
+      "represented_groups": 297,
+      "represented_instances": 29,
+      "represented_classes": 6,
+      "action_counts": {
+        "LEFT": 502,
+        "RIGHT": 599,
+        "TOP": 298,
+        "BACK": 404,
+        "CLOSER": 1715,
+        "STOP": 3150
+      }
+    }
+  },
+  "source_sha256": {
+    "issue3_recipe.json": "2d43ed8ad011bdf617c0994cde2e40830f1461b696cd5ac09de429536919392d",
+    "delivery.json": "4affe0837c2a0aedd6fc5f3c4689f09985510a0373ec491b60c1760a9ac4aa39",
+    "delivery_complete.json": "b18aa2d98309690a7f13756bd856bfec4a384156db45a3b7e9252c98668ee3fa",
+    "review/acceptance.json": "e1aa5925cf9968eaa5d0cb5e2da36a7738f324c15d55e278001c0301d7100fea",
+    "review/issue3_report.json": "396d269363ba87cb30ea2e2735ceec91bf2fe1a0f46c3fd0b0ec09cd6fc4943f",
+    "experiment/selection_frozen.json": "0ef06f33fc3ae84d736cc9e1af1deeda549bd9838843fe35dca13a6ee4614315",
+    "experiment/complete.json": "089b410968c7a52f81722956df5a05cecebee0af4b2f6dc65718397c0944bf74",
+    "oof_bank/feature_bank_manifest.json": "f599c8699a1a8c5597703a416281cf42dcc89ca4aa4bc477e8f4b389d51e1bb7"
+  },
+  "local_tests": "194 passed in 20.23s",
+  "verified_resume": {
+    "exit_code": 0,
+    "unchanged_artifacts": 35
+  },
+  "v1_reuse_verified": true
+}

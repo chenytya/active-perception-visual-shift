@@ -18,7 +18,11 @@ jobs:
       - name: Install CPU dependencies
         run: |
           python -m pip install --upgrade pip
-          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          # Install both native packages from the same CPU wheel index.
+          python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
           python -m pip install -r requirements.txt
+          python -m pip check
+      - name: Verify PyTorch and torchvision imports
+        run: python -c "import torch, torchvision; print('torch', torch.__version__); print('torchvision', torchvision.__version__); assert torch.version.cuda is None"
       - name: Run tests
         run: python -m pytest -q

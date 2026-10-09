@@ -53,6 +53,11 @@ shifted recognition accuracy declined while view counts fell. See the
 The first experiment is preserved. This remains an offline replay benchmark;
 the previously evaluated test set is explicitly a repeated benchmark.
 
+[Follow-up diagnosis](docs/issue3_diagnosis_zh.md) separates stopping mistakes,
+teacher correctness and effective sample size using training/validation only.
+It adds an always-STOP reference and six controlled BC subset fits; existing
+models remain unchanged. Launch with `scripts/run_issue3_diagnostics.py`.
+
 ```bash
 python -m pip install -r requirements.txt
 python -m integration.demo

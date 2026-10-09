@@ -58,6 +58,11 @@ teacher correctness and effective sample size using training/validation only.
 It adds an always-STOP reference and six controlled BC subset fits; existing
 models remain unchanged. Launch with `scripts/run_issue3_diagnostics.py`.
 
+[Bounded BC improvement loop](docs/rsi_bc_loop.md) advances one controlled round
+per invocation, with paired validation gates, preserved rejected candidates,
+and a three-round/two-stall limit. Launch with `scripts/run_rsi_bc_loop.py`;
+use `--status` to inspect progress or `--pause` to block the next round.
+
 ```bash
 python -m pip install -r requirements.txt
 python -m integration.demo

@@ -8,7 +8,10 @@
 
 - 源码工作区 `D:/robot_rl/ycb-camera-pilot`，分支 `feature/rsi-bc-loop`。
 - 起始结果 `D:/robot_rl/YCB_Camera_Demo/outputs/issue3_bc_oof_v2_20261008`。
-- 独立输出 `D:/robot_rl/YCB_Camera_Demo/outputs/rsi_bc_loop_20261008`。
+- 原输出 `D:/robot_rl/YCB_Camera_Demo/outputs/rsi_bc_loop_20261008` 保留失败现场。
+- 当前续跑输出 `D:/robot_rl/YCB_Camera_Demo/outputs/rsi_bc_loop_recovered_20261009`。
+- 校验报告保存在相邻的 `rsi_bc_loop_recovered_20261009_checks`，通知游标写入
+  控制器支持的 `automation.json`。这修复了交付辅助文件放入不支持位置的问题。
 - 使用固定 OOF 特征库；只有 train/val。测试集不参与训练、选择或循环评价。
 - 不改变 ResNet、类别/实例划分、相机、概率平均融合、525→128→6 网络。
 - 保留最多四次观察、FRONT 初始观察、STOP 无图片的协议。
@@ -74,7 +77,8 @@
 - [x] 独立代码复核、本地完整测试 268 项通过。
 - [x] 创建线程定时跟进 `bc-rsi`，每 20 分钟一次；其后按持久状态推进并在边界结束。
 
-Git 提交与远端 CI 证据存于运行目录 `verification/github_ci.json`。
+首轮原始 Git/CI 证据保存在旧目录 `verification/`；恢复后的证据保存在相邻 checks 目录，
+其中 `github_ci.json` 记录当前提交的 CI。
 
 ## 首轮实际结果
 
@@ -94,8 +98,35 @@ Git 提交与远端 CI 证据存于运行目录 `verification/github_ci.json`。
 20 个原代码/结果文件的哈希与修改时间保持不变。重新调用三个完成候选均只复用，
 全部 108 个候选文件的哈希和修改时间未变。详情在 `verification/`。
 
-下一次定时跟进只推进第 2 轮：沿用获选 teacher，检查 BC 主动 STOP 前至少两次观察。
-实时结果在输出目录 `report.md`，状态在 `loop_state.json`；以实时文件为准。
+## 恢复与第二轮（2026-10-09）
+
+启动检查失败来自首轮交付后额外写入的 `verification/`、`automation_state.json`。
+恢复采用正确的辅助文件位置，保持原控制器、训练实现、运行环境和保留标准冻结。
+`policy/rsi_recovery.py` 在新目录复用验收完成的模型，只重写复制件中的绝对输出引用
+及对应的 summary 校验值，保存旧凭据来源；原目录的 119 个文件哈希和修改时间未变。
+
+恢复入口（只恢复、不训练）：
+
+```powershell
+D:/robot_rl/ycb-camera-pilot/.venv/Scripts/python.exe D:/robot_rl/ycb-camera-pilot/scripts/run_rsi_bc_loop.py --recover-from D:/robot_rl/YCB_Camera_Demo/outputs/rsi_bc_loop_20261008
+```
+
+该入口拒绝已存在目标、变更的代码/输入/环境、损坏候选、用户 PAUSE 和其它失败原因。
+新目录已经完成恢复，无需再次执行这条命令。
+
+第二轮沿用 `round1_cost0`，仅将 BC 主动 STOP 的最低观察数从 1 改为 2。
+三个种子拟合权重和标准化张量均与第一轮获选模型相同；自动置信门槛仍先执行。
+
+- 验证识别率：89.72% → 89.72%；各类别、各实例的准确率变化均为零。
+- macro F1：89.4068% → 89.4016%。
+- 平均观察数：1.650 → 1.658；平均归一化成本：0.725 → 0.733。
+- 三种子合计错误主动 STOP：9 → 9；强制替换 STOP 合计仅 2 次。
+- 候选未通过平均准确率增加 1 个百分点、两个种子改善及 F1 不降低三个条件。
+  结果归档，实验起点仍为第一轮方案。
+
+本地完整测试 276 项通过。旧结果未变、新候选完整复用不改文件已实际核验。
+下一次定时跟进只推进第 3 轮的实例均衡训练方案；以当前目录 `report.md` 和
+`loop_state.json` 为准。完成第三轮后结束本阶段，再决定 PPO。
 
 ## 用户运行入口
 

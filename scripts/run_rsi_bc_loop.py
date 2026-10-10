@@ -9,7 +9,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 DEFAULT_V2 = Path('D:/robot_rl/YCB_Camera_Demo/outputs/issue3_bc_oof_v2_20261008')
-DEFAULT_OUTPUT = Path('D:/robot_rl/YCB_Camera_Demo/outputs/rsi_bc_loop_20261008')
+DEFAULT_OUTPUT = Path('D:/robot_rl/YCB_Camera_Demo/outputs/rsi_bc_loop_recovered_20261009')
 
 
 def main(argv=None):
@@ -19,6 +19,7 @@ def main(argv=None):
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--status', action='store_true', help='Read the persisted loop status only')
     mode.add_argument('--pause', action='store_true', help='Block the next round by writing PAUSE')
+    mode.add_argument('--recover-from', type=Path, help='Copy verified rounds from the metadata-failed loop; do not train')
     args = parser.parse_args(argv)
     root = args.output_dir.resolve()
     if args.status or args.pause:
@@ -31,8 +32,12 @@ def main(argv=None):
         print(json.dumps(dict(state=state, pause_requested=(root / 'PAUSE').exists()),
                          indent=2, ensure_ascii=False, allow_nan=False))
         return 0
-    from policy.rsi_loop import run_next_round
-    state = run_next_round(args.v2_root, root)
+    if args.recover_from:
+        from policy.rsi_recovery import recover_loop
+        state = recover_loop(args.recover_from, root)
+    else:
+        from policy.rsi_loop import run_next_round
+        state = run_next_round(args.v2_root, root)
     print(json.dumps(state, indent=2, ensure_ascii=False, allow_nan=False))
     return 1 if state.get('stage') == 'FAILED' else 0
 

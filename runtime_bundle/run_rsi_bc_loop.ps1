@@ -1,7 +1,7 @@
 param(
     [string]$SourceRoot = 'D:\robot_rl\ycb-camera-pilot',
     [string]$V2Directory = 'D:\robot_rl\YCB_Camera_Demo\outputs\issue3_bc_oof_v2_20261008',
-    [string]$OutputDirectory = 'D:\robot_rl\YCB_Camera_Demo\outputs\rsi_bc_loop_20261008',
+    [string]$OutputDirectory = 'D:\robot_rl\YCB_Camera_Demo\outputs\rsi_bc_loop_recovered_20261009',
     [switch]$Status,
     [switch]$Pause
 )

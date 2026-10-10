@@ -1,0 +1,904 @@
+{
+  "state": {
+    "schema_version": 1,
+    "stage": "COMPLETE",
+    "next_round": 4,
+    "completed_rounds": [
+      1,
+      2,
+      3
+    ],
+    "incumbent": {
+      "candidate_id": "round1_cost0",
+      "config": {
+        "objective": "entropy",
+        "cost_weight": 0.0,
+        "sampling": "archive",
+        "min_stop_views": 1
+      },
+      "summary_path": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\rsi_bc_loop_recovered_20261009\\candidates\\round1_cost0\\summary.json"
+    },
+    "no_improvement_rounds": 2,
+    "stop_reason": "maximum_rounds",
+    "experimental_only": true
+  },
+  "fit_runs": 15,
+  "validation_episodes": 1800,
+  "validation_instances": 12,
+  "episodes_per_seed": 120,
+  "training_updates_per_fit": 27,
+  "test_evaluated": false,
+  "model_deployed": false,
+  "candidate_files_verified_unchanged": 180,
+  "original_failed_files_unchanged": 119,
+  "original_preloop_files_unchanged": 20,
+  "automation_status": "PAUSED",
+  "sampling": [
+    {
+      "seed": 11,
+      "random_seed": 20261019,
+      "active_instances": 29,
+      "unique_rows": 3335,
+      "minimum_instance_rows": 178,
+      "maximum_instance_rows": 261
+    },
+    {
+      "seed": 23,
+      "random_seed": 20261031,
+      "active_instances": 29,
+      "unique_rows": 3367,
+      "minimum_instance_rows": 208,
+      "maximum_instance_rows": 269
+    },
+    {
+      "seed": 37,
+      "random_seed": 20261045,
+      "active_instances": 29,
+      "unique_rows": 3370,
+      "minimum_instance_rows": 207,
+      "maximum_instance_rows": 260
+    }
+  ],
+  "rounds": [
+    {
+      "schema_version": 1,
+      "round": 1,
+      "starting_incumbent": {
+        "candidate_id": "baseline",
+        "config": {
+          "objective": "entropy",
+          "cost_weight": 0.05,
+          "sampling": "archive",
+          "min_stop_views": 1
+        },
+        "summary_path": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\rsi_bc_loop_recovered_20261009\\candidates\\baseline\\summary.json"
+      },
+      "candidates": [
+        {
+          "candidate_id": "round1_cost0",
+          "config": {
+            "objective": "entropy",
+            "cost_weight": 0.0,
+            "sampling": "archive",
+            "min_stop_views": 1
+          },
+          "comparison_incumbent": "baseline",
+          "comparison": {
+            "retain": true,
+            "reasons": [],
+            "deltas": {
+              "accuracy": 0.013888888888888914,
+              "macro_f1": 0.01311807215412534,
+              "mean_views": 0.21944444444444447,
+              "mean_cost_normalized": 0.33682508607863443,
+              "wrong_policy_stop_count": -5.666666666666667,
+              "episodes": 0
+            },
+            "paired_seed_deltas": [
+              {
+                "seed": 11,
+                "accuracy": 0.025000000000000022,
+                "macro_f1": 0.02489402165044763,
+                "mean_views": 0.2583333333333333,
+                "mean_cost_normalized": 0.4019176278333417,
+                "wrong_policy_stop_count": -7,
+                "episodes": 0
+              },
+              {
+                "seed": 23,
+                "accuracy": 0.01666666666666672,
+                "macro_f1": 0.016212406456308948,
+                "mean_views": 0.19166666666666665,
+                "mean_cost_normalized": 0.2970908498973077,
+                "wrong_policy_stop_count": -6,
+                "episodes": 0
+              },
+              {
+                "seed": 37,
+                "accuracy": 0.0,
+                "macro_f1": -0.0017522116443805524,
+                "mean_views": 0.20833333333333348,
+                "mean_cost_normalized": 0.31146678050525384,
+                "wrong_policy_stop_count": -4,
+                "episodes": 0
+              }
+            ],
+            "per_class_deltas": {
+              "mug": 0.03333333333333329,
+              "bottle": -0.01666666666666668,
+              "can": 0.06666666666666661,
+              "bowl": 0.0,
+              "camera": 0.0,
+              "laptop": 0.0
+            },
+            "per_instance_deltas": {
+              "objaverse_1c2a9a7e360b4d2892654f3f8998ef85": -0.033333333333333326,
+              "objaverse_2ecc060e9a3c4615971a07aa4ead359a": 0.13333333333333333,
+              "objaverse_32c47e171fc54617aef4c5696f27a7a5": 0.0,
+              "objaverse_68655c9cf95642efa50c98f895c7a449": 0.0,
+              "objaverse_6869e7b449cf4196a03a22ef84d87bed": 0.0,
+              "objaverse_922cd7d18c6748d49fe651ded8a04cf4": 0.0,
+              "objaverse_a5483e74a73143cdb3a453ebd167ce06": 0.0,
+              "objaverse_ad2546804e8845b09e5db7c6db16b704": 0.06666666666666665,
+              "objaverse_efe008d8da0a4d58a158a191d713cbc4": 0.0,
+              "objaverse_f2f85fc7c4df416e86fdb701901466d1": 0.0,
+              "objaverse_f49a08efb8a544efb98d4d806b0d1c27": 0.0,
+              "objaverse_fb8ba6812b6847f8b7f26dc319c07f93": 0.0
+            }
+          }
+        },
+        {
+          "candidate_id": "round1_true_probability",
+          "config": {
+            "objective": "true_probability",
+            "cost_weight": 0.05,
+            "sampling": "archive",
+            "min_stop_views": 1
+          },
+          "comparison_incumbent": "baseline",
+          "comparison": {
+            "retain": false,
+            "reasons": [
+              "mean accuracy gain below 1 percentage point",
+              "fewer than two seeds improve accuracy",
+              "a seed loses more than one of 120 scenes",
+              "mean macro F1 decreases",
+              "a class loses more than 5 percentage points"
+            ],
+            "deltas": {
+              "accuracy": -0.008333333333333378,
+              "macro_f1": -0.008199706704440332,
+              "mean_views": -0.1333333333333334,
+              "mean_cost_normalized": -0.1695827247538314,
+              "wrong_policy_stop_count": 3.3333333333333335,
+              "episodes": 0
+            },
+            "paired_seed_deltas": [
+              {
+                "seed": 11,
+                "accuracy": 0.008333333333333304,
+                "macro_f1": 0.009652479904196265,
+                "mean_views": -0.08333333333333348,
+                "mean_cost_normalized": -0.10244992154025007,
+                "wrong_policy_stop_count": 0,
+                "episodes": 0
+              },
+              {
+                "seed": 23,
+                "accuracy": -0.025000000000000022,
+                "macro_f1": -0.026124640249776565,
+                "mean_views": -0.20000000000000018,
+                "mean_cost_normalized": -0.2694766125823408,
+                "wrong_policy_stop_count": 7,
+                "episodes": 0
+              },
+              {
+                "seed": 37,
+                "accuracy": -0.008333333333333415,
+                "macro_f1": -0.008126959767740694,
+                "mean_views": -0.11666666666666647,
+                "mean_cost_normalized": -0.13682164013890338,
+                "wrong_policy_stop_count": 3,
+                "episodes": 0
+              }
+            ],
+            "per_class_deltas": {
+              "mug": -0.03333333333333336,
+              "bottle": 0.11666666666666665,
+              "can": -0.1333333333333333,
+              "bowl": 0.0,
+              "camera": 0.0,
+              "laptop": 0.0
+            },
+            "per_instance_deltas": {
+              "objaverse_1c2a9a7e360b4d2892654f3f8998ef85": 0.23333333333333334,
+              "objaverse_2ecc060e9a3c4615971a07aa4ead359a": -0.26666666666666666,
+              "objaverse_32c47e171fc54617aef4c5696f27a7a5": 0.0,
+              "objaverse_68655c9cf95642efa50c98f895c7a449": 0.0,
+              "objaverse_6869e7b449cf4196a03a22ef84d87bed": 0.0,
+              "objaverse_922cd7d18c6748d49fe651ded8a04cf4": 0.0,
+              "objaverse_a5483e74a73143cdb3a453ebd167ce06": 0.0,
+              "objaverse_ad2546804e8845b09e5db7c6db16b704": -0.06666666666666665,
+              "objaverse_efe008d8da0a4d58a158a191d713cbc4": 0.0,
+              "objaverse_f2f85fc7c4df416e86fdb701901466d1": 0.0,
+              "objaverse_f49a08efb8a544efb98d4d806b0d1c27": 0.0,
+              "objaverse_fb8ba6812b6847f8b7f26dc319c07f93": 0.0
+            }
+          }
+        }
+      ],
+      "selected_candidate": "round1_cost0",
+      "experimental_only": true
+    },
+    {
+      "schema_version": 1,
+      "round": 2,
+      "starting_incumbent": {
+        "candidate_id": "round1_cost0",
+        "config": {
+          "objective": "entropy",
+          "cost_weight": 0.0,
+          "sampling": "archive",
+          "min_stop_views": 1
+        },
+        "summary_path": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\rsi_bc_loop_recovered_20261009\\candidates\\round1_cost0\\summary.json"
+      },
+      "candidates": [
+        {
+          "candidate_id": "round2_min_stop_views2",
+          "config": {
+            "objective": "entropy",
+            "cost_weight": 0.0,
+            "sampling": "archive",
+            "min_stop_views": 2
+          },
+          "comparison_incumbent": "round1_cost0",
+          "comparison": {
+            "retain": false,
+            "reasons": [
+              "mean accuracy gain below 1 percentage point",
+              "fewer than two seeds improve accuracy",
+              "mean macro F1 decreases"
+            ],
+            "deltas": {
+              "accuracy": 0.0,
+              "macro_f1": -5.229481973671272e-05,
+              "mean_views": 0.008333333333333304,
+              "mean_cost_normalized": 0.008422909520503655,
+              "wrong_policy_stop_count": 0,
+              "episodes": 0
+            },
+            "paired_seed_deltas": [
+              {
+                "seed": 11,
+                "accuracy": 0.0,
+                "macro_f1": -0.0001703895776499209,
+                "mean_views": 0.008333333333333304,
+                "mean_cost_normalized": 0.004166666666666763,
+                "wrong_policy_stop_count": 0,
+                "episodes": 0
+              },
+              {
+                "seed": 23,
+                "accuracy": 0.0,
+                "macro_f1": 0.0,
+                "mean_views": 0.0,
+                "mean_cost_normalized": 0.0,
+                "wrong_policy_stop_count": 0,
+                "episodes": 0
+              },
+              {
+                "seed": 37,
+                "accuracy": 0.0,
+                "macro_f1": 1.3505118439782748e-05,
+                "mean_views": 0.016666666666666607,
+                "mean_cost_normalized": 0.021102061894844204,
+                "wrong_policy_stop_count": 0,
+                "episodes": 0
+              }
+            ],
+            "per_class_deltas": {
+              "mug": 0.0,
+              "bottle": 0.0,
+              "can": 0.0,
+              "bowl": 0.0,
+              "camera": 0.0,
+              "laptop": 0.0
+            },
+            "per_instance_deltas": {
+              "objaverse_1c2a9a7e360b4d2892654f3f8998ef85": 0.0,
+              "objaverse_2ecc060e9a3c4615971a07aa4ead359a": 0.0,
+              "objaverse_32c47e171fc54617aef4c5696f27a7a5": 0.0,
+              "objaverse_68655c9cf95642efa50c98f895c7a449": 0.0,
+              "objaverse_6869e7b449cf4196a03a22ef84d87bed": 0.0,
+              "objaverse_922cd7d18c6748d49fe651ded8a04cf4": 0.0,
+              "objaverse_a5483e74a73143cdb3a453ebd167ce06": 0.0,
+              "objaverse_ad2546804e8845b09e5db7c6db16b704": 0.0,
+              "objaverse_efe008d8da0a4d58a158a191d713cbc4": 0.0,
+              "objaverse_f2f85fc7c4df416e86fdb701901466d1": 0.0,
+              "objaverse_f49a08efb8a544efb98d4d806b0d1c27": 0.0,
+              "objaverse_fb8ba6812b6847f8b7f26dc319c07f93": 0.0
+            }
+          }
+        }
+      ],
+      "selected_candidate": "round1_cost0",
+      "experimental_only": true
+    },
+    {
+      "schema_version": 1,
+      "round": 3,
+      "starting_incumbent": {
+        "candidate_id": "round1_cost0",
+        "config": {
+          "objective": "entropy",
+          "cost_weight": 0.0,
+          "sampling": "archive",
+          "min_stop_views": 1
+        },
+        "summary_path": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\rsi_bc_loop_recovered_20261009\\candidates\\round1_cost0\\summary.json"
+      },
+      "candidates": [
+        {
+          "candidate_id": "round3_instance_balanced",
+          "config": {
+            "objective": "entropy",
+            "cost_weight": 0.0,
+            "sampling": "instance_balanced",
+            "min_stop_views": 1
+          },
+          "comparison_incumbent": "round1_cost0",
+          "comparison": {
+            "retain": false,
+            "reasons": [
+              "mean accuracy gain below 1 percentage point"
+            ],
+            "deltas": {
+              "accuracy": 0.008333333333333304,
+              "macro_f1": 0.008536038255117506,
+              "mean_views": 0.07777777777777772,
+              "mean_cost_normalized": 0.10711315806580095,
+              "wrong_policy_stop_count": -1.6666666666666667,
+              "episodes": 0
+            },
+            "paired_seed_deltas": [
+              {
+                "seed": 11,
+                "accuracy": 0.008333333333333304,
+                "macro_f1": 0.008432982729188354,
+                "mean_views": 0.05833333333333335,
+                "mean_cost_normalized": 0.07441294406841747,
+                "wrong_policy_stop_count": -2,
+                "episodes": 0
+              },
+              {
+                "seed": 23,
+                "accuracy": 0.016666666666666607,
+                "macro_f1": 0.017161626917724382,
+                "mean_views": 0.09166666666666656,
+                "mean_cost_normalized": 0.13456743360623702,
+                "wrong_policy_stop_count": -2,
+                "episodes": 0
+              },
+              {
+                "seed": 37,
+                "accuracy": 0.0,
+                "macro_f1": 1.3505118439782748e-05,
+                "mean_views": 0.08333333333333326,
+                "mean_cost_normalized": 0.11235909652274834,
+                "wrong_policy_stop_count": -1,
+                "episodes": 0
+              }
+            ],
+            "per_class_deltas": {
+              "mug": 0.05000000000000001,
+              "bottle": 0.0,
+              "can": 0.0,
+              "bowl": 0.0,
+              "camera": 0.0,
+              "laptop": 0.0
+            },
+            "per_instance_deltas": {
+              "objaverse_1c2a9a7e360b4d2892654f3f8998ef85": 0.0,
+              "objaverse_2ecc060e9a3c4615971a07aa4ead359a": 0.0,
+              "objaverse_32c47e171fc54617aef4c5696f27a7a5": 0.0,
+              "objaverse_68655c9cf95642efa50c98f895c7a449": 0.0,
+              "objaverse_6869e7b449cf4196a03a22ef84d87bed": 0.0,
+              "objaverse_922cd7d18c6748d49fe651ded8a04cf4": 0.0,
+              "objaverse_a5483e74a73143cdb3a453ebd167ce06": 0.0,
+              "objaverse_ad2546804e8845b09e5db7c6db16b704": 0.10000000000000005,
+              "objaverse_efe008d8da0a4d58a158a191d713cbc4": 0.0,
+              "objaverse_f2f85fc7c4df416e86fdb701901466d1": 0.0,
+              "objaverse_f49a08efb8a544efb98d4d806b0d1c27": 0.0,
+              "objaverse_fb8ba6812b6847f8b7f26dc319c07f93": 0.0
+            }
+          }
+        }
+      ],
+      "selected_candidate": "round1_cost0",
+      "experimental_only": true
+    }
+  ],
+  "candidates": [
+    {
+      "candidate": "baseline",
+      "config": {
+        "objective": "entropy",
+        "cost_weight": 0.05,
+        "sampling": "archive",
+        "min_stop_views": 1
+      },
+      "aggregate": {
+        "accuracy_mean": 0.8833333333333333,
+        "accuracy_sample_sd": 0.00833333333333336,
+        "macro_f1_mean": 0.8809503351776589,
+        "macro_f1_sample_sd": 0.008892405264423005,
+        "mean_views_mean": 1.4305555555555554,
+        "mean_views_sample_sd": 0.039381796885438476,
+        "mean_cost_normalized_mean": 0.3880983529265111,
+        "mean_cost_normalized_sample_sd": 0.05979638278205585,
+        "wrong_policy_stop_count_mean": 8.666666666666666,
+        "wrong_policy_stop_count_sample_sd": 1.1547005383792517,
+        "episodes_mean": 120.0,
+        "episodes_sample_sd": 0.0,
+        "forced_stop_overrides_mean": 0.0,
+        "forced_stop_overrides_sample_sd": 0.0
+      },
+      "per_class": {
+        "bottle": 0.6166666666666667,
+        "bowl": 1.0,
+        "camera": 1.0,
+        "can": 0.8833333333333333,
+        "laptop": 1.0,
+        "mug": 0.8000000000000002
+      },
+      "source_receipt_sha256": "a3f43563e38c3f23d97fd8497ad04b4e10ee5666c73902f7b5412c9e48ce2b55",
+      "per_seed": [
+        {
+          "accuracy": 0.875,
+          "macro_f1": 0.872186780081517,
+          "mean_views": 1.4166666666666667,
+          "mean_cost_normalized": 0.3660065941883976,
+          "episodes": 120,
+          "seed": 11,
+          "optimizer_updates": 27,
+          "normalization_changed": false,
+          "forced_stop_overrides": 0,
+          "wrong_policy_stop_count": 10,
+          "per_class": {
+            "bottle": 0.6,
+            "bowl": 1.0,
+            "camera": 1.0,
+            "can": 0.85,
+            "laptop": 1.0,
+            "mug": 0.8
+          }
+        },
+        {
+          "accuracy": 0.8833333333333333,
+          "macro_f1": 0.8806980056980057,
+          "mean_views": 1.475,
+          "mean_cost_normalized": 0.4557973261273339,
+          "episodes": 120,
+          "seed": 23,
+          "optimizer_updates": 27,
+          "normalization_changed": false,
+          "forced_stop_overrides": 0,
+          "wrong_policy_stop_count": 8,
+          "per_class": {
+            "bottle": 0.6,
+            "bowl": 1.0,
+            "camera": 1.0,
+            "can": 0.9,
+            "laptop": 1.0,
+            "mug": 0.8
+          }
+        },
+        {
+          "accuracy": 0.8916666666666667,
+          "macro_f1": 0.8899662197534539,
+          "mean_views": 1.4,
+          "mean_cost_normalized": 0.3424911384638019,
+          "episodes": 120,
+          "seed": 37,
+          "optimizer_updates": 27,
+          "normalization_changed": false,
+          "forced_stop_overrides": 0,
+          "wrong_policy_stop_count": 8,
+          "per_class": {
+            "bottle": 0.65,
+            "bowl": 1.0,
+            "camera": 1.0,
+            "can": 0.9,
+            "laptop": 1.0,
+            "mug": 0.8
+          }
+        }
+      ]
+    },
+    {
+      "candidate": "round1_cost0",
+      "config": {
+        "objective": "entropy",
+        "cost_weight": 0.0,
+        "sampling": "archive",
+        "min_stop_views": 1
+      },
+      "aggregate": {
+        "accuracy_mean": 0.8972222222222223,
+        "accuracy_sample_sd": 0.004811252243246865,
+        "macro_f1_mean": 0.8940684073317842,
+        "macro_f1_sample_sd": 0.005070774186078582,
+        "mean_views_mean": 1.6500000000000001,
+        "mean_views_sample_sd": 0.03632415786283894,
+        "mean_cost_normalized_mean": 0.7249234390051456,
+        "mean_cost_normalized_sample_sd": 0.06191606774740468,
+        "wrong_policy_stop_count_mean": 3.0,
+        "wrong_policy_stop_count_sample_sd": 1.0,
+        "episodes_mean": 120.0,
+        "episodes_sample_sd": 0.0,
+        "forced_stop_overrides_mean": 0.0,
+        "forced_stop_overrides_sample_sd": 0.0
+      },
+      "per_class": {
+        "bottle": 0.6,
+        "bowl": 1.0,
+        "camera": 1.0,
+        "can": 0.9499999999999998,
+        "laptop": 1.0,
+        "mug": 0.8333333333333334
+      },
+      "source_receipt_sha256": "f96dccfe61a00d1587b1b65b4d073ed7cdf98fee820815ec61bb7ab95089fffb",
+      "per_seed": [
+        {
+          "accuracy": 0.9,
+          "macro_f1": 0.8970808017319646,
+          "mean_views": 1.675,
+          "mean_cost_normalized": 0.7679242220217393,
+          "episodes": 120,
+          "seed": 11,
+          "optimizer_updates": 27,
+          "normalization_changed": false,
+          "forced_stop_overrides": 0,
+          "wrong_policy_stop_count": 3,
+          "per_class": {
+            "bottle": 0.6,
+            "bowl": 1.0,
+            "camera": 1.0,
+            "can": 0.95,
+            "laptop": 1.0,
+            "mug": 0.85
+          }
+        },
+        {
+          "accuracy": 0.9,
+          "macro_f1": 0.8969104121543147,
+          "mean_views": 1.6666666666666667,
+          "mean_cost_normalized": 0.7528881760246416,
+          "episodes": 120,
+          "seed": 23,
+          "optimizer_updates": 27,
+          "normalization_changed": false,
+          "forced_stop_overrides": 0,
+          "wrong_policy_stop_count": 2,
+          "per_class": {
+            "bottle": 0.6,
+            "bowl": 1.0,
+            "camera": 1.0,
+            "can": 0.95,
+            "laptop": 1.0,
+            "mug": 0.85
+          }
+        },
+        {
+          "accuracy": 0.8916666666666667,
+          "macro_f1": 0.8882140081090734,
+          "mean_views": 1.6083333333333334,
+          "mean_cost_normalized": 0.6539579189690558,
+          "episodes": 120,
+          "seed": 37,
+          "optimizer_updates": 27,
+          "normalization_changed": false,
+          "forced_stop_overrides": 0,
+          "wrong_policy_stop_count": 4,
+          "per_class": {
+            "bottle": 0.6,
+            "bowl": 1.0,
+            "camera": 1.0,
+            "can": 0.95,
+            "laptop": 1.0,
+            "mug": 0.8
+          }
+        }
+      ]
+    },
+    {
+      "candidate": "round1_true_probability",
+      "config": {
+        "objective": "true_probability",
+        "cost_weight": 0.05,
+        "sampling": "archive",
+        "min_stop_views": 1
+      },
+      "aggregate": {
+        "accuracy_mean": 0.875,
+        "accuracy_sample_sd": 0.014433756729740658,
+        "macro_f1_mean": 0.8727506284732186,
+        "macro_f1_sample_sd": 0.015741971550912375,
+        "mean_views_mean": 1.2972222222222223,
+        "mean_views_sample_sd": 0.03154949081000149,
+        "mean_cost_normalized_mean": 0.21851562817267975,
+        "mean_cost_normalized_sample_sd": 0.040188501262121944,
+        "wrong_policy_stop_count_mean": 12.0,
+        "wrong_policy_stop_count_sample_sd": 2.6457513110645907,
+        "episodes_mean": 120.0,
+        "episodes_sample_sd": 0.0,
+        "forced_stop_overrides_mean": 0.0,
+        "forced_stop_overrides_sample_sd": 0.0
+      },
+      "per_class": {
+        "bottle": 0.7333333333333334,
+        "bowl": 1.0,
+        "camera": 1.0,
+        "can": 0.75,
+        "laptop": 1.0,
+        "mug": 0.7666666666666666
+      },
+      "source_receipt_sha256": "cdfff60d4320e82ac252d12e2098f8dd808d7a46ce4c09fcdf7d17e42e029a44",
+      "per_seed": [
+        {
+          "accuracy": 0.8833333333333333,
+          "macro_f1": 0.8818392599857132,
+          "mean_views": 1.3333333333333333,
+          "mean_cost_normalized": 0.2635566726481475,
+          "episodes": 120,
+          "seed": 11,
+          "optimizer_updates": 27,
+          "normalization_changed": false,
+          "forced_stop_overrides": 0,
+          "wrong_policy_stop_count": 10,
+          "per_class": {
+            "bottle": 0.75,
+            "bowl": 1.0,
+            "camera": 1.0,
+            "can": 0.8,
+            "laptop": 1.0,
+            "mug": 0.75
+          }
+        },
+        {
+          "accuracy": 0.8583333333333333,
+          "macro_f1": 0.8545733654482291,
+          "mean_views": 1.275,
+          "mean_cost_normalized": 0.1863207135449931,
+          "episodes": 120,
+          "seed": 23,
+          "optimizer_updates": 27,
+          "normalization_changed": false,
+          "forced_stop_overrides": 0,
+          "wrong_policy_stop_count": 15,
+          "per_class": {
+            "bottle": 0.7,
+            "bowl": 1.0,
+            "camera": 1.0,
+            "can": 0.65,
+            "laptop": 1.0,
+            "mug": 0.8
+          }
+        },
+        {
+          "accuracy": 0.8833333333333333,
+          "macro_f1": 0.8818392599857132,
+          "mean_views": 1.2833333333333334,
+          "mean_cost_normalized": 0.20566949832489853,
+          "episodes": 120,
+          "seed": 37,
+          "optimizer_updates": 27,
+          "normalization_changed": false,
+          "forced_stop_overrides": 0,
+          "wrong_policy_stop_count": 11,
+          "per_class": {
+            "bottle": 0.75,
+            "bowl": 1.0,
+            "camera": 1.0,
+            "can": 0.8,
+            "laptop": 1.0,
+            "mug": 0.75
+          }
+        }
+      ]
+    },
+    {
+      "candidate": "round2_min_stop_views2",
+      "config": {
+        "objective": "entropy",
+        "cost_weight": 0.0,
+        "sampling": "archive",
+        "min_stop_views": 2
+      },
+      "aggregate": {
+        "accuracy_mean": 0.8972222222222223,
+        "accuracy_sample_sd": 0.004811252243246865,
+        "macro_f1_mean": 0.8940161125120475,
+        "macro_f1_sample_sd": 0.00501307403273517,
+        "mean_views_mean": 1.6583333333333332,
+        "mean_views_sample_sd": 0.030046260628866596,
+        "mean_cost_normalized_mean": 0.7333463485256493,
+        "mean_cost_normalized_sample_sd": 0.0513825022241252,
+        "wrong_policy_stop_count_mean": 3.0,
+        "wrong_policy_stop_count_sample_sd": 1.0,
+        "episodes_mean": 120.0,
+        "episodes_sample_sd": 0.0,
+        "forced_stop_overrides_mean": 0.6666666666666666,
+        "forced_stop_overrides_sample_sd": 0.5773502691896258
+      },
+      "per_class": {
+        "bottle": 0.6,
+        "bowl": 1.0,
+        "camera": 1.0,
+        "can": 0.9499999999999998,
+        "laptop": 1.0,
+        "mug": 0.8333333333333334
+      },
+      "source_receipt_sha256": "d1560c82e28c6db555cf9f7b29af632312289ce0e141770eadfb0265b0343925",
+      "per_seed": [
+        {
+          "accuracy": 0.9,
+          "macro_f1": 0.8969104121543147,
+          "mean_views": 1.6833333333333333,
+          "mean_cost_normalized": 0.772090888688406,
+          "episodes": 120,
+          "seed": 11,
+          "optimizer_updates": 27,
+          "normalization_changed": false,
+          "forced_stop_overrides": 1,
+          "wrong_policy_stop_count": 3,
+          "per_class": {
+            "bottle": 0.6,
+            "bowl": 1.0,
+            "camera": 1.0,
+            "can": 0.95,
+            "laptop": 1.0,
+            "mug": 0.85
+          }
+        },
+        {
+          "accuracy": 0.9,
+          "macro_f1": 0.8969104121543147,
+          "mean_views": 1.6666666666666667,
+          "mean_cost_normalized": 0.7528881760246416,
+          "episodes": 120,
+          "seed": 23,
+          "optimizer_updates": 27,
+          "normalization_changed": false,
+          "forced_stop_overrides": 0,
+          "wrong_policy_stop_count": 2,
+          "per_class": {
+            "bottle": 0.6,
+            "bowl": 1.0,
+            "camera": 1.0,
+            "can": 0.95,
+            "laptop": 1.0,
+            "mug": 0.85
+          }
+        },
+        {
+          "accuracy": 0.8916666666666667,
+          "macro_f1": 0.8882275132275131,
+          "mean_views": 1.625,
+          "mean_cost_normalized": 0.6750599808639,
+          "episodes": 120,
+          "seed": 37,
+          "optimizer_updates": 27,
+          "normalization_changed": false,
+          "forced_stop_overrides": 1,
+          "wrong_policy_stop_count": 4,
+          "per_class": {
+            "bottle": 0.6,
+            "bowl": 1.0,
+            "camera": 1.0,
+            "can": 0.95,
+            "laptop": 1.0,
+            "mug": 0.8
+          }
+        }
+      ]
+    },
+    {
+      "candidate": "round3_instance_balanced",
+      "config": {
+        "objective": "entropy",
+        "cost_weight": 0.0,
+        "sampling": "instance_balanced",
+        "min_stop_views": 1
+      },
+      "aggregate": {
+        "accuracy_mean": 0.9055555555555556,
+        "accuracy_sample_sd": 0.012729376930432844,
+        "macro_f1_mean": 0.9026044455869017,
+        "macro_f1_sample_sd": 0.013165601716063489,
+        "mean_views_mean": 1.7277777777777779,
+        "mean_views_sample_sd": 0.03367876570272817,
+        "mean_cost_normalized_mean": 0.8320365970709465,
+        "mean_cost_normalized_sample_sd": 0.06122267585696899,
+        "wrong_policy_stop_count_mean": 1.3333333333333333,
+        "wrong_policy_stop_count_sample_sd": 1.5275252316519468,
+        "episodes_mean": 120.0,
+        "episodes_sample_sd": 0.0,
+        "forced_stop_overrides_mean": 0.0,
+        "forced_stop_overrides_sample_sd": 0.0
+      },
+      "per_class": {
+        "bottle": 0.6,
+        "bowl": 1.0,
+        "camera": 1.0,
+        "can": 0.9499999999999998,
+        "laptop": 1.0,
+        "mug": 0.8833333333333334
+      },
+      "source_receipt_sha256": "d4474e7590176b4efe079a1da62eea425fc9c2c0d5a2b07c34713198d9602525",
+      "per_seed": [
+        {
+          "accuracy": 0.9083333333333333,
+          "macro_f1": 0.9055137844611529,
+          "mean_views": 1.7333333333333334,
+          "mean_cost_normalized": 0.8423371660901567,
+          "episodes": 120,
+          "seed": 11,
+          "optimizer_updates": 27,
+          "normalization_changed": true,
+          "forced_stop_overrides": 0,
+          "wrong_policy_stop_count": 1,
+          "per_class": {
+            "bottle": 0.6,
+            "bowl": 1.0,
+            "camera": 1.0,
+            "can": 0.95,
+            "laptop": 1.0,
+            "mug": 0.9
+          }
+        },
+        {
+          "accuracy": 0.9166666666666666,
+          "macro_f1": 0.914072039072039,
+          "mean_views": 1.7583333333333333,
+          "mean_cost_normalized": 0.8874556096308787,
+          "episodes": 120,
+          "seed": 23,
+          "optimizer_updates": 27,
+          "normalization_changed": true,
+          "forced_stop_overrides": 0,
+          "wrong_policy_stop_count": 0,
+          "per_class": {
+            "bottle": 0.6,
+            "bowl": 1.0,
+            "camera": 1.0,
+            "can": 0.95,
+            "laptop": 1.0,
+            "mug": 0.95
+          }
+        },
+        {
+          "accuracy": 0.8916666666666667,
+          "macro_f1": 0.8882275132275131,
+          "mean_views": 1.6916666666666667,
+          "mean_cost_normalized": 0.7663170154918041,
+          "episodes": 120,
+          "seed": 37,
+          "optimizer_updates": 27,
+          "normalization_changed": true,
+          "forced_stop_overrides": 0,
+          "wrong_policy_stop_count": 3,
+          "per_class": {
+            "bottle": 0.6,
+            "bowl": 1.0,
+            "camera": 1.0,
+            "can": 0.95,
+            "laptop": 1.0,
+            "mug": 0.8
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -63,6 +63,12 @@ per invocation, with paired validation gates, preserved rejected candidates,
 and a three-round/two-stall limit. Launch with `scripts/run_rsi_bc_loop.py`;
 use `--status` to inspect progress or `--pause` to block the next round.
 
+[BC-initialized PPO pilot](docs/ppo_pilot_result_zh.md) completes three fixed-seed
+training runs using the same four-view replay and observed state. PPO improves
+validation accuracy and observation cost against matched BC/random baselines.
+Run `scripts/run_ppo_pipeline.py`; completed artifacts are checked before reuse.
+Results remain development evidence from reused validation scenes.
+
 ```bash
 python -m pip install -r requirements.txt
 python -m integration.demo

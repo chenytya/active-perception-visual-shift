@@ -10,7 +10,7 @@ This is our ECE 780T Robot Learning project and the research core for a possible
 | --- | --- | --- |
 | 1 — Core system | Random and heuristic policies, one-step lookahead oracle for demonstrations, Behavioral Cloning (BC), IID and shift evaluation | Main project |
 | 2 — RL comparison | PPO versus BC with the same observations, actions, visual backbone, uncertainty, and evaluation protocol | Stretch after Phase 1 works |
-| 3 — Task-aware views | Compare task-agnostic and task-conditioned policies for `IDENTIFY` and `INSPECT_FEATURE` | Future, after Phases 1 and 2 |
+| 3 — Task-aware views | Compare task-agnostic and task-conditioned policies for `IDENTIFY` and `INSPECT_FEATURE` | 504-image keystructure visibility pilot |
 
 **Research questions:** (1) Do BC-selected views improve recognition, view efficiency, and movement cost relative to random and heuristic policies? (2) How do these methods and their uncertainty estimates hold up under low light, partial occlusion, and unseen object instances? (3) Later, how does PPO compare with BC in performance, robustness, sample efficiency, and training cost? (4) Later, does task conditioning change which views are useful? Phase 3 focuses on task-specific visual evidence for recognition and feature inspection.
 
@@ -36,7 +36,7 @@ Measure final recognition accuracy, average views, Success@K, total movement cos
 
 ## Current state and workstreams
 
-The CPU demo adapts the earlier binary defect fixture to named actions and predictive entropy. The Isaac Sim RGB adapter, fixed six-class dataset and trained ResNet18 recognizer are available: see [recognizer training](docs/resnet18_training.md) and [validation results](docs/resnet18_training_result.md). The real offline four-view loop now includes frozen features, probability fusion, oracle demonstrations, random/coverage baselines, four BC variants and matched evaluation. See [BC architecture and launch instructions](docs/nbv_bc_training.md) and [first results and limitations](docs/nbv_bc_result.md). PPO and online Isaac policy execution remain subsequent work. `configs/bc.yaml` is the executable policy experiment configuration.
+The CPU demo adapts the earlier binary defect fixture to named actions and predictive entropy. The Isaac Sim RGB adapter, fixed six-class dataset and trained ResNet18 recognizer are available: see [recognizer training](docs/resnet18_training.md) and [validation results](docs/resnet18_training_result.md). The offline four-view loop includes frozen features, observed probability fusion, oracle demonstrations, random/coverage baselines, four BC variants and matched evaluation. PPO training and full matched robustness evaluation are implemented. See the [current roadmap and delivery status](docs/project_roadmap_zh.md), [BC architecture](docs/nbv_bc_training.md), and historical [first results](docs/nbv_bc_result.md). `configs/bc.yaml` and `configs/ppo.yaml` configure the policy experiments.
 
 Main configs describe the research plan with `max_views: 4` and `TBD` thresholds/costs. Legacy synthetic values are nested under `legacy_test_fixture`; the demo uses explicit fixture defaults. The [v2 collection protocol](docs/collection_v2.md) defines 60 independent models, frozen 6/2/2 per-class instance splits, and 1200 direct six-view groups / 7200 RGB images. Training and validation use normal light; test includes matched normal, low-light, and occlusion conditions. The [earlier first batch](docs/six_class_collection.md) is preserved separately. Instance splits refer to local assets and images outside Git. CPU tests run in GitHub Actions. See [CONTRIBUTING.md](CONTRIBUTING.md) for the short branch workflow.
 
@@ -58,16 +58,23 @@ teacher correctness and effective sample size using training/validation only.
 It adds an always-STOP reference and six controlled BC subset fits; existing
 models remain unchanged. Launch with `scripts/run_issue3_diagnostics.py`.
 
-[Bounded BC improvement loop](docs/rsi_bc_loop.md) advances one controlled round
-per invocation, with paired validation gates, preserved rejected candidates,
-and a three-round/two-stall limit. Launch with `scripts/run_rsi_bc_loop.py`;
-use `--status` to inspect progress or `--pause` to block the next round.
+[Bounded BC improvement loop](docs/rsi_bc_loop.md) is complete and closed at the
+user's request. Its retained and rejected candidates remain preserved; its
+heartbeat stays paused. The scripts document the historical controlled experiment.
 
 [BC-initialized PPO pilot](docs/ppo_pilot_result_zh.md) completes three fixed-seed
 training runs using the same four-view replay and observed state. PPO improves
 validation accuracy and observation cost against matched BC/random baselines.
 Run `scripts/run_ppo_pipeline.py`; completed artifacts are checked before reuse.
 Results remain development evidence from reused validation scenes.
+
+[Roadmap completion](docs/roadmap_completion_plan.md) adds matching cost0 BC
+ablations, 10,080 full benchmark replays, and a task-aware pilot on 504 visually
+reviewed candidate images. `scripts/run_roadmap_stage.ps1 -Stage robustness`
+or `-Stage task_views` runs the corresponding stage; `-Status` reads progress.
+`scripts/run_live_policy_pilot.py` is the separate actual Isaac RGB identification
+smoke test, with a CPU recognizer/policy worker and observed probability fusion.
+Its integration evidence does not replace formal task feature evaluation.
 
 ```bash
 python -m pip install -r requirements.txt

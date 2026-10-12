@@ -56,7 +56,10 @@ def test_initial_variants_preserve_selected_ppo_actor_and_zero_critic(tmp_path):
             tensors = task_state_tensors([state], [task], conditioned)
             assert tensors[-1].dtype == torch.bool
             logits, values = model(*tensors)
-            assert torch.equal(logits, reference)
+            # Copied weights stay bit-exact (above). The 525-column slice has
+            # row stride 527, so CPU BLAS implementations can round its GEMM
+            # differently from the original contiguous stride-525 matrix.
+            torch.testing.assert_close(logits, reference, rtol=1e-6, atol=1e-6)
             assert values.tolist() == [0.]
             assert model.select(state, task) == old.select(state)
 

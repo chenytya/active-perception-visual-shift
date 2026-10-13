@@ -15,8 +15,8 @@ import torch
 from evaluation.bc_report import paired_shift_drops, summarize_episodes
 from evaluation.stop_diagnostics import AlwaysStopPolicy
 from policy.feature_bank import load_feature_bank, MANIFEST_NAME
-from policy.offline import (CoveragePolicy, EpisodeProtocol, OfflineEpisode, OraclePolicy,
-                            RandomPolicy, run_episode)
+from policy.offline import (CoveragePolicy, EpisodeProtocol, FixedSequencePolicy, OfflineEpisode,
+                            OraclePolicy, RandomPolicy, run_episode)
 from policy.pipeline import _check_pairs, file_sha, json_sha, write_json
 from policy.train_bc import DEFAULT_CONFIG, LearnedBCPolicy, train_bc
 from policy.train_ppo import LearnedPPOPolicy
@@ -25,9 +25,12 @@ from vision.dataset import CLASS_NAMES
 ROOT = Path(__file__).resolve().parents[1]
 SEEDS = (11, 23, 37)
 CONDITIONS = ('iid_normal', 'low_light', 'partial_occlusion')
-METHOD_SEEDS = (('front_only', 0), ('coverage', 0), ('oracle', 0)) + tuple(
+DETERMINISTIC_METHODS = ('front_only', 'coverage', 'fixed_sequence', 'oracle')
+METHOD_SEEDS = tuple((method, 0) for method in DETERMINISTIC_METHODS) + tuple(
     (method, seed) for method in ('random', 'bc_vanilla', 'bc_uncertainty', 'bc_history', 'bc_full', 'ppo')
     for seed in SEEDS)
+EPISODES_PER_SPLIT = dict(val=120, test=360)
+EXPECTED_EPISODES = {split: count * len(METHOD_SEEDS) for split, count in EPISODES_PER_SPLIT.items()}
 CODE_DEPENDENCIES = ('evaluation/robustness.py', 'scripts/run_robustness_evaluation.py',
     'evaluation/bc_report.py', 'evaluation/stop_diagnostics.py', 'policy/offline.py',
     'policy/pipeline.py', 'policy/feature_bank.py', 'policy/train_bc.py',
@@ -233,10 +236,17 @@ def _sources(v2, bc, ppo):
     if bc_summary['config'] != dict(objective='entropy', cost_weight=0., sampling='archive', min_stop_views=1) or bc_summary['seeds'] != list(SEEDS):
         raise ValueError('Retained BC teacher/seed configuration changed')
     selection = _read(ppo / 'selection.json')
-    if selection['selection_split'] != 'val' or selection['best_updates'] != [50, 5, 40] or selection['cost_weight'] != .02:
+    best_updates = selection.get('best_updates')
+    if selection['selection_split'] != 'val' or selection['cost_weight'] != .02:
         raise ValueError('PPO frozen selection changed')
+    if (not isinstance(best_updates, list) or len(best_updates) != len(SEEDS)
+            or any(type(u) is not int or u < 0 for u in best_updates)):
+        raise ValueError('PPO selection must record one selected update per seed')
     if set(selection['checkpoints']) != set(map(str, SEEDS)):
         raise ValueError('PPO selected seeds differ')
+    ppo_budget = ppo_recipe['training']['updates']
+    if any(u > ppo_budget for u in best_updates):
+        raise ValueError('PPO selected update exceeds the registered training budget')
     models = {}
     for seed in SEEDS:
         models['bc_full', seed] = bc / f'seeds/seed_{seed}/model/best.pt'
@@ -246,7 +256,7 @@ def _sources(v2, bc, ppo):
             raise ValueError('PPO selected model checksum/path mismatch')
         models['ppo', seed] = path
         payload = torch.load(path, map_location='cpu', weights_only=True)
-        if payload['seed'] != seed or payload['update'] != selection['best_updates'][SEEDS.index(seed)]:
+        if payload['seed'] != seed or payload['update'] != best_updates[SEEDS.index(seed)]:
             raise ValueError('PPO selected update mismatch')
     hashes = {}
     for root, rec in ((v2 / 'experiment', receipt), (bc, bc_receipt), (ppo, ppo_receipt)):
@@ -254,7 +264,9 @@ def _sources(v2, bc, ppo):
         hashes.update({str(root / name): digest for name, digest in rec['artifacts_sha256'].items()})
     hashes[str(v2 / 'oof_bank' / MANIFEST_NAME)] = file_sha(v2 / 'oof_bank' / MANIFEST_NAME)
     hashes.update({str(v2 / 'oof_bank' / r['path']): r['sha256'] for r in bank.manifest['files'].values()})
-    return bank, protocol, models, hashes
+    ppo_selection = dict(best_updates=list(best_updates), training_updates=ppo_budget,
+                         training=ppo_recipe['training'])
+    return bank, protocol, models, hashes, ppo_selection
 
 
 def run_robustness(v2_root, bc_root, ppo_root, output_dir):
@@ -264,14 +276,15 @@ def run_robustness(v2_root, bc_root, ppo_root, output_dir):
     for source in (v2, bc, ppo):
         if output.is_relative_to(source) or source.is_relative_to(output):
             raise ValueError('Output must be independent of source directories')
-    bank, protocol, models, hashes = _sources(v2, bc, ppo)
+    bank, protocol, models, hashes, ppo_selection = _sources(v2, bc, ppo)
     training = DEFAULT_CONFIG | dict(epochs=1)
     runtime = dict(python=sys.version, numpy=np.__version__, torch=str(torch.__version__),
                    platform=platform.platform(), device='cpu')
-    recipe = dict(schema_version=1, methods=[list(p) for p in METHOD_SEEDS], protocol=asdict(protocol),
+    recipe = dict(schema_version=2, methods=[list(p) for p in METHOD_SEEDS], protocol=asdict(protocol),
         utility_cost_weight=.02, training=training, source_hashes=hashes, bank_fingerprint=bank.fingerprint,
         runtime=runtime, code_sha256={name: file_sha(ROOT / name) for name in CODE_DEPENDENCIES},
-        expected_episodes=dict(val=2520, test=7560), benchmark='repeated benchmark; train-disjoint instances')
+        ppo_selection=ppo_selection, expected_episodes=dict(EXPECTED_EPISODES),
+        benchmark='repeated benchmark; train-disjoint instances')
     output.mkdir(parents=True, exist_ok=True)
     recipe_path = output / 'run_recipe.json'
     if recipe_path.exists():
@@ -326,10 +339,12 @@ def run_robustness(v2_root, bc_root, ppo_root, output_dir):
         frozen = dict(selection_split='val', no_test_selection=True, recipe_sha256=json_sha(recipe),
             protocol=asdict(protocol), models={f'{m}:{s}': dict(path=str(p), sha256=file_sha(p)) for (m,s),p in models.items()},
             methods=[list(p) for p in METHOD_SEEDS], input_sha256=hashes, code_sha256=recipe['code_sha256'],
-            ppo_best_updates=[50,5,40], oracle_privileged_future_views=True)
+            ppo_best_updates=ppo_selection['best_updates'], ppo_training_updates=ppo_selection['training_updates'],
+            oracle_privileged_future_views=True)
         _freeze_selection(output, frozen)
         policies = {key: LearnedPPOPolicy(path) if key[0] == 'ppo' else LearnedBCPolicy(path) for key,path in models.items()}
-        policies.update({('front_only',0): AlwaysStopPolicy(), ('coverage',0): CoveragePolicy()})
+        policies.update({('front_only',0): AlwaysStopPolicy(), ('coverage',0): CoveragePolicy(),
+                         ('fixed_sequence',0): FixedSequencePolicy()})
         episode_path, progress_path = output / 'episodes.jsonl', output / 'progress.json'
         expected = [(split,m,s,g['group_id']) for split in ('val','test') for m,s in METHOD_SEEDS for g in bank.for_split(split).groups]
         records = _resume_journal(episode_path,progress_path,json_sha(recipe),expected)
@@ -353,21 +368,22 @@ def run_robustness(v2_root, bc_root, ppo_root, output_dir):
                         stream.write(json.dumps(record,allow_nan=False)+'\n')
                     stream.flush()
                     write_json(progress_path, dict(recipe_sha256=json_sha(recipe), episodes_completed=len(records), episodes_sha256=file_sha(episode_path)))
-        if len(records) != 10080:
+        if len(records) != sum(EXPECTED_EPISODES.values()):
             raise ValueError('Full benchmark episode population incomplete')
         reports = _metrics(records,protocol.stop_threshold)
         for name, rows in reports.items():
             _save_rows(output,name,rows)
-        summary = dict(state='COMPLETE', schema_version=1, recipe_sha256=json_sha(recipe),
+        summary = dict(state='COMPLETE', schema_version=2, recipe_sha256=json_sha(recipe),
             benchmark='repeated benchmark', unseen_definition='train-disjoint object instances',
-            episodes=len(records), validation_episodes=2520, test_episodes=7560, training_runs=runs,
+            episodes=len(records), validation_episodes=EXPECTED_EPISODES['val'],
+            test_episodes=EXPECTED_EPISODES['test'], training_runs=runs,
             protocol=asdict(protocol), utility_cost_weight=.02, methods=[list(p) for p in METHOD_SEEDS],
             oracle_privileged_future_views=True, elapsed_seconds=time.monotonic()-started,
             selection=frozen, source_hashes=hashes, **reports,
             limitations=['Test bank was previously evaluated; this is a repeated benchmark.',
                          'Validation was reused for development and checkpoint selection.',
                          'Seed dispersion is sample SD, not a confidence interval.',
-                         'Front, coverage and oracle have one deterministic seed; random and learned methods have three.'])
+                         'Front, coverage, fixed sequence and oracle have one deterministic seed; random and learned methods have three.'])
         write_json(output / 'summary.json',summary)
         status('COMPLETE',episodes=len(records))
         # Receipt controls this evaluator's outputs only. Later report artifacts may coexist.

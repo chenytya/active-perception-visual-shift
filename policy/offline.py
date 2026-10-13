@@ -227,6 +227,32 @@ class CoveragePolicy:
         raise ValueError("No legal actions remain")
 
 
+class FixedSequencePolicy:
+    """Visit a fixed, scene-independent view order; stop only when nothing is legal.
+
+    The default order approaches first (CLOSER shares FRONT's bearing, so the
+    coverage heuristic never selects it until last), then takes the elevated and
+    rear views. It reads no image, entropy, or label and has no lookahead.
+    """
+
+    DEFAULT_ORDER = (Action.CLOSER, Action.TOP, Action.BACK, Action.LEFT, Action.RIGHT)
+
+    def __init__(self, order: tuple[Action, ...] = DEFAULT_ORDER) -> None:
+        order = tuple(order)
+        if (not order or len(set(order)) != len(order)
+                or any(not isinstance(a, Action) or a == Action.STOP for a in order)):
+            raise ValueError("order must be distinct camera movements without STOP")
+        self.order = order
+
+    def select(self, state: PolicyState) -> Action:
+        for action in self.order:
+            if state.legal_action_mask[ACTIONS.index(action)]:
+                return action
+        if state.legal_action_mask[-1]:
+            return Action.STOP
+        raise ValueError("No legal actions remain")
+
+
 class OraclePolicy:
     """Privileged one-step uncertainty reference; never used as deployed BC."""
 

@@ -5,14 +5,16 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
-from evaluation.robustness import (METHOD_SEEDS, _aggregate, _check_population,
+from evaluation.robustness import (EXPECTED_EPISODES, METHOD_SEEDS, _aggregate, _check_population,
                                   _freeze_selection, _verify_receipt, random_scene_seed)
 from evaluation.bc_report import paired_shift_drops
 
 
 def test_registered_population_and_random_pairing():
-    assert len(METHOD_SEEDS) == 21
-    assert len(set(METHOD_SEEDS)) == 21
+    assert len(METHOD_SEEDS) == 22
+    assert len(set(METHOD_SEEDS)) == 22
+    assert ('fixed_sequence', 0) in METHOD_SEEDS and ('coverage', 0) in METHOD_SEEDS
+    assert EXPECTED_EPISODES == dict(val=2640, test=7920)
     a = dict(instance_id='a', start_index=2, seed=3, condition='iid_normal')
     assert random_scene_seed(11, a) == random_scene_seed(11, a | {'condition': 'low_light'})
     assert random_scene_seed(11, a) != random_scene_seed(23, a)
@@ -150,7 +152,8 @@ def test_full_replay_freezes_before_test_and_trains_only_train_val(tmp_path, mon
                 target = bc / f'seeds/seed_{seed}/model'
                 target.mkdir(parents=True)
                 write_json(target / 'summary.json', dict(best_checkpoint_sha256=file_sha(path)))
-    monkeypatch.setattr(module, '_sources', lambda *args: (bank, module.EpisodeProtocol(.7),models,{}))
+    ppo_selection = dict(best_updates=[50, 5, 40], training_updates=50, training=dict(updates=50))
+    monkeypatch.setattr(module, '_sources', lambda *args: (bank, module.EpisodeProtocol(.7),models,{},ppo_selection))
     class Archive(dict):
         @property
         def files(self): return list(self)
@@ -208,12 +211,15 @@ def test_full_replay_freezes_before_test_and_trains_only_train_val(tmp_path, mon
         assert file_sha(out / 'selection_frozen.json')==freeze_before
         assert list((out / 'interrupted_journal_tails').glob('*.jsonl'))
     assert {str(p):file_sha(p) for p in bc.rglob('*') if p.is_file()}==source_before
-    assert result['episodes']==10080
+    assert result['episodes']==10560
     records=[json.loads(line) for line in (out / 'episodes.jsonl').read_text().splitlines()]
-    assert Counter(r['split'] for r in records)=={'val':2520,'test':7560}
-    assert len({(r['method'],r['policy_seed'],r['split'],r['group_id']) for r in records})==10080
+    assert Counter(r['split'] for r in records)=={'val':2640,'test':7920}
+    assert len({(r['method'],r['policy_seed'],r['split'],r['group_id']) for r in records})==10560
+    assert sum(r['method']=='fixed_sequence' for r in records)==480
+    frozen=json.loads((out / 'selection_frozen.json').read_text())
+    assert frozen['ppo_best_updates']==[50,5,40] and frozen['ppo_training_updates']==50
     (out / 'post_report.md').write_text('external report')
-    assert module.run_robustness(v2,bc,ppo,out)['episodes']==10080
+    assert module.run_robustness(v2,bc,ppo,out)['episodes']==10560
 
 
 def _read_progress_count(output):

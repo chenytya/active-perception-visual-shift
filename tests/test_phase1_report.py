@@ -5,9 +5,13 @@ import json
 
 import pytest
 
-from evaluation.phase1_report import (CONDITION_ORDER, PHASE1_METHODS, SHIFT_CONDITIONS,
+from evaluation.phase1_report import (CONDITION_ORDER, OPTIONAL_METHODS, SHIFT_CONDITIONS,
                                       evidence, format_cell, load_summary, markdown_tables,
                                       paired_rows, phase1_rows, write_phase1_evidence)
+from evaluation.phase1_report import PHASE1_METHODS as ALL_METHODS
+
+# The committed 2026-10-12 evidence predates the optional fixed-sequence baseline.
+PHASE1_METHODS = tuple(m for m in ALL_METHODS if m not in OPTIONAL_METHODS)
 
 METRICS = ('accuracy', 'macro_f1', 'ece', 'nll', 'mean_views', 'mean_cost_m', 'mean_cost_normalized',
            'mean_entropy_reduction', 'unresolved_rate', 'success_at_1', 'success_at_2', 'success_at_4',
@@ -69,6 +73,15 @@ def test_phase1_rows_exclude_ppo_and_keep_fixed_order():
     rows = phase1_rows(_summary())
     assert [r['method'] for r in rows[::len(CONDITION_ORDER)]] == list(PHASE1_METHODS)
     assert all(r['method'] != 'ppo' for r in rows)
+    extended = _summary()
+    extended['condition_aggregated'] += [_aggregated('coverage', s, c, 0.25) | dict(method='fixed_sequence')
+                                         for s, c in CONDITION_ORDER]
+    extended['methods'].append(['fixed_sequence', 0])
+    ordered = [r['method'] for r in phase1_rows(extended)[::len(CONDITION_ORDER)]]
+    assert ordered == list(ALL_METHODS)
+    assert 'Fixed sequence' in markdown_tables(extended | dict(paired_shift_drops=extended['paired_shift_drops'] + [
+        dict(method='fixed_sequence', policy_seed=0, condition=c, paired_groups=120, accuracy_drop=0.1,
+             change_in_mean_views=0.5) for c in SHIFT_CONDITIONS]))
     assert [(r['split'], r['condition']) for r in rows[:len(CONDITION_ORDER)]] == list(CONDITION_ORDER)
     broken = _summary()
     broken['condition_aggregated'] = [r for r in broken['condition_aggregated']

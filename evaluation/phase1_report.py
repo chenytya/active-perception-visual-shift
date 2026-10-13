@@ -13,12 +13,15 @@ from pathlib import Path
 
 import numpy as np
 
-PHASE1_METHODS = ('front_only', 'random', 'coverage', 'oracle',
+PHASE1_METHODS = ('front_only', 'random', 'coverage', 'fixed_sequence', 'oracle',
                   'bc_vanilla', 'bc_uncertainty', 'bc_history', 'bc_full')
+# The fixed-sequence baseline was registered after the 2026-10-12 run; it is optional.
+OPTIONAL_METHODS = ('fixed_sequence',)
 METHOD_LABELS = {
     'front_only': 'FRONT only (one view)',
     'random': 'Random',
     'coverage': 'Coverage heuristic',
+    'fixed_sequence': 'Fixed sequence (CLOSER, TOP, BACK)',
     'oracle': 'One-step oracle (privileged)',
     'bc_vanilla': 'Vanilla BC',
     'bc_uncertainty': 'BC + uncertainty',
@@ -64,17 +67,23 @@ def load_summary(path):
     if summary['state'] != 'COMPLETE':
         raise ValueError(f"summary state is {summary['state']!r}, not COMPLETE")
     present = {row['method'] for row in summary['condition_aggregated']}
-    absent = [m for m in PHASE1_METHODS if m not in present]
+    absent = [m for m in PHASE1_METHODS if m not in present and m not in OPTIONAL_METHODS]
     if absent:
         raise ValueError(f'summary lacks Phase 1 methods: {absent}')
     return summary
+
+
+def present_methods(summary):
+    """Phase 1 methods in fixed order, skipping optional ones absent from this summary."""
+    present = {row['method'] for row in summary['condition_aggregated']}
+    return tuple(m for m in PHASE1_METHODS if m in present)
 
 
 def phase1_rows(summary):
     """Phase 1 aggregated rows in fixed method-then-condition order."""
     by_key = {(r['method'], r['split'], r['condition']): r for r in summary['condition_aggregated']}
     rows = []
-    for method in PHASE1_METHODS:
+    for method in present_methods(summary):
         for split, condition in CONDITION_ORDER:
             row = by_key.get((method, split, condition))
             if row is None:
@@ -90,7 +99,7 @@ def paired_rows(summary):
         if row['method'] in PHASE1_METHODS:
             grouped[row['method'], row['condition']].append(row)
     rows = []
-    for method in PHASE1_METHODS:
+    for method in present_methods(summary):
         for condition in SHIFT_CONDITIONS:
             items = grouped.get((method, condition))
             if not items:
@@ -155,7 +164,7 @@ def markdown_tables(summary):
 def evidence(summary, summary_path):
     """Provenance that ties the compact copies to the frozen runtime summary."""
     summary_path = Path(summary_path)
-    phase1 = [list(m) for m in summary['methods'] if m[0] in PHASE1_METHODS]
+    phase1 = [list(m) for m in summary['methods'] if m[0] in present_methods(summary)]
     return dict(
         source_summary=str(summary_path),
         source_summary_sha256=hashlib.sha256(summary_path.read_bytes()).hexdigest(),

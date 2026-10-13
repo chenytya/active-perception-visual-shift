@@ -11,6 +11,7 @@ from policy.actions import ACTIONS, Action
 from policy.offline import (
     CoveragePolicy,
     EpisodeProtocol,
+    FixedSequencePolicy,
     OfflineEpisode,
     OraclePolicy,
     RandomPolicy,
@@ -230,6 +231,34 @@ def test_coverage_uses_bearings_and_random_never_samples_stop_with_movements():
     assert samples1 == samples2
     assert all(action != Action.STOP and env.legal_action_mask[ACTIONS.index(action)]
                for action in samples1)
+
+
+def test_fixed_sequence_follows_order_skips_visited_and_stops_at_budget():
+    env = OfflineEpisode(sample_bank(uniform=True), 0, EpisodeProtocol(0.0))
+    env.reset()
+    policy = FixedSequencePolicy()
+    assert policy.select(env.state()) == Action.CLOSER
+    env.step(Action.CLOSER)
+    assert policy.select(env.state()) == Action.TOP
+    env.step(Action.TOP)
+    assert policy.select(env.state()) == Action.BACK
+    env.step(Action.BACK)
+    # Budget of four observations: only STOP remains legal.
+    assert policy.select(env.state()) == Action.STOP
+    custom = FixedSequencePolicy((Action.BACK, Action.LEFT))
+    env2 = OfflineEpisode(sample_bank(uniform=True), 0, EpisodeProtocol(0.0))
+    env2.reset()
+    env2.step(Action.BACK)
+    assert custom.select(env2.state()) == Action.LEFT
+    env2.step(Action.LEFT)
+    # Order exhausted while movements remain legal: the policy still ends the episode.
+    assert custom.select(env2.state()) == Action.STOP
+    record = run_episode(OfflineEpisode(sample_bank(uniform=True), 0, EpisodeProtocol(0.0)), FixedSequencePolicy())
+    assert [t["view_id"] for t in record["trace"]] == ["FRONT", "CLOSER", "TOP", "BACK"]
+    assert record["termination_reason"] == "budget_exhausted"
+    for bad in ((), (Action.STOP,), (Action.TOP, Action.TOP), ("TOP",)):
+        with pytest.raises(ValueError):
+            FixedSequencePolicy(bad)
 
 
 def test_demonstrations_enumerate_unique_reachable_decisions_with_legal_labels():

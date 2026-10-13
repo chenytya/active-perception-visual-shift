@@ -10,7 +10,10 @@ embedding_dim: 512
 uncertainty_method: predictive_entropy
 secondary_uncertainty: one_minus_max_probability
 calibration: temperature_scaling_validation_only
-view_fusion: TBD
+# Fused prediction = arithmetic mean of the calibrated probabilities of the
+# observed views (policy/offline.py); entropy is computed on the fused vector.
+view_fusion: arithmetic_mean_of_calibrated_probabilities
+ece_bins: 15
 input:
   image_size: 224
   color_order: RGB

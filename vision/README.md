@@ -4,7 +4,9 @@
 a 512-dimensional pooled embedding. `ResNet18Recognizer` loads saved weights,
 accepts uint8 RGB, and returns the shared `RecognitionOutput`. An optional
 calibration file must match the exact checkpoint SHA-256. Prediction entropy is
-in nats. Multi-view fusion remains subsequent work.
+in nats. Multi-view fusion is the arithmetic mean of calibrated probabilities
+over observed views, implemented in `policy/offline.py`; `calibration.py` also
+provides the 15-bin ECE used for final fused predictions.
 
 `preprocessing.py` contains the shared full-frame resize and ImageNet
 normalization. `dataset.py` validates the frozen source index and prepares

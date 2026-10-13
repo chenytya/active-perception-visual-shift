@@ -5,8 +5,13 @@ random_seeds: [20261007, 20261008, 20261009, 20261010, 20261011, 20261012, 20261
 collection_config: configs/collection_v2.yaml
 success_at_k: [1, 2, 4]
 movement_cost:
-  definition: TBD
-  parameters: TBD
+  definition: euclidean_distance_between_recorded_camera_positions
+  parameters:
+    unit: meters
+    normalization: scene_camera_radius
+    oracle_cost_weight: 0.05
+    utility_cost_weight: 0.02
+ece_bins: 15
 split_strategy: by_object_instance
 class_names: [mug, bottle, can, bowl, camera, laptop]
 manifests:

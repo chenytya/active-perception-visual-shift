@@ -1,13 +1,14 @@
 # Phase 1 specification
 
-Implementation update (2026-10-08): the original interface plan below is retained
-for context. Concrete offline fusion, stopping, costs, oracle and BC choices are
-specified in [nbv_bc_design.md](nbv_bc_design.md), implemented through
-`configs/bc.yaml`, and measured in [nbv_bc_result.md](nbv_bc_result.md).
+Status (2026-10-13): Phase 1 is complete. Every placeholder in the original plan
+below has been replaced by the decision that was actually executed; the design
+rationale is in [nbv_bc_design.md](nbv_bc_design.md), the executable settings in
+`configs/bc.yaml`, and the final matched comparison in
+[phase1_results.md](phase1_results.md).
 
 ## Task and actions
 
-Closed-set active object recognition in Isaac Sim using one movable RGB camera. The ordered discrete action list is `LEFT`, `RIGHT`, `TOP`, `BACK`, `CLOSER`, `STOP`. Policies predict an action, and the simulator maps movement actions to camera poses. Action displacement, current-view encoding, and history encoding are TBD.
+Closed-set active object recognition in Isaac Sim using one movable RGB camera. The ordered discrete action list is `LEFT`, `RIGHT`, `TOP`, `BACK`, `CLOSER`, `STOP`. Policies predict an action, and the simulator maps movement actions to camera poses. Movement actions select absolute named poses in the scene's original camera frame, not turns relative to the latest pose: the cardinal views sit one camera radius from the object center and `CLOSER` sits on the `FRONT` bearing at half the radius (`simulation/camera_views.py`). The current view is a six-dimensional one-hot over `FRONT, LEFT, RIGHT, TOP, BACK, CLOSER`, and history is the six-dimensional visited mask over the same order.
 
 The proposed default is `max_views: 4`, including the initial observation. A movement produces one new observation; `STOP` produces none. Legal-action masks use the shared action ordering.
 
@@ -32,7 +33,7 @@ The closed-set recognition labels, in class-index order, are `mug`, `bottle`, `c
 | BC model | `forward(embedding, uncertainty, current_view, history_mask, legal_action_mask)` returns masked action logits |
 | Controller | Record observations, actions, recognition output, termination reason, and unresolved status |
 
-ResNet18 is pretrained and fine-tuned for closed-set multiclass classification. It returns class probabilities and the 512-dimensional penultimate-layer embedding. OpenCV 5 supplies preprocessing and quality cues. Primary uncertainty is predictive entropy in nats: `U(p) = -sum_i p_i log(p_i)`, with zero-probability terms contributing zero. `1 - max(p)` may be logged as a secondary diagnostic. Calibration, multi-view fusion, and the entropy stop threshold are TBD; all policies share the chosen estimator and fusion rule.
+ResNet18 is pretrained and fine-tuned for closed-set multiclass classification. It returns class probabilities and the 512-dimensional penultimate-layer embedding. OpenCV 5 supplies preprocessing and quality cues. Primary uncertainty is predictive entropy in nats: `U(p) = -sum_i p_i log(p_i)`, with zero-probability terms contributing zero. `1 - max(p)` may be logged as a secondary diagnostic. Calibration is a single temperature fitted on validation instances only and bound to the checkpoint hash. Multi-view fusion is the arithmetic mean of the calibrated probabilities of the observed views, and the entropy is computed on that fused vector. The shared stop threshold is 0.7 nats, selected on 2026-10-08 from validation single-view outputs only (grid 0.0 to 0.8; highest coverage with at least 30 views and at least 95% empirical accuracy); each run records the value it used in `protocol.json`. All policies share this estimator, fusion rule, and threshold.
 
 The full BC state contains visual embedding, uncertainty, current viewpoint representation, visited-view/history mask, and legal-action mask. BC outputs one of the six discrete actions.
 
@@ -58,15 +59,15 @@ Apply the legal-action mask consistently to every variant. It is common action v
 
 ## Oracle and heuristic
 
-The one-step lookahead oracle inspects legal candidate next views in simulation and scores them conceptually as `score(a) = uncertainty_reduction(a) - lambda * movement_cost(a)`. The movement-cost definition, lambda, and expert STOP rule are TBD. It supplies BC demonstrations and expert/upper-bound diagnostics. This privileged one-step reference is not a deployable policy or a globally optimal planner.
+The one-step lookahead oracle inspects legal candidate next views in simulation and scores them conceptually as `score(a) = uncertainty_reduction(a) - lambda * movement_cost(a)`. Movement cost is the Euclidean distance in meters between the recorded camera positions, normalized by the scene's camera radius; lambda is 0.05 on the normalized cost. `STOP` scores zero, the oracle stops unless some legal movement scores above zero, and ties between movements follow action order. It supplies BC demonstrations and expert/upper-bound diagnostics. This privileged one-step reference is not a deployable policy or a globally optimal planner.
 
-The heuristic uses current and past information. It cannot inspect future candidate images and remains distinct from the oracle. Its exact rule is TBD. Random selection samples legal actions under the same stopping protocol; its STOP sampling convention is TBD.
+The heuristic uses current and past information. It cannot inspect future candidate images and remains distinct from the oracle. The implemented rule is the coverage policy in `policy/offline.py`: choose the legal view whose bearing is farthest, by angle, from its nearest already-observed bearing, and select `STOP` only when no movement remains legal. Random selection samples uniformly among legal movements and likewise selects `STOP` only when none remains. Both run under the shared confidence stop and view budget, so in practice they are terminated by the threshold or the budget rather than by their own `STOP`.
 
 ## Data and evaluation
 
 Use multiple independent 3D models for each of the six classes. Split by 3D object instance into train, validation, and unseen test partitions, with every class represented in each partition. Each instance belongs to one partition; train and unseen-test partitions are disjoint. Rotating, recoloring, or copying one model does not create a new instance. Templates live in `data/manifests/`.
 
-Conditions are IID/normal, low light, partial occlusion, and unseen object instance. Core metrics are final recognition accuracy, average views, Success@K, total movement cost, uncertainty reduction/information gain per view, OOD performance drop, Expected Calibration Error, and expert-action agreement and/or one-step oracle regret where applicable. Proposed K values are 1, 2, and 4. The v2 capture base seed is 20261007, with 20 stratified training starts and ten validation/test starts per model. The broader evaluation severity grid and ECE binning remain TBD. Success@K means correct, sufficiently confident recognition within K observed views under the shared threshold.
+Conditions are IID/normal, low light, partial occlusion, and unseen object instance. Core metrics are final recognition accuracy, average views, Success@K, total movement cost, uncertainty reduction/information gain per view, OOD performance drop, Expected Calibration Error, and expert-action agreement and/or one-step oracle regret where applicable. Proposed K values are 1, 2, and 4. The v2 capture base seed is 20261007, with 20 stratified training starts and ten validation/test starts per model. Each shift has one fixed severity, defined in `configs/collection_v2.yaml`: low light scales both scene lights by 0.1 with automatic exposure off, and partial occlusion places one occluder, fixed in world space per scene, in front of the object (width 0.35, height 0.7, forward offset 0.75, and lateral offset 0.22 as fractions of the normalized object size). ECE uses 15 equal-width confidence bins on the final fused prediction. Success@K means correct, sufficiently confident recognition within K observed views under the shared threshold.
 
 Random, Heuristic, BC, and later PPO share the object set, starting viewpoints, action space, view budget, classifier, uncertainty estimator, and movement-cost definition. Repeat across instances, starts, and seeds; report mean ± standard deviation where appropriate. Detailed evaluation definitions are in [experiment_plan.md](experiment_plan.md).
 

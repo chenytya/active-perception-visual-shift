@@ -1,9 +1,16 @@
 method: behavioral_cloning
 max_views: 4
 uncertainty_method: predictive_entropy
-stop_threshold: TBD
-oracle_cost_weight: TBD
-heuristic_rule: TBD
+# Shared entropy stop threshold in nats. Selected 2026-10-08 from validation
+# single-view outputs only (grid 0.0-0.8; highest coverage with >= 30 views and
+# >= 95% empirical accuracy). Each run's protocol.json records the value it used.
+stop_threshold: 0.7
+# Oracle score = entropy_before - entropy_after - oracle_cost_weight * normalized travel.
+oracle_cost_weight: 0.05
+oracle_stop_rule: stop_unless_a_legal_movement_scores_positive
+# Implemented by CoveragePolicy in policy/offline.py: no lookahead, geometry only.
+heuristic_rule: farthest_bearing_from_nearest_visited_view
+random_stop_rule: uniform_over_legal_movements_then_stop
 actions: [LEFT, RIGHT, TOP, BACK, CLOSER, STOP]
 state: [visual_embedding, uncertainty, current_view, history_mask, legal_action_mask]
 legacy_test_fixture:

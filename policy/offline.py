@@ -16,6 +16,12 @@ from vision.uncertainty import predictive_entropy
 
 @dataclass(frozen=True)
 class EpisodeProtocol:
+    """Shared rules of the frozen 2026-10 experiments: mean fusion, stop after any view.
+
+    Its ``asdict`` form is written into every frozen recipe, so this class keeps
+    exactly these three fields; ``ShiftProtocol`` adds the v3 rules.
+    """
+
     stop_threshold: float
     cost_weight: float = 0.05
     max_views: int = 4
@@ -27,6 +33,54 @@ class EpisodeProtocol:
             raise ValueError("cost_weight must be finite and nonnegative")
         if type(self.max_views) is not int or not 1 <= self.max_views <= 4:
             raise ValueError("max_views must be an integer from 1 to 4")
+
+    @property
+    def fusion_rule(self) -> str:
+        return getattr(self, "fusion", "mean")
+
+    @property
+    def minimum_views(self) -> int:
+        return getattr(self, "min_views", 1)
+
+    def may_stop(self, observed: int, uncertainty: float) -> bool:
+        """The shared confidence rule, honouring the minimum observation count."""
+        return observed >= self.minimum_views and uncertainty <= self.stop_threshold
+
+
+FUSION_RULES = ("mean", "geo")
+
+
+@dataclass(frozen=True)
+class ShiftProtocol(EpisodeProtocol):
+    """v3 rules: a fusion rule and a minimum number of views before the confidence stop.
+
+    ``fusion`` combines the observed views' calibrated probabilities: ``mean``
+    (arithmetic) or ``geo`` (normalized geometric mean). ``min_views`` observations
+    are required before the shared confidence stop may fire; the budget check
+    always comes first. Defaults reproduce ``EpisodeProtocol`` behaviour exactly.
+    """
+
+    fusion: str = "mean"
+    min_views: int = 1
+
+    def __post_init__(self) -> None:
+        super().__post_init__()
+        if self.fusion not in FUSION_RULES:
+            raise ValueError(f"fusion must be one of {FUSION_RULES}")
+        if type(self.min_views) is not int or not 1 <= self.min_views <= self.max_views:
+            raise ValueError("min_views must be an integer from 1 to max_views")
+
+
+def fuse_probabilities(rows: np.ndarray, rule: str) -> np.ndarray:
+    """Fuse [k,6] calibrated rows into one normalized distribution."""
+    rows = np.asarray(rows, dtype=np.float64)
+    if rule == "mean":
+        return rows.mean(axis=0)
+    if rule == "geo":
+        log_mean = np.log(np.clip(rows, 1e-12, 1.0)).mean(axis=0)
+        value = np.exp(log_mean - log_mean.max())
+        return value / value.sum()
+    raise ValueError(f"unknown fusion rule: {rule}")
 
 
 class OfflineEpisode:
@@ -69,8 +123,8 @@ class OfflineEpisode:
             raise RuntimeError("reset the episode before observing or acting")
 
     def _recognition(self, indices: tuple[int, ...]) -> RecognitionOutput:
-        probabilities = np.asarray(self.bank.probabilities[self.index, list(indices)],
-                                   dtype=np.float64).mean(axis=0)
+        probabilities = fuse_probabilities(self.bank.probabilities[self.index, list(indices)],
+                                           self.protocol.fusion_rule)
         embedding = np.array(self.bank.embeddings[self.index, indices[-1]],
                              dtype=np.float32, copy=True)
         return RecognitionOutput(probabilities, embedding, predictive_entropy(probabilities))
@@ -141,7 +195,7 @@ def run_episode(env: OfflineEpisode, policy, *, oracle_diagnostics: bool = False
         if len(trace) >= env.protocol.max_views:
             reason = "budget_exhausted"
             break
-        if env.output.uncertainty <= env.protocol.stop_threshold:
+        if env.protocol.may_stop(len(trace), env.output.uncertainty):
             reason = "confidence_threshold"
             break
         state = env.state()
@@ -303,7 +357,7 @@ def generate_demonstrations(bank, protocol: EpisodeProtocol) -> dict[str, np.nda
             seen.add(key)
             # These gates mirror run_episode: the final allowed observation may
             # be resolved, but its termination reason remains budget_exhausted.
-            if len(env.visited) >= protocol.max_views or env.output.uncertainty <= protocol.stop_threshold:
+            if len(env.visited) >= protocol.max_views or protocol.may_stop(len(env.visited), env.output.uncertainty):
                 return
             state = env.state()
             if not state.legal_action_mask.any():

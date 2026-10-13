@@ -21,6 +21,9 @@ CLASS_NAMES = ("mug", "bottle", "can", "bowl", "camera", "laptop")
 SPLITS = ("train", "val", "test")
 VIEW_IDS = ("FRONT", "LEFT", "RIGHT", "TOP", "BACK", "CLOSER")
 CONDITIONS = ("iid_normal", "low_light", "partial_occlusion")
+# Image-space approximations of the two real shifts, derived from normal-light
+# renders of training and validation instances only (policy/shift_bank.py).
+SYNTHETIC_CONDITIONS = ("synthetic_low_light", "synthetic_occlusion")
 
 
 def file_sha256(path: Path) -> str:

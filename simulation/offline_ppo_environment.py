@@ -29,7 +29,7 @@ class PPOEpisode:
     def _gate(self):
         if len(self._episode.visited) >= self._episode.protocol.max_views:
             return "budget_exhausted"
-        if self._episode.output.uncertainty <= self._episode.protocol.stop_threshold:
+        if self._episode.protocol.may_stop(len(self._episode.visited), self._episode.output.uncertainty):
             return "confidence_threshold"
         return None
 

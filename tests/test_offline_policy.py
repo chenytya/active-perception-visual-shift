@@ -261,6 +261,45 @@ def test_fixed_sequence_follows_order_skips_visited_and_stops_at_budget():
             FixedSequencePolicy(bad)
 
 
+def test_protocol_fusion_rule_and_minimum_views_before_confidence_stop():
+    from policy.offline import fuse_probabilities
+    rows = np.array([[0.5, 0.5, 0, 0, 0, 0], [1.0, 0, 0, 0, 0, 0]])
+    assert np.allclose(fuse_probabilities(rows, "mean"), [0.75, 0.25, 0, 0, 0, 0])
+    geo = fuse_probabilities(rows, "geo")
+    assert geo[0] > 0.999 and geo.sum() == pytest.approx(1.0)
+    with pytest.raises(ValueError):
+        fuse_probabilities(rows, "median")
+    from dataclasses import asdict
+    from policy.offline import ShiftProtocol
+    for bad in (dict(fusion="median"), dict(min_views=0), dict(min_views=5), dict(min_views=2.0)):
+        with pytest.raises(ValueError):
+            ShiftProtocol(0.1, **bad)
+    # Frozen recipes store the three-key form; the subclass defaults behave identically.
+    assert asdict(EpisodeProtocol(0.1)) == dict(stop_threshold=0.1, cost_weight=0.05, max_views=4)
+    assert asdict(ShiftProtocol(0.1)) == dict(stop_threshold=0.1, cost_weight=0.05, max_views=4, fusion="mean", min_views=1)
+    assert EpisodeProtocol(0.1).fusion_rule == "mean" and EpisodeProtocol(0.1).minimum_views == 1
+    # Mean fusion of FRONT (0.5, 0.5) and LEFT (1, 0) stays uncertain; the geometric mean is confident.
+    mean_env = OfflineEpisode(sample_bank(), 0, EpisodeProtocol(0.1))
+    mean_env.reset()
+    mean_env.step(Action.LEFT)
+    geo_env = OfflineEpisode(sample_bank(), 0, ShiftProtocol(0.1, fusion="geo"))
+    geo_env.reset()
+    geo_env.step(Action.LEFT)
+    assert mean_env.output.uncertainty > 0.1 > geo_env.output.uncertainty
+    assert geo_env.state().uncertainty == geo_env.output.uncertainty
+    # With a permissive threshold the uniform FRONT view would stop at once; min_views=2 forces a second view.
+    protocol = ShiftProtocol(stop_threshold=1.0, min_views=2)
+    assert not protocol.may_stop(1, 0.5) and protocol.may_stop(2, 0.5) and not protocol.may_stop(2, 1.5)
+    record = run_episode(OfflineEpisode(sample_bank(uniform=True), 0, protocol), FixedSequencePolicy())
+    assert [t["view_id"] for t in record["trace"]] == ["FRONT", "CLOSER"]
+    assert record["termination_reason"] == "confidence_threshold" and record["num_views"] == 2
+    single = run_episode(OfflineEpisode(sample_bank(uniform=True), 0, EpisodeProtocol(1.0)), FixedSequencePolicy())
+    assert single["num_views"] == 1 and single["termination_reason"] == "confidence_threshold"
+    assert len(generate_demonstrations(sample_bank(uniform=True), EpisodeProtocol(1.0))["actions"]) == 0
+    forced = generate_demonstrations(sample_bank(uniform=True), protocol)
+    assert len(forced["actions"]) == 1 and forced["history_mask"][0].tolist() == [1, 0, 0, 0, 0, 0]
+
+
 def test_demonstrations_enumerate_unique_reachable_decisions_with_legal_labels():
     bank = sample_bank(uniform=True)
     demonstrations = generate_demonstrations(bank, EpisodeProtocol(0.0))

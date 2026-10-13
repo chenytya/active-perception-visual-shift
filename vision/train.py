@@ -18,7 +18,83 @@ from torch.utils.data import DataLoader
 DEFAULT_CONFIG = dict(seed=42, batch_size=64, num_workers=0, head_epochs=5,
                       finetune_epochs=25, head_lr=1e-3, backbone_lr=1e-5,
                       finetune_head_lr=1e-4, weight_decay=1e-4,
-                      patience=7, pretrained=True, amp=True, cpu_threads=4)
+                      patience=7, pretrained=True, amp=True, cpu_threads=4,
+                      augmentation=None)
+# Training-only photometric and occlusion augmentation in pixel space. Brightness
+# scales span the 0.1 light scale of the real low-light condition; erasing with a
+# flat colour approximates an occluder. Validation is never augmented.
+AUGMENTATION_DEFAULTS = dict(brightness_probability=.7, brightness_range=[.08, 1.],
+                             gamma_probability=.5, gamma_range=[.8, 1.25],
+                             erase_probability=.5, erase_area=[.05, .35], erase_aspect=[.3, 3.3],
+                             flip_probability=.5, requantize=True)
+
+
+def validate_augmentation(config):
+    """Return the merged augmentation config, or None when augmentation is off."""
+    if config is None:
+        return None
+    if not isinstance(config, dict) or set(config) - set(AUGMENTATION_DEFAULTS):
+        raise ValueError('Unknown augmentation keys')
+    cfg = AUGMENTATION_DEFAULTS | config
+    for key in ('brightness_probability', 'gamma_probability', 'erase_probability', 'flip_probability'):
+        if isinstance(cfg[key], bool) or not isinstance(cfg[key], (int, float)) or not 0 <= cfg[key] <= 1:
+            raise ValueError(f'{key} must lie in [0, 1]')
+    for key, low in (('brightness_range', 0.), ('gamma_range', 0.), ('erase_area', 0.), ('erase_aspect', 0.)):
+        value = cfg[key]
+        if (not isinstance(value, (list, tuple)) or len(value) != 2 or any(isinstance(v, bool) for v in value)
+                or not all(isinstance(v, (int, float)) and math.isfinite(v) for v in value)
+                or not low < value[0] <= value[1] or (key in ('brightness_range', 'erase_area') and value[1] > 1)):
+            raise ValueError(f'{key} must be an ordered pair inside its valid interval')
+        cfg[key] = [float(value[0]), float(value[1])]
+    if not isinstance(cfg['requantize'], bool):
+        raise ValueError('requantize must be boolean')
+    return cfg
+
+
+def augment_batch(images, config, generator):
+    """Augment an ImageNet-normalized float batch [N,3,H,W] in pixel space, deterministically.
+
+    All random draws come from ``generator`` (CPU) so an epoch replays exactly.
+    """
+    from vision.preprocessing import IMAGENET_MEAN, IMAGENET_STD
+    if images.ndim != 4 or images.shape[1] != 3:
+        raise ValueError('augment_batch expects an [N,3,H,W] batch')
+    count, _, height, width = images.shape
+    device = images.device
+    mean = torch.tensor(IMAGENET_MEAN, dtype=images.dtype, device=device).view(1, 3, 1, 1)
+    std = torch.tensor(IMAGENET_STD, dtype=images.dtype, device=device).view(1, 3, 1, 1)
+    pixels = (images * std + mean).clamp(0., 1.)
+
+    def draw(*shape):
+        return torch.rand(*shape, generator=generator)
+
+    low, high = config['brightness_range']
+    scale = torch.exp(draw(count) * (math.log(high) - math.log(low)) + math.log(low))
+    scale = torch.where(draw(count) < config['brightness_probability'], scale, torch.ones(count))
+    pixels = pixels * scale.to(device).view(count, 1, 1, 1)
+    low, high = config['gamma_range']
+    gamma = draw(count) * (high - low) + low
+    gamma = torch.where(draw(count) < config['gamma_probability'], gamma, torch.ones(count))
+    pixels = pixels.clamp(0., 1.) ** gamma.to(device).view(count, 1, 1, 1)
+    erase = draw(count) < config['erase_probability']
+    areas = draw(count) * (config['erase_area'][1] - config['erase_area'][0]) + config['erase_area'][0]
+    low, high = config['erase_aspect']
+    aspects = torch.exp(draw(count) * (math.log(high) - math.log(low)) + math.log(low))
+    tops, lefts, colours = draw(count), draw(count), draw(count, 3)
+    for index in range(count):
+        if not bool(erase[index]):
+            continue
+        area = float(areas[index]) * height * width
+        box_h = int(min(height, max(1, round(math.sqrt(area * float(aspects[index]))))))
+        box_w = int(min(width, max(1, round(math.sqrt(area / float(aspects[index]))))))
+        top = int(float(tops[index]) * (height - box_h + 1))
+        left = int(float(lefts[index]) * (width - box_w + 1))
+        pixels[index, :, top:top + box_h, left:left + box_w] = colours[index].to(device).view(3, 1, 1)
+    flip = (draw(count) < config['flip_probability']).to(device)
+    pixels = torch.where(flip.view(count, 1, 1, 1), pixels.flip(-1), pixels)
+    if config['requantize']:
+        pixels = torch.round(pixels * 255.) / 255.
+    return (pixels - mean) / std
 
 
 def write_json(path, value):
@@ -106,8 +182,10 @@ def make_optimizer(model, stage, config):
 
 
 def run_epoch(model, loader, device, *, optimizer=None, scaler=None, amp=False,
-              return_predictions=False, progress=None):
+              return_predictions=False, progress=None, augmentation=None, generator=None):
     training = optimizer is not None
+    if augmentation is not None and (not training or generator is None):
+        raise ValueError('Augmentation applies to training epochs and needs a generator')
     model.train(training)
     loss_sum, correct, count = 0.0, 0, 0
     predictions, targets, indices = [], [], []
@@ -115,6 +193,9 @@ def run_epoch(model, loader, device, *, optimizer=None, scaler=None, amp=False,
         for batch_index, (images, labels, row_indices) in enumerate(loader):
             images = images.to(device, non_blocking=True)
             labels = labels.to(device, non_blocking=True)
+            if augmentation is not None:
+                with torch.no_grad():
+                    images = augment_batch(images, augmentation, generator)
             if training:
                 optimizer.zero_grad(set_to_none=True)
             with torch.autocast(device_type=device.type, enabled=amp and device.type == 'cuda'):
@@ -177,6 +258,7 @@ def run_training(prepared_dir, output_dir, config=None, *, device='cuda', resume
     for key in ('head_lr', 'backbone_lr', 'finetune_head_lr', 'weight_decay'):
         if not math.isfinite(cfg[key]) or cfg[key] <= 0:
             raise ValueError(f'{key} must be finite and positive')
+    cfg['augmentation'] = validate_augmentation(cfg['augmentation'])
     device = torch.device(device)
     if device.type == 'cuda' and not torch.cuda.is_available():
         raise RuntimeError('CUDA requested but unavailable in this Python environment')
@@ -280,8 +362,10 @@ def run_training(prepared_dir, output_dir, config=None, *, device='cuda', resume
             def progress(batch, batches, loss):
                 publish(batch=batch, batches=batches, running_train_loss=round(loss, 6))
 
+            augmentation_generator = torch.Generator().manual_seed(cfg['seed'] * 1000 + epoch)
             train_result = run_epoch(model, train_loader, device, optimizer=optimizer, scaler=scaler,
-                                     amp=cfg['amp'], progress=progress)
+                                     amp=cfg['amp'], progress=progress, augmentation=cfg['augmentation'],
+                                     generator=augmentation_generator)
             publish(state='VALIDATING')
             val_result = run_epoch(model, val_loader, device)
             if scheduler is not None:

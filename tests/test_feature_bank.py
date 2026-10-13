@@ -38,6 +38,17 @@ def arrays(count):
     }
 
 
+def test_synthetic_shift_conditions_are_allowed_for_train_and_val_only():
+    synthetic = group_record(0) | {"condition": "synthetic_low_light", "group_id": "instance_0_synthetic_low_light",
+                                   "source_root": "fixture_synthetic"}
+    bank = FeatureBank([group_record(0), synthetic], **arrays(2), manifest={"fingerprint": "fixture"})
+    assert [g["condition"] for g in bank.for_split("train").groups] == ["iid_normal", "synthetic_low_light"]
+    for bad in ({"condition": "low_light"}, {"condition": "synthetic_fog"},
+                {"condition": "synthetic_occlusion", "split": "test"}):
+        with pytest.raises(ValueError):
+            FeatureBank([group_record(0) | bad | {"group_id": "other"}], **arrays(1), manifest={"fingerprint": "f"})
+
+
 def test_constructor_and_split_preserve_bank_identity():
     bank = FeatureBank([group_record(0), group_record(1, "val")],
                        **arrays(2), manifest={"fingerprint": "fixture"})

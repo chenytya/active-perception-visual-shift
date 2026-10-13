@@ -17,7 +17,8 @@ import numpy as np
 import torch
 from torch.utils.data import DataLoader
 
-from vision.dataset import CLASS_NAMES, CONDITIONS, SPLITS, VIEW_IDS, PreparedImageDataset, file_sha256
+from vision.dataset import (CLASS_NAMES, CONDITIONS, SPLITS, SYNTHETIC_CONDITIONS, VIEW_IDS,
+                            PreparedImageDataset, file_sha256)
 from vision.inference import ResNet18Recognizer
 
 MANIFEST_NAME = "feature_bank_manifest.json"
@@ -56,10 +57,12 @@ def _check_groups(groups: list):
                 or not 0 <= group["class_index"] < len(CLASS_NAMES)
                 or CLASS_NAMES[group["class_index"]] != group["class_name"]):
             raise ValueError("Group class index must use the fixed six-class order")
-        if group["split"] not in SPLITS or group["condition"] not in CONDITIONS:
+        if group["split"] not in SPLITS or group["condition"] not in CONDITIONS + SYNTHETIC_CONDITIONS:
             raise ValueError("Unknown group split or condition")
-        if group["split"] != "test" and group["condition"] != "iid_normal":
-            raise ValueError("Training and validation groups must use normal lighting")
+        if group["split"] != "test" and group["condition"] not in ("iid_normal", *SYNTHETIC_CONDITIONS):
+            raise ValueError("Training and validation groups must use normal lighting or synthetic shifts")
+        if group["split"] == "test" and group["condition"] in SYNTHETIC_CONDITIONS:
+            raise ValueError("Test groups must be real renders, never synthetic shifts")
         if (not isinstance(group["start_index"], numbers.Integral) or group["start_index"] < 0
                 or not isinstance(group["seed"], numbers.Integral)):
             raise ValueError("Group start index and seed must be integers")

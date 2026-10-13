@@ -45,6 +45,22 @@ class FixedActions:
         return next(self.actions)
 
 
+def test_minimum_views_defers_the_initial_confidence_stop_to_the_policy():
+    bank = bank_fixture()
+    # FRONT is (0.5, 0.5): entropy ln 2 is below 0.7, so min_views=1 stops at once.
+    assert ppo_episode(bank, EpisodeProtocol(0.7)).reset()[1]["done"] is True
+    from policy.offline import ShiftProtocol
+    env = ppo_episode(bank, ShiftProtocol(0.7, min_views=2))
+    state, info = env.reset()
+    assert state is not None and info["done"] is False and info["reward"] == 0.
+    state, reward, done, info = env.step(Action.LEFT)
+    assert done is True and info["record"]["termination_reason"] == "confidence_threshold"
+    assert info["record"]["num_views"] == 2 and reward == pytest.approx(1. - .02 * .5)
+    geo = ppo_episode(bank, ShiftProtocol(0.7, fusion="geo", min_views=2))
+    geo.reset()
+    assert geo.step(Action.LEFT)[3]["record"]["final_uncertainty"] < info["record"]["final_uncertainty"]
+
+
 @pytest.mark.parametrize("class_index,reward", [(0, 1.), (1, 0.)])
 def test_initial_confidence_stop_has_reward_but_no_policy_decision(class_index, reward):
     bank = bank_fixture(class_index)

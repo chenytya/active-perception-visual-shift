@@ -1,0 +1,113 @@
+{
+  "source_summary": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\shift_v3_20261013\\benchmark\\summary.json",
+  "source_summary_sha256": "0fe683bcdea4e28bedea9aae6979a25d62c9249e42de1a1712aea61f4fad83a1",
+  "recipe_sha256": "d2e3a06ad886c614ccd53d51f333809c5ca86c60530e32c1ecf20406926bc141",
+  "benchmark": "repeated benchmark",
+  "unseen_definition": "train-disjoint object instances",
+  "protocol": {
+    "stop_threshold": 0.6000000000000001,
+    "cost_weight": 0.05,
+    "max_views": 4,
+    "fusion": "mean",
+    "min_views": 2
+  },
+  "utility_cost_weight": 0.02,
+  "oracle_privileged_future_views": true,
+  "episodes_in_source": {
+    "total": 15840,
+    "validation": 7920,
+    "test": 7920
+  },
+  "phase1_methods": [
+    [
+      "front_only",
+      0
+    ],
+    [
+      "coverage",
+      0
+    ],
+    [
+      "fixed_sequence",
+      0
+    ],
+    [
+      "oracle",
+      0
+    ],
+    [
+      "random",
+      11
+    ],
+    [
+      "random",
+      23
+    ],
+    [
+      "random",
+      37
+    ],
+    [
+      "bc_vanilla",
+      11
+    ],
+    [
+      "bc_vanilla",
+      23
+    ],
+    [
+      "bc_vanilla",
+      37
+    ],
+    [
+      "bc_uncertainty",
+      11
+    ],
+    [
+      "bc_uncertainty",
+      23
+    ],
+    [
+      "bc_uncertainty",
+      37
+    ],
+    [
+      "bc_history",
+      11
+    ],
+    [
+      "bc_history",
+      23
+    ],
+    [
+      "bc_history",
+      37
+    ],
+    [
+      "bc_full",
+      11
+    ],
+    [
+      "bc_full",
+      23
+    ],
+    [
+      "bc_full",
+      37
+    ]
+  ],
+  "phase1_episodes": {
+    "validation": 2280,
+    "test": 6840
+  },
+  "excluded_methods": [
+    "ppo"
+  ],
+  "limitations": [
+    "Test bank was previously evaluated; this is a repeated benchmark.",
+    "Validation (real normal light plus synthetic shifts) was reused for every selection.",
+    "Synthetic low light and occlusion approximate the real renders; the real shifts exist only for test instances.",
+    "Seed dispersion is sample SD, not a confidence interval.",
+    "Front, coverage, fixed sequence and oracle have one deterministic seed; random and learned methods have three."
+  ]
+}

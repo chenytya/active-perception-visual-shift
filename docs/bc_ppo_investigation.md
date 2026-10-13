@@ -182,6 +182,8 @@ change that ordering; the items in section 7 can.
 
 ## 7. What would actually move the shifted results
 
+Update: items 1 to 3 were executed as the [shift-robust v3 experiment](shift_v3_result.md).
+
 Ranked by expected gain per unit of work. Items 1 and 2 change what the
 recognizer and the policies are trained on; item 3 changes a shared rule.
 Each needs a decision because it changes the frozen story.

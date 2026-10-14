@@ -1,0 +1,220 @@
+{
+  "selection_split": "val",
+  "validation_groups": 360,
+  "validation_conditions": [
+    "iid_normal",
+    "low_light",
+    "partial_occlusion"
+  ],
+  "stop_threshold": {
+    "threshold": 0.7000000000000001,
+    "selected_count": 1690,
+    "selected_accuracy": 0.9550295857988166,
+    "coverage": 0.7824074074074074,
+    "fallback": false,
+    "candidates": [
+      {
+        "threshold": 0.0,
+        "selected_count": 0,
+        "selected_accuracy": null,
+        "coverage": 0.0
+      },
+      {
+        "threshold": 0.1,
+        "selected_count": 953,
+        "selected_accuracy": 0.9968520461699895,
+        "coverage": 0.4412037037037037
+      },
+      {
+        "threshold": 0.2,
+        "selected_count": 1138,
+        "selected_accuracy": 0.9956063268892794,
+        "coverage": 0.5268518518518519
+      },
+      {
+        "threshold": 0.30000000000000004,
+        "selected_count": 1274,
+        "selected_accuracy": 0.9905808477237049,
+        "coverage": 0.5898148148148148
+      },
+      {
+        "threshold": 0.4,
+        "selected_count": 1376,
+        "selected_accuracy": 0.9876453488372093,
+        "coverage": 0.6370370370370371
+      },
+      {
+        "threshold": 0.5,
+        "selected_count": 1469,
+        "selected_accuracy": 0.9829816201497618,
+        "coverage": 0.6800925925925926
+      },
+      {
+        "threshold": 0.6000000000000001,
+        "selected_count": 1586,
+        "selected_accuracy": 0.9716267339218159,
+        "coverage": 0.7342592592592593
+      },
+      {
+        "threshold": 0.7000000000000001,
+        "selected_count": 1690,
+        "selected_accuracy": 0.9550295857988166,
+        "coverage": 0.7824074074074074
+      },
+      {
+        "threshold": 0.8,
+        "selected_count": 1820,
+        "selected_accuracy": 0.9362637362637363,
+        "coverage": 0.8425925925925926
+      }
+    ],
+    "selection_split": "val",
+    "required_accuracy": 0.95,
+    "minimum_observations": 30
+  },
+  "candidates": [
+    {
+      "fusion": "mean",
+      "min_views": 1,
+      "per_method": {
+        "front_only": {
+          "utility": 0.8388888888888889,
+          "accuracy": 0.8388888888888889,
+          "cost": 0.0,
+          "views": 1.0
+        },
+        "coverage": {
+          "utility": 0.888256682152151,
+          "accuracy": 0.9138888888888889,
+          "cost": 1.2816103368368894,
+          "views": 1.7083333333333333
+        },
+        "fixed_sequence": {
+          "utility": 0.9182412002423876,
+          "accuracy": 0.9305555555555556,
+          "cost": 0.6157177656583965,
+          "views": 1.6472222222222221
+        },
+        "random": {
+          "utility": 0.9051498219604412,
+          "accuracy": 0.9231481481481482,
+          "cost": 0.8999163093853438,
+          "views": 1.675
+        }
+      },
+      "mean_baseline_utility": 0.8876341483109672
+    },
+    {
+      "fusion": "mean",
+      "min_views": 2,
+      "per_method": {
+        "front_only": {
+          "utility": 0.8388888888888889,
+          "accuracy": 0.8388888888888889,
+          "cost": 0.0,
+          "views": 1.0
+        },
+        "coverage": {
+          "utility": 0.885460798820092,
+          "accuracy": 0.9472222222222222,
+          "cost": 3.08807117010651,
+          "views": 2.6416666666666666
+        },
+        "fixed_sequence": {
+          "utility": 0.9390656630429061,
+          "accuracy": 0.9611111111111111,
+          "cost": 1.1022724034102536,
+          "views": 2.4805555555555556
+        },
+        "random": {
+          "utility": 0.9148122564166927,
+          "accuracy": 0.9574074074074074,
+          "cost": 2.129757549535731,
+          "views": 2.5925925925925926
+        }
+      },
+      "mean_baseline_utility": 0.894556901792145
+    },
+    {
+      "fusion": "geo",
+      "min_views": 1,
+      "per_method": {
+        "front_only": {
+          "utility": 0.8388888888888889,
+          "accuracy": 0.8388888888888889,
+          "cost": 0.0,
+          "views": 1.0
+        },
+        "coverage": {
+          "utility": 0.8867494631565019,
+          "accuracy": 0.9083333333333333,
+          "cost": 1.0791935088415707,
+          "views": 1.5916666666666666
+        },
+        "fixed_sequence": {
+          "utility": 0.9115113412522281,
+          "accuracy": 0.9194444444444444,
+          "cost": 0.3966551596108166,
+          "views": 1.4777777777777779
+        },
+        "random": {
+          "utility": 0.9112745456089708,
+          "accuracy": 0.924074074074074,
+          "cost": 0.6399764232551599,
+          "views": 1.488888888888889
+        }
+      },
+      "mean_baseline_utility": 0.8871060597266474
+    },
+    {
+      "fusion": "geo",
+      "min_views": 2,
+      "per_method": {
+        "front_only": {
+          "utility": 0.8388888888888889,
+          "accuracy": 0.8388888888888889,
+          "cost": 0.0,
+          "views": 1.0
+        },
+        "coverage": {
+          "utility": 0.8791320910827883,
+          "accuracy": 0.9333333333333333,
+          "cost": 2.7100621125272526,
+          "views": 2.425
+        },
+        "fixed_sequence": {
+          "utility": 0.9309027174596554,
+          "accuracy": 0.9472222222222222,
+          "cost": 0.8159752381283425,
+          "views": 2.2583333333333333
+        },
+        "random": {
+          "utility": 0.9189582984336584,
+          "accuracy": 0.9537037037037037,
+          "cost": 1.7372702635022683,
+          "views": 2.311111111111111
+        }
+      },
+      "mean_baseline_utility": 0.8919704989662478
+    }
+  ],
+  "chosen": {
+    "fusion": "mean",
+    "min_views": 2
+  },
+  "protocol": {
+    "stop_threshold": 0.7000000000000001,
+    "cost_weight": 0.05,
+    "max_views": 4,
+    "fusion": "mean",
+    "min_views": 2
+  },
+  "utility_cost_weight": 0.02,
+  "teacher_protocol": {
+    "stop_threshold": 0.7000000000000001,
+    "cost_weight": 0.0,
+    "max_views": 4,
+    "fusion": "mean",
+    "min_views": 2
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": 2,
+  "state": "CAPTURED",
+  "class_names": [
+    "mug",
+    "bottle",
+    "can",
+    "bowl",
+    "camera",
+    "laptop"
+  ],
+  "num_instances": 48,
+  "num_groups": 1680,
+  "indexed_images": 10080,
+  "images_per_split": {
+    "train": 8640,
+    "val": 1440
+  },
+  "images_per_condition": {
+    "low_light": 5040,
+    "partial_occlusion": 5040
+  },
+  "pairing": {
+    "shifted_groups": 1680,
+    "conditions": {
+      "low_light": 840,
+      "partial_occlusion": 840
+    }
+  },
+  "resolution_hw": [
+    512,
+    512
+  ],
+  "configuration_sha256": "7fe8c8fbdc9075c41bb89ef1fd6ee79a56a6d7bad96c1b1f20012833f4c38be2",
+  "normal_root": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\six_class_v2_7200_20261007"
+}

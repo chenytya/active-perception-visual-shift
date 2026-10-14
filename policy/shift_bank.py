@@ -180,14 +180,40 @@ def _write_png(path: Path, chw: np.ndarray) -> None:
     Image.fromarray(np.ascontiguousarray(chw.transpose(1, 2, 0))).save(path, format="PNG")
 
 
+def _stack_groups(datasets, source_root, image_size):
+    """Group a prepared cache into [G,6,3,H,W] uint8 stacks with poses and radii."""
+    groups, references, positions, radii = _group_prepared_rows(datasets, source_root)
+    stacks = np.empty((len(groups), 6, 3, image_size, image_size), dtype=np.uint8)
+    for (split, row_index), (group_index, view_index) in references.items():
+        stacks[group_index, view_index] = datasets[split].images[row_index]
+    return groups, stacks, positions, radii
+
+
 def build_shift_bank(prepared_dir, checkpoint_path, calibration_path, output_dir, *, device="cpu",
-                     low_light_scale: float = SYNTHETIC_LOW_LIGHT_SCALE, oof_config=None, batch_size=64) -> FeatureBank:
-    """Build (or verify and reuse) the real-plus-synthetic bank with OOF training probabilities."""
+                     low_light_scale: float = SYNTHETIC_LOW_LIGHT_SCALE, oof_config=None, batch_size=64,
+                     supplement_dir=None, synthetic: bool = True) -> FeatureBank:
+    """Build (or verify and reuse) the bank with OOF training probabilities.
+
+    Always holds the real v2 groups. ``supplement_dir`` adds real shifted train/val groups
+    from a prepared supplement; ``synthetic`` adds image-space shifted copies of the normal
+    train/val groups. A bank needs at least one of the two to carry shifted training data.
+    """
+    if supplement_dir is None and not synthetic:
+        raise ValueError("A shift bank needs real shifted groups, synthetic ones, or both")
     prepared_dir, output_dir = Path(prepared_dir).resolve(), Path(output_dir).resolve()
     checkpoint_path, calibration_path = Path(checkpoint_path).resolve(), Path(calibration_path).resolve()
     root = Path(__file__).resolve().parents[1]
     prepared_manifest = json.loads((prepared_dir / "prepared_manifest.json").read_text(encoding="utf-8"))
-    recipe = dict(kind="shift_bank_v3", prepared_fingerprint=prepared_manifest["fingerprint"],
+    supplement_manifest = None
+    if supplement_dir is not None:
+        supplement_dir = Path(supplement_dir).resolve()
+        supplement_manifest = json.loads((supplement_dir / "prepared_manifest.json").read_text(encoding="utf-8"))
+        if (supplement_manifest["image_size"] != prepared_manifest["image_size"]
+                or supplement_manifest["preprocessing"] != prepared_manifest["preprocessing"]):
+            raise ValueError("Supplement image size or preprocessing differs from the primary cache")
+    recipe = dict(kind="shift_bank_v4", prepared_fingerprint=prepared_manifest["fingerprint"],
+                  supplement_fingerprint=None if supplement_manifest is None else supplement_manifest["fingerprint"],
+                  synthetic=bool(synthetic),
                   checkpoint_sha256=file_sha256(checkpoint_path), calibration_sha256=file_sha256(calibration_path),
                   low_light_scale=float(low_light_scale), occluder_rules={k: list(v) if v else None for k, v in OCCLUDER_RULES.items()},
                   occluder_grey=OCCLUDER_GREY, synthetic_conditions=list(SYNTHETIC_CONDITIONS),
@@ -201,48 +227,56 @@ def build_shift_bank(prepared_dir, checkpoint_path, calibration_path, output_dir
         return bank
     if output_dir.exists() and any(p.name != "synthetic_images" for p in output_dir.iterdir()):
         raise ValueError("Shift bank output is incomplete; use an empty directory")
-    datasets = {split: PreparedImageDataset(prepared_dir, split) for split in SPLITS}
-    groups, references, positions, radii = _group_prepared_rows(datasets, prepared_manifest["source_root"])
     recognizer = ResNet18Recognizer(checkpoint_path, device=device, calibration_path=calibration_path)
-    if recognizer.image_size != prepared_manifest["image_size"]:
+    size = recognizer.image_size
+    if size != prepared_manifest["image_size"]:
         raise ValueError("Recognizer input size differs from the prepared cache")
-    stacks = np.empty((len(groups), 6, 3, recognizer.image_size, recognizer.image_size), dtype=np.uint8)
-    for (split, row_index), (group_index, view_index) in references.items():
-        stacks[group_index, view_index] = datasets[split].images[row_index]
-    print(f"REAL groups: {len(groups)}; inferring", flush=True)
-    probabilities, embeddings = recognizer_outputs(recognizer, stacks.reshape(-1, 3, *stacks.shape[-2:]), batch_size)
-    probabilities, embeddings = probabilities.reshape(len(groups), 6, 6), embeddings.reshape(len(groups), 6, 512)
-    all_groups, all_probabilities, all_embeddings = list(groups), [probabilities], [embeddings]
-    all_positions, all_radii = [positions], [radii]
+    datasets = {split: PreparedImageDataset(prepared_dir, split) for split in SPLITS}
+    groups, stacks, positions, radii = _stack_groups(datasets, prepared_manifest["source_root"], size)
+    all_groups, all_stacks, all_positions, all_radii = [list(groups)], [stacks], [positions], [radii]
+    if supplement_dir is not None:
+        supplement = {split: PreparedImageDataset(supplement_dir, split) for split in ("train", "val")}
+        s_groups, s_stacks, s_positions, s_radii = _stack_groups(supplement, supplement_manifest["source_root"], size)
+        all_groups.append(s_groups)
+        all_stacks.append(s_stacks)
+        all_positions.append(s_positions)
+        all_radii.append(s_radii)
+        print(f"REAL SHIFTED groups: {len(s_groups)}", flush=True)
     synthetic_root = output_dir / "synthetic_images"
-    for condition in SYNTHETIC_CONDITIONS:
-        parents = [i for i, g in enumerate(groups) if g["split"] != "test"]
-        synthetic_stack = np.empty((len(parents), 6, 3, *stacks.shape[-2:]), dtype=np.uint8)
-        for slot, index in enumerate(parents):
-            parent = groups[index]
-            views = synthesize_views(stacks[index], condition, low_light_scale=low_light_scale)
-            synthetic_stack[slot] = views
-            relative = [f"{parent['split']}/{parent['class_name']}/{parent['instance_id']}/start_{parent['start_index']:03d}/{condition}/{view}.png"
-                        for view in VIEW_IDS]
-            for view_index, name in enumerate(relative):
-                _write_png(synthetic_root / name, views[view_index])
-            all_groups.append(synthetic_group(parent, condition, str(synthetic_root), relative))
-        print(f"SYNTHETIC {condition}: {len(parents)} groups; inferring", flush=True)
-        p, e = recognizer_outputs(recognizer, synthetic_stack.reshape(-1, 3, *stacks.shape[-2:]), batch_size)
-        all_probabilities.append(p.reshape(len(parents), 6, 6))
-        all_embeddings.append(e.reshape(len(parents), 6, 512))
-        all_positions.append(positions[parents])
-        all_radii.append(radii[parents])
-    probabilities = np.concatenate(all_probabilities)
-    embeddings = np.concatenate(all_embeddings)
+    if synthetic:
+        parents = [i for i, g in enumerate(groups) if g["split"] != "test" and g["condition"] == "iid_normal"]
+        for condition in SYNTHETIC_CONDITIONS:
+            synthetic_stack = np.empty((len(parents), 6, 3, size, size), dtype=np.uint8)
+            made = []
+            for slot, index in enumerate(parents):
+                parent = groups[index]
+                views = synthesize_views(stacks[index], condition, low_light_scale=low_light_scale)
+                synthetic_stack[slot] = views
+                relative = [f"{parent['split']}/{parent['class_name']}/{parent['instance_id']}/start_{parent['start_index']:03d}/{condition}/{view}.png"
+                            for view in VIEW_IDS]
+                for view_index, name in enumerate(relative):
+                    _write_png(synthetic_root / name, views[view_index])
+                made.append(synthetic_group(parent, condition, str(synthetic_root), relative))
+            print(f"SYNTHETIC {condition}: {len(parents)} groups", flush=True)
+            all_groups.append(made)
+            all_stacks.append(synthetic_stack)
+            all_positions.append(positions[parents])
+            all_radii.append(radii[parents])
+    merged_groups = [group for part in all_groups for group in part]
+    stack = np.concatenate(all_stacks)
+    print(f"INFERRING {len(merged_groups)} groups", flush=True)
+    probabilities, embeddings = recognizer_outputs(recognizer, stack.reshape(-1, 3, size, size), batch_size)
+    probabilities, embeddings = probabilities.reshape(len(merged_groups), 6, 6), embeddings.reshape(len(merged_groups), 6, 512)
+    del stack, all_stacks
     print("OOF training probabilities", flush=True)
-    probabilities, annotations, oof_report = oof_training_probabilities(all_groups, embeddings, probabilities, oof_config)
+    probabilities, annotations, oof_report = oof_training_probabilities(merged_groups, embeddings, probabilities, oof_config)
     for index, note in annotations.items():
-        all_groups[index]["oof"] = note
-    (output_dir).mkdir(parents=True, exist_ok=True)
+        merged_groups[index]["oof"] = note
+    output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / "oof_report.json").write_text(json.dumps(oof_report, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     arrays = dict(probabilities=probabilities, embeddings=embeddings,
                   positions=np.concatenate(all_positions), radii=np.concatenate(all_radii))
     manifest_fields = dict(recipe=recipe, source_paths=dict(prepared_dir=str(prepared_dir), checkpoint=str(checkpoint_path),
-                                                            calibration=str(calibration_path), synthetic_images=str(synthetic_root)))
-    return save_feature_bank(all_groups, arrays, manifest_fields, output_dir)
+        calibration=str(calibration_path), synthetic_images=str(synthetic_root),
+        supplement_dir=None if supplement_dir is None else str(supplement_dir)))
+    return save_feature_bank(merged_groups, arrays, manifest_fields, output_dir)

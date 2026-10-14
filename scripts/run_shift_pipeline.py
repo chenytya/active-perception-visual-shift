@@ -13,7 +13,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--config', type=Path, default=ROOT / 'configs' / 'shift_v3.yaml')
     parser.add_argument('--output-root', type=Path, default=DEFAULT_OUTPUT)
-    parser.add_argument('--stage', default='all', help='all, or one of recognizer, bank, protocol, bc, ppo, benchmark')
+    parser.add_argument('--stage', default='all', help='all, or one of prepare, recognizer, bank, protocol, bc, ppo, benchmark')
     parser.add_argument('--status', action='store_true')
     args = parser.parse_args()
     if args.status:

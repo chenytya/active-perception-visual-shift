@@ -170,3 +170,75 @@ def test_loader_rejects_changed_runtime_preprocessing(tmp_path, monkeypatch):
     monkeypatch.setattr(preprocessing, "IMAGENET_MEAN", (0, 0, 0))
     with pytest.raises(ValueError, match="preprocessing"):
         PreparedImageDataset(prepared, "train")
+
+
+def supplement_fixture(root: Path, conditions=("low_light", "partial_occlusion")):
+    """Train/val-only shifted groups, one FRONT image per condition (no test split)."""
+    rows = []
+    for split, class_name in zip(("train", "val"), CLASS_NAMES):
+        instance = f"instance_{split}"
+        for number, condition in enumerate(conditions):
+            relative = f"{split}/{class_name}/{instance}/start_000/{condition}/FRONT.png"
+            path = root / relative
+            path.parent.mkdir(parents=True)
+            rgb = np.full((512, 512, 3), 40 + 30 * number, dtype=np.uint8)
+            Image.fromarray(rgb).save(path)
+            rows.append({
+                "split": split, "class_name": class_name, "class_index": CLASS_NAMES.index(class_name),
+                "instance_id": instance, "source_uid": instance,
+                "source_sha256": hashlib.sha256(instance.encode()).hexdigest(),
+                "geometry_sha256": hashlib.sha256((instance + "geometry").encode()).hexdigest(),
+                "condition": condition, "view_id": "FRONT", "image": relative, "rgb_shape": [512, 512, 3],
+                "image_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+                "pixel_sha256": hashlib.sha256(rgb.tobytes()).hexdigest()})
+    write_index(root, rows)
+    return rows
+
+
+def test_supplement_prepares_shifted_train_val_only_and_rejects_the_primary_path(tmp_path):
+    from vision.dataset import CombinedPreparedDataset
+    primary, extra = tmp_path / "primary", tmp_path / "extra"
+    primary.mkdir(), extra.mkdir()
+    source_fixture(primary)
+    supplement_fixture(extra)
+    with pytest.raises(ValueError, match="Unexpected condition"):
+        prepare_dataset(extra, tmp_path / "wrong")
+    receipt = prepare_dataset(extra, tmp_path / "cache_extra", supplement=True)
+    assert receipt["counts"] == {"train": 2, "val": 2} and set(receipt["splits"]) == {"train", "val"}
+    assert prepare_dataset(extra, tmp_path / "cache_extra", supplement=True)["fingerprint"] == receipt["fingerprint"]
+    with pytest.raises(ValueError, match="Unexpected condition"):
+        prepare_dataset(extra, tmp_path / "cache_extra")  # a shifted source never passes the primary rules
+    base = prepare_dataset(primary, tmp_path / "cache_primary")
+    with pytest.raises(KeyError):
+        PreparedImageDataset(tmp_path / "cache_extra", "test")
+    combined = CombinedPreparedDataset([PreparedImageDataset(tmp_path / "cache_primary", "train"),
+                                        PreparedImageDataset(tmp_path / "cache_extra", "train")])
+    assert len(combined) == 3 and combined.split == "train" and combined.manifest["image_size"] == base["image_size"]
+    assert [row["condition"] for row in combined.rows] == ["iid_normal", "low_light", "partial_occlusion"]
+    assert all(row["source_root"] for row in combined.rows) and combined.rows[0]["source_root"] != combined.rows[1]["source_root"]
+    first, second, third = combined[0], combined[1], combined[2]
+    assert [first[2], second[2], third[2]] == [0, 1, 2] and first[1] == second[1] == third[1] == 0
+    assert torch.equal(second[0], PreparedImageDataset(tmp_path / "cache_extra", "train")[0][0])
+    with pytest.raises(IndexError):
+        combined[3]
+    with pytest.raises(ValueError, match="same split"):
+        CombinedPreparedDataset([PreparedImageDataset(tmp_path / "cache_primary", "train"),
+                                 PreparedImageDataset(tmp_path / "cache_extra", "val")])
+    assert combined.fingerprint != PreparedImageDataset(tmp_path / "cache_primary", "train").fingerprint
+
+
+def test_supplement_rejects_test_split_and_unknown_condition(tmp_path):
+    extra = tmp_path / "extra"
+    extra.mkdir()
+    rows = supplement_fixture(extra)
+    rows[0]["split"] = "test"
+    write_index(extra, rows)
+    with pytest.raises(ValueError, match="Unsupported class or split"):
+        prepare_dataset(extra, tmp_path / "cache", supplement=True)
+    other = tmp_path / "other"
+    other.mkdir()
+    rows = supplement_fixture(other)
+    rows[0]["condition"] = "fog"
+    write_index(other, rows)
+    with pytest.raises(ValueError, match="Unexpected condition"):
+        prepare_dataset(other, tmp_path / "cache2", supplement=True)

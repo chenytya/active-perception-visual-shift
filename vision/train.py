@@ -238,8 +238,11 @@ def _history_csv(output_dir, history):
         writer.writerows(history)
 
 
-def run_training(prepared_dir, output_dir, config=None, *, device='cuda', resume=False, stop_after_epoch=None):
-    from vision.dataset import PreparedImageDataset
+def run_training(prepared_dir, output_dir, config=None, *, device='cuda', resume=False, stop_after_epoch=None,
+                 supplement_dir=None):
+    """Two-stage training. ``supplement_dir`` adds a prepared train/validation supplement
+    (real shifted renders); without it the baseline trains and validates on normal light only."""
+    from vision.dataset import CombinedPreparedDataset, PreparedImageDataset
     from vision.model import ResNet18Classifier
     from vision.calibration import fit_temperature, classification_metrics
     from vision.reporting import save_validation_report, plot_training_history
@@ -268,6 +271,11 @@ def run_training(prepared_dir, output_dir, config=None, *, device='cuda', resume
     val_data = PreparedImageDataset(prepared_dir, 'val')
     if any(row['condition'] != 'iid_normal' for row in train_data.rows + val_data.rows):
         raise ValueError('The baseline only trains and validates on normal lighting')
+    if supplement_dir is not None:
+        train_data = CombinedPreparedDataset([train_data, PreparedImageDataset(supplement_dir, 'train')])
+        val_data = CombinedPreparedDataset([val_data, PreparedImageDataset(supplement_dir, 'val')])
+        if any(row['condition'] == 'iid_normal' for part in train_data.parts[1:] + val_data.parts[1:] for row in part.rows):
+            raise ValueError('A supplement must contain only shifted conditions')
     if {row['instance_id'] for row in train_data.rows} & {row['instance_id'] for row in val_data.rows}:
         raise ValueError('Training/validation instance leakage')
     source_root = Path(__file__).resolve().parents[1]

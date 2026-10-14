@@ -43,10 +43,12 @@ def test_synthetic_shift_conditions_are_allowed_for_train_and_val_only():
                                    "source_root": "fixture_synthetic"}
     bank = FeatureBank([group_record(0), synthetic], **arrays(2), manifest={"fingerprint": "fixture"})
     assert [g["condition"] for g in bank.for_split("train").groups] == ["iid_normal", "synthetic_low_light"]
-    for bad in ({"condition": "low_light"}, {"condition": "synthetic_fog"},
-                {"condition": "synthetic_occlusion", "split": "test"}):
+    for bad in ({"condition": "synthetic_fog"}, {"condition": "synthetic_occlusion", "split": "test"}):
         with pytest.raises(ValueError):
             FeatureBank([group_record(0) | bad | {"group_id": "other"}], **arrays(1), manifest={"fingerprint": "f"})
+    # Real shifted renders are valid training and validation conditions since the v4 supplement.
+    real = group_record(0) | {"condition": "low_light", "group_id": "instance_0_real_low_light", "source_root": "supplement"}
+    assert len(FeatureBank([group_record(0), real], **arrays(2), manifest={"fingerprint": "f"}).for_split("train").groups) == 2
 
 
 def test_constructor_and_split_preserve_bank_identity():

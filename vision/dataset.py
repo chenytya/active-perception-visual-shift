@@ -63,7 +63,13 @@ def _contained_path(root: Path, relative: str) -> Path:
     return result
 
 
-def _read_source_rows(source_root: Path):
+SUPPLEMENT_SPLITS = ("train", "val")
+
+
+def _read_source_rows(source_root: Path, *, supplement: bool = False):
+    """Validate a source index. A supplement holds only train/validation groups, and
+    may carry real shifted conditions there; the primary dataset keeps normal light."""
+    splits = SUPPLEMENT_SPLITS if supplement else SPLITS
     index_path = source_root / "dataset_index.jsonl"
     index_bytes = index_path.read_bytes()
     rows = [json.loads(line) for line in index_bytes.decode("utf-8").splitlines() if line.strip()]
@@ -72,14 +78,15 @@ def _read_source_rows(source_root: Path):
     paths, identities = set(), {key: {} for key in (
         "instance_id", "source_uid", "source_sha256", "geometry_sha256",
     )}
-    grouped = {split: [] for split in SPLITS}
+    grouped = {split: [] for split in splits}
     for row in rows:
         split, name = row["split"], row["class_name"]
-        if split not in SPLITS or name not in CLASS_NAMES:
+        if split not in splits or name not in CLASS_NAMES:
             raise ValueError(f"Unsupported class or split: {name}/{split}")
         if row["class_index"] != CLASS_NAMES.index(name):
             raise ValueError(f"Frozen class_index mismatch: {name}")
-        if row["condition"] not in CONDITIONS or (split != "test" and row["condition"] != "iid_normal"):
+        if row["condition"] not in CONDITIONS or (
+                split != "test" and row["condition"] != "iid_normal" and not supplement):
             raise ValueError(f"Unexpected condition in {split}: {row['condition']}")
         if row["view_id"] not in VIEW_IDS or row.get("rgb_shape") != [512, 512, 3]:
             raise ValueError("Source must contain six defined views and RGB 512x512 images")
@@ -102,9 +109,9 @@ def _read_source_rows(source_root: Path):
             if previous[1:] != (name, row["instance_id"]):
                 raise ValueError(f"Repeated or inconsistent source identity via {key}: {value}")
         grouped[split].append(dict(row, preparation_index=len(grouped[split])))
-    if any(not grouped[split] for split in SPLITS):
-        raise ValueError("Each train/val/test split must contain images")
-    inventory = {path.resolve() for split in SPLITS for path in (source_root / split).rglob("*.png")}
+    if any(not grouped[split] for split in splits):
+        raise ValueError("Each prepared split must contain images")
+    inventory = {path.resolve() for split in splits for path in (source_root / split).rglob("*.png")}
     if inventory != paths:
         raise ValueError("Source PNG inventory does not match dataset index")
     return grouped, hashlib.sha256(index_bytes).hexdigest()
@@ -158,12 +165,14 @@ def _verify_manifest(manifest: dict):
     )}
     if manifest["fingerprint"] != _json_hash(recipe):
         raise ValueError("Prepared dataset recipe fingerprint mismatch")
-    for split in SPLITS:
-        if manifest["counts"][split] != manifest["splits"][split]["count"]:
+    if not manifest["splits"] or not set(manifest["splits"]) <= set(SPLITS) or set(manifest["counts"]) != set(manifest["splits"]):
+        raise ValueError("Prepared splits are inconsistent")
+    for split, record in manifest["splits"].items():
+        if manifest["counts"][split] != record["count"]:
             raise ValueError(f"Prepared count mismatch: {split}")
 
 
-def prepare_dataset(source_root, output_dir, image_size: int = 224) -> dict:
+def prepare_dataset(source_root, output_dir, image_size: int = 224, *, supplement: bool = False) -> dict:
     """Validate every original image and save separate uint8 NCHW split caches.
 
     Existing directories are reused only after all source and cache hashes pass.
@@ -175,7 +184,8 @@ def prepare_dataset(source_root, output_dir, image_size: int = 224) -> dict:
     source_root, output_dir = Path(source_root).resolve(), Path(output_dir).resolve()
     if source_root == output_dir or source_root.is_relative_to(output_dir):
         raise ValueError("Prepared output must be separate from source root")
-    grouped, source_fingerprint = _read_source_rows(source_root)
+    grouped, source_fingerprint = _read_source_rows(source_root, supplement=supplement)
+    splits = tuple(grouped)
     recipe = {
         "schema_version": 1, "source_fingerprint": source_fingerprint,
         "class_names": list(CLASS_NAMES), "image_size": image_size,
@@ -189,7 +199,9 @@ def prepare_dataset(source_root, output_dir, image_size: int = 224) -> dict:
         if existing.get("fingerprint") != fingerprint:
             raise ValueError("Existing preparation recipe differs; use an independent output directory")
         _verify_manifest(existing)
-        for split in SPLITS:
+        if tuple(existing["splits"]) != splits:
+            raise ValueError("Existing preparation covers different splits; use an independent output directory")
+        for split in splits:
             for row in grouped[split]:
                 _verified_rgb(source_root, row)
             _verify_cache(output_dir, existing, split)
@@ -200,12 +212,12 @@ def prepare_dataset(source_root, output_dir, image_size: int = 224) -> dict:
     output_dir.mkdir(parents=True, exist_ok=True)
     stage = Path(tempfile.mkdtemp(prefix=".preparing_", dir=output_dir))
     manifest = dict(recipe, fingerprint=fingerprint, source_root=str(source_root),
-                    counts={split: len(grouped[split]) for split in SPLITS}, splits={},
+                    counts={split: len(grouped[split]) for split in splits}, splits={},
                     preview="input_preview.png")
     representatives = {}
     cache = None
     try:
-        for split in SPLITS:
+        for split in splits:
             rows = grouped[split]
             record = {"images": f"{split}_images.npy", "labels": f"{split}_labels.npy",
                       "rows": f"{split}_rows.jsonl", "count": len(rows)}
@@ -244,7 +256,7 @@ def prepare_dataset(source_root, output_dir, image_size: int = 224) -> dict:
                 draw.text((x + 5, y + 5), f"{name}: no train sample", fill="black")
         sheet.save(stage / manifest["preview"])
         manifest["preview_sha256"] = file_sha256(stage / manifest["preview"])
-        for split in SPLITS:
+        for split in splits:
             images, labels, _ = _verify_cache(stage, manifest, split)
             del images, labels
         _verify_manifest(manifest)
@@ -279,3 +291,39 @@ class PreparedImageDataset(Dataset):
 
     def __getitem__(self, index):
         return normalize_chw(self.images[index]), int(self.labels[index]), int(index)
+
+
+class CombinedPreparedDataset(Dataset):
+    """Several prepared caches of one split, indexed as one dataset.
+
+    Rows keep their own ``source_root`` so reports can find the original PNGs,
+    and ``__getitem__`` returns the combined index.
+    """
+
+    def __init__(self, parts):
+        self.parts = list(parts)
+        if not self.parts:
+            raise ValueError("CombinedPreparedDataset needs at least one part")
+        if len({part.split for part in self.parts}) != 1:
+            raise ValueError("All parts must belong to the same split")
+        first = self.parts[0].manifest
+        for part in self.parts[1:]:
+            if (part.manifest["class_names"] != first["class_names"] or part.manifest["image_size"] != first["image_size"]
+                    or part.manifest["preprocessing"] != first["preprocessing"]):
+                raise ValueError("Parts differ in classes, image size or preprocessing")
+        self.split = self.parts[0].split
+        self.manifest = first
+        self.fingerprint = _json_hash([part.fingerprint for part in self.parts])
+        self.rows = [dict(row, source_root=part.manifest["source_root"]) for part in self.parts for row in part.rows]
+        self._offsets = np.cumsum([0] + [len(part) for part in self.parts])
+
+    def __len__(self):
+        return int(self._offsets[-1])
+
+    def __getitem__(self, index):
+        index = int(index)
+        if not 0 <= index < len(self):
+            raise IndexError(index)
+        part = int(np.searchsorted(self._offsets, index, side="right") - 1)
+        image, label, _ = self.parts[part][index - int(self._offsets[part])]
+        return image, label, index

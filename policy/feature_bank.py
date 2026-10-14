@@ -59,8 +59,6 @@ def _check_groups(groups: list):
             raise ValueError("Group class index must use the fixed six-class order")
         if group["split"] not in SPLITS or group["condition"] not in CONDITIONS + SYNTHETIC_CONDITIONS:
             raise ValueError("Unknown group split or condition")
-        if group["split"] != "test" and group["condition"] not in ("iid_normal", *SYNTHETIC_CONDITIONS):
-            raise ValueError("Training and validation groups must use normal lighting or synthetic shifts")
         if group["split"] == "test" and group["condition"] in SYNTHETIC_CONDITIONS:
             raise ValueError("Test groups must be real renders, never synthetic shifts")
         if (not isinstance(group["start_index"], numbers.Integral) or group["start_index"] < 0

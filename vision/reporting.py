@@ -67,8 +67,9 @@ def save_validation_report(output_dir, logits, labels, rows, class_names, temper
         if len(wrong):
             sheet = Image.new('RGB',(4*224,((len(wrong)+3)//4)*256),'white')
             draw = ImageDraw.Draw(sheet)
-            root = Path(source_root).resolve()
             for slot,i in enumerate(wrong):
+                # Combined datasets tag each row with its own source root.
+                root = Path(rows[i].get('source_root') or source_root).resolve()
                 path = (root/rows[i]['image']).resolve()
                 if not path.is_relative_to(root):
                     raise ValueError('Image escapes source_root')

@@ -27,10 +27,11 @@ from policy.pipeline import file_sha, json_sha, write_json
 from policy.shift_bank import build_shift_bank
 from policy.train_bc import VARIANTS, LearnedBCPolicy, train_bc
 from policy.train_ppo import LearnedPPOPolicy, train_ppo, validate_config as validate_ppo
+from vision.dataset import prepare_dataset
 from vision.train import run_training
 
 ROOT = Path(__file__).resolve().parents[1]
-STAGES = ("recognizer", "bank", "protocol", "bc", "ppo", "benchmark")
+STAGES = ("prepare", "recognizer", "bank", "protocol", "bc", "ppo", "benchmark")
 BASELINES = ("front_only", "coverage", "fixed_sequence", "random", "oracle")
 CODE_DEPENDENCIES = ("policy/shift_pipeline.py", "policy/shift_bank.py", "policy/offline.py", "policy/train_bc.py",
                      "policy/train_ppo.py", "policy/ppo.py", "policy/behavioral_cloning.py", "policy/feature_bank.py",
@@ -84,10 +85,26 @@ def _code_hashes():
     return {name: file_sha(ROOT / name) for name in CODE_DEPENDENCIES}
 
 
+def _supplement_dir(root, cfg):
+    """The prepared real-shift supplement, or None when the experiment uses synthetic shifts only."""
+    return Path(root) / "supplement_cache" if cfg.get("supplement_source") else None
+
+
+def stage_prepare(root, cfg):
+    """Prepare the real shifted train/validation renders as a cache next to the primary one."""
+    source = cfg.get("supplement_source")
+    if not source:
+        print("PREPARE skipped: no real shifted supplement configured", flush=True)
+        return dict(state="SKIPPED")
+    manifest = prepare_dataset(source, _supplement_dir(root, cfg), image_size=224, supplement=True)
+    return dict(state="COMPLETE", counts=manifest["counts"], fingerprint=manifest["fingerprint"])
+
+
 def stage_recognizer(root, cfg):
     directory = _stage_dir(root, "recognizer")
     config = dict(cfg["recognizer"])
-    summary = run_training(cfg["prepared_dir"], directory, config, device=cfg["device"], resume=True)
+    summary = run_training(cfg["prepared_dir"], directory, config, device=cfg["device"], resume=True,
+                           supplement_dir=_supplement_dir(root, cfg))
     if summary.get("state") != "COMPLETE":
         raise RuntimeError("Recognizer training did not complete")
     return summary
@@ -97,7 +114,8 @@ def stage_bank(root, cfg):
     recognizer = Path(root) / "recognizer"
     return build_shift_bank(cfg["prepared_dir"], recognizer / "best.pt", recognizer / "calibration.json",
                             Path(root) / "bank", device=cfg["device"], low_light_scale=cfg["low_light_scale"],
-                            oof_config=cfg["oof"])
+                            oof_config=cfg["oof"], supplement_dir=_supplement_dir(root, cfg),
+                            synthetic=cfg.get("synthetic_shifts", True))
 
 
 def _baseline_policies(seeds):
@@ -317,7 +335,7 @@ def stage_benchmark(root, cfg):
     return summary
 
 
-STAGE_FUNCTIONS = dict(recognizer=stage_recognizer, bank=stage_bank, protocol=stage_protocol,
+STAGE_FUNCTIONS = dict(prepare=stage_prepare, recognizer=stage_recognizer, bank=stage_bank, protocol=stage_protocol,
                        bc=stage_bc, ppo=stage_ppo, benchmark=stage_benchmark)
 
 

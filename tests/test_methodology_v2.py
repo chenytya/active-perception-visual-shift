@@ -594,6 +594,26 @@ def test_report_compares_every_ppo_variant_with_bc_and_keeps_the_single_ppo_rows
     assert len(single) == 1 and "method" not in single[0]          # diversity-v3 rows are unchanged
 
 
+def test_bc_teacher_ablation_trains_every_cell_and_never_reads_the_final_test(tmp_path, monkeypatch):
+    import sys
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import ablate_bc_teacher
+    from test_shift_pipeline import _write_bank
+
+    bank = _write_bank(tmp_path)
+    metrics = __import__("evaluation.robustness", fromlist=["_metrics"])._metrics
+    monkeypatch.setattr("evaluation.robustness._metrics", lambda records, threshold: metrics(records, threshold, paired_splits=()))
+    protocol = ShiftProtocol(.7, .05, 4, "mean", 2)
+    summary = ablate_bc_teacher.run_ablation(dict(shared=bank, strict=bank), bank, protocol, [0., .05], [11],
+                                             dict(epochs=2, patience=1, cpu_threads=1), tmp_path / "ablation")
+    names = {cell["method"] for cell in summary["cells"]}
+    assert names == {"bc_shared_cost0", "bc_shared_cost0.05", "bc_strict_cost0", "bc_strict_cost0.05"}
+    assert {c["teacher"]["cost_weight"] for c in summary["cells"]} == {0., .05}
+    assert all(c["teacher"]["stop_threshold"] == .7 and c["teacher"]["min_views"] == 2 for c in summary["cells"])
+    assert summary["final_test_read"] is False
+    assert {r["split"] for r in summary["per_seed_metrics"]} == {"val", "test"}
+
+
 def test_command_line_accepts_stage_lists_and_scopes_ppo_variants(tmp_path, monkeypatch):
     import sys
     sys.path.insert(0, str(ROOT / "scripts"))

@@ -25,6 +25,8 @@ seeds: [11, 23, 37]
 bc:
   variants: [full]
   training: {}
+# Train the three PPO seeds in parallel processes (same results as sequential; ~3x faster).
+ppo_parallel_seeds: true
 ppo:
   updates: 200
   episodes_per_update: 256

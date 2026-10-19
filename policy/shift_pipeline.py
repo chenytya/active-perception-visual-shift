@@ -11,8 +11,10 @@ renders are evaluated once, in the final stage.
 """
 from __future__ import annotations
 
+from concurrent.futures import ProcessPoolExecutor
 from dataclasses import asdict
 import json
+import multiprocessing
 from pathlib import Path
 import platform
 import sys
@@ -286,6 +288,30 @@ def stage_bc(root, cfg):
     return summary
 
 
+def _map_seeds(function, jobs, parallel):
+    """Apply ``function`` to each job, in separate spawned processes when ``parallel``; keep job order."""
+    jobs = list(jobs)
+    if not parallel or len(jobs) < 2:
+        return [function(job) for job in jobs]
+    with ProcessPoolExecutor(max_workers=len(jobs), mp_context=multiprocessing.get_context("spawn")) as pool:
+        return list(pool.map(function, jobs))
+
+
+def _ppo_seed_worker(job):
+    """Train one PPO seed. Runs in its own process: the bank is loaded there, not pickled.
+
+    Same banks, seed, protocol, config and identity as the sequential path, so the result is
+    the same; train_ppo pins its own CPU thread count and RNG state per seed.
+    """
+    root, seed, checkpoint, protocol, ppo_cfg, bank_fingerprint = job
+    bank = load_feature_bank(Path(root) / "bank")
+    if bank.fingerprint != bank_fingerprint:
+        raise ValueError("Bank changed between PPO dispatch and training")
+    return train_ppo(bank.for_split("train"), bank.for_split("val"), checkpoint, Path(root) / "ppo" / f"seed_{seed}",
+                     seed=seed, protocol=EpisodeProtocol(**protocol), config=ppo_cfg,
+                     identity=dict(stage="shift_v3_ppo", bank_fingerprint=bank_fingerprint))
+
+
 def stage_ppo(root, cfg):
     directory = _stage_dir(root, "ppo")
     bank = load_feature_bank(Path(root) / "bank")
@@ -293,17 +319,16 @@ def stage_ppo(root, cfg):
     ppo_cfg = validate_ppo(dict(cfg["ppo"]))
     bc_summary = _read(Path(root) / "bc" / "summary.json")
     checkpoints = {r["seed"]: r["checkpoint"] for r in bc_summary["runs"] if r["variant"] == "full"}
+    parallel = bool(cfg.get("ppo_parallel_seeds", False))
     recipe = dict(bank_fingerprint=bank.fingerprint, protocol=asdict(evaluation), seeds=list(cfg["seeds"]), config=ppo_cfg,
-                  bc_checkpoints={str(s): file_sha(checkpoints[s]) for s in cfg["seeds"]}, code_sha256=_code_hashes())
+                  bc_checkpoints={str(s): file_sha(checkpoints[s]) for s in cfg["seeds"]}, code_sha256=_code_hashes(),
+                  parallel_seeds=parallel)
     if _claim(directory, recipe):
         return _read(directory / "selection.json")
     _assert_no_final_test(bank.groups, cfg, "ppo")
-    train, val = bank.for_split("train"), bank.for_split("val")
-    runs = []
-    for seed in cfg["seeds"]:
-        _status(root, "TRAINING_PPO", seed=seed)
-        runs.append(train_ppo(train, val, checkpoints[seed], directory / f"seed_{seed}", seed=seed, protocol=evaluation,
-                              config=ppo_cfg, identity=dict(stage="shift_v3_ppo", bank_fingerprint=bank.fingerprint)))
+    _status(root, "TRAINING_PPO", seeds=list(cfg["seeds"]), parallel=parallel)
+    jobs = [(str(Path(root)), seed, checkpoints[seed], asdict(evaluation), ppo_cfg, bank.fingerprint) for seed in cfg["seeds"]]
+    runs = _map_seeds(_ppo_seed_worker, jobs, parallel)
     selection = dict(selection_split="val", cost_weight=ppo_cfg["cost_weight"], training_updates=ppo_cfg["updates"],
                      best_updates=[r["best_update"] for r in runs],
                      validation_metrics={str(s): r["validation_metrics"] for s, r in zip(cfg["seeds"], runs)},

@@ -309,6 +309,19 @@ def test_command_line_refuses_final_without_the_confirmation(tmp_path, monkeypat
             run_shift_pipeline.main()
 
 
+def test_reference_evaluation_refuses_without_the_confirmation_or_a_finished_final_stage(tmp_path, monkeypatch):
+    import sys
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import eval_reference_on_final_test
+    monkeypatch.setattr(sys, "argv", ["eval_reference_on_final_test.py", "--diversity-root", str(tmp_path)])
+    with pytest.raises(SystemExit, match="Refusing"):
+        eval_reference_on_final_test.main()
+    monkeypatch.setattr(sys, "argv", ["eval_reference_on_final_test.py", "--diversity-root", str(tmp_path), "--allow-final-test"])
+    from vision.dataset import FinalTestAccessError
+    with pytest.raises(FinalTestAccessError, match="must complete"):     # no frozen benchmark under tmp_path
+        eval_reference_on_final_test.main()
+
+
 def test_paired_drops_pair_the_requested_split():
     from evaluation.bc_report import paired_shift_drops
     records = []
@@ -336,6 +349,26 @@ def test_report_influence_distribution_and_ppo_vs_bc_are_hand_checkable():
     assert row["utility_difference_mean"] == pytest.approx(0.0) and row["seeds_ppo_better"] == 1
 
 
+def test_object_bootstrap_pairs_by_object_and_averages_seeds_first():
+    from evaluation.diversity_report import object_values, paired_object_bootstrap
+    rows = []
+    for k in range(5):                         # A is 0.2 better on every object; B's seeds disagree
+        rows.append(dict(split="final_test", method="a", condition="iid_normal", instance_id=f"o{k}", policy_seed=0,
+                         accuracy=.9, mean_cost_normalized=1.0))
+        for seed, acc in ((0, .6), (1, .8)):
+            rows.append(dict(split="final_test", method="b", condition="iid_normal", instance_id=f"o{k}", policy_seed=seed,
+                             accuracy=acc, mean_cost_normalized=0.0))
+    assert object_values(rows, "final_test", "b", "iid_normal") == {f"o{k}": pytest.approx(.7) for k in range(5)}
+    assert object_values(rows, "final_test", "a", "iid_normal", "utility")["o0"] == pytest.approx(.88)
+    out = {r["field"]: r for r in paired_object_bootstrap(rows, rows, "final_test", [("a", "b")], resamples=200)}
+    assert out["accuracy"]["difference"] == pytest.approx(.2) and out["accuracy"]["ci95_low"] == pytest.approx(.2)
+    assert out["accuracy"]["excludes_zero"] and out["accuracy"]["objects_a_better"] == 5
+    assert out["utility"]["difference"] == pytest.approx(.18)
+    # objects missing from one side are dropped, not imputed
+    other = [r for r in rows if not (r["method"] == "b" and r["instance_id"] == "o4")]
+    assert paired_object_bootstrap(other, other, "final_test", [("a", "b")])[0]["objects"] == 4
+
+
 def test_object_ceilings_find_objects_wrong_from_every_view():
     from types import SimpleNamespace
     from evaluation.diversity_report import ceiling_summary, object_ceilings
@@ -348,3 +381,15 @@ def test_object_ceilings_find_objects_wrong_from_every_view():
     summary = ceiling_summary(objects)[0]
     assert summary["objects_wrong_from_all_views"] == 1 and summary["objects_correct_from_some_view"] == 1
     assert summary["six_view_ceiling"] == 0.5 and summary["wrong_objects"] == ["mug:wrong"]
+
+
+def test_seed_mapping_keeps_order_in_parallel_and_sequential_modes():
+    from policy.shift_pipeline import _map_seeds
+    jobs = [(2, 3), (3, 2), (5, 1)]
+    sequential = _map_seeds(pow_job, jobs, parallel=False)
+    assert sequential == [8, 9, 5]
+    assert _map_seeds(pow_job, jobs, parallel=True) == sequential
+
+
+def pow_job(job):
+    return pow(*job)

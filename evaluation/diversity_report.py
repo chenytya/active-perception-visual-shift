@@ -20,6 +20,9 @@ from vision.dataset import FINAL_TEST_SPLIT
 CONDITIONS = ("iid_normal", "low_light", "partial_occlusion")
 METHODS = ("front_only", "random", "coverage", "fixed_sequence", "oracle", "bc_full", "ppo")
 CLASS_NAMES = ("mug", "bottle", "can", "bowl", "camera", "laptop")
+# Method pairs (A, B) reported as A minus B with an object-level paired bootstrap.
+COMPARISONS = (("bc_full", "fixed_sequence"), ("ppo", "bc_full"), ("random", "bc_full"), ("random", "fixed_sequence"),
+               ("bc_full", "coverage"), ("bc_full", "front_only"), ("fixed_sequence", "front_only"))
 
 
 def object_ceilings(bank, split: str, *, allow_final_test: bool = False) -> list[dict]:
@@ -110,6 +113,45 @@ def ppo_vs_bc(per_seed: list[dict], split: str, cost_weight: float = .02) -> lis
     return out
 
 
+def object_values(per_instance: list[dict], split: str, method: str, condition: str, field: str = "accuracy",
+                  cost_weight: float = .02) -> dict[str, float]:
+    """Seed-averaged per-object accuracy or utility (accuracy - cost_weight * normalized cost)."""
+    values = defaultdict(list)
+    for row in per_instance:
+        if row["split"] == split and row["method"] == method and row["condition"] == condition:
+            value = row["accuracy"] - cost_weight * row["mean_cost_normalized"] if field == "utility" else row[field]
+            values[row["instance_id"]].append(value)
+    return {k: float(np.mean(v)) for k, v in values.items()}
+
+
+def paired_object_bootstrap(rows_a: list[dict], rows_b: list[dict], split: str, pairs, *, label_a: str = "",
+                            label_b: str = "", resamples: int = 10000, seed: int = 0) -> list[dict]:
+    """A minus B per (method_a, method_b) pair, condition and field, paired by object.
+
+    Per-object values are seed-averaged, then objects (the unit that was sampled) are resampled
+    with replacement. The interval is a percentile 95% interval over objects; it does not cover
+    scene-start or seed variation separately, and nothing is corrected for multiple comparisons.
+    """
+    rng = np.random.default_rng(seed)
+    out = []
+    for method_a, method_b in pairs:
+        for condition in CONDITIONS:
+            for field in ("accuracy", "utility"):
+                a = object_values(rows_a, split, method_a, condition, field)
+                b = object_values(rows_b, split, method_b, condition, field)
+                shared = sorted(set(a) & set(b))
+                if not shared:
+                    continue
+                diff = np.asarray([a[k] - b[k] for k in shared])
+                draws = diff[rng.integers(0, len(diff), size=(resamples, len(diff)))].mean(axis=1)
+                low, high = np.quantile(draws, [.025, .975])
+                out.append(dict(a=f"{label_a}{method_a}", b=f"{label_b}{method_b}", condition=condition, field=field,
+                                objects=len(shared), difference=float(diff.mean()), ci95_low=float(low),
+                                ci95_high=float(high), excludes_zero=bool(low > 0 or high < 0),
+                                objects_a_better=int((diff > 0).sum()), objects_b_better=int((diff < 0).sum())))
+    return out
+
+
 TABLE_FIELDS = ("accuracy", "macro_f1", "mean_views", "success_at_1", "success_at_2", "success_at_4",
                 "mean_cost_normalized", "unresolved_rate", "ece", "nll", "expert_agreement", "mean_oracle_regret", "utility")
 
@@ -154,7 +196,10 @@ def _write(path: Path, rows: list[dict]):
         writer.writerows(flat)
 
 
-def write_report(root, output_dir, *, include_final_test: bool = False) -> dict:
+def write_report(root, output_dir, *, include_final_test: bool = False,
+                 reference: str | None = "final_test_reference_v4") -> dict:
+    """``reference``: subdirectory of ``root`` holding an older run evaluated on the same final test
+    (scripts/eval_reference_on_final_test.py); compared method by method when present."""
     root, out = Path(root), Path(output_dir)
     out.mkdir(parents=True, exist_ok=True)
     report = {}
@@ -172,11 +217,30 @@ def write_report(root, output_dir, *, include_final_test: bool = False) -> dict:
                     instance_distribution=instance_distribution(summary["per_instance"], split),
                     single_object_influence=single_object_influence(summary["per_instance"], split),
                     ppo_vs_bc=ppo_vs_bc(summary["per_seed_metrics"], split),
-                    ceilings=ceiling_summary(objects), paired_shift_drops=summary["paired_shift_drops"])
+                    ceilings=ceiling_summary(objects), paired_shift_drops=summary["paired_shift_drops"],
+                    method_bootstrap=paired_object_bootstrap(summary["per_instance"], summary["per_instance"], split,
+                                                             COMPARISONS))
         for key, rows in part.items():
             _write(out / f"{name}_{key}.csv", rows)
         _write(out / f"{name}_objects.csv", objects)
         report[name] = part
+    if include_final_test and reference and (root / reference / "summary.json").exists():
+        ref = json.loads((root / reference / "summary.json").read_text(encoding="utf-8"))
+        own = json.loads((root / "final_test" / "summary.json").read_text(encoding="utf-8"))
+        ref_objects = object_ceilings(load_feature_bank(root / reference / "bank"), FINAL_TEST_SPLIT, allow_final_test=True)
+        shared = sorted({r["method"] for r in ref["per_instance"]} & {r["method"] for r in own["per_instance"]},
+                        key=METHODS.index)
+        part = dict(conditions=condition_table(ref["condition_aggregated"], FINAL_TEST_SPLIT),
+                    ceilings=ceiling_summary(ref_objects),
+                    method_bootstrap=paired_object_bootstrap(ref["per_instance"], ref["per_instance"], FINAL_TEST_SPLIT,
+                                                             COMPARISONS),
+                    diversity_minus_reference=paired_object_bootstrap(own["per_instance"], ref["per_instance"],
+                                                                      FINAL_TEST_SPLIT, [(m, m) for m in shared],
+                                                                      label_a="diversity:", label_b="reference:"))
+        for key, rows in part.items():
+            _write(out / f"final_test_reference_{key}.csv", rows)
+        report["final_test_reference"] = dict(reference_root=ref["reference_root"],
+                                              reference_freeze_sha256=ref["reference_freeze_sha256"], **part)
     if (root / "benchmark" / "summary.json").exists():
         val = json.loads((root / "benchmark" / "summary.json").read_text(encoding="utf-8"))
         report["validation"] = dict(conditions=condition_table(val["condition_aggregated"], "val"),
@@ -184,3 +248,18 @@ def write_report(root, output_dir, *, include_final_test: bool = False) -> dict:
         _write(out / "validation_conditions.csv", report["validation"]["conditions"])
     (out / "report.json").write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8")
     return report
+
+
+def main():
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, required=True, help="diversity run directory (run_shift_pipeline output root)")
+    parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--include-final-test", action="store_true",
+                        help="also read the final-test outputs; only after the guarded final stage has completed")
+    args = parser.parse_args()
+    write_report(args.root, args.output_dir, include_final_test=args.include_final_test)
+
+
+if __name__ == "__main__":
+    main()

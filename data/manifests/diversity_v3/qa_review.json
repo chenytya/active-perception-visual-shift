@@ -1,0 +1,1599 @@
+{
+ "review_method": "Six-view Isaac Sim preview (start yaw 0, radius 4x object size) inspected per candidate on contact sheets; same checks as the v2 acceptance; automatic screening for geometry-signature collisions and malformed USD first.",
+ "preview_outputs": [
+  "outputs/qa_diversity_v3_preview_20261019",
+  "outputs/qa_diversity_v3_preview_{can,bowl,camera,laptop}_20261019",
+  "outputs/qa_v2_20261007_171133_891 (v2 surplus bowls)"
+ ],
+ "family_links": [
+  [
+   "5369d706",
+   "7b2f7373"
+  ]
+ ],
+ "accepted_per_class": {
+  "bottle": 12,
+  "bowl": 12,
+  "camera": 12,
+  "can": 12,
+  "laptop": 12,
+  "mug": 12
+ },
+ "records": [
+  {
+   "uid": "0db165441e2f4994aebb90ceb4fbfab9",
+   "class_name": "bottle",
+   "name": "Water flask",
+   "origin": "diversity_v3_download",
+   "decision": "reject",
+   "reason": "unclear flask geometry with inconsistent side views",
+   "checks": null
+  },
+  {
+   "uid": "13ef8c3671204fd3924b0db9a05b21aa",
+   "class_name": "bottle",
+   "name": "Айс Tea",
+   "origin": "diversity_v3_download",
+   "decision": "accept",
+   "reason": "",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": null
+   }
+  },
+  {
+   "uid": "252ccf2de4c64e52ad72672c50bf7131",
+   "class_name": "bottle",
+   "name": "Botella de vino",
+   "origin": "diversity_v3_download",
+   "decision": "reject",
+   "reason": "multi-object scene: bottle standing on a table",
+   "checks": null
+  },
+  {
+   "uid": "2f6f4c5799c84ce1b05f6de2e04d5a21",
+   "class_name": "bottle",
+   "name": "Low Polly Camping Canteen",
+   "origin": "diversity_v3_download",
+   "decision": "accept",
+   "reason": "camping canteen: a flat bottle shape, LVIS bottle category",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": null
+   }
+  },
+  {
+   "uid": "39b092718d1b4068abba42ea00cee691",
+   "class_name": "bottle",
+   "name": "Bottle Export",
+   "origin": "diversity_v3_download",
+   "decision": "reject",
+   "reason": "nearly invisible (white, thin)",
+   "checks": null
+  },
+  {
+   "uid": "5369d70668b441eda59a5e1dba46ef1c",
+   "class_name": "bottle",
+   "name": "Garrafa De Vinho",
+   "origin": "diversity_v3_download",
+   "decision": "accept",
+   "reason": "white wine bottle; same course-assignment title as 7b2f7373, linked into one family",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": null
+   }
+  },
+  {
+   "uid": "67d4fe7e54104c6d90fd61ffb669d921",
+   "class_name": "bottle",
+   "name": "Beer by POP (ply)",
+   "origin": "diversity_v3_download",
+   "decision": "reject",
+   "reason": "nearly invisible white scan",
+   "checks": null
+  },
+  {
+   "uid": "6acaac9c73214edeb4145bb3d4d75906",
+   "class_name": "bottle",
+   "name": "ToA Beer",
+   "origin": "diversity_v3_download",
+   "decision": "reject",
+   "reason": "multi-object scene: crate of bottles plus a bottle",
+   "checks": null
+  },
+  {
+   "uid": "7473cdc686f04f4183ab64cb1e764437",
+   "class_name": "bottle",
+   "name": "BottleSketchfab",
+   "origin": "diversity_v3_download",
+   "decision": "reject",
+   "reason": "cartoon bottle with arms, not a plain bottle",
+   "checks": null
+  },
+  {
+   "uid": "7b2f7373c6904a32a76a9b9730983ccf",
+   "class_name": "bottle",
+   "name": "Garrafa De Vinho",
+   "origin": "diversity_v3_download",
+   "decision": "accept",
+   "reason": "",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": null
+   }
+  },
+  {
+   "uid": "87d061ccab964209953b1622dee66182",
+   "class_name": "bottle",
+   "name": "Bottiglia-video2",
+   "origin": "diversity_v3_download",
+   "decision": "accept",
+   "reason": "",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": null
+   }
+  },
+  {
+   "uid": "8eb56daa051f4a42a74900932180199c",
+   "class_name": "bottle",
+   "name": "Bottle",
+   "origin": "diversity_v3_download",
+   "decision": "reject",
+   "reason": "nearly invisible white bottle",
+   "checks": null
+  },
+  {
+   "uid": "9337ea6cf4e942359f290c69c77e132d",
+   "class_name": "bottle",
+   "name": "B-4 (500ml)",
+   "origin": "diversity_v3_download",
+   "decision": "accept",
+   "reason": "",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": null
+   }
+  },
+  {
+   "uid": "9dc5201b8839467d82064b2acf64c888",
+   "class_name": "bottle",
+   "name": "Garrafa De Vinho",
+   "origin": "diversity_v3_download",
+   "decision": "reject",
+   "reason": "nearly invisible white bottle (same assignment title as 7b2f7373)",
+   "checks": null
+  },
+  {
+   "uid": "a3a17b679da64cbf9f30e68336bc7af5",
+   "class_name": "bottle",
+   "name": "Vodka (Tuica)",
+   "origin": "diversity_v3_download",
+   "decision": "accept",
+   "reason": "",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": null
+   }
+  },
+  {
+   "uid": "a76ab0a3f26745a1812694187f4c059c",
+   "class_name": "bottle",
+   "name": "Bottle01 0.15x0.15x0.6",
+   "origin": "diversity_v3_download",
+   "decision": "accept",
+   "reason": "",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": null
+   }
+  },
+  {
+   "uid": "aeb0bdfc5d014aef853cf20cb8a26f3d",
+   "class_name": "bottle",
+   "name": "Ipa16",
+   "origin": "diversity_v3_download",
+   "decision": "reject",
+   "reason": "automatic: same geometry signature as v2 test bottle Ipa15 (retexture/variant leakage)",
+   "checks": null
+  },
+  {
+   "uid": "c1b28950a23846aeb02a3e2cfbf590eb",
+   "class_name": "bottle",
+   "name": "Tequila Bottle",
+   "origin": "diversity_v3_download",
+   "decision": "accept",
+   "reason": "clear glass with label; low contrast, kept as a transparent-material example",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": null
+   }
+  },
+  {
+   "uid": "e542ab7c0c8a4a38a1f8d03df94f0fe0",
+   "class_name": "bottle",
+   "name": "Bottle Ryan Export",
+   "origin": "diversity_v3_download",
+   "decision": "accept",
+   "reason": "",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": null
+   }
+  },
+  {
+   "uid": "edb077bdea8446b89b9af51cbae345e0",
+   "class_name": "bottle",
+   "name": "Low-poly Wine Bottle",
+   "origin": "diversity_v3_download",
+   "decision": "accept",
+   "reason": "white opaque wine bottle; low contrast",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": null
+   }
+  },
+  {
+   "uid": "ef4d26f737fd4ce88e39387e419de1b3",
+   "class_name": "bottle",
+   "name": "Waterbottle",
+   "origin": "diversity_v3_download",
+   "decision": "accept",
+   "reason": "",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": null
+   }
+  },
+  {
+   "uid": "0c5f7031737b4f14a3855930f02226a4",
+   "class_name": "bowl",
+   "name": "Cuenco restaurado",
+   "origin": "diversity_v3_download",
+   "decision": "accept",
+   "reason": "",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": null
+   }
+  },
+  {
+   "uid": "40c81b7afcc344648c599488c587e4a4",
+   "class_name": "bowl",
+   "name": "Bowl (2020)",
+   "origin": "diversity_v3_download",
+   "decision": "accept",
+   "reason": "",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": null
+   }
+  },
+  {
+   "uid": "613fc896899349e4911ccce2f94e63ee",
+   "class_name": "bowl",
+   "name": "Fruit Bowl",
+   "origin": "diversity_v3_download",
+   "decision": "accept",
+   "reason": "plain grey bowl; low contrast",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": null
+   }
+  },
+  {
+   "uid": "736b53104d1d4d1b8c89f8f1b599dc07",
+   "class_name": "bowl",
+   "name": "Mi_102_2",
+   "origin": "diversity_v3_download",
+   "decision": "accept",
+   "reason": "archaeo3d untextured scan; three of six kept, one family",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": null
+   }
+  },
+  {
+   "uid": "7f8004fe5bf2480e836011ba70d2c423",
+   "class_name": "bowl",
+   "name": "2732331",
+   "origin": "diversity_v3_download",
+   "decision": "accept",
+   "reason": "archaeo3d untextured scan; three of six kept, one family",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": null
+   }
+  },
+  {
+   "uid": "821f57d137454002bc0211d5ee58b6b1",
+   "class_name": "bowl",
+   "name": "2755050",
+   "origin": "diversity_v3_download",
+   "decision": "accept",
+   "reason": "archaeo3d untextured scan; three of six kept, one family",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": null
+   }
+  },
+  {
+   "uid": "826b0539e9394cc3ada0c2cd7faae5f4",
+   "class_name": "bowl",
+   "name": "Peruvian Bowl",
+   "origin": "diversity_v3_download",
+   "decision": "accept",
+   "reason": "",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": null
+   }
+  },
+  {
+   "uid": "826eeb384b644d278e78c802ac59fbc3",
+   "class_name": "bowl",
+   "name": "2119840",
+   "origin": "diversity_v3_download",
+   "decision": "reject",
+   "reason": "archaeo3d untextured scan; only three of the six kept for diversity",
+   "checks": null
+  },
+  {
+   "uid": "8ef413e5235e42e4982f81c0d07448a4",
+   "class_name": "bowl",
+   "name": "Bronze bowl",
+   "origin": "diversity_v3_download",
+   "decision": "accept",
+   "reason": "",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": null
+   }
+  },
+  {
+   "uid": "eb65dc8b40bf4b88bb71bb95b18a80e6",
+   "class_name": "bowl",
+   "name": "2751850",
+   "origin": "diversity_v3_download",
+   "decision": "reject",
+   "reason": "archaeo3d untextured scan; only three of the six kept for diversity",
+   "checks": null
+  },
+  {
+   "uid": "fca9c0e7606847d6939f949b10f3afa5",
+   "class_name": "bowl",
+   "name": "2462451",
+   "origin": "diversity_v3_download",
+   "decision": "reject",
+   "reason": "archaeo3d untextured scan; only three of the six kept for diversity",
+   "checks": null
+  },
+  {
+   "uid": "10906dbf08ca40e49e696d3e667a6dbf",
+   "class_name": "camera",
+   "name": "Zeis Super Ikonta Santiago Osio",
+   "origin": "diversity_v3_download",
+   "decision": "reject",
+   "reason": "nearly invisible white folding camera with an odd top view",
+   "checks": null
+  },
+  {
+   "uid": "34657bbeb0ec40ca89cea6775c550e0f",
+   "class_name": "camera",
+   "name": "Boling Andrew Project3 ART2-O 1702",
+   "origin": "diversity_v3_download",
+   "decision": "accept",
+   "reason": "",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": null
+   }
+  },
+  {
+   "uid": "3f829fe16712442ba627d3c7e0801437",
+   "class_name": "camera",
+   "name": "camera model",
+   "origin": "diversity_v3_download",
+   "decision": "reject",
+   "reason": "multi-object scene: camera plus film boxes",
+   "checks": null
+  },
+  {
+   "uid": "46de6f5c28cf45d1bcfc2f634f921b5f",
+   "class_name": "camera",
+   "name": "Leica",
+   "origin": "diversity_v3_download",
+   "decision": "accept",
+   "reason": "low-poly Leica; upright",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": null
+   }
+  },
+  {
+   "uid": "48ea397d2cd64bc4a39f4aa98acd29a7",
+   "class_name": "camera",
+   "name": "Boling Andrew Project2 ART2-O 1301",
+   "origin": "diversity_v3_download",
+   "decision": "accept",
+   "reason": "near-identical to 34657bbe by the same author; same family, so both stay in one split",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": null
+   }
+  },
+  {
+   "uid": "62829a25b4634d63a2ba2b0220335b3e",
+   "class_name": "camera",
+   "name": "Camera Zorki - 4",
+   "origin": "diversity_v3_download",
+   "decision": "accept",
+   "reason": "",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": null
+   }
+  },
+  {
+   "uid": "62aef320fbd6460c8b099486438714a3",
+   "class_name": "camera",
+   "name": "Kevin Konica Mt7",
+   "origin": "diversity_v3_download",
+   "decision": "reject",
+   "reason": "broken geometry: white fragments only",
+   "checks": null
+  },
+  {
+   "uid": "63c4d6c3bb0b4dc991ed4cfadc464742",
+   "class_name": "camera",
+   "name": "Smith Michael Project 483-L 1701 3",
+   "origin": "diversity_v3_download",
+   "decision": "reject",
+   "reason": "automatic: identical geometry to 81b3eaf9 (same author project series); keep one",
+   "checks": null
+  },
+  {
+   "uid": "81b3eaf9958b444781323c733255db0e",
+   "class_name": "camera",
+   "name": "Smith Michael Project 483-L 17014",
+   "origin": "diversity_v3_download",
+   "decision": "accept",
+   "reason": "",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": null
+   }
+  },
+  {
+   "uid": "84a8514571034064862b36e61a026b61",
+   "class_name": "camera",
+   "name": "Kodak camera",
+   "origin": "diversity_v3_download",
+   "decision": "accept",
+   "reason": "",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": null
+   }
+  },
+  {
+   "uid": "8d89bff741d1486398a3a1bab4626abe",
+   "class_name": "camera",
+   "name": "Video camera",
+   "origin": "diversity_v3_download",
+   "decision": "accept",
+   "reason": "",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": null
+   }
+  },
+  {
+   "uid": "9aa8d6f4d32a4d61876408a27ea4acea",
+   "class_name": "camera",
+   "name": "Vintage Camera",
+   "origin": "diversity_v3_download",
+   "decision": "accept",
+   "reason": "",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": null
+   }
+  },
+  {
+   "uid": "a0671f81b7574c619a8d22d8dc5ff7a1",
+   "class_name": "camera",
+   "name": "Stary aparat płytowy IBSO",
+   "origin": "diversity_v3_download",
+   "decision": "accept",
+   "reason": "",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": null
+   }
+  },
+  {
+   "uid": "cb973ddaa1db485c824437d10aea2fb5",
+   "class_name": "camera",
+   "name": "camara",
+   "origin": "diversity_v3_download",
+   "decision": "accept",
+   "reason": "",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": null
+   }
+  },
+  {
+   "uid": "da8efc70f6f4411dbaca3928136d7bcc",
+   "class_name": "camera",
+   "name": "2nd Draft with details",
+   "origin": "diversity_v3_download",
+   "decision": "accept",
+   "reason": "",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": null
+   }
+  },
+  {
+   "uid": "f436b41f927941328b9cac832afae3e9",
+   "class_name": "camera",
+   "name": "PhotoCamera",
+   "origin": "diversity_v3_download",
+   "decision": "accept",
+   "reason": "",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": null
+   }
+  },
+  {
+   "uid": "fd3417f969ca4256bfdb1125f32b9daf",
+   "class_name": "camera",
+   "name": "Vintage Bilora Synchro-Box camera c1952-1954",
+   "origin": "diversity_v3_download",
+   "decision": "reject",
+   "reason": "box camera tilted in side and back views (pose)",
+   "checks": null
+  },
+  {
+   "uid": "0e1ae51d32784728bb61d3f24e78573e",
+   "class_name": "can",
+   "name": "Dharma tin can",
+   "origin": "diversity_v3_download",
+   "decision": "accept",
+   "reason": "",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": null
+   }
+  },
+  {
+   "uid": "0fa49966a0ea48f7a96a57feb167aea6",
+   "class_name": "can",
+   "name": "Can",
+   "origin": "diversity_v3_download",
+   "decision": "reject",
+   "reason": "plain red can; redundant with the kept red cans",
+   "checks": null
+  },
+  {
+   "uid": "117490ef21d249fba0f69bdb223523f9",
+   "class_name": "can",
+   "name": "Can of soda",
+   "origin": "diversity_v3_download",
+   "decision": "accept",
+   "reason": "",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": null
+   }
+  },
+  {
+   "uid": "1362fdf6c7d341a48efc217b71b69e1e",
+   "class_name": "can",
+   "name": "Latinha",
+   "origin": "diversity_v3_download",
+   "decision": "accept",
+   "reason": "",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": null
+   }
+  },
+  {
+   "uid": "295bc0c1ab4c4153b1117ee31a220b84",
+   "class_name": "can",
+   "name": "WD-40",
+   "origin": "diversity_v3_download",
+   "decision": "reject",
+   "reason": "spray bottle lying tilted in every view (pose) and ambiguous category",
+   "checks": null
+  },
+  {
+   "uid": "34822be490d847059f91481ab91bd2a2",
+   "class_name": "can",
+   "name": "Voltage",
+   "origin": "diversity_v3_download",
+   "decision": "accept",
+   "reason": "",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": null
+   }
+  },
+  {
+   "uid": "350f3337a3e6484291bdf29537b54689",
+   "class_name": "can",
+   "name": "Blikje",
+   "origin": "diversity_v3_download",
+   "decision": "accept",
+   "reason": "",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": null
+   }
+  },
+  {
+   "uid": "485af512e9844dbdb8543a1652792890",
+   "class_name": "can",
+   "name": "Soda",
+   "origin": "diversity_v3_download",
+   "decision": "reject",
+   "reason": "transparent can, nearly invisible",
+   "checks": null
+  },
+  {
+   "uid": "4b6af44cf17d41eeab1076c3b99e4f5d",
+   "class_name": "can",
+   "name": "Drink Can",
+   "origin": "diversity_v3_download",
+   "decision": "accept",
+   "reason": "",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": null
+   }
+  },
+  {
+   "uid": "4c8af55af44c4e888fa9e3ca037f65e3",
+   "class_name": "can",
+   "name": "Spray Paint Can",
+   "origin": "diversity_v3_download",
+   "decision": "accept",
+   "reason": "spray-paint can, LVIS can category",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": null
+   }
+  },
+  {
+   "uid": "4e5d012176e5459d9b8cad929999072e",
+   "class_name": "can",
+   "name": "Soda can from Poly by Google",
+   "origin": "diversity_v3_download",
+   "decision": "accept",
+   "reason": "",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": null
+   }
+  },
+  {
+   "uid": "5a4677f178764b0388de833ce4b501a0",
+   "class_name": "can",
+   "name": "Fizzy Drink Day 13 #3December2020",
+   "origin": "diversity_v3_download",
+   "decision": "reject",
+   "reason": "plain red can; redundant with the kept red cans",
+   "checks": null
+  },
+  {
+   "uid": "61f67a262a8c4a22bcb2e9059636b6d6",
+   "class_name": "can",
+   "name": "Can of dice -cola",
+   "origin": "diversity_v3_download",
+   "decision": "reject",
+   "reason": "automatic: malformed USD: empty mesh breaks bounds computation",
+   "checks": null
+  },
+  {
+   "uid": "6a48d848235f4dc5bec22d22e25080e4",
+   "class_name": "can",
+   "name": "Steinburg lata (Can)",
+   "origin": "diversity_v3_download",
+   "decision": "reject",
+   "reason": "renders far too small: bounds include something other than the visible can",
+   "checks": null
+  },
+  {
+   "uid": "b95b68673c824c8ebb15e16ffe5e1449",
+   "class_name": "can",
+   "name": "EinScanPro2XP CAN TEST",
+   "origin": "diversity_v3_download",
+   "decision": "accept",
+   "reason": "",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": null
+   }
+  },
+  {
+   "uid": "bd2c6f7167b54a7aacf184b01e64fe74",
+   "class_name": "can",
+   "name": "Tin_Can",
+   "origin": "diversity_v3_download",
+   "decision": "reject",
+   "reason": "two objects: can and a separate lid",
+   "checks": null
+  },
+  {
+   "uid": "bf7902fb64644da3beb0ce1fce07f4aa",
+   "class_name": "can",
+   "name": "Soda Can",
+   "origin": "diversity_v3_download",
+   "decision": "accept",
+   "reason": "",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": null
+   }
+  },
+  {
+   "uid": "c1c9ad20dfc7408ebb8188256da0e7cd",
+   "class_name": "can",
+   "name": "Can",
+   "origin": "diversity_v3_download",
+   "decision": "reject",
+   "reason": "nearly invisible white can",
+   "checks": null
+  },
+  {
+   "uid": "c3b08e6c355544808c8f34de3a4bfe35",
+   "class_name": "can",
+   "name": "Untextured 375ml Can",
+   "origin": "diversity_v3_download",
+   "decision": "reject",
+   "reason": "visually identical to the kept grey can c49fe9a6",
+   "checks": null
+  },
+  {
+   "uid": "c49fe9a654a444648230d73b7ded05e6",
+   "class_name": "can",
+   "name": "3D Sketchbook 2 - Can",
+   "origin": "diversity_v3_download",
+   "decision": "accept",
+   "reason": "",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": null
+   }
+  },
+  {
+   "uid": "c532c913264741a1a6908d13a600895d",
+   "class_name": "can",
+   "name": "Poly can",
+   "origin": "diversity_v3_download",
+   "decision": "accept",
+   "reason": "pale pink can; low contrast",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": null
+   }
+  },
+  {
+   "uid": "ce0b1cb3c82842cebdb741142a035523",
+   "class_name": "can",
+   "name": "manwich",
+   "origin": "diversity_v3_download",
+   "decision": "reject",
+   "reason": "automatic: same geometry signature as v2 train can fiesta corn (retexture)",
+   "checks": null
+  },
+  {
+   "uid": "2df262e6815f4c2eb7572607ae5e0321",
+   "class_name": "laptop",
+   "name": "NoteBook no estilo de ps1",
+   "origin": "diversity_v3_download",
+   "decision": "accept",
+   "reason": "",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": true
+   }
+  },
+  {
+   "uid": "4db0ba558ebf4978ae925ca4b1cf9477",
+   "class_name": "laptop",
+   "name": "Laptop",
+   "origin": "diversity_v3_download",
+   "decision": "accept",
+   "reason": "",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": true
+   }
+  },
+  {
+   "uid": "5b08ececfd6b4e9ca93490b6c7abd6bd",
+   "class_name": "laptop",
+   "name": "laptop",
+   "origin": "diversity_v3_download",
+   "decision": "reject",
+   "reason": "laptop with a separate mouse",
+   "checks": null
+  },
+  {
+   "uid": "69f32fd6456041c9b37fef8f254efcdb",
+   "class_name": "laptop",
+   "name": "Gaming Laptop",
+   "origin": "diversity_v3_download",
+   "decision": "reject",
+   "reason": "automatic: same geometry signature as v2 train laptop gaming_laptop",
+   "checks": null
+  },
+  {
+   "uid": "69f3c5411dec4c9d9ca093ac47161b5a",
+   "class_name": "laptop",
+   "name": "laptop and notebook",
+   "origin": "diversity_v3_download",
+   "decision": "reject",
+   "reason": "multi-object scene: laptop with papers",
+   "checks": null
+  },
+  {
+   "uid": "6c832989ee684551a3a3508ee90cdda9",
+   "class_name": "laptop",
+   "name": "2_Laptop",
+   "origin": "diversity_v3_download",
+   "decision": "accept",
+   "reason": "",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": true
+   }
+  },
+  {
+   "uid": "8330c89e8431451db3aa9d15c5836ddf",
+   "class_name": "laptop",
+   "name": "CyberPunk Laptop",
+   "origin": "diversity_v3_download",
+   "decision": "accept",
+   "reason": "",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": true
+   }
+  },
+  {
+   "uid": "9d2b154c8b6348ca8a59ef45dee347d5",
+   "class_name": "laptop",
+   "name": "Computer",
+   "origin": "diversity_v3_download",
+   "decision": "reject",
+   "reason": "desktop computer (tower, monitor, keyboard), not a laptop",
+   "checks": null
+  },
+  {
+   "uid": "9e37ff6c22094e91a81e9e3be1e32b80",
+   "class_name": "laptop",
+   "name": "LAPTOP 2",
+   "origin": "diversity_v3_download",
+   "decision": "accept",
+   "reason": "",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": true
+   }
+  },
+  {
+   "uid": "a14d471ffda04d38a1910b9ef87e8dff",
+   "class_name": "laptop",
+   "name": "Laptop",
+   "origin": "diversity_v3_download",
+   "decision": "accept",
+   "reason": "",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": true
+   }
+  },
+  {
+   "uid": "aa0be973535e48c4b3b15d50f1df176a",
+   "class_name": "laptop",
+   "name": "Mini Gaming Laptop",
+   "origin": "diversity_v3_download",
+   "decision": "accept",
+   "reason": "",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": true
+   }
+  },
+  {
+   "uid": "b1dcc2e6d6f54aaa90c15d9092d0a32e",
+   "class_name": "laptop",
+   "name": "Laptop(JPkey)",
+   "origin": "diversity_v3_download",
+   "decision": "accept",
+   "reason": "",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": true
+   }
+  },
+  {
+   "uid": "b87137a7189a46679de99a0b09fc9e7e",
+   "class_name": "laptop",
+   "name": "Nebula Learning Device",
+   "origin": "diversity_v3_download",
+   "decision": "accept",
+   "reason": "",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": true
+   }
+  },
+  {
+   "uid": "c76723abab6e4e2696bf7e3e1a27e861",
+   "class_name": "laptop",
+   "name": "laptop",
+   "origin": "diversity_v3_download",
+   "decision": "accept",
+   "reason": "",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": true
+   }
+  },
+  {
+   "uid": "d62cdacba902477ea16ad2268627fdf4",
+   "class_name": "laptop",
+   "name": "laptop",
+   "origin": "diversity_v3_download",
+   "decision": "accept",
+   "reason": "",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": true
+   }
+  },
+  {
+   "uid": "e4b9b461115941eeaba8028a1398e97e",
+   "class_name": "laptop",
+   "name": "Copy Of Very Detailed Laptop (Gray) (1)",
+   "origin": "diversity_v3_download",
+   "decision": "reject",
+   "reason": "a re-upload (\"Copy Of\") of another author's model: unclear provenance; class already had 12",
+   "checks": null
+  },
+  {
+   "uid": "f84beda470b540e998e8a1dcfec93336",
+   "class_name": "laptop",
+   "name": "PC1",
+   "origin": "diversity_v3_download",
+   "decision": "accept",
+   "reason": "",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": true
+   }
+  },
+  {
+   "uid": "1b36172e3e254b46a973f0132c4b2e08",
+   "class_name": "mug",
+   "name": "Singapore Coffee Cup Polycam AI Photos",
+   "origin": "diversity_v3_download",
+   "decision": "accept",
+   "reason": "",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": null
+   }
+  },
+  {
+   "uid": "2b3e80b25a434b15b31cd5078b7f059a",
+   "class_name": "mug",
+   "name": "Mini Mug",
+   "origin": "diversity_v3_download",
+   "decision": "accept",
+   "reason": "",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": null
+   }
+  },
+  {
+   "uid": "2d62085f95e64665bf8eb1e623f1f0f3",
+   "class_name": "mug",
+   "name": "Wk7 Mug Tran Ryan",
+   "origin": "diversity_v3_download",
+   "decision": "reject",
+   "reason": "white mug almost invisible at the capture distance (low contrast)",
+   "checks": null
+  },
+  {
+   "uid": "31b7048a2fbe4a038a9f216f1a966bb2",
+   "class_name": "mug",
+   "name": "Cup",
+   "origin": "diversity_v3_download",
+   "decision": "accept",
+   "reason": "",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": null
+   }
+  },
+  {
+   "uid": "3a87a55210db4fd9a27565671824f894",
+   "class_name": "mug",
+   "name": "Coffee Mug",
+   "origin": "diversity_v3_download",
+   "decision": "accept",
+   "reason": "",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": null
+   }
+  },
+  {
+   "uid": "435077bef9dd48d6a5cee72dd1f4a4ef",
+   "class_name": "mug",
+   "name": "Assignment 6 Mug",
+   "origin": "diversity_v3_download",
+   "decision": "reject",
+   "reason": "plain white mug; redundant low-contrast appearance",
+   "checks": null
+  },
+  {
+   "uid": "44b45ae8126a4358ac49321c538e2c31",
+   "class_name": "mug",
+   "name": "Chocolate Cup",
+   "origin": "diversity_v3_download",
+   "decision": "accept",
+   "reason": "",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": null
+   }
+  },
+  {
+   "uid": "45381c7f838540d88ed85cd2f00cb35b",
+   "class_name": "mug",
+   "name": "Coffee Cup",
+   "origin": "diversity_v3_download",
+   "decision": "accept",
+   "reason": "",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": null
+   }
+  },
+  {
+   "uid": "50db8b27c1414717b1aed8bd48ecf88d",
+   "class_name": "mug",
+   "name": "Deep Rock Tankard",
+   "origin": "diversity_v3_download",
+   "decision": "reject",
+   "reason": "transparent glass tankard, barely visible",
+   "checks": null
+  },
+  {
+   "uid": "6142a5564edb4a7ba1c948673460afe0",
+   "class_name": "mug",
+   "name": "Jack Skellington cup",
+   "origin": "diversity_v3_download",
+   "decision": "accept",
+   "reason": "",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": null
+   }
+  },
+  {
+   "uid": "818d7994915d447bbf05be34a0b122fe",
+   "class_name": "mug",
+   "name": "Tea Cup",
+   "origin": "diversity_v3_download",
+   "decision": "reject",
+   "reason": "plain white mug; redundant low-contrast appearance",
+   "checks": null
+  },
+  {
+   "uid": "91c5283b27c74583900d5e26e2fcd086",
+   "class_name": "mug",
+   "name": "Wood mug",
+   "origin": "diversity_v3_download",
+   "decision": "accept",
+   "reason": "",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": null
+   }
+  },
+  {
+   "uid": "92dafaefb8c742fb95fb8ec71c27b2b5",
+   "class_name": "mug",
+   "name": "Caneca Da Miya Miyau",
+   "origin": "diversity_v3_download",
+   "decision": "reject",
+   "reason": "plain white mug; redundant low-contrast appearance",
+   "checks": null
+  },
+  {
+   "uid": "9321c45cb9cf459f9f803507d3a11fb3",
+   "class_name": "mug",
+   "name": "Mug Handle",
+   "origin": "diversity_v3_download",
+   "decision": "accept",
+   "reason": "white mug kept: distinct tapered silhouette and line-art decoration",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": null
+   }
+  },
+  {
+   "uid": "93ad19db34bc49a0b7acc24e7a5a22fd",
+   "class_name": "mug",
+   "name": "Extra Credit Behnke Lauren 31242184",
+   "origin": "diversity_v3_download",
+   "decision": "reject",
+   "reason": "plain white mug; redundant low-contrast appearance",
+   "checks": null
+  },
+  {
+   "uid": "95fe6a8daebb4ea5846ace8c0806d108",
+   "class_name": "mug",
+   "name": "Olut tuoppi ilman olutta 2",
+   "origin": "diversity_v3_download",
+   "decision": "accept",
+   "reason": "white mug kept: tall tankard silhouette",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": null
+   }
+  },
+  {
+   "uid": "a17de88a9464410fa2c8f550ab04749e",
+   "class_name": "mug",
+   "name": "TAZA HT NO 3",
+   "origin": "diversity_v3_download",
+   "decision": "accept",
+   "reason": "white mug kept: rounded body and large handle",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": null
+   }
+  },
+  {
+   "uid": "b279e479d8354ea684131361f0876b69",
+   "class_name": "mug",
+   "name": "Cheerful cup of moody coffee",
+   "origin": "diversity_v3_download",
+   "decision": "reject",
+   "reason": "not a mug: renders as a flat curved orange sheet",
+   "checks": null
+  },
+  {
+   "uid": "e408136e84414784a142e40eb876bbed",
+   "class_name": "mug",
+   "name": "Cup",
+   "origin": "diversity_v3_download",
+   "decision": "accept",
+   "reason": "",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": null
+   }
+  },
+  {
+   "uid": "ede795f1c6f74a99b6952183f340fcb8",
+   "class_name": "bowl",
+   "name": "TazonCilindrico",
+   "origin": "v2_surplus_candidate",
+   "decision": "accept",
+   "reason": "v2 candidate never placed in any v2 split (no defect recorded); re-reviewed on its v2 preview with the same checks",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": null
+   }
+  },
+  {
+   "uid": "a926d5a38d4842bda586c40ad3d482ac",
+   "class_name": "bowl",
+   "name": "縄文中期初頭椀形土器（東金市鉢ヶ谷遺跡）　観察記録3Dモデル",
+   "origin": "v2_surplus_candidate",
+   "decision": "accept",
+   "reason": "v2 candidate never placed in any v2 split (no defect recorded); re-reviewed on its v2 preview with the same checks",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": null
+   }
+  },
+  {
+   "uid": "e5c6cae2c71b45fe8fee9657af246c2c",
+   "class_name": "bowl",
+   "name": "Cuenco Waru",
+   "origin": "v2_surplus_candidate",
+   "decision": "accept",
+   "reason": "v2 candidate never placed in any v2 split (no defect recorded); re-reviewed on its v2 preview with the same checks",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": null
+   }
+  },
+  {
+   "uid": "bad55ce1183a4965896446aa526c7ac2",
+   "class_name": "bowl",
+   "name": "Momo-gata Japanese Tea Cup",
+   "origin": "v2_surplus_candidate",
+   "decision": "accept",
+   "reason": "v2 candidate never placed in any v2 split (no defect recorded); re-reviewed on its v2 preview with the same checks",
+   "checks": {
+    "category_correct": true,
+    "single_object": true,
+    "upright_pose": true,
+    "material_valid": true,
+    "complete_target_visible": true,
+    "view_dependent_features": true,
+    "fixed_laptop_lid": null
+   }
+  }
+ ]
+}

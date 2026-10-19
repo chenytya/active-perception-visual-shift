@@ -162,7 +162,7 @@ def _aggregate(rows):
     return result
 
 
-def _metrics(records, threshold):
+def _metrics(records, threshold, paired_splits=('test',)):
     rows = summarize_episodes(records, threshold)
     grouped = defaultdict(list)
     for r in records:
@@ -195,7 +195,7 @@ def _metrics(records, threshold):
                     'mean_views': float(np.mean([r['num_views'] for r in subset])),
                     'mean_cost_normalized': float(np.mean([r['total_cost_normalized'] for r in subset]))})
     return dict(per_seed_metrics=rows, condition_aggregated=_aggregate(rows),
-                paired_shift_drops=paired_shift_drops(records), per_instance=instances,
+                paired_shift_drops=paired_shift_drops(records, paired_splits), per_instance=instances,
                 per_class=classes, termination_error_buckets=buckets)
 
 

@@ -75,10 +75,11 @@ def summarize_episodes(records, stop_threshold):
     return rows
 
 
-def paired_shift_drops(records):
+def paired_shift_drops(records, splits=('test',)):
+    """Normal-minus-shift accuracy and view change on paired scenes of the given split(s)."""
     by_seed = defaultdict(dict)
     for r in records:
-        if r['split'] != 'test':
+        if r['split'] not in splits:
             continue
         key = (r['method'], r['policy_seed'], r['instance_id'], r['start_index'], r['seed'])
         if r['condition'] in by_seed[key]:

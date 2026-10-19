@@ -26,7 +26,8 @@ from policy.feature_bank import (ARRAY_SHAPES, CODE_DEPENDENCIES as BANK_CODE, M
                                  FeatureBank, _canonical_hash, _group_prepared_rows, load_feature_bank)
 from policy.oof import _config as _oof_config, _fit_head, _rows, make_instance_folds
 from vision.calibration import classification_metrics, fit_temperature
-from vision.dataset import CLASS_NAMES, SPLITS, SYNTHETIC_CONDITIONS, VIEW_IDS, PreparedImageDataset, file_sha256
+from vision.dataset import (CLASS_NAMES, FINAL_TEST_SPLIT, SPLITS, SYNTHETIC_CONDITIONS, VIEW_IDS, FinalTestAccessError,
+                            PreparedImageDataset, file_sha256)
 from vision.inference import ResNet18Recognizer
 from vision.preprocessing import normalize_chw
 
@@ -156,7 +157,9 @@ def save_feature_bank(groups, arrays: dict, manifest_fields: dict, output_dir: P
     stage = Path(tempfile.mkdtemp(prefix=".bank_", dir=output_dir))
     manifest = dict(schema_version=SCHEMA_VERSION, state="COMPLETE", class_names=list(CLASS_NAMES),
                     view_ids=list(VIEW_IDS), group_count=len(groups),
-                    counts={split: sum(g["split"] == split for g in groups) for split in SPLITS}, files={},
+                    counts={split: sum(g["split"] == split for g in groups)
+                            for split in SPLITS + ((FINAL_TEST_SPLIT,) if any(g["split"] == FINAL_TEST_SPLIT for g in groups) else ())},
+                    files={},
                     **manifest_fields)
     manifest["fingerprint"] = _canonical_hash(manifest["recipe"])
     for name in ARRAY_SHAPES:
@@ -191,7 +194,7 @@ def _stack_groups(datasets, source_root, image_size):
 
 def build_shift_bank(prepared_dir, checkpoint_path, calibration_path, output_dir, *, device="cpu",
                      low_light_scale: float = SYNTHETIC_LOW_LIGHT_SCALE, oof_config=None, batch_size=64,
-                     supplement_dir=None, synthetic: bool = True) -> FeatureBank:
+                     supplement_dir=None, synthetic: bool = True, exclude_instance_ids=()) -> FeatureBank:
     """Build (or verify and reuse) the bank with OOF training probabilities.
 
     Always holds the real v2 groups. ``supplement_dir`` adds real shifted train/val groups
@@ -204,15 +207,18 @@ def build_shift_bank(prepared_dir, checkpoint_path, calibration_path, output_dir
     checkpoint_path, calibration_path = Path(checkpoint_path).resolve(), Path(calibration_path).resolve()
     root = Path(__file__).resolve().parents[1]
     prepared_manifest = json.loads((prepared_dir / "prepared_manifest.json").read_text(encoding="utf-8"))
-    supplement_manifest = None
-    if supplement_dir is not None:
-        supplement_dir = Path(supplement_dir).resolve()
-        supplement_manifest = json.loads((supplement_dir / "prepared_manifest.json").read_text(encoding="utf-8"))
+    supplement_dirs = ([] if supplement_dir is None else [supplement_dir] if isinstance(supplement_dir, (str, Path))
+                       else list(supplement_dir))
+    supplement_dirs = [Path(d).resolve() for d in supplement_dirs]
+    supplement_manifests = [json.loads((d / "prepared_manifest.json").read_text(encoding="utf-8")) for d in supplement_dirs]
+    for supplement_manifest in supplement_manifests:
         if (supplement_manifest["image_size"] != prepared_manifest["image_size"]
                 or supplement_manifest["preprocessing"] != prepared_manifest["preprocessing"]):
             raise ValueError("Supplement image size or preprocessing differs from the primary cache")
+    excluded = frozenset(exclude_instance_ids)
     recipe = dict(kind="shift_bank_v4", prepared_fingerprint=prepared_manifest["fingerprint"],
-                  supplement_fingerprint=None if supplement_manifest is None else supplement_manifest["fingerprint"],
+                  supplement_fingerprint=(None if not supplement_manifests else supplement_manifests[0]["fingerprint"]
+                                          if len(supplement_manifests) == 1 else [m["fingerprint"] for m in supplement_manifests]),
                   synthetic=bool(synthetic),
                   checkpoint_sha256=file_sha256(checkpoint_path), calibration_sha256=file_sha256(calibration_path),
                   low_light_scale=float(low_light_scale), occluder_rules={k: list(v) if v else None for k, v in OCCLUDER_RULES.items()},
@@ -234,14 +240,14 @@ def build_shift_bank(prepared_dir, checkpoint_path, calibration_path, output_dir
     datasets = {split: PreparedImageDataset(prepared_dir, split) for split in SPLITS}
     groups, stacks, positions, radii = _stack_groups(datasets, prepared_manifest["source_root"], size)
     all_groups, all_stacks, all_positions, all_radii = [list(groups)], [stacks], [positions], [radii]
-    if supplement_dir is not None:
-        supplement = {split: PreparedImageDataset(supplement_dir, split) for split in ("train", "val")}
+    for directory, supplement_manifest in zip(supplement_dirs, supplement_manifests):
+        supplement = {split: PreparedImageDataset(directory, split) for split in ("train", "val")}
         s_groups, s_stacks, s_positions, s_radii = _stack_groups(supplement, supplement_manifest["source_root"], size)
         all_groups.append(s_groups)
         all_stacks.append(s_stacks)
         all_positions.append(s_positions)
         all_radii.append(s_radii)
-        print(f"REAL SHIFTED groups: {len(s_groups)}", flush=True)
+        print(f"SUPPLEMENT groups: {len(s_groups)} from {directory}", flush=True)
     synthetic_root = output_dir / "synthetic_images"
     if synthetic:
         parents = [i for i, g in enumerate(groups) if g["split"] != "test" and g["condition"] == "iid_normal"]
@@ -263,6 +269,8 @@ def build_shift_bank(prepared_dir, checkpoint_path, calibration_path, output_dir
             all_positions.append(positions[parents])
             all_radii.append(radii[parents])
     merged_groups = [group for part in all_groups for group in part]
+    if any(g["split"] == FINAL_TEST_SPLIT or g["instance_id"] in excluded for g in merged_groups):
+        raise FinalTestAccessError("Final-test objects must never enter the training/selection bank")
     stack = np.concatenate(all_stacks)
     print(f"INFERRING {len(merged_groups)} groups", flush=True)
     probabilities, embeddings = recognizer_outputs(recognizer, stack.reshape(-1, 3, size, size), batch_size)
@@ -278,5 +286,43 @@ def build_shift_bank(prepared_dir, checkpoint_path, calibration_path, output_dir
                   positions=np.concatenate(all_positions), radii=np.concatenate(all_radii))
     manifest_fields = dict(recipe=recipe, source_paths=dict(prepared_dir=str(prepared_dir), checkpoint=str(checkpoint_path),
         calibration=str(calibration_path), synthetic_images=str(synthetic_root),
-        supplement_dir=None if supplement_dir is None else str(supplement_dir)))
+        supplement_dir=[str(d) for d in supplement_dirs] or None))
     return save_feature_bank(merged_groups, arrays, manifest_fields, output_dir)
+
+
+def build_final_test_bank(prepared_dir, checkpoint_path, calibration_path, output_dir, *, allow_final_test=False,
+                          device="cpu", batch_size=64, frozen_receipt_sha256=None) -> FeatureBank:
+    """Recognizer outputs for the final-test objects only, with the frozen recognizer and temperature.
+
+    No head is refitted and no label is read for any decision: probabilities come straight from
+    the frozen checkpoint and its validation calibration. Requires allow_final_test=True.
+    """
+    if not allow_final_test:
+        raise FinalTestAccessError("Building the final-test bank requires allow_final_test=True")
+    prepared_dir, output_dir = Path(prepared_dir).resolve(), Path(output_dir).resolve()
+    checkpoint_path, calibration_path = Path(checkpoint_path).resolve(), Path(calibration_path).resolve()
+    root = Path(__file__).resolve().parents[1]
+    prepared_manifest = json.loads((prepared_dir / "prepared_manifest.json").read_text(encoding="utf-8"))
+    if set(prepared_manifest["splits"]) != {FINAL_TEST_SPLIT}:
+        raise ValueError("The final-test cache must contain the final_test split only")
+    recipe = dict(kind="final_test_bank_v1", prepared_fingerprint=prepared_manifest["fingerprint"],
+                  checkpoint_sha256=file_sha256(checkpoint_path), calibration_sha256=file_sha256(calibration_path),
+                  frozen_receipt_sha256=frozen_receipt_sha256, torch_version=str(torch.__version__),
+                  code_sha256={name: file_sha256(root / name) for name in CODE_DEPENDENCIES})
+    if (output_dir / MANIFEST_NAME).exists():
+        bank = load_feature_bank(output_dir)
+        if bank.manifest["recipe"] != recipe:
+            raise ValueError("Final-test bank recipe changed; use a new output directory")
+        return bank
+    if output_dir.exists() and any(output_dir.iterdir()):
+        raise ValueError("Final-test bank output is incomplete; use an empty directory")
+    recognizer = ResNet18Recognizer(checkpoint_path, device=device, calibration_path=calibration_path)
+    size = recognizer.image_size
+    datasets = {FINAL_TEST_SPLIT: PreparedImageDataset(prepared_dir, FINAL_TEST_SPLIT, allow_final_test=True)}
+    groups, stacks, positions, radii = _stack_groups(datasets, prepared_manifest["source_root"], size)
+    probabilities, embeddings = recognizer_outputs(recognizer, stacks.reshape(-1, 3, size, size), batch_size)
+    arrays = dict(probabilities=probabilities.reshape(len(groups), 6, 6), embeddings=embeddings.reshape(len(groups), 6, 512),
+                  positions=positions, radii=radii)
+    manifest_fields = dict(recipe=recipe, source_paths=dict(prepared_dir=str(prepared_dir), checkpoint=str(checkpoint_path),
+                                                            calibration=str(calibration_path)))
+    return save_feature_bank(groups, arrays, manifest_fields, output_dir)

@@ -117,8 +117,26 @@ def test_folds_are_instance_stratified_order_independent_and_nested(source):
 def test_folds_reject_missing_instances(source):
     from policy.oof import make_instance_folds
     groups = load_feature_bank(source).groups
-    with pytest.raises(ValueError, match="six|6"):
+    with pytest.raises(ValueError, match="equal number of training instances"):
         make_instance_folds(groups[1:])
+
+
+def test_folds_scale_to_twelve_instances_per_class():
+    from policy.oof import make_instance_folds
+    groups = [dict(instance_id=f"c{c}_i{i}", class_index=c, split="train") for c in range(6) for i in range(12)]
+    folds = make_instance_folds(groups)
+    held = [set(f["heldout_instance_ids"]) for f in folds]
+    assert [len(h) for h in held] == [24, 24, 24] and set.union(*held) == {g["instance_id"] for g in groups}
+    assert all(len(f["fit_instance_ids"]) == 48 for f in folds)
+    for fold in folds:
+        assert not set(fold["fit_instance_ids"]) & set(fold["heldout_instance_ids"])
+        cal = [set(n["calibration_instance_ids"]) for n in fold["inner_folds"]]
+        assert [len(c) for c in cal] == [24, 24] and not cal[0] & cal[1]
+        assert cal[0] | cal[1] == set(fold["fit_instance_ids"])
+        for inner in fold["inner_folds"]:
+            assert not set(inner["fit_instance_ids"]) & set(inner["calibration_instance_ids"])
+    with pytest.raises(ValueError, match="multiple of three"):
+        make_instance_folds([g for g in groups if not g["instance_id"].endswith("_i11")])
 
 
 def test_backbone_proof_rejects_changed_weight_or_batchnorm_counter(weights, tmp_path):

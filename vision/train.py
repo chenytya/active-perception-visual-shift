@@ -239,10 +239,13 @@ def _history_csv(output_dir, history):
 
 
 def run_training(prepared_dir, output_dir, config=None, *, device='cuda', resume=False, stop_after_epoch=None,
-                 supplement_dir=None):
-    """Two-stage training. ``supplement_dir`` adds a prepared train/validation supplement
-    (real shifted renders); without it the baseline trains and validates on normal light only."""
-    from vision.dataset import CombinedPreparedDataset, PreparedImageDataset
+                 supplement_dir=None, exclude_instance_ids=()):
+    """Two-stage training. ``supplement_dir`` (a path or a list of paths) adds prepared
+    train/validation supplements: real shifted renders and/or new objects. A supplement may
+    never repeat a primary image (same instance, start, condition and view). Without one the
+    baseline trains and validates on normal light only. ``exclude_instance_ids`` (the final
+    test) must not appear anywhere in training or validation; the check raises if it does."""
+    from vision.dataset import FINAL_TEST_SPLIT, CombinedPreparedDataset, PreparedImageDataset
     from vision.model import ResNet18Classifier
     from vision.calibration import fit_temperature, classification_metrics
     from vision.reporting import save_validation_report, plot_training_history
@@ -271,11 +274,18 @@ def run_training(prepared_dir, output_dir, config=None, *, device='cuda', resume
     val_data = PreparedImageDataset(prepared_dir, 'val')
     if any(row['condition'] != 'iid_normal' for row in train_data.rows + val_data.rows):
         raise ValueError('The baseline only trains and validates on normal lighting')
-    if supplement_dir is not None:
-        train_data = CombinedPreparedDataset([train_data, PreparedImageDataset(supplement_dir, 'train')])
-        val_data = CombinedPreparedDataset([val_data, PreparedImageDataset(supplement_dir, 'val')])
-        if any(row['condition'] == 'iid_normal' for part in train_data.parts[1:] + val_data.parts[1:] for row in part.rows):
-            raise ValueError('A supplement must contain only shifted conditions')
+    supplements = [] if supplement_dir is None else [supplement_dir] if isinstance(supplement_dir, (str, Path)) else list(supplement_dir)
+    if supplements:
+        primary_keys = {(r['instance_id'], r.get('start_index'), r['condition'], r['view_id']) for r in train_data.rows + val_data.rows}
+        train_data = CombinedPreparedDataset([train_data] + [PreparedImageDataset(d, 'train') for d in supplements])
+        val_data = CombinedPreparedDataset([val_data] + [PreparedImageDataset(d, 'val') for d in supplements])
+        extra = [row for part in train_data.parts[1:] + val_data.parts[1:] for row in part.rows]
+        keys = [(r['instance_id'], r.get('start_index'), r['condition'], r['view_id']) for r in extra]
+        if set(keys) & primary_keys or len(set(keys)) != len(keys):
+            raise ValueError('A supplement repeats an image that is already in the primary cache or another supplement')
+    excluded = frozenset(exclude_instance_ids)
+    if any(row['split'] == FINAL_TEST_SPLIT or row['instance_id'] in excluded for row in train_data.rows + val_data.rows):
+        raise ValueError('Final-test objects must never enter recognizer training or calibration')
     if {row['instance_id'] for row in train_data.rows} & {row['instance_id'] for row in val_data.rows}:
         raise ValueError('Training/validation instance leakage')
     source_root = Path(__file__).resolve().parents[1]
@@ -286,6 +296,8 @@ def run_training(prepared_dir, output_dir, config=None, *, device='cuda', resume
                   code_sha256={name:file_sha(source_root / name) for name in capture_files},
                   torch_version=str(torch.__version__), torchvision_version=str(torchvision.__version__),
                   device_type=device.type)
+    if excluded:
+        recipe['excluded_final_test_instances'] = sorted(excluded)
     output_dir = Path(output_dir)
     existing_recipe = (output_dir / 'run_recipe.json').exists()
     ensure_recipe(output_dir, recipe, resume=resume)

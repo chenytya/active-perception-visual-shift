@@ -54,20 +54,26 @@ def make_instance_folds(groups, seed=20261008):
             if type(label) is not int or label not in train:
                 raise ValueError("Invalid training class")
             train[label].add(iid)
-    if any(len(ids) != 6 for ids in train.values()):
-        raise ValueError("OOF requires exactly six training instances per class")
+    # Equal class sizes that split into three outer folds with an even fitting remainder
+    # (6 per class gives the original 2-held / 4-fit / 2+2 inner folds; 12 gives 4 / 8 / 4+4).
+    sizes = {len(ids) for ids in train.values()}
+    per_class = sizes.pop() if len(sizes) == 1 else None
+    if per_class is None or per_class < 3 or per_class % 3 or (per_class - per_class // 3) % 2:
+        raise ValueError("OOF requires an equal number of training instances per class, a multiple of three")
+    held_size = per_class // 3
+    inner_size = (per_class - held_size) // 2
     rng = np.random.default_rng(seed)
     shuffled = {k: rng.permutation(sorted(ids)).tolist() for k, ids in train.items()}
     folds = []
     for outer in range(3):
-        held = sorted(iid for ids in shuffled.values() for iid in ids[2 * outer:2 * outer + 2])
+        held = sorted(iid for ids in shuffled.values() for iid in ids[held_size * outer:held_size * (outer + 1)])
         fit_by_class = {k: sorted(set(ids) - set(held)) for k, ids in shuffled.items()}
         fit = sorted(iid for ids in fit_by_class.values() for iid in ids)
         inner_rng = np.random.default_rng(seed + outer + 1)
         inner_ids = {k: inner_rng.permutation(ids).tolist() for k, ids in fit_by_class.items()}
         nested = []
         for inner in range(2):
-            cal = sorted(iid for ids in inner_ids.values() for iid in ids[2 * inner:2 * inner + 2])
+            cal = sorted(iid for ids in inner_ids.values() for iid in ids[inner_size * inner:inner_size * (inner + 1)])
             nested.append(dict(inner_fold=inner, fit_instance_ids=sorted(set(fit) - set(cal)),
                                calibration_instance_ids=cal))
         folds.append(dict(outer_fold=outer, fit_instance_ids=fit, heldout_instance_ids=held, inner_folds=nested))

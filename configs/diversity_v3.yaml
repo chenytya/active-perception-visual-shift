@@ -1,0 +1,49 @@
+# Diversity v3 (docs/diversity_v3_plan.md): 72 train / 18 validation objects, frozen v4 rule,
+# recognizer + Full BC + PPO retrained. The 12 v2 test objects are the development benchmark;
+# the 30 new final-test objects are evaluated only by --stage final --allow-final-test.
+prepared_dir: D:/robot_rl/YCB_Camera_Demo/prepared/resnet18_rgb224_v1
+device: cuda
+manifest: D:/robot_rl/YCB_Camera_Demo/assets/frozen_assets_diversity_v3.json
+supplement_sources:
+- D:/robot_rl/YCB_Camera_Demo/outputs/shifted_trainval_20261013   # v4 real shifts of the 48 v2 train/val objects
+- D:/robot_rl/YCB_Camera_Demo/outputs/diversity_v3_trainval_20261019   # 42 new train/val objects, all conditions
+final_test_source: D:/robot_rl/YCB_Camera_Demo/outputs/diversity_v3_final_test_20261019
+synthetic_shifts: false
+fixed_protocol:            # the v4 rule, frozen (user decision); only the temperature is refitted
+  stop_threshold: 0.7000000000000001
+  fusion: mean
+  min_views: 2
+recognizer:
+  augmentation: {}
+low_light_scale: 0.35
+oof: {}
+max_views: 4
+teacher_cost_weight: 0.0
+oracle_cost_weight: 0.05
+utility_cost_weight: 0.02
+seeds: [11, 23, 37]
+bc:
+  variants: [full]
+  training: {}
+ppo:
+  updates: 200
+  episodes_per_update: 256
+  ppo_epochs: 4
+  minibatch_size: 128
+  lr: 0.0003
+  gamma: 1.0
+  gae_lambda: 0.95
+  clip_range: 0.2
+  value_coef: 0.5
+  entropy_coef: 0.01
+  max_grad_norm: 0.5
+  target_kl: 0.02
+  cost_weight: 0.02
+  eval_interval: 10
+  cpu_threads: 4
+limitations:
+- The development benchmark (v2 test objects) was evaluated in earlier experiments; it is a repeated benchmark.
+- Validation (18 objects, real normal light, low light and occlusion) was reused for every selection.
+- The final-test objects are new but come from the same Objaverse-LVIS pool and renderer as training.
+- Seed dispersion is sample SD, not a confidence interval.
+- Front, coverage, fixed sequence and oracle have one deterministic seed; random and learned methods have three.

@@ -1,0 +1,101 @@
+{
+ "split": "dev_test",
+ "instances": [
+  {
+   "instance_id": "objaverse_6702d5d92c9c416eac5cc99ee383ff46",
+   "uid": "6702d5d92c9c416eac5cc99ee383ff46",
+   "class_name": "mug",
+   "family_id": "family_6702d5d92c9c",
+   "origin": "v2",
+   "name": "LeCreuset - Mug"
+  },
+  {
+   "instance_id": "objaverse_6734e6f2fc6e4f80a887e6cfc9c92cc4",
+   "uid": "6734e6f2fc6e4f80a887e6cfc9c92cc4",
+   "class_name": "mug",
+   "family_id": "family_6734e6f2fc6e",
+   "origin": "v2",
+   "name": "Nordic Mug"
+  },
+  {
+   "instance_id": "objaverse_328a3c9a6be7472eb217d755466c42c9",
+   "uid": "328a3c9a6be7472eb217d755466c42c9",
+   "class_name": "bottle",
+   "family_id": "family_328a3c9a6be7",
+   "origin": "v2",
+   "name": "Ipa15"
+  },
+  {
+   "instance_id": "objaverse_4049954e376d4fae9e9fac0b6397ab26",
+   "uid": "4049954e376d4fae9e9fac0b6397ab26",
+   "class_name": "bottle",
+   "family_id": "family_4049954e376d",
+   "origin": "v2",
+   "name": "Beer bottle"
+  },
+  {
+   "instance_id": "objaverse_1df6f3e239ad46d191b6d51e04fde3b8",
+   "uid": "1df6f3e239ad46d191b6d51e04fde3b8",
+   "class_name": "can",
+   "family_id": "family_1df6f3e239ad",
+   "origin": "v2",
+   "name": "Blikje_01"
+  },
+  {
+   "instance_id": "objaverse_b521c9a1162d45d2b4f138206e114fd2",
+   "uid": "b521c9a1162d45d2b4f138206e114fd2",
+   "class_name": "can",
+   "family_id": "family_b521c9a1162d",
+   "origin": "v2",
+   "name": "Soft-drink Can"
+  },
+  {
+   "instance_id": "objaverse_4f6e6b0d481a48fab1cecd0700d9846c",
+   "uid": "4f6e6b0d481a48fab1cecd0700d9846c",
+   "class_name": "bowl",
+   "family_id": "family_4f6e6b0d481a",
+   "origin": "v2",
+   "name": "Stylised Bowl"
+  },
+  {
+   "instance_id": "objaverse_da0ddb490f214ed9a5c4afddad1aea27",
+   "uid": "da0ddb490f214ed9a5c4afddad1aea27",
+   "class_name": "bowl",
+   "family_id": "family_da0ddb490f21",
+   "origin": "v2",
+   "name": "Catawba Earthenware Bowl (2554p3022)"
+  },
+  {
+   "instance_id": "objaverse_03b0ac7d99c44197a09640179f360f3c",
+   "uid": "03b0ac7d99c44197a09640179f360f3c",
+   "class_name": "camera",
+   "family_id": "family_03b0ac7d99c4",
+   "origin": "v2",
+   "name": "Canon AE-1 Program 35mm Film Camera"
+  },
+  {
+   "instance_id": "objaverse_31564ba77f5a468c911c1573869b5f69",
+   "uid": "31564ba77f5a468c911c1573869b5f69",
+   "class_name": "camera",
+   "family_id": "family_31564ba77f5a",
+   "origin": "v2",
+   "name": "Yashica Mat - 124 G Camera"
+  },
+  {
+   "instance_id": "objaverse_2cda50e73f69438598eabf8259e27cb7",
+   "uid": "2cda50e73f69438598eabf8259e27cb7",
+   "class_name": "laptop",
+   "family_id": "family_2cda50e73f69",
+   "origin": "v2",
+   "name": "PC DELL G5 5590"
+  },
+  {
+   "instance_id": "objaverse_4dea8c988c6141acad8c2217ad739a02",
+   "uid": "4dea8c988c6141acad8c2217ad739a02",
+   "class_name": "laptop",
+   "family_id": "family_4dea8c988c61",
+   "origin": "v2",
+   "name": "Laptop"
+  }
+ ]
+}

@@ -1,4 +1,8 @@
-"""Stages of the shift-robust v3 experiment: recognizer, bank, protocol, BC, PPO, benchmark.
+"""Stages of the shift-robust v3/v4 and diversity-v3 experiments.
+
+Stages: prepare, recognizer, bank, protocol, BC, PPO, benchmark (validation plus the
+development benchmark), and a separate final stage for the untouched final test that only
+runs with allow_final_test=True after the benchmark has frozen every selection.
 
 Every stage lives in its own directory under the output root, writes a recipe
 first, reuses a completed result only when the recipe matches, and never reads
@@ -24,10 +28,11 @@ from policy.feature_bank import load_feature_bank
 from policy.offline import (CoveragePolicy, FixedSequencePolicy, OfflineEpisode, OraclePolicy, RandomPolicy,
                             ShiftProtocol as EpisodeProtocol, generate_demonstrations, run_episode)
 from policy.pipeline import file_sha, json_sha, write_json
-from policy.shift_bank import build_shift_bank
+from policy.shift_bank import build_final_test_bank, build_shift_bank
 from policy.train_bc import VARIANTS, LearnedBCPolicy, train_bc
 from policy.train_ppo import LearnedPPOPolicy, train_ppo, validate_config as validate_ppo
-from vision.dataset import prepare_dataset
+from simulation.diversity_v3 import final_test_instance_ids
+from vision.dataset import FINAL_TEST_SPLIT, FinalTestAccessError, prepare_dataset
 from vision.train import run_training
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -37,7 +42,13 @@ CODE_DEPENDENCIES = ("policy/shift_pipeline.py", "policy/shift_bank.py", "policy
                      "policy/train_ppo.py", "policy/ppo.py", "policy/behavioral_cloning.py", "policy/feature_bank.py",
                      "policy/oof.py", "simulation/offline_ppo_environment.py", "simulation/camera_views.py",
                      "evaluation/bc_report.py", "evaluation/robustness.py", "evaluation/stop_diagnostics.py",
-                     "vision/train.py", "vision/calibration.py", "vision/inference.py", "vision/dataset.py")
+                     "vision/train.py", "vision/calibration.py", "vision/inference.py", "vision/dataset.py",
+                     "simulation/diversity_v3.py")
+DEFAULT_LIMITATIONS = ["Test bank was previously evaluated; this is a repeated benchmark.",
+                       "Validation (real normal light plus synthetic shifts) was reused for every selection.",
+                       "Synthetic low light and occlusion approximate the real renders; the real shifts exist only for test instances.",
+                       "Seed dispersion is sample SD, not a confidence interval.",
+                       "Front, coverage, fixed sequence and oracle have one deterministic seed; random and learned methods have three."]
 
 
 def _read(path):
@@ -85,26 +96,55 @@ def _code_hashes():
     return {name: file_sha(ROOT / name) for name in CODE_DEPENDENCIES}
 
 
+def _supplement_sources(cfg):
+    """v4 configs name one supplement_source; diversity-v3 configs list supplement_sources."""
+    if cfg.get("supplement_sources"):
+        return list(cfg["supplement_sources"])
+    return [cfg["supplement_source"]] if cfg.get("supplement_source") else []
+
+
 def _supplement_dir(root, cfg):
-    """The prepared real-shift supplement, or None when the experiment uses synthetic shifts only."""
-    return Path(root) / "supplement_cache" if cfg.get("supplement_source") else None
+    """Prepared supplement caches (None when the experiment uses synthetic shifts only)."""
+    sources = _supplement_sources(cfg)
+    if not sources:
+        return None
+    if not cfg.get("supplement_sources"):
+        return [Path(root) / "supplement_cache"]
+    return [Path(root) / f"supplement_cache_{index}" for index in range(len(sources))]
+
+
+def _final_ids(cfg):
+    """Instance IDs of the untouched final test (empty for configs without a diversity manifest)."""
+    if not cfg.get("manifest"):
+        return frozenset()
+    return final_test_instance_ids(_read(cfg["manifest"]))
+
+
+def _assert_no_final_test(groups, cfg, context):
+    excluded = _final_ids(cfg)
+    leaked = [g["instance_id"] for g in groups if g["split"] == FINAL_TEST_SPLIT or g["instance_id"] in excluded]
+    if leaked:
+        raise FinalTestAccessError(f"{context}: final-test objects present: {sorted(set(leaked))[:3]}")
 
 
 def stage_prepare(root, cfg):
-    """Prepare the real shifted train/validation renders as a cache next to the primary one."""
-    source = cfg.get("supplement_source")
-    if not source:
-        print("PREPARE skipped: no real shifted supplement configured", flush=True)
+    """Prepare each train/validation supplement (real shifts, new objects) as its own cache."""
+    sources = _supplement_sources(cfg)
+    if not sources:
+        print("PREPARE skipped: no supplement configured", flush=True)
         return dict(state="SKIPPED")
-    manifest = prepare_dataset(source, _supplement_dir(root, cfg), image_size=224, supplement=True)
-    return dict(state="COMPLETE", counts=manifest["counts"], fingerprint=manifest["fingerprint"])
+    results = []
+    for source, directory in zip(sources, _supplement_dir(root, cfg)):
+        manifest = prepare_dataset(source, directory, image_size=224, supplement=True)
+        results.append(dict(source=str(source), counts=manifest["counts"], fingerprint=manifest["fingerprint"]))
+    return dict(state="COMPLETE", supplements=results)
 
 
 def stage_recognizer(root, cfg):
     directory = _stage_dir(root, "recognizer")
     config = dict(cfg["recognizer"])
     summary = run_training(cfg["prepared_dir"], directory, config, device=cfg["device"], resume=True,
-                           supplement_dir=_supplement_dir(root, cfg))
+                           supplement_dir=_supplement_dir(root, cfg), exclude_instance_ids=sorted(_final_ids(cfg)))
     if summary.get("state") != "COMPLETE":
         raise RuntimeError("Recognizer training did not complete")
     return summary
@@ -115,7 +155,7 @@ def stage_bank(root, cfg):
     return build_shift_bank(cfg["prepared_dir"], recognizer / "best.pt", recognizer / "calibration.json",
                             Path(root) / "bank", device=cfg["device"], low_light_scale=cfg["low_light_scale"],
                             oof_config=cfg["oof"], supplement_dir=_supplement_dir(root, cfg),
-                            synthetic=cfg.get("synthetic_shifts", True))
+                            synthetic=cfg.get("synthetic_shifts", True), exclude_instance_ids=sorted(_final_ids(cfg)))
 
 
 def _baseline_policies(seeds):
@@ -145,21 +185,35 @@ def _utility(records, cost_weight):
 
 
 def stage_protocol(root, cfg):
-    """Select threshold, fusion and minimum views on validation only, before any policy is trained."""
+    """Select threshold, fusion and minimum views on validation only, before any policy is trained.
+
+    With ``fixed_protocol`` in the config the rule is frozen (no re-selection); validation is
+    replayed only to record the non-learned baselines under that rule.
+    """
     directory = _stage_dir(root, "protocol")
     bank = load_feature_bank(Path(root) / "bank")
-    recipe = dict(bank_fingerprint=bank.fingerprint, fusion_candidates=list(cfg["fusion_candidates"]),
-                  min_views_candidates=list(cfg["min_views_candidates"]), seeds=list(cfg["seeds"]),
+    _assert_no_final_test(bank.groups, cfg, "protocol")
+    fixed = cfg.get("fixed_protocol")
+    recipe = dict(bank_fingerprint=bank.fingerprint, fusion_candidates=list(cfg.get("fusion_candidates", [])),
+                  min_views_candidates=list(cfg.get("min_views_candidates", [])), seeds=list(cfg["seeds"]),
                   oracle_cost_weight=cfg["oracle_cost_weight"], utility_cost_weight=cfg["utility_cost_weight"],
-                  max_views=cfg["max_views"], selection="max mean validation utility of front/coverage/fixed/random baselines",
+                  max_views=cfg["max_views"], fixed_protocol=fixed,
+                  selection=("frozen rule, not re-selected" if fixed else
+                             "max mean validation utility of front/coverage/fixed/random baselines"),
                   code_sha256=_code_hashes())
     if _claim(directory, recipe):
         return _read(directory / "selection.json")
     val = bank.for_split("val")
-    threshold = select_stop_threshold(val)
+    if fixed:
+        threshold = dict(threshold=float(fixed["stop_threshold"]), fixed=True, fallback=False,
+                         note="frozen rule from the earlier experiment; not re-selected")
+    else:
+        threshold = select_stop_threshold(val)
     candidates = []
-    for fusion in cfg["fusion_candidates"]:
-        for min_views in cfg["min_views_candidates"]:
+    fusions = [fixed["fusion"]] if fixed else cfg["fusion_candidates"]
+    minimums = [int(fixed["min_views"])] if fixed else cfg["min_views_candidates"]
+    for fusion in fusions:
+        for min_views in minimums:
             protocol = EpisodeProtocol(threshold["threshold"], cfg["oracle_cost_weight"], cfg["max_views"], fusion, min_views)
             per_method = {}
             for method in ("front_only", "coverage", "fixed_sequence", "random"):
@@ -170,7 +224,7 @@ def stage_protocol(root, cfg):
                                    mean_baseline_utility=float(np.mean([m["utility"] for m in per_method.values()]))))
             _status(root, "PROTOCOL_CANDIDATE", fusion=fusion, min_views=min_views,
                     mean_baseline_utility=candidates[-1]["mean_baseline_utility"])
-    order = {(f, m): i for i, (f, m) in enumerate((f, m) for f in cfg["fusion_candidates"] for m in cfg["min_views_candidates"])}
+    order = {(f, m): i for i, (f, m) in enumerate((f, m) for f in fusions for m in minimums)}
     chosen = max(candidates, key=lambda c: (round(c["mean_baseline_utility"], 10), -order[c["fusion"], c["min_views"]]))
     protocol = EpisodeProtocol(threshold["threshold"], cfg["oracle_cost_weight"], cfg["max_views"], chosen["fusion"], chosen["min_views"])
     selection = dict(selection_split="val", validation_groups=len(val.groups),
@@ -193,8 +247,12 @@ def stage_bc(root, cfg):
     directory = _stage_dir(root, "bc")
     bank = load_feature_bank(Path(root) / "bank")
     evaluation, teacher, _ = _protocols(root, cfg)
+    _assert_no_final_test(bank.groups, cfg, "bc")
+    variants = list(cfg["bc"].get("variants", VARIANTS))
+    if not variants or any(v not in VARIANTS for v in variants):
+        raise ValueError(f"Unknown BC variants: {variants}")
     recipe = dict(bank_fingerprint=bank.fingerprint, teacher=asdict(teacher), seeds=list(cfg["seeds"]),
-                  training=dict(cfg["bc"]["training"]), variants=list(VARIANTS), code_sha256=_code_hashes())
+                  training=dict(cfg["bc"]["training"]), variants=variants, code_sha256=_code_hashes())
     if _claim(directory, recipe):
         return _read(directory / "summary.json")
     data = {}
@@ -212,7 +270,7 @@ def stage_bc(root, cfg):
     if not len(data["train"]["actions"]) or not len(data["val"]["actions"]):
         raise RuntimeError("Teacher produced no decision states; the protocol stops every scene at once")
     runs = []
-    for variant in VARIANTS:
+    for variant in variants:
         for seed in cfg["seeds"]:
             _status(root, "TRAINING_BC", variant=variant, seed=seed)
             destination = directory / "models" / variant / f"seed_{seed}"
@@ -239,6 +297,7 @@ def stage_ppo(root, cfg):
                   bc_checkpoints={str(s): file_sha(checkpoints[s]) for s in cfg["seeds"]}, code_sha256=_code_hashes())
     if _claim(directory, recipe):
         return _read(directory / "selection.json")
+    _assert_no_final_test(bank.groups, cfg, "ppo")
     train, val = bank.for_split("train"), bank.for_split("val")
     runs = []
     for seed in cfg["seeds"]:
@@ -268,7 +327,8 @@ def stage_benchmark(root, cfg):
         models["ppo", seed] = Path(ppo_selection["checkpoints"][str(seed)]["path"])
     method_seeds = [(m, 0) for m in ("front_only", "coverage", "fixed_sequence", "oracle")]
     method_seeds += [("random", s) for s in cfg["seeds"]]
-    method_seeds += [(f"bc_{v}", s) for v in VARIANTS for s in cfg["seeds"]] + [("ppo", s) for s in cfg["seeds"]]
+    trained = [v for v in VARIANTS if any(r["variant"] == v for r in bc_summary["runs"])]
+    method_seeds += [(f"bc_{v}", s) for v in trained for s in cfg["seeds"]] + [("ppo", s) for s in cfg["seeds"]]
     recipe = dict(bank_fingerprint=bank.fingerprint, protocol=asdict(evaluation), utility_cost_weight=cfg["utility_cost_weight"],
                   methods=[list(p) for p in method_seeds], models={f"{m}:{s}": file_sha(p) for (m, s), p in models.items()},
                   ppo_best_updates=ppo_selection["best_updates"], ppo_training_updates=ppo_selection["training_updates"],
@@ -276,7 +336,12 @@ def stage_benchmark(root, cfg):
                   code_sha256=_code_hashes())
     if _claim(directory, recipe):
         return _read(directory / "summary.json")
+    _assert_no_final_test(bank.groups, cfg, "benchmark")
+    recognizer_dir = Path(root) / "recognizer"
     frozen = dict(selection_split="val", no_test_selection=True, recipe_sha256=json_sha(recipe), protocol=asdict(evaluation),
+                  recognizer=dict(checkpoint_sha256=file_sha(recognizer_dir / "best.pt"),
+                                  calibration_sha256=file_sha(recognizer_dir / "calibration.json")),
+                  final_test_evaluated=False, final_test_instances=len(_final_ids(cfg)),
                   teacher=asdict(teacher), protocol_selection=protocol_selection["chosen"],
                   stop_threshold=protocol_selection["stop_threshold"]["threshold"],
                   models={f"{m}:{s}": dict(path=str(p), sha256=file_sha(p)) for (m, s), p in models.items()},
@@ -323,12 +388,89 @@ def stage_benchmark(root, cfg):
                    bc=dict(train_states=bc_summary["train_states"], val_states=bc_summary["val_states"],
                            train_action_counts=bc_summary["train_action_counts"]),
                    ppo=dict(best_updates=ppo_selection["best_updates"], training_updates=ppo_selection["training_updates"]),
-                   **reports,
-                   limitations=["Test bank was previously evaluated; this is a repeated benchmark.",
-                                "Validation (real normal light plus synthetic shifts) was reused for every selection.",
-                                "Synthetic low light and occlusion approximate the real renders; the real shifts exist only for test instances.",
-                                "Seed dispersion is sample SD, not a confidence interval.",
-                                "Front, coverage, fixed sequence and oracle have one deterministic seed; random and learned methods have three."])
+                   **reports, limitations=list(cfg.get("limitations", DEFAULT_LIMITATIONS)))
+    write_json(directory / "summary.json", summary)
+    artifacts = [p.relative_to(directory).as_posix() for p in directory.iterdir() if p.is_file() and p.name not in ("complete.json", "status.json")]
+    _complete(directory, recipe, artifacts)
+    return summary
+
+
+def verify_freeze(root):
+    """Re-hash every frozen artifact; return the freeze record and its SHA-256, or raise."""
+    root = Path(root)
+    benchmark = root / "benchmark"
+    receipt, freeze_path = benchmark / "complete.json", benchmark / "selection_frozen.json"
+    if not receipt.exists() or not freeze_path.exists():
+        raise FinalTestAccessError("The development benchmark must complete (and freeze every selection) before the final test")
+    record = _read(receipt)
+    for name, digest in record["artifacts_sha256"].items():
+        if file_sha(benchmark / name) != digest:
+            raise FinalTestAccessError(f"Benchmark artifact changed after the freeze: {name}")
+    frozen = _read(freeze_path)
+    for key, item in frozen["models"].items():
+        if file_sha(item["path"]) != item["sha256"]:
+            raise FinalTestAccessError(f"Frozen policy checkpoint changed: {key}")
+    recognizer = root / "recognizer"
+    if (file_sha(recognizer / "best.pt") != frozen["recognizer"]["checkpoint_sha256"]
+            or file_sha(recognizer / "calibration.json") != frozen["recognizer"]["calibration_sha256"]):
+        raise FinalTestAccessError("Frozen recognizer or calibration changed")
+    selection = _read(root / "protocol" / "selection.json")
+    if selection["protocol"] != frozen["protocol"]:
+        raise FinalTestAccessError("Frozen protocol changed")
+    return frozen, file_sha(freeze_path)
+
+
+def stage_final(root, cfg, *, allow_final_test=False):
+    """Evaluate the untouched final test once, with everything frozen by the benchmark stage."""
+    if not allow_final_test:
+        raise FinalTestAccessError("The final test runs only with --allow-final-test")
+    if not cfg.get("final_test_source"):
+        raise ValueError("No final_test_source configured")
+    frozen, freeze_sha = verify_freeze(root)
+    directory = _stage_dir(root, "final_test")
+    evaluation = EpisodeProtocol(**frozen["protocol"])
+    recognizer = Path(root) / "recognizer"
+    method_seeds = [tuple(m) for m in _read(Path(root) / "benchmark" / "summary.json")["methods"]]
+    recipe = dict(freeze_sha256=freeze_sha, final_test_source=str(cfg["final_test_source"]), protocol=frozen["protocol"],
+                  methods=[list(m) for m in method_seeds], code_sha256=_code_hashes())
+    if _claim(directory, recipe):
+        return _read(directory / "summary.json")
+    _status(root, "FINAL_TEST_PREPARE")
+    prepare_dataset(cfg["final_test_source"], Path(root) / "final_test_cache", image_size=224,
+                    final_test=True, allow_final_test=True)
+    bank = build_final_test_bank(Path(root) / "final_test_cache", recognizer / "best.pt", recognizer / "calibration.json",
+                                 Path(root) / "final_test_bank", allow_final_test=True, device=cfg["device"],
+                                 frozen_receipt_sha256=freeze_sha)
+    final = bank.for_split(FINAL_TEST_SPLIT, allow_final_test=True)
+    expected_ids = _final_ids(cfg)
+    if expected_ids and {g["instance_id"] for g in final.groups} != set(expected_ids):
+        raise ValueError("Final-test renders do not match the manifest's final-test objects")
+    models = {tuple(key.rsplit(":", 1)): item["path"] for key, item in frozen["models"].items()}
+    policies = {(m, int(s)): (LearnedPPOPolicy(p) if m == "ppo" else LearnedBCPolicy(p)) for (m, s), p in models.items()}
+    policies.update({("front_only", 0): AlwaysStopPolicy(), ("coverage", 0): CoveragePolicy(),
+                     ("fixed_sequence", 0): FixedSequencePolicy()})
+    records = []
+    with (directory / "episodes.jsonl").open("w", encoding="utf-8") as stream:
+        for method, seed in method_seeds:
+            _status(root, "FINAL_TEST", method=method, seed=seed, episodes=len(records))
+            for index, group in enumerate(final.groups):
+                env = OfflineEpisode(final, index, evaluation)
+                chosen = (RandomPolicy(random_scene_seed(seed, group)) if method == "random"
+                          else OraclePolicy(env) if method == "oracle" else policies[method, seed])
+                record = run_episode(env, chosen, oracle_diagnostics=True)
+                record.update(method=method, policy_seed=seed, group_metadata=group)
+                records.append(record)
+                stream.write(json.dumps(record, allow_nan=False) + "\n")
+    if len(records) != len(method_seeds) * len(final.groups):
+        raise RuntimeError("Final-test episode population incomplete")
+    reports = _metrics(records, evaluation.stop_threshold, paired_splits=(FINAL_TEST_SPLIT,))
+    for name, rows in reports.items():
+        _save_rows(directory, name, rows)
+    summary = dict(state="COMPLETE", recipe_sha256=json_sha(recipe), benchmark="untouched final test",
+                   freeze_sha256=freeze_sha, episodes=len(records), final_test_groups=len(final.groups),
+                   final_test_objects=len({g["instance_id"] for g in final.groups}),
+                   protocol=frozen["protocol"], methods=[list(m) for m in method_seeds],
+                   utility_cost_weight=cfg["utility_cost_weight"], oracle_privileged_future_views=True, **reports)
     write_json(directory / "summary.json", summary)
     artifacts = [p.relative_to(directory).as_posix() for p in directory.iterdir() if p.is_file() and p.name not in ("complete.json", "status.json")]
     _complete(directory, recipe, artifacts)
@@ -339,15 +481,19 @@ STAGE_FUNCTIONS = dict(prepare=stage_prepare, recognizer=stage_recognizer, bank=
                        bc=stage_bc, ppo=stage_ppo, benchmark=stage_benchmark)
 
 
-def run_stages(output_root, cfg, stages=STAGES):
+def run_stages(output_root, cfg, stages=STAGES, *, allow_final_test=False):
+    """Run the requested stages. 'final' is never part of the default stages and needs the flag."""
     root = Path(output_root)
     root.mkdir(parents=True, exist_ok=True)
     write_json(root / "config.json", cfg)
     results = {}
     for stage in stages:
-        if stage not in STAGE_FUNCTIONS:
+        if stage != "final" and stage not in STAGE_FUNCTIONS:
             raise ValueError(f"unknown stage: {stage}")
         _status(root, "START_" + stage.upper())
-        results[stage] = STAGE_FUNCTIONS[stage](root, cfg)
+        if stage == "final":
+            results[stage] = stage_final(root, cfg, allow_final_test=allow_final_test)
+        else:
+            results[stage] = STAGE_FUNCTIONS[stage](root, cfg)
         _status(root, "DONE_" + stage.upper())
     return results

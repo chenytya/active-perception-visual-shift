@@ -17,8 +17,8 @@ import numpy as np
 import torch
 from torch.utils.data import DataLoader
 
-from vision.dataset import (CLASS_NAMES, CONDITIONS, SPLITS, SYNTHETIC_CONDITIONS, VIEW_IDS,
-                            PreparedImageDataset, file_sha256)
+from vision.dataset import (ALL_SPLITS, CLASS_NAMES, CONDITIONS, FINAL_TEST_SPLIT, SPLITS, SYNTHETIC_CONDITIONS,
+                            VIEW_IDS, FinalTestAccessError, PreparedImageDataset, file_sha256)
 from vision.inference import ResNet18Recognizer
 
 MANIFEST_NAME = "feature_bank_manifest.json"
@@ -57,9 +57,9 @@ def _check_groups(groups: list):
                 or not 0 <= group["class_index"] < len(CLASS_NAMES)
                 or CLASS_NAMES[group["class_index"]] != group["class_name"]):
             raise ValueError("Group class index must use the fixed six-class order")
-        if group["split"] not in SPLITS or group["condition"] not in CONDITIONS + SYNTHETIC_CONDITIONS:
+        if group["split"] not in ALL_SPLITS or group["condition"] not in CONDITIONS + SYNTHETIC_CONDITIONS:
             raise ValueError("Unknown group split or condition")
-        if group["split"] == "test" and group["condition"] in SYNTHETIC_CONDITIONS:
+        if group["split"] in ("test", FINAL_TEST_SPLIT) and group["condition"] in SYNTHETIC_CONDITIONS:
             raise ValueError("Test groups must be real renders, never synthetic shifts")
         if (not isinstance(group["start_index"], numbers.Integral) or group["start_index"] < 0
                 or not isinstance(group["seed"], numbers.Integral)):
@@ -138,8 +138,10 @@ class FeatureBank:
     def __len__(self):
         return len(self.groups)
 
-    def for_split(self, split: str) -> "FeatureBank":
-        if split not in SPLITS:
+    def for_split(self, split: str, *, allow_final_test: bool = False) -> "FeatureBank":
+        if split == FINAL_TEST_SPLIT and not allow_final_test:
+            raise FinalTestAccessError("The final-test split requires allow_final_test=True")
+        if split not in ALL_SPLITS:
             raise ValueError(f"Unknown split: {split}")
         indices = np.asarray([index for index, group in enumerate(self.groups) if group["split"] == split],
                              dtype=np.int64)
@@ -177,7 +179,8 @@ def load_feature_bank(output_dir) -> FeatureBank:
     groups = json.loads(_checked_file(root, manifest["files"]["groups"]).read_text(encoding="utf-8"))
     bank = FeatureBank(groups, **arrays, manifest=manifest)
     if (manifest.get("group_count") != len(bank)
-            or manifest.get("counts") != {split: sum(g["split"] == split for g in bank.groups) for split in SPLITS}):
+            or manifest.get("counts") != {split: sum(g["split"] == split for g in bank.groups)
+                                          for split in SPLITS + ((FINAL_TEST_SPLIT,) if FINAL_TEST_SPLIT in manifest.get("counts", {}) else ())}):
         raise ValueError("Feature bank group counts disagree with metadata")
     for name in ARRAY_SHAPES:
         record = manifest["files"][name]

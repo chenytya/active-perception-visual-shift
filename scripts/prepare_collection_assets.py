@@ -74,7 +74,10 @@ def main() -> None:
             cache = UsdGeom.XformCache()
             points = []
             for prim in meshes:
-                xyz = np.asarray(UsdGeom.Mesh(prim).GetPointsAttr().Get(), dtype=np.float64)
+                raw = UsdGeom.Mesh(prim).GetPointsAttr().Get()
+                if raw is None or len(raw) == 0:
+                    continue  # empty helper meshes carry no geometry; v2 assets had none
+                xyz = np.asarray(raw, dtype=np.float64)
                 if xyz.size:
                     homogeneous = np.column_stack((xyz, np.ones(len(xyz))))
                     world = homogeneous @ np.asarray(cache.GetLocalToWorldTransform(prim))

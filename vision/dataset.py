@@ -19,6 +19,13 @@ from vision.preprocessing import normalize_chw, resize_rgb
 
 CLASS_NAMES = ("mug", "bottle", "can", "bowl", "camera", "laptop")
 SPLITS = ("train", "val", "test")
+# The diversity-v3 final test: kept out of every training and selection path (see FinalTestAccessError).
+FINAL_TEST_SPLIT = "final_test"
+ALL_SPLITS = SPLITS + (FINAL_TEST_SPLIT,)
+
+
+class FinalTestAccessError(PermissionError):
+    """Raised when final-test data is requested without the explicit allow_final_test flag."""
 VIEW_IDS = ("FRONT", "LEFT", "RIGHT", "TOP", "BACK", "CLOSER")
 CONDITIONS = ("iid_normal", "low_light", "partial_occlusion")
 # Image-space approximations of the two real shifts, derived from normal-light
@@ -66,10 +73,13 @@ def _contained_path(root: Path, relative: str) -> Path:
 SUPPLEMENT_SPLITS = ("train", "val")
 
 
-def _read_source_rows(source_root: Path, *, supplement: bool = False):
+def _read_source_rows(source_root: Path, *, supplement: bool = False, final_test: bool = False):
     """Validate a source index. A supplement holds only train/validation groups, and
-    may carry real shifted conditions there; the primary dataset keeps normal light."""
-    splits = SUPPLEMENT_SPLITS if supplement else SPLITS
+    may carry real shifted conditions there; the primary dataset keeps normal light.
+    A final-test source holds only final_test groups (all conditions)."""
+    if supplement and final_test:
+        raise ValueError("A source is either a train/val supplement or the final test")
+    splits = (FINAL_TEST_SPLIT,) if final_test else SUPPLEMENT_SPLITS if supplement else SPLITS
     index_path = source_root / "dataset_index.jsonl"
     index_bytes = index_path.read_bytes()
     rows = [json.loads(line) for line in index_bytes.decode("utf-8").splitlines() if line.strip()]
@@ -86,7 +96,7 @@ def _read_source_rows(source_root: Path, *, supplement: bool = False):
         if row["class_index"] != CLASS_NAMES.index(name):
             raise ValueError(f"Frozen class_index mismatch: {name}")
         if row["condition"] not in CONDITIONS or (
-                split != "test" and row["condition"] != "iid_normal" and not supplement):
+                split != "test" and row["condition"] != "iid_normal" and not supplement and not final_test):
             raise ValueError(f"Unexpected condition in {split}: {row['condition']}")
         if row["view_id"] not in VIEW_IDS or row.get("rgb_shape") != [512, 512, 3]:
             raise ValueError("Source must contain six defined views and RGB 512x512 images")
@@ -165,14 +175,15 @@ def _verify_manifest(manifest: dict):
     )}
     if manifest["fingerprint"] != _json_hash(recipe):
         raise ValueError("Prepared dataset recipe fingerprint mismatch")
-    if not manifest["splits"] or not set(manifest["splits"]) <= set(SPLITS) or set(manifest["counts"]) != set(manifest["splits"]):
+    if not manifest["splits"] or not set(manifest["splits"]) <= set(ALL_SPLITS) or set(manifest["counts"]) != set(manifest["splits"]):
         raise ValueError("Prepared splits are inconsistent")
     for split, record in manifest["splits"].items():
         if manifest["counts"][split] != record["count"]:
             raise ValueError(f"Prepared count mismatch: {split}")
 
 
-def prepare_dataset(source_root, output_dir, image_size: int = 224, *, supplement: bool = False) -> dict:
+def prepare_dataset(source_root, output_dir, image_size: int = 224, *, supplement: bool = False,
+                    final_test: bool = False, allow_final_test: bool = False) -> dict:
     """Validate every original image and save separate uint8 NCHW split caches.
 
     Existing directories are reused only after all source and cache hashes pass.
@@ -184,7 +195,9 @@ def prepare_dataset(source_root, output_dir, image_size: int = 224, *, supplemen
     source_root, output_dir = Path(source_root).resolve(), Path(output_dir).resolve()
     if source_root == output_dir or source_root.is_relative_to(output_dir):
         raise ValueError("Prepared output must be separate from source root")
-    grouped, source_fingerprint = _read_source_rows(source_root, supplement=supplement)
+    if final_test and not allow_final_test:
+        raise FinalTestAccessError("Preparing the final test requires allow_final_test=True")
+    grouped, source_fingerprint = _read_source_rows(source_root, supplement=supplement, final_test=final_test)
     splits = tuple(grouped)
     recipe = {
         "schema_version": 1, "source_fingerprint": source_fingerprint,
@@ -276,8 +289,10 @@ def prepare_dataset(source_root, output_dir, image_size: int = 224, *, supplemen
 class PreparedImageDataset(Dataset):
     """Memory-map one verified split and normalize individual images on access."""
 
-    def __init__(self, prepared_dir, split: str):
-        if split not in SPLITS:
+    def __init__(self, prepared_dir, split: str, *, allow_final_test: bool = False):
+        if split == FINAL_TEST_SPLIT and not allow_final_test:
+            raise FinalTestAccessError("Reading final-test images requires allow_final_test=True")
+        if split not in ALL_SPLITS:
             raise ValueError(f"Unknown split: {split}")
         self.prepared_dir = Path(prepared_dir).resolve()
         self.split = split

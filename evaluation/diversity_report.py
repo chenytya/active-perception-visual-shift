@@ -18,11 +18,17 @@ from policy.feature_bank import load_feature_bank
 from vision.dataset import FINAL_TEST_SPLIT
 
 CONDITIONS = ("iid_normal", "low_light", "partial_occlusion")
-METHODS = ("front_only", "random", "coverage", "fixed_sequence", "oracle", "bc_full", "ppo")
+PPO_VARIANTS = ("ppo_bc", "ppo_bc_nostop", "ppo_scratch", "ppo_scratch_nostop")    # methodology v2
+METHODS = ("front_only", "random", "coverage", "fixed_sequence", "oracle", "bc_full", "ppo") + PPO_VARIANTS
 CLASS_NAMES = ("mug", "bottle", "can", "bowl", "camera", "laptop")
 # Method pairs (A, B) reported as A minus B with an object-level paired bootstrap.
 COMPARISONS = (("bc_full", "fixed_sequence"), ("ppo", "bc_full"), ("random", "bc_full"), ("random", "fixed_sequence"),
-               ("bc_full", "coverage"), ("bc_full", "front_only"), ("fixed_sequence", "front_only"))
+               ("bc_full", "coverage"), ("bc_full", "front_only"), ("fixed_sequence", "front_only"),
+               # Methodology v2 2x2: BC initialization, learned STOP, and each run against BC and Fixed.
+               ("ppo_bc", "ppo_scratch"), ("ppo_bc_nostop", "ppo_scratch_nostop"), ("ppo_bc", "ppo_bc_nostop"),
+               ("ppo_scratch", "ppo_scratch_nostop"), *((v, "bc_full") for v in PPO_VARIANTS),
+               *((v, "fixed_sequence") for v in PPO_VARIANTS))
+# Pairs whose methods are absent from a run (e.g. the variants in diversity v3) are skipped.
 
 
 def object_ceilings(bank, split: str, *, allow_final_test: bool = False) -> list[dict]:
@@ -97,17 +103,18 @@ def single_object_influence(per_instance: list[dict], split: str) -> list[dict]:
     return out
 
 
-def ppo_vs_bc(per_seed: list[dict], split: str, cost_weight: float = .02) -> list[dict]:
-    """Seed-paired utility difference PPO minus Full BC (same seeds, same scenes)."""
+def ppo_vs_bc(per_seed: list[dict], split: str, cost_weight: float = .02, method: str = "ppo") -> list[dict]:
+    """Seed-paired utility difference of a PPO method minus Full BC (same seeds, same scenes)."""
     out = []
     for condition in CONDITIONS:
         by = {(r["method"], r["policy_seed"]): r for r in per_seed if r["split"] == split and r["condition"] == condition}
-        seeds = sorted(s for (m, s) in by if m == "ppo" and ("bc_full", s) in by)
+        seeds = sorted(s for (m, s) in by if m == method and ("bc_full", s) in by)
         if not seeds:
             continue
-        diffs = [by["ppo", s]["utility"] - by["bc_full", s]["utility"] for s in seeds]
-        accuracy = [by["ppo", s]["accuracy"] - by["bc_full", s]["accuracy"] for s in seeds]
-        out.append(dict(condition=condition, seeds=seeds, utility_difference_mean=float(np.mean(diffs)),
+        diffs = [by[method, s]["utility"] - by["bc_full", s]["utility"] for s in seeds]
+        accuracy = [by[method, s]["accuracy"] - by["bc_full", s]["accuracy"] for s in seeds]
+        out.append(dict(**({} if method == "ppo" else dict(method=method)),
+                        condition=condition, seeds=seeds, utility_difference_mean=float(np.mean(diffs)),
                         utility_difference_sd=float(np.std(diffs, ddof=1)) if len(diffs) > 1 else 0.0,
                         seeds_ppo_better=int(sum(d > 0 for d in diffs)), accuracy_difference_mean=float(np.mean(accuracy))))
     return out
@@ -150,6 +157,11 @@ def paired_object_bootstrap(rows_a: list[dict], rows_b: list[dict], split: str, 
                                 ci95_high=float(high), excludes_zero=bool(low > 0 or high < 0),
                                 objects_a_better=int((diff > 0).sum()), objects_b_better=int((diff < 0).sum())))
     return out
+
+
+def _all_ppo_vs_bc(per_seed: list[dict], split: str) -> list[dict]:
+    """PPO minus Full BC for every PPO method present: the single ``ppo``, or the v2 variants."""
+    return [row for method in ("ppo",) + PPO_VARIANTS for row in ppo_vs_bc(per_seed, split, method=method)]
 
 
 TABLE_FIELDS = ("accuracy", "macro_f1", "mean_views", "success_at_1", "success_at_2", "success_at_4",
@@ -216,7 +228,7 @@ def write_report(root, output_dir, *, include_final_test: bool = False,
                     per_class=per_class_table(summary["per_class"], split),
                     instance_distribution=instance_distribution(summary["per_instance"], split),
                     single_object_influence=single_object_influence(summary["per_instance"], split),
-                    ppo_vs_bc=ppo_vs_bc(summary["per_seed_metrics"], split),
+                    ppo_vs_bc=_all_ppo_vs_bc(summary["per_seed_metrics"], split),
                     ceilings=ceiling_summary(objects), paired_shift_drops=summary["paired_shift_drops"],
                     method_bootstrap=paired_object_bootstrap(summary["per_instance"], summary["per_instance"], split,
                                                              COMPARISONS))
@@ -244,7 +256,7 @@ def write_report(root, output_dir, *, include_final_test: bool = False,
     if (root / "benchmark" / "summary.json").exists():
         val = json.loads((root / "benchmark" / "summary.json").read_text(encoding="utf-8"))
         report["validation"] = dict(conditions=condition_table(val["condition_aggregated"], "val"),
-                                    ppo_vs_bc=ppo_vs_bc(val["per_seed_metrics"], "val"))
+                                    ppo_vs_bc=_all_ppo_vs_bc(val["per_seed_metrics"], "val"))
         _write(out / "validation_conditions.csv", report["validation"]["conditions"])
     (out / "report.json").write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8")
     return report

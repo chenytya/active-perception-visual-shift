@@ -584,6 +584,16 @@ def test_pipeline_trains_the_ppo_matrix_on_the_strict_bank_and_benchmarks_every_
     assert nostop and all(e["termination_reason"] != "policy_stop" for e in nostop)
 
 
+def test_report_compares_every_ppo_variant_with_bc_and_keeps_the_single_ppo_rows():
+    from evaluation.diversity_report import _all_ppo_vs_bc
+    rows = [dict(split="test", condition="iid_normal", method=m, policy_seed=s, utility=u, accuracy=u)
+            for m, s, u in (("bc_full", 11, .8), ("ppo_scratch", 11, .9), ("ppo_bc_nostop", 11, .7))]
+    compared = {r["method"]: r["utility_difference_mean"] for r in _all_ppo_vs_bc(rows, "test")}
+    assert compared == {"ppo_scratch": pytest.approx(.1), "ppo_bc_nostop": pytest.approx(-.1)}
+    single = _all_ppo_vs_bc([dict(rows[0]), dict(rows[1], method="ppo")], "test")
+    assert len(single) == 1 and "method" not in single[0]          # diversity-v3 rows are unchanged
+
+
 def test_command_line_accepts_stage_lists_and_scopes_ppo_variants(tmp_path, monkeypatch):
     import sys
     sys.path.insert(0, str(ROOT / "scripts"))

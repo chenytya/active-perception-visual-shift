@@ -1,0 +1,34 @@
+{
+ "run_root": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\methodology_v2_20261019",
+ "config_sha256": "42a732937b9e5f159d662eb39303e2a13e3de0ed7373d6a37375c18b011d2aab",
+ "production_bank": {
+  "fingerprint": "89fafd803b9bdf5db094dfe520402433e0bd3de4b40d846e9063fd68c56a6192",
+  "counts": {
+   "train": 4320,
+   "val": 540,
+   "test": 360
+  }
+ },
+ "strict_bank": {
+  "fingerprint": "1116b67092496ab09c75e450d4f9ab92b2c468f1c2c246b40efd7b457365da6d",
+  "counts": {
+   "train": 4320,
+   "val": 540,
+   "test": 360
+  }
+ },
+ "stage_complete": {
+  "oof_recognizers": "ea4162dabe2f1d1ec744653a6c4f5558fc16040c5ef39c498110068047c36af9",
+  "protocol": "4b93614e4bd6271ec2813b088254657ffddb4d7923c1cf2ffc1a8d4779a225cb",
+  "bc": "114d66db8dd5a140dc111025a1c5b5a98b70baaf4418815cdd8fdc13a73df017",
+  "benchmark": "11026e67ba16d18bd3220c3b6cc995178e52e1d1fd11e4a12a9bb0b69b4e7733",
+  "ppo/ppo_bc": "25c2888d9f4bdc3f8fb1871c059fb99b760abbbed40e422da02615f3ebabca97",
+  "ppo/ppo_bc_nostop": "fd38a6f7359ff509b3914239e3062dbfaba558525c23a18cacac1bbc72f1fc2c",
+  "ppo/ppo_scratch": "c90c74885da3bc883b4b5cbe7009c63a93c6903ad21b3079cedd05313fa4912e",
+  "ppo/ppo_scratch_nostop": "07ab51cb9e0176c126cd1bddd7cb462b3c0b19ec74da6719a6aecc143ff7c540"
+ },
+ "benchmark_freeze_sha256": "cff242a41370063f78ec372cd3de8d7ea31e51c36900dc198f28c4835eb6d533",
+ "benchmark_summary_sha256": "3be0b91f007de19382a376a4ece20be99529d0604f260316d0eee84690d8db18",
+ "benchmark_episodes_sha256": "7f984b83a9532ec2517e1f7e187dd61b87e8dc2b22e19ee94c41e51a00e5f2f7",
+ "final_test_evaluated": false
+}

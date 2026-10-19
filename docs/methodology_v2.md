@@ -199,9 +199,10 @@ The final test stays behind `--stage final --allow-final-test` and is not part o
   comma-separated list.
 - **PPO job layout.** The PPO job tuple now carries the bank and output paths, so a variant can
   train on `strict_bank/`.
-- **Diversity report.** `evaluation/diversity_report.py` lists the single `ppo` method only. It
-  needs the four variant names added before it can summarize a methodology-v2 benchmark.
-- **Not yet run.** Nothing in this document has been run on the real data apart from a dry run.
-  That dry run found all 4,320 diversity-v3 training scenes in the prepared caches with matching
-  image hashes. Recomputing a fold's embeddings with the production recognizer matched the bank
-  to within 5e-5.
+- **Diversity report.** `evaluation/diversity_report.py` now also reports the four variants
+  (PPO-vs-BC rows and the 2×2 bootstrap pairs). Regenerating the diversity-v3 report with it
+  gives byte-identical files.
+- **Dry run before the full run.** All 4,320 diversity-v3 training scenes were found in the
+  prepared caches with matching image hashes. Recomputing a fold's embeddings with the
+  production recognizer matched the bank to within 5e-5.
+- **Results.** The full run is reported in [methodology_v2_result.md](methodology_v2_result.md).

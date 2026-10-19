@@ -1,0 +1,61 @@
+{
+ "production": {
+  "train_images": 25920,
+  "val_images": 3240,
+  "best_epoch": 9,
+  "temperature": 2.2022798812295186,
+  "validation_calibrated": {
+   "accuracy": 0.9018518518518519,
+   "macro_f1": 0.9017756186071594,
+   "nll": 0.327196556271685,
+   "ece": 0.02210887908053178
+  },
+  "checkpoint_sha256": "18f4b32646299bec0d69435bd77934f7ef8eb042e834dedc77784ece50099454",
+  "weights_identical_to_diversity_v3": true,
+  "note": "Same weights and temperature as diversity v3; the checkpoint file hash differs only through stored timing metadata."
+ },
+ "folds": [
+  {
+   "outer_fold": 0,
+   "train_images": 17280,
+   "val_images": 3240,
+   "best_epoch": 6,
+   "temperature": 2.1407212014271346,
+   "validation_calibrated": {
+    "accuracy": 0.825925925925926,
+    "macro_f1": 0.82270263437888,
+    "nll": 0.5192631078579588,
+    "ece": 0.029790367324391387
+   },
+   "training_minutes": 2.1869549383302607
+  },
+  {
+   "outer_fold": 1,
+   "train_images": 17280,
+   "val_images": 3240,
+   "best_epoch": 6,
+   "temperature": 1.6350816377842516,
+   "validation_calibrated": {
+    "accuracy": 0.8814814814814815,
+    "macro_f1": 0.8810988852353826,
+    "nll": 0.36902286531189576,
+    "ece": 0.02008398081370255
+   },
+   "training_minutes": 2.459371988332714
+  },
+  {
+   "outer_fold": 2,
+   "train_images": 17280,
+   "val_images": 3240,
+   "best_epoch": 7,
+   "temperature": 1.735054228092166,
+   "validation_calibrated": {
+    "accuracy": 0.8716049382716049,
+    "macro_f1": 0.8700671867781701,
+    "nll": 0.36011319445737505,
+    "ece": 0.018156753292305997
+   },
+   "training_minutes": 2.950740956668354
+  }
+ ]
+}

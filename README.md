@@ -43,7 +43,14 @@ The CPU demo adapts the earlier binary defect fixture to named actions and predi
 - One cost-aware one-step oracle shared by the BC teacher and the benchmark.
 - A 2×2 PPO design: BC or random initialization × learned STOP on or off.
 
-It is implemented and tested but not yet run.
+[Results](docs/methodology_v2_result.md) on the development benchmark:
+- Masking learned STOP is what makes PPO work. Both no-STOP variants beat BC on every seed.
+- The best variant (random initialization, no STOP) reaches 99.4–99.7% accuracy and comes
+  within 1 utility point of the fixed sequence.
+- BC initialization does not help consistently.
+- Full BC regresses to FRONT-only behavior under the cost-aware teacher.
+
+The final test was not run. Evidence is under `docs/results/methodology_v2/`.
 
 The [diversity v3 experiment](docs/diversity_v3_result.md) (2026-10-19; plan in [diversity_v3_plan.md](docs/diversity_v3_plan.md)) expands the dataset to 132 objects: 72 train, 18 validation, the 12 v2 test objects as a repeated development benchmark, and 30 new final-test objects behind an explicit `--allow-final-test` guard. It renders 19,440 new Isaac Sim images, then retrains the recognizer, Full BC and PPO under the frozen v4 rule. On the untouched final test, more diversity raises single-view accuracy from 83–86% to 90–91% and every method's accuracy by 4–10 points. The development-benchmark ranking (the fixed sequence first) does not carry over to the 30 new objects, where Fixed and BC are within noise and random selection is most accurate. PPO equals BC because validation kept its BC initialization. Evidence under `docs/results/diversity_v3/`.
 

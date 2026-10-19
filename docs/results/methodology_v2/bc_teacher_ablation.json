@@ -1,0 +1,186 @@
+{
+ "diagnostic": "BC features x teacher ablation; not used for any selection",
+ "protocol": {
+  "stop_threshold": 0.7000000000000001,
+  "cost_weight": 0.05,
+  "max_views": 4,
+  "fusion": "mean",
+  "min_views": 2
+ },
+ "seeds": [
+  11,
+  23,
+  37
+ ],
+ "cells": [
+  {
+   "method": "bc_shared_cost0",
+   "features": "shared",
+   "teacher_cost_weight": 0.0,
+   "teacher": {
+    "stop_threshold": 0.7000000000000001,
+    "cost_weight": 0.0,
+    "max_views": 4,
+    "fusion": "mean",
+    "min_views": 2
+   },
+   "train_states": 7213,
+   "train_action_counts": [
+    1222,
+    1251,
+    1336,
+    1196,
+    1539,
+    669
+   ],
+   "stop_share": 0.09274920282822681,
+   "runs": [
+    {
+     "seed": 11,
+     "best_epoch": 2,
+     "val_agreement": 0.3344692005242464,
+     "best_checkpoint_sha256": "92c8a5467616344ecf6b9299995286ac8fe6a2bdf624b122877dcfe7cc083f06"
+    },
+    {
+     "seed": 23,
+     "best_epoch": 1,
+     "val_agreement": 0.2754914809960681,
+     "best_checkpoint_sha256": "d9ebe643ce5009b1dad1041e3943c319cb91ddb07db57449726a98d615966253"
+    },
+    {
+     "seed": 37,
+     "best_epoch": 1,
+     "val_agreement": 0.272870249017038,
+     "best_checkpoint_sha256": "f2c3921fcc88ba5bfd39a20917692dea5ddba548f7c8160d0710da4fc6f6efff"
+    }
+   ]
+  },
+  {
+   "method": "bc_shared_cost0.05",
+   "features": "shared",
+   "teacher_cost_weight": 0.05,
+   "teacher": {
+    "stop_threshold": 0.7000000000000001,
+    "cost_weight": 0.05,
+    "max_views": 4,
+    "fusion": "mean",
+    "min_views": 2
+   },
+   "train_states": 7213,
+   "train_action_counts": [
+    362,
+    343,
+    717,
+    187,
+    950,
+    4654
+   ],
+   "stop_share": 0.6452239012893387,
+   "runs": [
+    {
+     "seed": 11,
+     "best_epoch": 1,
+     "val_agreement": 0.3347313237221494,
+     "best_checkpoint_sha256": "35be623c389c2ad51659b88cb934aaf51e4fbb6ad625561fcdcacfd124cbec16"
+    },
+    {
+     "seed": 23,
+     "best_epoch": 2,
+     "val_agreement": 0.3284403669724771,
+     "best_checkpoint_sha256": "5c2bcf6600d4b52215f3ff84b334166625115925dd5ea4d9fa1798207f5b6d4f"
+    },
+    {
+     "seed": 37,
+     "best_epoch": 1,
+     "val_agreement": 0.3357798165137615,
+     "best_checkpoint_sha256": "df1902d5027170c032689a007563808412509f7dd5b8e570a195a74f55f09df8"
+    }
+   ]
+  },
+  {
+   "method": "bc_strict_cost0",
+   "features": "strict",
+   "teacher_cost_weight": 0.0,
+   "teacher": {
+    "stop_threshold": 0.7000000000000001,
+    "cost_weight": 0.0,
+    "max_views": 4,
+    "fusion": "mean",
+    "min_views": 2
+   },
+   "train_states": 34988,
+   "train_action_counts": [
+    6039,
+    5855,
+    5112,
+    5495,
+    7357,
+    5130
+   ],
+   "stop_share": 0.14662169886818338,
+   "runs": [
+    {
+     "seed": 11,
+     "best_epoch": 1,
+     "val_agreement": 0.2516382699868938,
+     "best_checkpoint_sha256": "147bab103304bfcb392b6d6a9fb6e439243334ec006969c875980bd64c00afcc"
+    },
+    {
+     "seed": 23,
+     "best_epoch": 1,
+     "val_agreement": 0.2571428571428571,
+     "best_checkpoint_sha256": "a306e753b4e3839a33dc5c1edc77af40cfdc796582423e884a252e3ebd680965"
+    },
+    {
+     "seed": 37,
+     "best_epoch": 1,
+     "val_agreement": 0.25006553079947574,
+     "best_checkpoint_sha256": "0337287dc7bcb5c64f03139b7f4f9049026f3b74cdba694f8c52c5489b4cc86e"
+    }
+   ]
+  },
+  {
+   "method": "bc_strict_cost0.05",
+   "features": "strict",
+   "teacher_cost_weight": 0.05,
+   "teacher": {
+    "stop_threshold": 0.7000000000000001,
+    "cost_weight": 0.05,
+    "max_views": 4,
+    "fusion": "mean",
+    "min_views": 2
+   },
+   "train_states": 34988,
+   "train_action_counts": [
+    3569,
+    3261,
+    3662,
+    2609,
+    6588,
+    15299
+   ],
+   "stop_share": 0.4372642048702412,
+   "runs": [
+    {
+     "seed": 11,
+     "best_epoch": 3,
+     "val_agreement": 0.34285714285714286,
+     "best_checkpoint_sha256": "9aa0a53eff3536a1e04e28d4489b4586fbdb3192e07d2c8c93c7f56a4486e8ca"
+    },
+    {
+     "seed": 23,
+     "best_epoch": 2,
+     "val_agreement": 0.35517693315858456,
+     "best_checkpoint_sha256": "b6ac0f6337cca43d453cce45bad2ee6d30495374615ec5bbca9e349980eb3222"
+    },
+    {
+     "seed": 37,
+     "best_epoch": 2,
+     "val_agreement": 0.363826998689384,
+     "best_checkpoint_sha256": "0672b56c433018203b64ce3c7e81286ad7abdf8d6a0adc825e7aa9731ce3e097"
+    }
+   ]
+  }
+ ],
+ "final_test_read": false
+}

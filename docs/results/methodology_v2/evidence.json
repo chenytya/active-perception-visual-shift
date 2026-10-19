@@ -30,5 +30,22 @@
  "benchmark_freeze_sha256": "cff242a41370063f78ec372cd3de8d7ea31e51c36900dc198f28c4835eb6d533",
  "benchmark_summary_sha256": "3be0b91f007de19382a376a4ece20be99529d0604f260316d0eee84690d8db18",
  "benchmark_episodes_sha256": "7f984b83a9532ec2517e1f7e187dd61b87e8dc2b22e19ee94c41e51a00e5f2f7",
- "final_test_evaluated": false
+ "final_test_evaluated": true,
+ "final_test": {
+  "freeze_sha256": "cff242a41370063f78ec372cd3de8d7ea31e51c36900dc198f28c4835eb6d533",
+  "summary_sha256": "6859f02221a2ae7709639410f364284d2c3fe1d12bd61bc2b8207ff96e52db38",
+  "episodes_sha256": "a10c2be075fdde160958e63a0eb8346e6c8e26e0edd2f44dd9ee3641773ea5f0",
+  "recipe_sha256": "2bc19ee9450c5cc79d289d8bd66b6e729764abafcff38de09006cec11c7852ad",
+  "episodes": 19800,
+  "groups": 900,
+  "objects": 30,
+  "prior_uses": [
+   "diversity_v3_run_20261019 final stage",
+   "v4 reference (scripts/eval_reference_on_final_test.py)"
+  ]
+ },
+ "bc_teacher_ablation": {
+  "summary_sha256": "4b444998e2d04681758248795b965f0107813f94002f04e68d02ffb1edbd7860",
+  "dir": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\methodology_v2_20261019\\diagnostics\\bc_teacher_ablation"
+ }
 }

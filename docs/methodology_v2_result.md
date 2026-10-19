@@ -12,7 +12,19 @@
   validation plus development benchmark.
 - **Episodes:** 19,800 in total: 11,880 on validation and 7,920 on the 12-object development
   benchmark.
-- **Final test:** not evaluated. The freeze records `final_test_evaluated: false`.
+- **Final test:** evaluated afterwards, once, on the frozen models through the guarded
+  `--stage final --allow-final-test` (section 7). This was its third use, after the diversity-v3
+  run and the v4 reference.
+- **BC ablation:** a separate diagnostic trained Full BC on {shared, strict} features ×
+  {cost-free, cost-aware} teacher (section 6). It was run on validation and the development
+  benchmark only, and nothing was selected from it.
+
+**Bottom line.** On validation and the repeated development benchmark, masking learned STOP made
+PPO nearly match the fixed sequence. On the 30 untouched final-test objects that advantage did
+not hold:
+- no PPO variant beats the fixed sequence;
+- the STOP vs no-STOP differences are within noise;
+- no methodology-v2 policy is better than the diversity-v3 Full BC.
 
 The rest of the pipeline is the diversity-v3 one:
 
@@ -146,7 +158,72 @@ case):
 
 The STOP-enabled variants are within ±1 point of BC, with 0–3 of 3 seeds better.
 
+## 6. BC ablation: features × teacher (validation and development benchmark only)
+
+Full BC with the run's BC config and seeds, replayed under the frozen rule. Two cells reproduce
+earlier runs exactly, which checks the setup:
+- shared features with the cost-free teacher matches diversity v3;
+- strict features with the cost-aware teacher matches this run.
+
+| Features | Teacher cost | Training states | STOP labels | Validation accuracy (N / L / O) | Development accuracy (N / L / O) | Development views (N / L / O) |
+| --- | ---: | ---: | ---: | --- | --- | --- |
+| shared (diversity v3) | 0 | 7,213 | 9.3% | 98.52 / 96.48 / 98.52 | 96.67 / 99.44 / 98.61 | 2.23 / 2.21 / 2.26 |
+| shared | 0.05 | 7,213 | 64.5% | 91.11 / 90.00 / 88.15 | 95.83 / 96.39 / 95.83 | 1.06 / 1.07 / 1.04 |
+| strict | 0 | 34,988 | 14.7% | 96.11 / 93.89 / 95.74 | 95.28 / 96.67 / 96.11 | 1.83 / 1.84 / 1.92 |
+| strict (this run) | 0.05 | 34,988 | 43.7% | 92.96 / 91.85 / 88.89 | 95.83 / 95.83 / 95.83 | 1.12 / 1.13 / 1.10 |
+
+- **The cost-aware teacher causes BC's collapse to FRONT only,** with either feature set. With
+  shared features it labels STOP in 64.5% of decisions.
+- **Strict features alone also cost BC accuracy:** 1.4–2.8 points on the development benchmark
+  and 2.4–2.8 on validation, with fewer views.
+
+## 7. Final test (30 untouched objects, run once after the freeze)
+
+The frozen recognizer, rule and every policy checkpoint were re-hashed against
+`benchmark/selection_frozen.json`: 22 method-seed combinations × 900 scenes = 19,800 episodes.
+The non-learned methods are identical to the diversity-v3 final test, as expected with the same
+recognizer and rule.
+
+| Method | Accuracy % (N / L / O) | Views (N / L / O) | Utility (N / L / O) |
+| --- | --- | --- | --- |
+| FRONT only | 90.67 / 91.67 / 86.67 | 1.00 | .907 / .917 / .867 |
+| **Random** | **95.33 / 95.22 / 95.56** | 2.34 / 2.29 / 2.45 | .917 / .917 / .916 |
+| Fixed CLOSER→TOP→BACK | 92.67 / 94.67 / 93.00 | 2.24 / 2.20 / 2.45 | .911 / **.932** / .909 |
+| One-step oracle | 91.67 / 93.33 / 90.00 | 1.42 / 1.36 / 1.60 | .909 / .926 / .886 |
+| Full BC (diversity v3, for reference) | 94.22 / 94.44 / 94.33 | 2.20 / 2.18 / 2.35 | .913 / .920 / .903 |
+| Full BC (v2) | 92.44 / 91.56 / 88.56 | 1.33 / 1.33 / 1.39 | .918 / .909 / .876 |
+| `ppo_bc` | 93.33 / 94.00 / 91.11 | 1.63 / 1.76 / 1.76 | **.921** / .928 / .894 |
+| `ppo_bc_nostop` | 92.11 / 93.44 / 92.00 | 2.25 / 2.22 / 2.43 | .901 / .916 / .894 |
+| `ppo_scratch` | 93.56 / 94.67 / 92.00 | 1.79 / 1.72 / 1.94 | .918 / .931 / .899 |
+| `ppo_scratch_nostop` | 93.44 / 94.22 / 92.44 | 2.24 / 2.21 / 2.42 | .916 / .925 / .901 |
+
+Seed SDs are 0.2–2.1 points (`final_test_conditions.csv`).
+
+**Object-level paired bootstrap on the final test** (utility × 100, 95% intervals over the 30
+objects; * excludes zero):
+
+| A − B | Normal | Low light | Occlusion |
+| --- | --- | --- | --- |
+| `ppo_scratch_nostop` − Fixed | +0.57 [−0.25, +1.77] | −0.69 [−1.82, +0.23] | −0.82 [−2.12, +0.37] |
+| `ppo_bc_nostop` − Fixed | −0.98 [−2.55, +0.27] | −1.58 [−4.31, +0.07] | −1.48 [−2.87, −0.45] * |
+| `ppo_bc` − `ppo_bc_nostop` (learned STOP) | +2.01 [−0.43, +5.05] | +1.17 [−0.63, +4.04] | −0.05 [−2.23, +2.71] |
+| `ppo_scratch` − `ppo_scratch_nostop` (learned STOP) | +0.13 [−2.37, +3.20] | +0.62 [−1.96, +4.18] | −0.19 [−2.53, +2.83] |
+| `ppo_bc_nostop` − `ppo_scratch_nostop` (BC init) | −1.56 [−3.51, −0.19] * | −0.89 [−2.62, +0.11] | −0.66 [−2.65, +0.89] |
+| `ppo_scratch` − Full BC (v2) | −0.00 [−1.32, +1.63] | +2.17 [−0.05, +4.87] | +2.25 [+0.23, +4.78] * |
+| v2 `ppo_scratch_nostop` − v3 Full BC | +0.33 [−2.81, +2.56] | +0.49 [−3.06, +3.32] | −0.25 [−4.49, +2.96] |
+| v2 `ppo_bc` − v3 Full BC | +0.79 [−0.46, +1.91] | +0.76 [+0.04, +1.54] * | −0.96 [−3.39, +1.42] |
+
+The accuracy comparison with v3 Full BC on the same objects goes the other way:
+- the v2 PPO variants are up to 3.2 points less accurate in all but one cell (`ppo_scratch` under
+  low light, +0.2), significantly under occlusion for `ppo_bc` (−3.2) and `ppo_scratch` (−2.3),
+  and for `ppo_bc_nostop` under normal light (−2.1);
+- v2 Full BC is 1.8–5.8 points less accurate in every condition.
+`final_test_v2_minus_diversity_v3.csv` holds the full set.
+
 ## Findings
+
+These findings are ordered from best to least supported. Items 2–4 rest on validation and the
+development benchmark and are overturned by the final test (item 6).
 
 1. **Strict OOF did what it was meant to do.** Training features are now as uncertain and as
    often wrong as features of unseen objects (79–88% single-view accuracy on held-out training
@@ -174,8 +251,20 @@ The STOP-enabled variants are within ±1 point of BC, with 0–3 of 3 seeds bett
    on the same objects.
 5. **Negative result: Full BC got worse.** The unified cost-aware teacher labels STOP whenever
    no one-step move pays for its cost, and that happens in 44% of training decisions. BC now
-   behaves like FRONT only and has slightly lower utility. A one-step uncertainty-minus-cost
-   oracle is a poor teacher for the STOP decision.
+   behaves like FRONT only and has slightly lower utility. The ablation (section 6) attributes
+   this mainly to the teacher. Strict features alone cost BC a further 1.4–2.8 points. A one-step
+   uncertainty-minus-cost oracle is a poor teacher for the STOP decision.
+6. **The final test does not confirm the development-benchmark gains.**
+   - No PPO variant beats the fixed sequence on the 30 untouched objects. `ppo_scratch_nostop`
+     is within 1 utility point of it in every condition, and `ppo_bc_nostop` is significantly
+     lower under occlusion.
+   - Learned STOP vs no STOP makes no significant difference there.
+   - No methodology-v2 policy improves on the diversity-v3 Full BC: utility is within ±1 point,
+     and the PPO variants are up to 3.2 points less accurate.
+   - Random view selection remains the most accurate method (95.2–95.6%).
+
+   The gains seen on validation (used for selection) and on the repeated, near-ceiling
+   12-object benchmark did not generalize to new objects.
 
 ## Limitations
 
@@ -188,7 +277,8 @@ The STOP-enabled variants are within ±1 point of BC, with 0–3 of 3 seeds bett
   99–100%. Differences of 0.5–1 utility point rest on one or two objects out of 12.
 - **Validation is optimistic.** It selected every BC and PPO checkpoint, so it favors the learned
   methods.
-- **No final test.** The untouched final test was not run, and it has already been used once by
-  diversity v3 and once by the v4 reference.
+- **The final test is no longer untouched.** It has now been used three times: diversity v3,
+  the v4 reference, and this run. Any model chosen after reading these results would treat it as
+  a repeated benchmark.
 - **One recognizer seed.** Seed spread is sample SD over three policy seeds. The bootstrap covers
   object sampling only and is not corrected for multiple comparisons.

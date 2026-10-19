@@ -1,4 +1,10 @@
-"""CPU on-policy PPO from a frozen BC actor, with complete replay episodes."""
+"""CPU on-policy PPO from a frozen BC actor or a random actor, with complete replay episodes.
+
+``init`` chooses the actor initialization (``bc``: the Full BC checkpoint; ``random``: the same
+architecture with default initialization and embedding normalization from the training bank,
+no BC dependency). ``allow_stop`` false masks STOP so the policy only moves the camera.
+Everything else (state, reward, algorithm, selection) is shared by all four combinations.
+"""
 from __future__ import annotations
 
 import csv
@@ -30,7 +36,10 @@ from simulation.offline_ppo_environment import PPOEpisode
 DEFAULT_CONFIG = dict(updates=50, episodes_per_update=256, ppo_epochs=4, minibatch_size=128,
                       lr=.0001, gamma=1., gae_lambda=.95, clip_range=.2, value_coef=.5,
                       entropy_coef=.01, max_grad_norm=.5, target_kl=.02, cost_weight=.02,
-                      eval_interval=5, cpu_threads=4)
+                      eval_interval=5, cpu_threads=4, init="bc", allow_stop=True)
+INIT_MODES = ("bc", "random")
+ARCHITECTURES = {"bc": "bc_initialized_actor_critic", "random": "random_initialized_actor_critic"}
+EMBEDDING_STD_FLOOR = 1e-4      # the BC default (policy.train_bc.DEFAULT_CONFIG)
 ARTIFACTS = ("initial.pt", "best.pt", "last.pt", "metrics.csv", "training.log",
              "train_rollouts.jsonl", "validation_episodes.jsonl", "run_recipe.json", "status.json")
 CODE_DEPENDENCIES = ("policy/train_ppo.py", "policy/ppo.py", "policy/train_bc.py",
@@ -44,10 +53,15 @@ def validate_config(config):
     if not isinstance(config, dict) or set(config) - set(DEFAULT_CONFIG):
         raise ValueError("Unknown or invalid PPO training configuration")
     cfg = DEFAULT_CONFIG | config
+    if cfg["init"] not in INIT_MODES:
+        raise ValueError(f"init must be one of {INIT_MODES}")
+    if not isinstance(cfg["allow_stop"], bool):
+        raise ValueError("allow_stop must be boolean")
     for name in ("updates", "episodes_per_update", "ppo_epochs", "minibatch_size", "eval_interval", "cpu_threads"):
         if type(cfg[name]) is not int or cfg[name] <= 0:
             raise ValueError(f"{name} must be a positive integer")
-    for name in set(DEFAULT_CONFIG) - {"updates", "episodes_per_update", "ppo_epochs", "minibatch_size", "eval_interval", "cpu_threads"}:
+    for name in set(DEFAULT_CONFIG) - {"updates", "episodes_per_update", "ppo_epochs", "minibatch_size", "eval_interval",
+                                       "cpu_threads", "init", "allow_stop"}:
         value = cfg[name]
         if (isinstance(value, bool) or not isinstance(value, (int, float))
                 or not math.isfinite(value)):
@@ -96,7 +110,7 @@ def ppo_surrogate_loss(log_probs, old_log_probs, advantages, clip_range):
 
 def _distribution(model, inputs):
     logits, values = model(*inputs)
-    legal = inputs[-1]
+    legal = model.effective_mask(inputs[-1])
     if (not torch.isfinite(logits[legal]).all() or not torch.isneginf(logits[~legal]).all()
             or not torch.isfinite(values).all()):
         raise FloatingPointError("Non-finite PPO legal logits or values, or a changed legal mask")
@@ -121,7 +135,7 @@ def collect_rollouts(model, bank, protocol, cfg, rng):
                 distribution, value = _distribution(model, tensors)
                 selected = distribution.sample()
                 action = int(selected.item())
-                if not bool(tensors[-1][0, action]):
+                if not bool(model.effective_mask(tensors[-1])[0, action]):
                     raise RuntimeError("PPO sampled an illegal action")
                 inputs.append(tuple(tensor.detach().clone() for tensor in tensors))
                 actions.append(action)
@@ -285,6 +299,32 @@ def _bank_identity(bank, split):
     return dict(fingerprint=fingerprint, content_sha256=digest.hexdigest(), groups=len(bank.groups), split=split)
 
 
+def embedding_normalization(bank, std_floor=EMBEDDING_STD_FLOOR):
+    """Per-dimension mean and floored SD over every view embedding of the training bank.
+
+    Used by ``init=random`` in place of the BC checkpoint's normalization (which BC computes
+    over its demonstration states with the same floor).
+    """
+    values = np.asarray(bank.embeddings, dtype=np.float64).reshape(-1, 512)
+    if not len(values) or not np.isfinite(values).all():
+        raise ValueError("Embedding normalization needs finite training embeddings")
+    return (torch.from_numpy(values.mean(axis=0).astype(np.float32)),
+            torch.from_numpy(np.maximum(values.std(axis=0), std_floor).astype(np.float32)))
+
+
+def _initialization(cfg, bc):
+    """Record how the actor starts and whether a BC checkpoint is a dependency at all."""
+    if cfg["init"] == "bc":
+        if bc is None:
+            raise ValueError("init=bc requires a Full BC checkpoint")
+        return dict(init="bc", bc_checkpoint_dependency=True, bc_checkpoint_sha256=_sha_file(bc),
+                    embedding_normalization="bc_checkpoint")
+    if bc is not None:
+        raise ValueError("init=random must not receive a BC checkpoint")
+    return dict(init="random", bc_checkpoint_dependency=False, bc_checkpoint_sha256=None,
+                embedding_normalization="training_bank_all_views", embedding_std_floor=EMBEDDING_STD_FLOOR)
+
+
 def _recipe(train, val, bc, seed, protocol, cfg, identity):
     train_identity, val_identity = _bank_identity(train, "train"), _bank_identity(val, "val")
     for field in ("instance_id", "source_uid", "source_sha256", "geometry_sha256"):
@@ -293,8 +333,10 @@ def _recipe(train, val, bc, seed, protocol, cfg, identity):
         if a & b:
             raise ValueError(f"PPO train/val identity overlap via {field}; splits must be disjoint")
     root = Path(__file__).resolve().parents[1]
+    initialization = _initialization(cfg, bc)
     return dict(schema_version=1, seed=seed, config=cfg, identity=identity, protocol=asdict(protocol),
-                train=train_identity, val=val_identity, bc_checkpoint_sha256=_sha_file(bc),
+                train=train_identity, val=val_identity, bc_checkpoint_sha256=initialization["bc_checkpoint_sha256"],
+                initialization=initialization,
                 action_names=list(ACTION_NAMES), code_sha256={name: _sha_file(root / name) for name in CODE_DEPENDENCIES},
                 runtime=dict(python=sys.version, torch=str(torch.__version__), numpy=np.__version__,
                              platform=platform.platform(), device="cpu"))
@@ -317,9 +359,10 @@ def _selection_key(metrics, update):
 
 
 def _snapshot(model, *, cfg, seed, identity, recipe_hash, update):
-    return dict(architecture="bc_initialized_actor_critic", model_state_dict={key: value.detach().cpu().clone()
+    return dict(architecture=ARCHITECTURES[cfg["init"]], model_state_dict={key: value.detach().cpu().clone()
                 for key, value in model.state_dict().items()}, hidden_dim=128, action_names=list(ACTION_NAMES),
-                config=cfg, seed=seed, identity=identity, recipe_sha256=recipe_hash, update=update)
+                config=cfg, seed=seed, identity=identity, recipe_sha256=recipe_hash, update=update,
+                init=cfg["init"], allow_stop=cfg["allow_stop"])
 
 
 def _snapshot_bytes(snapshot):
@@ -349,7 +392,10 @@ def _metric_row(update, stats, metrics=None, rollout=None):
 
 
 def train_ppo(train_bank, val_bank, bc_checkpoint, output_dir, *, seed, protocol, config, identity):
-    """Train one registered CPU experiment; resume only durable complete updates."""
+    """Train one registered CPU experiment; resume only durable complete updates.
+
+    ``bc_checkpoint`` is the Full BC checkpoint for ``init=bc`` and must be None for ``init=random``.
+    """
     cfg = validate_config(config)
     if type(seed) is not int or not 0 <= seed < 2**32:
         raise ValueError("seed must be an integer in [0,2**32)")
@@ -391,7 +437,11 @@ def train_ppo(train_bank, val_bank, bc_checkpoint, output_dir, *, seed, protocol
     torch.manual_seed(seed)
     random.seed(seed)
     rng = np.random.default_rng(seed)
-    model = ActorCritic.from_bc(bc_checkpoint).cpu()
+    if cfg["init"] == "bc":
+        model = ActorCritic.from_bc(bc_checkpoint, allow_stop=cfg["allow_stop"]).cpu()
+    else:
+        mean, std = embedding_normalization(train_bank)
+        model = ActorCritic.from_random(embedding_mean=mean, embedding_std=std, allow_stop=cfg["allow_stop"]).cpu()
     optimizer = torch.optim.Adam(model.parameters(), lr=cfg["lr"])
     initial_mean, initial_std = model.embedding_mean.clone(), model.embedding_std.clone()
     first_update, history, rollout_records, validation_records = 0, [], [], []
@@ -486,7 +536,7 @@ def train_ppo(train_bank, val_bank, bc_checkpoint, output_dir, *, seed, protocol
             rollout = collect_rollouts(model, train_bank, protocol, cfg, rng)
             stats = optimize_rollout(model, optimizer, rollout, cfg)
             if not torch.equal(initial_mean, model.embedding_mean) or not torch.equal(initial_std, model.embedding_std):
-                raise RuntimeError("PPO changed the frozen BC normalization")
+                raise RuntimeError("PPO changed the frozen embedding normalization")
             rollout_records.extend(dict(record, update=update, episode=episode, episode_return=episode_return)
                                    for episode, (record, episode_return) in enumerate(zip(rollout["records"], rollout["episode_returns"])))
             metrics = None
@@ -532,11 +582,14 @@ class LearnedPPOPolicy:
 
     def __init__(self, checkpoint_path):
         checkpoint = torch.load(checkpoint_path, map_location="cpu", weights_only=True)
-        if (checkpoint.get("architecture") != "bc_initialized_actor_critic"
+        # Checkpoints written before init/allow_stop existed are BC-initialized with STOP allowed.
+        self.init, self.allow_stop = checkpoint.get("init", "bc"), checkpoint.get("allow_stop", True)
+        if (self.init not in INIT_MODES or checkpoint.get("architecture") != ARCHITECTURES[self.init]
+                or not isinstance(self.allow_stop, bool)
                 or checkpoint.get("action_names") != list(ACTION_NAMES) or checkpoint.get("hidden_dim") != 128):
-            raise ValueError("Incompatible PPO checkpoint architecture or action order")
+            raise ValueError("Incompatible PPO checkpoint architecture, initialization or action order")
         self.identity = checkpoint["identity"]
-        self.model = ActorCritic().cpu()
+        self.model = ActorCritic(allow_stop=self.allow_stop).cpu()
         self.model.load_state_dict(checkpoint["model_state_dict"])
         self.model.requires_grad_(False).eval()
         if (not all(torch.isfinite(value).all() for value in self.model.state_dict().values())

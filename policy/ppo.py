@@ -1,4 +1,8 @@
-"""Masked actor/critic initialized exactly from the full frozen BC policy."""
+"""Masked actor/critic, initialized exactly from the full frozen BC policy or randomly.
+
+``allow_stop=False`` keeps the six-action output but masks STOP as illegal, so the policy only
+chooses camera movements; episodes still end by the shared confidence and budget rules.
+"""
 
 from __future__ import annotations
 
@@ -12,6 +16,7 @@ from policy.inference import PolicyState
 
 _FIELDS = ("visual_embedding", "uncertainty", "current_view", "history_mask", "legal_action_mask")
 _WIDTHS = (512, 1, 6, 6, 6)
+STOP_INDEX = ACTIONS.index(Action.STOP)
 
 
 def state_tensors(states, device="cpu") -> tuple[torch.Tensor, ...]:
@@ -39,8 +44,13 @@ def state_tensors(states, device="cpu") -> tuple[torch.Tensor, ...]:
 class ActorCritic(nn.Module):
     """Share the BC 128-unit hidden representation with a zero-initialized critic."""
 
-    def __init__(self, *, embedding_mean=None, embedding_std=None):
+    def __init__(self, *, embedding_mean=None, embedding_std=None, allow_stop=True):
         super().__init__()
+        if not isinstance(allow_stop, bool):
+            raise ValueError("allow_stop must be boolean")
+        # A plain attribute, not a buffer: the state dict stays identical in both modes and
+        # checkpoints record the flag next to it.
+        self.allow_stop = allow_stop
         mean = torch.zeros(512) if embedding_mean is None else torch.as_tensor(embedding_mean)
         std = torch.ones(512) if embedding_std is None else torch.as_tensor(embedding_std)
         mean, std = mean.detach().to(dtype=torch.float32).clone(), std.detach().to(dtype=torch.float32).clone()
@@ -56,7 +66,17 @@ class ActorCritic(nn.Module):
         nn.init.zeros_(self.value_head.bias)
 
     @classmethod
-    def from_bc(cls, checkpoint_path) -> "ActorCritic":
+    def from_random(cls, *, embedding_mean, embedding_std, allow_stop=True) -> "ActorCritic":
+        """Default PyTorch initialization of the same actor, drawn from the current torch RNG.
+
+        ``train_ppo`` seeds that RNG with the run seed first, so the weights are deterministic.
+        Construction draws exactly what ``from_bc`` draws, so both modes continue from the
+        same RNG state. Normalization comes from the caller (the training feature bank).
+        """
+        return cls(embedding_mean=embedding_mean, embedding_std=embedding_std, allow_stop=allow_stop)
+
+    @classmethod
+    def from_bc(cls, checkpoint_path, *, allow_stop=True) -> "ActorCritic":
         """Load only the compatible full 525→128→6 BC actor and fixed buffers."""
         checkpoint = torch.load(checkpoint_path, map_location="cpu", weights_only=True)
         if (not isinstance(checkpoint, dict) or checkpoint.get("architecture") != "bc_mlp"
@@ -70,7 +90,7 @@ class ActorCritic(nn.Module):
                 if not isinstance(value, torch.Tensor) or value.dtype != torch.float32:
                     raise ValueError(f"Invalid BC normalization buffer: {name}")
             model = cls(embedding_mean=checkpoint["embedding_mean"],
-                        embedding_std=checkpoint["embedding_std"])
+                        embedding_std=checkpoint["embedding_std"], allow_stop=allow_stop)
             weights = checkpoint["model_state"]
             expected = model.actor.state_dict()
             if not isinstance(weights, dict) or set(weights) != {f"network.{key}" for key in expected}:
@@ -86,6 +106,16 @@ class ActorCritic(nn.Module):
         except (KeyError, TypeError, RuntimeError) as exc:
             raise ValueError("Invalid BC actor checkpoint") from exc
         return model
+
+    def effective_mask(self, legal_action_mask):
+        """The protocol's legal actions, minus STOP when learned stopping is disabled."""
+        if self.allow_stop:
+            return legal_action_mask
+        mask = legal_action_mask.clone()
+        mask[..., STOP_INDEX] = False
+        if not mask.any(dim=-1).all():
+            raise ValueError("No legal camera movement remains while learned STOP is disabled")
+        return mask
 
     def forward(self, embedding, uncertainty, current_view, history_mask, legal_action_mask):
         """Normalize the observed embedding once and mask illegal action logits."""
@@ -109,7 +139,7 @@ class ActorCritic(nn.Module):
         logits, values = self.actor[2](hidden), self.value_head(hidden).squeeze(-1)
         if not torch.isfinite(logits).all() or not torch.isfinite(values).all():
             raise ValueError("Non-finite PPO actor or critic output")
-        return logits.masked_fill(~legal_action_mask, float("-inf")), values
+        return logits.masked_fill(~self.effective_mask(legal_action_mask), float("-inf")), values
 
     def select(self, state: PolicyState) -> Action:
         """Greedy deployment using the same observation and named action contract."""

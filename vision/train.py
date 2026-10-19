@@ -239,13 +239,16 @@ def _history_csv(output_dir, history):
 
 
 def run_training(prepared_dir, output_dir, config=None, *, device='cuda', resume=False, stop_after_epoch=None,
-                 supplement_dir=None, exclude_instance_ids=()):
+                 supplement_dir=None, exclude_instance_ids=(), holdout_instance_ids=()):
     """Two-stage training. ``supplement_dir`` (a path or a list of paths) adds prepared
     train/validation supplements: real shifted renders and/or new objects. A supplement may
     never repeat a primary image (same instance, start, condition and view). Without one the
     baseline trains and validates on normal light only. ``exclude_instance_ids`` (the final
-    test) must not appear anywhere in training or validation; the check raises if it does."""
-    from vision.dataset import FINAL_TEST_SPLIT, CombinedPreparedDataset, PreparedImageDataset
+    test) must not appear anywhere in training or validation; the check raises if it does.
+    ``holdout_instance_ids`` (a strict out-of-fold outer fold) are training instances whose
+    images are removed from training; they must not be validation instances, so neither
+    early stopping nor the temperature ever sees them."""
+    from vision.dataset import FINAL_TEST_SPLIT, CombinedPreparedDataset, InstanceSubsetDataset, PreparedImageDataset
     from vision.model import ResNet18Classifier
     from vision.calibration import fit_temperature, classification_metrics
     from vision.reporting import save_validation_report, plot_training_history
@@ -286,6 +289,17 @@ def run_training(prepared_dir, output_dir, config=None, *, device='cuda', resume
     excluded = frozenset(exclude_instance_ids)
     if any(row['split'] == FINAL_TEST_SPLIT or row['instance_id'] in excluded for row in train_data.rows + val_data.rows):
         raise ValueError('Final-test objects must never enter recognizer training or calibration')
+    holdout = frozenset(holdout_instance_ids)
+    if holdout:
+        if holdout & excluded:
+            raise ValueError('An instance cannot be both held out and excluded')
+        if not holdout <= {row['instance_id'] for row in train_data.rows}:
+            raise ValueError('Held-out instances must be training instances')
+        if holdout & {row['instance_id'] for row in val_data.rows}:
+            raise ValueError('Held-out instances must never enter validation or calibration')
+        train_data = InstanceSubsetDataset(train_data, holdout)
+        if holdout & {row['instance_id'] for row in train_data.rows}:
+            raise ValueError('A held-out instance remained in the training data')
     if {row['instance_id'] for row in train_data.rows} & {row['instance_id'] for row in val_data.rows}:
         raise ValueError('Training/validation instance leakage')
     source_root = Path(__file__).resolve().parents[1]
@@ -298,6 +312,8 @@ def run_training(prepared_dir, output_dir, config=None, *, device='cuda', resume
                   device_type=device.type)
     if excluded:
         recipe['excluded_final_test_instances'] = sorted(excluded)
+    if holdout:
+        recipe['holdout_instance_ids'] = sorted(holdout)
     output_dir = Path(output_dir)
     existing_recipe = (output_dir / 'run_recipe.json').exists()
     ensure_recipe(output_dir, recipe, resume=resume)
@@ -440,6 +456,11 @@ def run_training(prepared_dir, output_dir, config=None, *, device='cuda', resume
                        training_seconds=sum(row['seconds'] for row in history),
                        elapsed_seconds=time.monotonic() - started, best_checkpoint_sha256=file_sha(output_dir / 'best.pt'),
                        prepared_fingerprint=train_data.fingerprint)
+        if holdout:
+            # Strict out-of-fold provenance: exactly which instances trained and calibrated this model.
+            summary.update(holdout_instance_ids=sorted(holdout),
+                           training_instance_ids=sorted({row['instance_id'] for row in train_data.rows}),
+                           calibration_instance_ids=sorted({row['instance_id'] for row in val_data.rows}))
         _history_csv(output_dir, history)
         artifact_paths = [output_dir / name for name in ('best.pt','last.pt','calibration.json',
                           'validation_logits.pt','metrics.csv','run_config.json','environment.json')]

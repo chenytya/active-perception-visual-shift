@@ -1,8 +1,15 @@
-"""Stages of the shift-robust v3/v4 and diversity-v3 experiments.
+"""Stages of the shift-robust v3/v4, diversity-v3 and methodology-v2 experiments.
 
-Stages: prepare, recognizer, bank, protocol, BC, PPO, benchmark (validation plus the
+Stages: prepare, recognizer, bank, oof_recognizers and strict_bank (methodology v2 only;
+skipped unless ``oof_mode: strict``), protocol, BC, PPO, benchmark (validation plus the
 development benchmark), and a separate final stage for the untouched final test that only
 runs with allow_final_test=True after the benchmark has frozen every selection.
+
+Methodology-v2 options, all off by default so older configs behave exactly as before:
+``oof_mode: strict`` trains BC and PPO on a strict out-of-fold training bank
+(``policy.strict_oof``); ``unified_oracle: true`` makes the BC teacher the benchmark oracle;
+``ppo_variants`` trains named PPO runs that share every ``ppo`` setting except ``init`` and
+``allow_stop``.
 
 Every stage lives in its own directory under the output root, writes a recipe
 first, reuses a completed result only when the recipe matches, and never reads
@@ -17,6 +24,7 @@ import json
 import multiprocessing
 from pathlib import Path
 import platform
+import re
 import sys
 import time
 
@@ -31,6 +39,7 @@ from policy.offline import (CoveragePolicy, FixedSequencePolicy, OfflineEpisode,
                             ShiftProtocol as EpisodeProtocol, generate_demonstrations, run_episode)
 from policy.pipeline import file_sha, json_sha, write_json
 from policy.shift_bank import build_final_test_bank, build_shift_bank
+from policy.strict_oof import DEFAULT_SEED as STRICT_OOF_SEED, build_strict_bank, strict_folds, train_fold_recognizers
 from policy.train_bc import VARIANTS, LearnedBCPolicy, train_bc
 from policy.train_ppo import LearnedPPOPolicy, train_ppo, validate_config as validate_ppo
 from simulation.diversity_v3 import final_test_instance_ids
@@ -38,14 +47,15 @@ from vision.dataset import FINAL_TEST_SPLIT, FinalTestAccessError, prepare_datas
 from vision.train import run_training
 
 ROOT = Path(__file__).resolve().parents[1]
-STAGES = ("prepare", "recognizer", "bank", "protocol", "bc", "ppo", "benchmark")
+STAGES = ("prepare", "recognizer", "bank", "oof_recognizers", "strict_bank", "protocol", "bc", "ppo", "benchmark")
+OOF_MODES = ("shared", "strict")
 BASELINES = ("front_only", "coverage", "fixed_sequence", "random", "oracle")
 CODE_DEPENDENCIES = ("policy/shift_pipeline.py", "policy/shift_bank.py", "policy/offline.py", "policy/train_bc.py",
                      "policy/train_ppo.py", "policy/ppo.py", "policy/behavioral_cloning.py", "policy/feature_bank.py",
                      "policy/oof.py", "simulation/offline_ppo_environment.py", "simulation/camera_views.py",
                      "evaluation/bc_report.py", "evaluation/robustness.py", "evaluation/stop_diagnostics.py",
                      "vision/train.py", "vision/calibration.py", "vision/inference.py", "vision/dataset.py",
-                     "simulation/diversity_v3.py")
+                     "simulation/diversity_v3.py", "policy/strict_oof.py")
 DEFAULT_LIMITATIONS = ["Test bank was previously evaluated; this is a repeated benchmark.",
                        "Validation (real normal light plus synthetic shifts) was reused for every selection.",
                        "Synthetic low light and occlusion approximate the real renders; the real shifts exist only for test instances.",
@@ -160,6 +170,65 @@ def stage_bank(root, cfg):
                             synthetic=cfg.get("synthetic_shifts", True), exclude_instance_ids=sorted(_final_ids(cfg)))
 
 
+def _oof_mode(cfg):
+    mode = cfg.get("oof_mode", "shared")
+    if mode not in OOF_MODES:
+        raise ValueError(f"oof_mode must be one of {OOF_MODES}")
+    return mode
+
+
+def _strict_seed(cfg):
+    options = cfg.get("strict_oof") or {}
+    if set(options) - {"seed"}:
+        raise ValueError("strict_oof accepts only seed; fold recognizers use the recognizer config unchanged")
+    return int(options.get("seed", STRICT_OOF_SEED))
+
+
+def _policy_bank_dir(root, cfg):
+    """The bank whose training split trains BC and PPO: strict OOF, or the production bank."""
+    return Path(root) / ("strict_bank" if _oof_mode(cfg) == "strict" else "bank")
+
+
+def stage_oof_recognizers(root, cfg):
+    """Strict OOF: one recognizer per outer fold, trained without that fold's held-out instances."""
+    if _oof_mode(cfg) != "strict":
+        print("OOF_RECOGNIZERS skipped: oof_mode is shared", flush=True)
+        return dict(state="SKIPPED")
+    directory = _stage_dir(root, "oof_recognizers")
+    bank = load_feature_bank(Path(root) / "bank")
+    _assert_no_final_test(bank.groups, cfg, "oof_recognizers")
+    folds = strict_folds(bank.groups, _strict_seed(cfg))
+    supplements = _supplement_dir(root, cfg)
+    recipe = dict(kind="strict_oof_recognizers_v1", bank_fingerprint=bank.fingerprint, folds=folds,
+                  recognizer=dict(cfg["recognizer"]), prepared_dir=str(cfg["prepared_dir"]),
+                  supplements=[str(d) for d in supplements or []], code_sha256=_code_hashes())
+    names = [f"fold_{f['outer_fold']}_record.json" for f in folds]
+    if _claim(directory, recipe):
+        return dict(state="COMPLETE", folds=[_read(directory / name) for name in names])
+    records = train_fold_recognizers(directory, cfg["prepared_dir"], folds, dict(cfg["recognizer"]), device=cfg["device"],
+                                     supplement_dir=supplements, exclude_instance_ids=_final_ids(cfg))
+    write_json(directory / "folds.json", folds)
+    _complete(directory, recipe, ["folds.json"] + names
+              + [f"fold_{f['outer_fold']}/{name}" for f in folds for name in ("best.pt", "calibration.json")])
+    return dict(state="COMPLETE", folds=records)
+
+
+def stage_strict_bank(root, cfg):
+    """Strict OOF training bank: production bank with every training group from its fold recognizer."""
+    if _oof_mode(cfg) != "strict":
+        print("STRICT_BANK skipped: oof_mode is shared", flush=True)
+        return dict(state="SKIPPED")
+    recognizers = Path(root) / "oof_recognizers"
+    if not (recognizers / "complete.json").exists():
+        raise RuntimeError("Run the oof_recognizers stage before strict_bank")
+    folds = _read(recognizers / "folds.json")
+    records = [_read(recognizers / f"fold_{f['outer_fold']}_record.json") for f in folds]
+    prepared = [cfg["prepared_dir"]] + list(_supplement_dir(root, cfg) or [])
+    bank = build_strict_bank(Path(root) / "bank", records, prepared, Path(root) / "strict_bank", device=cfg["device"])
+    _assert_no_final_test(bank.groups, cfg, "strict_bank")
+    return dict(state="COMPLETE", groups=len(bank.groups), fingerprint=bank.fingerprint)
+
+
 def _baseline_policies(seeds):
     policies = [("front_only", 0, AlwaysStopPolicy()), ("coverage", 0, CoveragePolicy()),
                 ("fixed_sequence", 0, FixedSequencePolicy())]
@@ -186,6 +255,15 @@ def _utility(records, cost_weight):
     return float(correct - cost_weight * cost), float(correct), float(cost), float(np.mean([r["num_views"] for r in records]))
 
 
+def _teacher_cost_weight(cfg):
+    """The BC teacher's oracle cost weight; with ``unified_oracle`` it is the benchmark oracle's own."""
+    if cfg.get("unified_oracle"):
+        if "teacher_cost_weight" in cfg and cfg["teacher_cost_weight"] != cfg["oracle_cost_weight"]:
+            raise ValueError("unified_oracle requires teacher_cost_weight to equal oracle_cost_weight (or be omitted)")
+        return cfg["oracle_cost_weight"]
+    return cfg["teacher_cost_weight"]
+
+
 def stage_protocol(root, cfg):
     """Select threshold, fusion and minimum views on validation only, before any policy is trained.
 
@@ -203,6 +281,8 @@ def stage_protocol(root, cfg):
                   selection=("frozen rule, not re-selected" if fixed else
                              "max mean validation utility of front/coverage/fixed/random baselines"),
                   code_sha256=_code_hashes())
+    if cfg.get("unified_oracle"):
+        recipe["unified_oracle"] = True
     if _claim(directory, recipe):
         return _read(directory / "selection.json")
     val = bank.for_split("val")
@@ -233,8 +313,12 @@ def stage_protocol(root, cfg):
                      validation_conditions=sorted({g["condition"] for g in val.groups}),
                      stop_threshold=threshold, candidates=candidates, chosen=dict(fusion=chosen["fusion"], min_views=chosen["min_views"]),
                      protocol=asdict(protocol), utility_cost_weight=cfg["utility_cost_weight"],
-                     teacher_protocol=asdict(EpisodeProtocol(threshold["threshold"], cfg["teacher_cost_weight"], cfg["max_views"],
+                     teacher_protocol=asdict(EpisodeProtocol(threshold["threshold"], _teacher_cost_weight(cfg), cfg["max_views"],
                                                              chosen["fusion"], chosen["min_views"])))
+    if cfg.get("unified_oracle"):
+        if selection["teacher_protocol"] != selection["protocol"]:
+            raise RuntimeError("Unified oracle: the BC teacher protocol differs from the benchmark protocol")
+        selection["teacher_matches_oracle"] = True
     write_json(directory / "selection.json", selection)
     _complete(directory, recipe, ["selection.json"])
     return selection
@@ -247,8 +331,10 @@ def _protocols(root, cfg):
 
 def stage_bc(root, cfg):
     directory = _stage_dir(root, "bc")
-    bank = load_feature_bank(Path(root) / "bank")
+    bank = load_feature_bank(_policy_bank_dir(root, cfg))
     evaluation, teacher, _ = _protocols(root, cfg)
+    if cfg.get("unified_oracle") and teacher != evaluation:
+        raise RuntimeError("Unified oracle: the BC teacher protocol differs from the benchmark protocol")
     _assert_no_final_test(bank.groups, cfg, "bc")
     variants = list(cfg["bc"].get("variants", VARIANTS))
     if not variants or any(v not in VARIANTS for v in variants):
@@ -303,40 +389,120 @@ def _ppo_seed_worker(job):
     Same banks, seed, protocol, config and identity as the sequential path, so the result is
     the same; train_ppo pins its own CPU thread count and RNG state per seed.
     """
-    root, seed, checkpoint, protocol, ppo_cfg, bank_fingerprint = job
-    bank = load_feature_bank(Path(root) / "bank")
+    bank_dir, output_dir, seed, checkpoint, protocol, ppo_cfg, bank_fingerprint = job
+    bank = load_feature_bank(bank_dir)
     if bank.fingerprint != bank_fingerprint:
         raise ValueError("Bank changed between PPO dispatch and training")
-    return train_ppo(bank.for_split("train"), bank.for_split("val"), checkpoint, Path(root) / "ppo" / f"seed_{seed}",
+    return train_ppo(bank.for_split("train"), bank.for_split("val"), checkpoint, Path(output_dir),
                      seed=seed, protocol=EpisodeProtocol(**protocol), config=ppo_cfg,
                      identity=dict(stage="shift_v3_ppo", bank_fingerprint=bank_fingerprint))
 
 
-def stage_ppo(root, cfg):
-    directory = _stage_dir(root, "ppo")
-    bank = load_feature_bank(Path(root) / "bank")
+def _ppo_variants(cfg):
+    """Named PPO runs (method names ``ppo_*``) that share every ``ppo`` setting but init and allow_stop.
+
+    Returns None for configs without ``ppo_variants`` (one run, method ``ppo``, as before).
+    """
+    variants = cfg.get("ppo_variants")
+    if variants is None:
+        return None
+    if not isinstance(variants, dict) or not variants:
+        raise ValueError("ppo_variants must be a nonempty mapping of name to {init, allow_stop}")
+    if {"init", "allow_stop"} & set(cfg["ppo"]):
+        raise ValueError("With ppo_variants, init and allow_stop belong to the variants, not the shared ppo block")
+    result = {}
+    for name, spec in variants.items():
+        if not isinstance(name, str) or not re.fullmatch(r"ppo_[a-z0-9_]+", name):
+            raise ValueError(f"PPO variant names must look like ppo_<name>: {name!r}")
+        if not isinstance(spec, dict) or set(spec) != {"init", "allow_stop"}:
+            raise ValueError(f"PPO variant {name} must set exactly init and allow_stop; every other setting is shared")
+        result[name] = validate_ppo(dict(cfg["ppo"], **spec))
+    return result
+
+
+def _is_ppo(method):
+    return method == "ppo" or method.startswith("ppo_")
+
+
+def _train_ppo_run(root, cfg, directory, ppo_cfg, variant=None):
+    """Train the configured seeds of one PPO run into ``directory`` with its own stage receipt."""
+    directory.mkdir(parents=True, exist_ok=True)
+    bank_dir = _policy_bank_dir(root, cfg)
+    bank = load_feature_bank(bank_dir)
     evaluation, _, _ = _protocols(root, cfg)
-    ppo_cfg = validate_ppo(dict(cfg["ppo"]))
-    bc_summary = _read(Path(root) / "bc" / "summary.json")
-    checkpoints = {r["seed"]: r["checkpoint"] for r in bc_summary["runs"] if r["variant"] == "full"}
+    if ppo_cfg["init"] == "bc":
+        bc_summary = _read(Path(root) / "bc" / "summary.json")
+        checkpoints = {r["seed"]: r["checkpoint"] for r in bc_summary["runs"] if r["variant"] == "full"}
+        bc_hashes = {str(s): file_sha(checkpoints[s]) for s in cfg["seeds"]}
+    else:
+        checkpoints, bc_hashes = {s: None for s in cfg["seeds"]}, None      # no BC dependency at all
     parallel = bool(cfg.get("ppo_parallel_seeds", False))
     recipe = dict(bank_fingerprint=bank.fingerprint, protocol=asdict(evaluation), seeds=list(cfg["seeds"]), config=ppo_cfg,
-                  bc_checkpoints={str(s): file_sha(checkpoints[s]) for s in cfg["seeds"]}, code_sha256=_code_hashes(),
-                  parallel_seeds=parallel)
+                  bc_checkpoints=bc_hashes, code_sha256=_code_hashes(), parallel_seeds=parallel)
+    if variant is not None:
+        recipe.update(variant=variant, policy_bank=bank_dir.name)
     if _claim(directory, recipe):
         return _read(directory / "selection.json")
     _assert_no_final_test(bank.groups, cfg, "ppo")
-    _status(root, "TRAINING_PPO", seeds=list(cfg["seeds"]), parallel=parallel)
-    jobs = [(str(Path(root)), seed, checkpoints[seed], asdict(evaluation), ppo_cfg, bank.fingerprint) for seed in cfg["seeds"]]
+    _status(root, "TRAINING_PPO", variant=variant, seeds=list(cfg["seeds"]), parallel=parallel)
+    jobs = [(str(bank_dir), str(directory / f"seed_{seed}"), seed, checkpoints[seed], asdict(evaluation), ppo_cfg,
+             bank.fingerprint) for seed in cfg["seeds"]]
     runs = _map_seeds(_ppo_seed_worker, jobs, parallel)
     selection = dict(selection_split="val", cost_weight=ppo_cfg["cost_weight"], training_updates=ppo_cfg["updates"],
                      best_updates=[r["best_update"] for r in runs],
                      validation_metrics={str(s): r["validation_metrics"] for s, r in zip(cfg["seeds"], runs)},
                      checkpoints={str(s): dict(path=str(directory / f"seed_{s}" / "best.pt"), sha256=file_sha(directory / f"seed_{s}" / "best.pt"))
                                   for s in cfg["seeds"]})
+    if variant is not None:
+        selection.update(variant=variant, init=ppo_cfg["init"], allow_stop=ppo_cfg["allow_stop"])
     write_json(directory / "selection.json", selection)
     _complete(directory, recipe, ["selection.json"] + [f"seed_{s}/best.pt" for s in cfg["seeds"]])
     return selection
+
+
+def stage_ppo(root, cfg, only=None):
+    """Train PPO: the single configured run, or the named ``ppo_variants`` (all, or ``only`` these)."""
+    variants = _ppo_variants(cfg)
+    if variants is None:
+        if only:
+            raise ValueError("Selecting a PPO variant needs ppo_variants in the config")
+        return _train_ppo_run(root, cfg, _stage_dir(root, "ppo"), validate_ppo(dict(cfg["ppo"])))
+    names = list(only) if only else list(variants)
+    unknown = [name for name in names if name not in variants]
+    if unknown:
+        raise ValueError(f"Unknown PPO variants: {unknown}; configured: {list(variants)}")
+    return {name: _train_ppo_run(root, cfg, _stage_dir(root, "ppo") / name, variants[name], variant=name) for name in names}
+
+
+def _ppo_models(root, cfg):
+    """(method, seed) -> selected PPO checkpoint, best updates per run, and the shared update count."""
+    variants = _ppo_variants(cfg)
+    if variants is None:
+        selection = _read(Path(root) / "ppo" / "selection.json")
+        models = {("ppo", seed): Path(selection["checkpoints"][str(seed)]["path"]) for seed in cfg["seeds"]}
+        return models, selection["best_updates"], selection["training_updates"]
+    models, best, updates = {}, {}, set()
+    for name in variants:
+        directory = Path(root) / "ppo" / name
+        if not (directory / "complete.json").exists():
+            raise RuntimeError(f"PPO variant {name} has not completed; train every variant before the benchmark")
+        selection = _read(directory / "selection.json")
+        models.update({(name, seed): Path(selection["checkpoints"][str(seed)]["path"]) for seed in cfg["seeds"]})
+        best[name], updates = selection["best_updates"], updates | {selection["training_updates"]}
+    if len(updates) != 1:
+        raise ValueError("PPO variants must share one update budget")
+    return models, best, updates.pop()
+
+
+def _methodology(root, cfg):
+    """Methodology-v2 settings bound into the benchmark recipe and freeze (None for older configs)."""
+    variants = _ppo_variants(cfg)
+    if _oof_mode(cfg) == "shared" and not cfg.get("unified_oracle") and variants is None:
+        return None
+    return dict(oof_mode=_oof_mode(cfg), policy_bank_fingerprint=load_feature_bank(_policy_bank_dir(root, cfg)).fingerprint,
+                unified_oracle=bool(cfg.get("unified_oracle")),
+                ppo_variants=None if variants is None else {name: dict(init=v["init"], allow_stop=v["allow_stop"])
+                                                            for name, v in variants.items()})
 
 
 def stage_benchmark(root, cfg):
@@ -344,21 +510,24 @@ def stage_benchmark(root, cfg):
     directory = _stage_dir(root, "benchmark")
     bank = load_feature_bank(Path(root) / "bank")
     evaluation, teacher, protocol_selection = _protocols(root, cfg)
-    bc_summary, ppo_selection = _read(Path(root) / "bc" / "summary.json"), _read(Path(root) / "ppo" / "selection.json")
+    bc_summary = _read(Path(root) / "bc" / "summary.json")
+    ppo_models, ppo_best_updates, ppo_training_updates = _ppo_models(root, cfg)
     models = {}
     for run in bc_summary["runs"]:
         models[f"bc_{run['variant']}", run["seed"]] = Path(run["checkpoint"])
-    for seed in cfg["seeds"]:
-        models["ppo", seed] = Path(ppo_selection["checkpoints"][str(seed)]["path"])
+    models.update(ppo_models)
     method_seeds = [(m, 0) for m in ("front_only", "coverage", "fixed_sequence", "oracle")]
     method_seeds += [("random", s) for s in cfg["seeds"]]
     trained = [v for v in VARIANTS if any(r["variant"] == v for r in bc_summary["runs"])]
-    method_seeds += [(f"bc_{v}", s) for v in trained for s in cfg["seeds"]] + [("ppo", s) for s in cfg["seeds"]]
+    method_seeds += [(f"bc_{v}", s) for v in trained for s in cfg["seeds"]] + list(ppo_models)
     recipe = dict(bank_fingerprint=bank.fingerprint, protocol=asdict(evaluation), utility_cost_weight=cfg["utility_cost_weight"],
                   methods=[list(p) for p in method_seeds], models={f"{m}:{s}": file_sha(p) for (m, s), p in models.items()},
-                  ppo_best_updates=ppo_selection["best_updates"], ppo_training_updates=ppo_selection["training_updates"],
+                  ppo_best_updates=ppo_best_updates, ppo_training_updates=ppo_training_updates,
                   runtime=dict(python=sys.version, torch=str(torch.__version__), numpy=np.__version__, platform=platform.platform()),
                   code_sha256=_code_hashes())
+    methodology = _methodology(root, cfg)
+    if methodology is not None:
+        recipe["methodology"] = methodology
     if _claim(directory, recipe):
         return _read(directory / "summary.json")
     _assert_no_final_test(bank.groups, cfg, "benchmark")
@@ -370,7 +539,9 @@ def stage_benchmark(root, cfg):
                   teacher=asdict(teacher), protocol_selection=protocol_selection["chosen"],
                   stop_threshold=protocol_selection["stop_threshold"]["threshold"],
                   models={f"{m}:{s}": dict(path=str(p), sha256=file_sha(p)) for (m, s), p in models.items()},
-                  ppo_best_updates=ppo_selection["best_updates"], oracle_privileged_future_views=True)
+                  ppo_best_updates=ppo_best_updates, oracle_privileged_future_views=True)
+    if methodology is not None:
+        frozen["methodology"] = methodology
     freeze = directory / "selection_frozen.json"
     if freeze.exists():
         if _read(freeze) != frozen:
@@ -379,7 +550,7 @@ def stage_benchmark(root, cfg):
         if (directory / "episodes.jsonl").exists():
             raise ValueError("Episodes exist before the selection freeze")
         write_json(freeze, frozen)
-    policies = {key: (LearnedPPOPolicy(path) if key[0] == "ppo" else LearnedBCPolicy(path)) for key, path in models.items()}
+    policies = {key: (LearnedPPOPolicy(path) if _is_ppo(key[0]) else LearnedBCPolicy(path)) for key, path in models.items()}
     policies.update({("front_only", 0): AlwaysStopPolicy(), ("coverage", 0): CoveragePolicy(),
                      ("fixed_sequence", 0): FixedSequencePolicy()})
     records = []
@@ -412,7 +583,7 @@ def stage_benchmark(root, cfg):
                    recognizer=_read(Path(root) / "recognizer" / "training_summary.json"),
                    bc=dict(train_states=bc_summary["train_states"], val_states=bc_summary["val_states"],
                            train_action_counts=bc_summary["train_action_counts"]),
-                   ppo=dict(best_updates=ppo_selection["best_updates"], training_updates=ppo_selection["training_updates"]),
+                   ppo=dict(best_updates=ppo_best_updates, training_updates=ppo_training_updates),
                    **reports, limitations=list(cfg.get("limitations", DEFAULT_LIMITATIONS)))
     write_json(directory / "summary.json", summary)
     artifacts = [p.relative_to(directory).as_posix() for p in directory.iterdir() if p.is_file() and p.name not in ("complete.json", "status.json")]
@@ -471,7 +642,7 @@ def stage_final(root, cfg, *, allow_final_test=False):
     if expected_ids and {g["instance_id"] for g in final.groups} != set(expected_ids):
         raise ValueError("Final-test renders do not match the manifest's final-test objects")
     models = {tuple(key.rsplit(":", 1)): item["path"] for key, item in frozen["models"].items()}
-    policies = {(m, int(s)): (LearnedPPOPolicy(p) if m == "ppo" else LearnedBCPolicy(p)) for (m, s), p in models.items()}
+    policies = {(m, int(s)): (LearnedPPOPolicy(p) if _is_ppo(m) else LearnedBCPolicy(p)) for (m, s), p in models.items()}
     policies.update({("front_only", 0): AlwaysStopPolicy(), ("coverage", 0): CoveragePolicy(),
                      ("fixed_sequence", 0): FixedSequencePolicy()})
     records = []
@@ -502,12 +673,18 @@ def stage_final(root, cfg, *, allow_final_test=False):
     return summary
 
 
-STAGE_FUNCTIONS = dict(prepare=stage_prepare, recognizer=stage_recognizer, bank=stage_bank, protocol=stage_protocol,
+STAGE_FUNCTIONS = dict(prepare=stage_prepare, recognizer=stage_recognizer, bank=stage_bank,
+                       oof_recognizers=stage_oof_recognizers, strict_bank=stage_strict_bank, protocol=stage_protocol,
                        bc=stage_bc, ppo=stage_ppo, benchmark=stage_benchmark)
 
 
-def run_stages(output_root, cfg, stages=STAGES, *, allow_final_test=False):
-    """Run the requested stages. 'final' is never part of the default stages and needs the flag."""
+def run_stages(output_root, cfg, stages=STAGES, *, allow_final_test=False, ppo_variants=None):
+    """Run the requested stages. 'final' is never part of the default stages and needs the flag.
+
+    ``ppo_variants`` restricts the ppo stage to those named variants (default: all configured).
+    """
+    if ppo_variants and "ppo" not in stages:
+        raise ValueError("PPO variants can only be selected for the ppo stage")
     root = Path(output_root)
     root.mkdir(parents=True, exist_ok=True)
     write_json(root / "config.json", cfg)
@@ -518,6 +695,8 @@ def run_stages(output_root, cfg, stages=STAGES, *, allow_final_test=False):
         _status(root, "START_" + stage.upper())
         if stage == "final":
             results[stage] = stage_final(root, cfg, allow_final_test=allow_final_test)
+        elif stage == "ppo":
+            results[stage] = stage_ppo(root, cfg, only=ppo_variants)
         else:
             results[stage] = STAGE_FUNCTIONS[stage](root, cfg)
         _status(root, "DONE_" + stage.upper())

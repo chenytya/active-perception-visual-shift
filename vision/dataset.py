@@ -342,3 +342,33 @@ class CombinedPreparedDataset(Dataset):
         part = int(np.searchsorted(self._offsets, index, side="right") - 1)
         image, label, _ = self.parts[part][index - int(self._offsets[part])]
         return image, label, index
+
+
+class InstanceSubsetDataset(Dataset):
+    """A prepared split without the listed instances (strict out-of-fold recognizer training).
+
+    The dropped instances' images are never returned; ``rows`` lists the kept rows only and
+    ``__getitem__`` returns the subset index. The fingerprint binds the dropped IDs.
+    """
+
+    def __init__(self, dataset, drop_instance_ids):
+        dropped = frozenset(drop_instance_ids)
+        if not dropped:
+            raise ValueError("InstanceSubsetDataset needs at least one instance to drop")
+        self.dataset = dataset
+        self.split = dataset.split
+        self.manifest = dataset.manifest
+        self.dropped_instance_ids = sorted(dropped)
+        self._indices = [index for index, row in enumerate(dataset.rows) if row["instance_id"] not in dropped]
+        self.rows = [dataset.rows[index] for index in self._indices]
+        self.fingerprint = _json_hash(dict(base=dataset.fingerprint, dropped_instance_ids=self.dropped_instance_ids))
+
+    def __len__(self):
+        return len(self._indices)
+
+    def __getitem__(self, index):
+        index = int(index)
+        if not 0 <= index < len(self):
+            raise IndexError(index)
+        image, label, _ = self.dataset[self._indices[index]]
+        return image, label, index

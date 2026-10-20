@@ -12,7 +12,7 @@ Use IID or normal visual conditions for the in-distribution reference and evalua
 
 ## Matched policy comparisons
 
-All methods use the **same object set, starting viewpoints, discrete action space, view budget, classifier, uncertainty estimator, and camera movement-cost definition**. Phase 1 compares random, heuristic, and BC policies. A one-step lookahead oracle may inspect all candidate next views in simulation to select the best action by expected uncertainty reduction minus movement cost. Use its decisions for BC demonstrations and expert-reference diagnostics. The existing fixed-view helper provides an optional diagnostic control.
+All methods use the **same object set, starting viewpoints, discrete action space, view budget, classifier, uncertainty estimator, and camera movement-cost definition**. Phase 1 compares random, heuristic, and BC policies. A one-step lookahead oracle may inspect all candidate next views in simulation to select the action with the largest resulting reduction in fused predictive entropy minus movement cost. Use its decisions for BC demonstrations and expert-reference diagnostics. The existing fixed-view helper provides an optional diagnostic control.
 
 Phase 2 adds PPO and compares PPO with BC under identical inputs, backbone, actions, and IID/OOD tests. Also report environment interaction samples, training time/compute, and learning curves. Phase 3 compares task-agnostic and task-conditioned policies on `IDENTIFY` and `INSPECT_FEATURE` under a defined task-specific success criterion.
 

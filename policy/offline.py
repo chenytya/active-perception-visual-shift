@@ -172,7 +172,8 @@ class OfflineEpisode:
         history = np.zeros(6, dtype=np.float32)
         history[self._visited] = 1.0
         return PolicyState(self.output.visual_embedding.copy(), self.output.uncertainty,
-                           current, history, self.legal_action_mask)
+                           current, history, self.legal_action_mask,
+                           np.asarray(self.output.class_probabilities, dtype=np.float32).copy())
 
 
 def _trace_observation(env: OfflineEpisode) -> dict:
@@ -308,7 +309,13 @@ class FixedSequencePolicy:
 
 
 class OraclePolicy:
-    """Privileged one-step uncertainty reference; never used as deployed BC."""
+    """Privileged one-step entropy-reduction Oracle (the BC teacher); never deployed.
+
+    It inspects the actual candidate next view in the offline bank and scores each legal
+    movement by the resulting reduction in fused predictive entropy minus cost_weight times
+    the normalized movement cost; STOP scores 0. It never sees the ground-truth class. It is
+    one-step greedy: not optimal and not an upper bound.
+    """
 
     def __init__(self, env: OfflineEpisode) -> None:
         self.env = env
@@ -337,12 +344,15 @@ class OraclePolicy:
         raise ValueError("No legal actions remain")
 
 
-def generate_demonstrations(bank, protocol: EpisodeProtocol) -> dict[str, np.ndarray]:
-    """Label every unique reachable decision state in the supplied scene bank."""
+def generate_demonstrations(bank, protocol: EpisodeProtocol, *, class_probabilities: bool = False) -> dict[str, np.ndarray]:
+    """Label every unique reachable decision state in the supplied scene bank.
+
+    ``class_probabilities`` also records each state's fused posterior (the 531-d belief state).
+    """
     fields: dict[str, list] = {key: [] for key in (
         "embedding", "uncertainty", "current_view", "history_mask",
         "legal_action_mask", "actions", "group_indices", "action_scores",
-    )}
+    ) + (("class_probabilities",) if class_probabilities else ())}
     for group_index in range(len(bank.groups)):
         seen: set[tuple[frozenset[int], int]] = set()
 
@@ -372,6 +382,8 @@ def generate_demonstrations(bank, protocol: EpisodeProtocol) -> dict[str, np.nda
             fields["actions"].append(ACTIONS.index(selected))
             fields["group_indices"].append(group_index)
             fields["action_scores"].append(oracle.action_scores())
+            if class_probabilities:
+                fields["class_probabilities"].append(state.class_probabilities)
             for action in ACTIONS[:-1]:
                 if state.legal_action_mask[ACTIONS.index(action)]:
                     visit((*prefix, action))
@@ -379,7 +391,7 @@ def generate_demonstrations(bank, protocol: EpisodeProtocol) -> dict[str, np.nda
         visit(())
     sizes = {"embedding": (512,), "uncertainty": (1,), "current_view": (6,),
              "history_mask": (6,), "legal_action_mask": (6,), "actions": (),
-             "group_indices": (), "action_scores": (6,)}
+             "group_indices": (), "action_scores": (6,), "class_probabilities": (6,)}
     dtypes = {"legal_action_mask": np.bool_, "actions": np.int64,
               "group_indices": np.int64, "action_scores": np.float64}
     return {key: np.asarray(values, dtype=dtypes.get(key, np.float32)).reshape((-1, *sizes[key]))

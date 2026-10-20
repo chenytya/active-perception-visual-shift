@@ -239,7 +239,8 @@ def _history_csv(output_dir, history):
 
 
 def run_training(prepared_dir, output_dir, config=None, *, device='cuda', resume=False, stop_after_epoch=None,
-                 supplement_dir=None, exclude_instance_ids=(), holdout_instance_ids=()):
+                 supplement_dir=None, exclude_instance_ids=(), holdout_instance_ids=(), development_dir=None,
+                 train_conditions=None):
     """Two-stage training. ``supplement_dir`` (a path or a list of paths) adds prepared
     train/validation supplements: real shifted renders and/or new objects. A supplement may
     never repeat a primary image (same instance, start, condition and view). Without one the
@@ -247,8 +248,15 @@ def run_training(prepared_dir, output_dir, config=None, *, device='cuda', resume
     test) must not appear anywhere in training or validation; the check raises if it does.
     ``holdout_instance_ids`` (a strict out-of-fold outer fold) are training instances whose
     images are removed from training; they must not be validation instances, so neither
-    early stopping nor the temperature ever sees them."""
-    from vision.dataset import FINAL_TEST_SPLIT, CombinedPreparedDataset, InstanceSubsetDataset, PreparedImageDataset
+    early stopping nor the temperature ever sees them.
+
+    Methodology v3 (both off by default): ``development_dir`` is a prepared development cache
+    whose ``recognizer_val`` split drives early stopping and checkpoint selection and whose
+    ``calibration`` split alone fits the temperature; the policy-validation objects (split
+    ``val``) are then not used by the recognizer at all. ``train_conditions`` keeps only those
+    visual conditions in the training data (e.g. ``("iid_normal",)``)."""
+    from vision.dataset import (FINAL_TEST_SPLIT, CombinedPreparedDataset, ConditionSubsetDataset,
+                                InstanceSubsetDataset, PreparedImageDataset)
     from vision.model import ResNet18Classifier
     from vision.calibration import fit_temperature, classification_metrics
     from vision.reporting import save_validation_report, plot_training_history
@@ -286,16 +294,32 @@ def run_training(prepared_dir, output_dir, config=None, *, device='cuda', resume
         keys = [(r['instance_id'], r.get('start_index'), r['condition'], r['view_id']) for r in extra]
         if set(keys) & primary_keys or len(set(keys)) != len(keys):
             raise ValueError('A supplement repeats an image that is already in the primary cache or another supplement')
+    calibration_data = None
+    if development_dir is not None:
+        val_data = PreparedImageDataset(development_dir, 'recognizer_val')
+        calibration_data = PreparedImageDataset(development_dir, 'calibration')
+    conditions = None
+    if train_conditions is not None:
+        conditions = tuple(train_conditions)
+        train_data = ConditionSubsetDataset(train_data, conditions)
+        if any(row['condition'] not in conditions for part in (val_data, calibration_data) if part is not None for row in part.rows):
+            raise ValueError('Early stopping and calibration must use only the training conditions')
+    calibration_rows = calibration_data.rows if calibration_data is not None else []
     excluded = frozenset(exclude_instance_ids)
-    if any(row['split'] == FINAL_TEST_SPLIT or row['instance_id'] in excluded for row in train_data.rows + val_data.rows):
+    if any(row['split'] == FINAL_TEST_SPLIT or row['instance_id'] in excluded
+           for row in train_data.rows + val_data.rows + calibration_rows):
         raise ValueError('Final-test objects must never enter recognizer training or calibration')
+    if calibration_data is not None:
+        train_ids, val_ids, cal_ids = ({row['instance_id'] for row in part.rows} for part in (train_data, val_data, calibration_data))
+        if train_ids & cal_ids or val_ids & cal_ids:
+            raise ValueError('Calibration objects must be disjoint from training and early-stopping objects')
     holdout = frozenset(holdout_instance_ids)
     if holdout:
         if holdout & excluded:
             raise ValueError('An instance cannot be both held out and excluded')
         if not holdout <= {row['instance_id'] for row in train_data.rows}:
             raise ValueError('Held-out instances must be training instances')
-        if holdout & {row['instance_id'] for row in val_data.rows}:
+        if holdout & {row['instance_id'] for row in val_data.rows + calibration_rows}:
             raise ValueError('Held-out instances must never enter validation or calibration')
         train_data = InstanceSubsetDataset(train_data, holdout)
         if holdout & {row['instance_id'] for row in train_data.rows}:
@@ -314,6 +338,11 @@ def run_training(prepared_dir, output_dir, config=None, *, device='cuda', resume
         recipe['excluded_final_test_instances'] = sorted(excluded)
     if holdout:
         recipe['holdout_instance_ids'] = sorted(holdout)
+    if calibration_data is not None:
+        recipe['development'] = dict(fingerprint=calibration_data.fingerprint, early_stopping_split='recognizer_val',
+                                     calibration_split='calibration')
+    if conditions is not None:
+        recipe['train_conditions'] = sorted(conditions)
     output_dir = Path(output_dir)
     existing_recipe = (output_dir / 'run_recipe.json').exists()
     ensure_recipe(output_dir, recipe, resume=resume)
@@ -439,14 +468,31 @@ def run_training(prepared_dir, output_dir, config=None, *, device='cuda', resume
         order = validation['indices'].argsort()
         logits, labels = validation['logits'][order], validation['labels'][order]
         atomic_torch_save(dict(logits=logits, labels=labels, class_names=recipe['class_names']), output_dir / 'validation_logits.pt')
-        temperature = fit_temperature(logits, labels)
+        if calibration_data is not None:
+            # The temperature sees the calibration objects only, never the early-stopping ones.
+            calibration_loader = DataLoader(calibration_data, shuffle=False, **worker_args)
+            fitted = run_epoch(model, calibration_loader, device, return_predictions=True)
+            cal_order = fitted['indices'].argsort()
+            cal_logits, cal_labels = fitted['logits'][cal_order], fitted['labels'][cal_order]
+            atomic_torch_save(dict(logits=cal_logits, labels=cal_labels, class_names=recipe['class_names']),
+                              output_dir / 'calibration_logits.pt')
+            temperature = fit_temperature(cal_logits, cal_labels)
+        else:
+            temperature = fit_temperature(logits, labels)
         uncalibrated = classification_metrics(logits, labels)
-        source_path = train_data.manifest.get('source_root')
+        # Report images come from the early-stopping rows' own source (the development cache in v3).
+        source_path = (val_data if calibration_data is not None else train_data).manifest.get('source_root')
         calibrated = save_validation_report(output_dir / 'reports', logits, labels, val_data.rows,
                                              recipe['class_names'], temperature=temperature, source_root=source_path)
-        write_json(output_dir / 'calibration.json', dict(temperature=temperature, fitted_on='val',
-                   class_names=recipe['class_names'], best_checkpoint_sha256=file_sha(output_dir / 'best.pt'),
-                   uncalibrated_nll=uncalibrated['nll'], calibrated_nll=calibrated['nll']))
+        calibration_record = dict(temperature=temperature, fitted_on='calibration' if calibration_data is not None else 'val',
+                                  class_names=recipe['class_names'], best_checkpoint_sha256=file_sha(output_dir / 'best.pt'),
+                                  uncalibrated_nll=uncalibrated['nll'], calibrated_nll=calibrated['nll'])
+        if calibration_data is not None:
+            calibration_record.update(calibration_instance_ids=sorted({row['instance_id'] for row in calibration_data.rows}),
+                                      calibration_images=len(calibration_data),
+                                      calibration_split_uncalibrated=classification_metrics(cal_logits, cal_labels),
+                                      calibration_split_calibrated=classification_metrics(cal_logits, cal_labels, temperature))
+        write_json(output_dir / 'calibration.json', calibration_record)
         plot_training_history(output_dir / 'reports', history)
         summary = dict(state='COMPLETE', completed_epochs=len(history), best_epoch=best['epoch'],
                        early_stopped=early_stopped, train_images=len(train_data), val_images=len(val_data),
@@ -456,14 +502,22 @@ def run_training(prepared_dir, output_dir, config=None, *, device='cuda', resume
                        training_seconds=sum(row['seconds'] for row in history),
                        elapsed_seconds=time.monotonic() - started, best_checkpoint_sha256=file_sha(output_dir / 'best.pt'),
                        prepared_fingerprint=train_data.fingerprint)
+        if holdout or calibration_data is not None:
+            # Provenance: exactly which instances trained, early-stopped and calibrated this model.
+            summary.update(training_instance_ids=sorted({row['instance_id'] for row in train_data.rows}),
+                           early_stopping_instance_ids=sorted({row['instance_id'] for row in val_data.rows}),
+                           calibration_instance_ids=sorted({row['instance_id'] for row in (calibration_data or val_data).rows}))
         if holdout:
-            # Strict out-of-fold provenance: exactly which instances trained and calibrated this model.
-            summary.update(holdout_instance_ids=sorted(holdout),
-                           training_instance_ids=sorted({row['instance_id'] for row in train_data.rows}),
-                           calibration_instance_ids=sorted({row['instance_id'] for row in val_data.rows}))
+            summary.update(holdout_instance_ids=sorted(holdout))
+        if calibration_data is not None:
+            summary.update(calibration_split='calibration', calibration_images=len(calibration_data))
+        if conditions is not None:
+            summary.update(train_conditions=sorted(conditions))
         _history_csv(output_dir, history)
         artifact_paths = [output_dir / name for name in ('best.pt','last.pt','calibration.json',
                           'validation_logits.pt','metrics.csv','run_config.json','environment.json')]
+        if calibration_data is not None:
+            artifact_paths.append(output_dir / 'calibration_logits.pt')
         artifact_paths += [path for path in (output_dir / 'reports').rglob('*') if path.is_file()]
         summary['artifact_sha256'] = {path.relative_to(output_dir).as_posix():file_sha(path)
                                      for path in artifact_paths}

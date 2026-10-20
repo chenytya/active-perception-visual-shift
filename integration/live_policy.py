@@ -92,7 +92,8 @@ class ObservedPolicyWorker:
         else:
             state = PolicyState(output.visual_embedding, output.uncertainty,
                                 np.asarray(request['current_view'], dtype=np.float32),
-                                np.asarray(request['history_mask'], dtype=np.float32), legal)
+                                np.asarray(request['history_mask'], dtype=np.float32), legal,
+                                np.asarray(output.class_probabilities, dtype=np.float32))
             selected = self.policy.select(state)
             if selected not in ACTIONS or not legal[ACTIONS.index(selected)]:
                 raise ValueError('Illegal policy action')

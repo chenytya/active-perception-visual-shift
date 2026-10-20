@@ -1,0 +1,471 @@
+{
+ "review_method": "Six-view Isaac Sim preview (unchanged v2 preview mode: start yaw 0, radius 4x object size) inspected per candidate on contact sheets; same acceptance checks as v2 and diversity v3 (correct category, single object, upright pose, valid material, complete target visible, view-dependent features, fixed laptop lid; near-invisible white/transparent models rejected); automatic screening for malformed USD first. Within each class the four accepted objects were chosen to differ in shape and appearance.",
+ "preview_outputs": [
+  "outputs/qa_methodology_v3_preview_mug_20261020",
+  "outputs/qa_methodology_v3_preview_bottle_20261020",
+  "outputs/qa_methodology_v3_preview_can_20261020",
+  "outputs/qa_methodology_v3_preview_bowl_20261020",
+  "outputs/qa_methodology_v3_preview_camera_20261020",
+  "outputs/qa_methodology_v3_preview_laptop_20261020",
+  "outputs/qa_methodology_v3_topup_preview_mug_20261020",
+  "outputs/qa_methodology_v3_topup_preview_bowl_20261020"
+ ],
+ "accepted_per_class": {
+  "mug": 4,
+  "bottle": 4,
+  "can": 4,
+  "bowl": 4,
+  "camera": 4,
+  "laptop": 4
+ },
+ "records": [
+  {
+   "uid": "13f29fef23f5432f8e179118ae3c14c7",
+   "class_name": "bottle",
+   "name": "GARRAFA",
+   "acquisition": "v2_candidate_unused_20261007",
+   "decision": "accept",
+   "reason": "slim green glass wine bottle"
+  },
+  {
+   "uid": "40f7bac9be754b928f24c52d9f6b340e",
+   "class_name": "bottle",
+   "name": "Bagnoschiuma Felce Azzurra del 1979",
+   "acquisition": "methodology_v3_download_20261020",
+   "decision": "accept",
+   "reason": "blue plastic shower-gel bottle with a label"
+  },
+  {
+   "uid": "7f2daeea9eea45f8a9ef854661e99ee4",
+   "class_name": "bottle",
+   "name": "Beer Bottle",
+   "acquisition": "methodology_v3_download_20261020",
+   "decision": "accept",
+   "reason": "stubby black beer bottle"
+  },
+  {
+   "uid": "d81bcea0168440f486e67b0ba9caf95a",
+   "class_name": "bottle",
+   "name": "Wine",
+   "acquisition": "v2_candidate_unused_20261007",
+   "decision": "accept",
+   "reason": "dark red wine bottle"
+  },
+  {
+   "uid": "8a816cc6304942a9829f567ddf39ddcd",
+   "class_name": "bottle",
+   "name": "HW14_3",
+   "acquisition": "methodology_v3_download_20261020",
+   "decision": "reject",
+   "reason": "unclear category with loose extra parts"
+  },
+  {
+   "uid": "b8a7cc0278304cf0882ddf25040af3d9",
+   "class_name": "bottle",
+   "name": "Desk item #2 Bottle model showcase",
+   "acquisition": "v2_candidate_unused_20261007",
+   "decision": "reject",
+   "reason": "white bottle plus separate objects; nearly invisible"
+  },
+  {
+   "uid": "7ef22083747845b696838f2412fb7652",
+   "class_name": "bottle",
+   "name": "Sketchfab_2018_09_30_15_18_53",
+   "acquisition": "methodology_v3_download_20261020",
+   "decision": "reserve",
+   "reason": "third wine bottle, redundant with the two selected"
+  },
+  {
+   "uid": "9fdec344b69d4cc89fc18b7171ef2e00",
+   "class_name": "bottle",
+   "name": "Wine Bottle Deconstructed",
+   "acquisition": "methodology_v3_download_20261020",
+   "decision": "reserve",
+   "reason": "wine bottle with protruding label parts; redundant shape"
+  },
+  {
+   "uid": "c872c2c0346b486c85e2978284841a00",
+   "class_name": "bottle",
+   "name": "1940s Wine Bottle Molotov",
+   "acquisition": "methodology_v3_download_20261020",
+   "decision": "reserve",
+   "reason": "pale wine bottle with a cloth rag; low contrast"
+  },
+  {
+   "uid": "15b103f822ef4d92a386e95746a9aebe",
+   "class_name": "bowl",
+   "name": "4-cleaned",
+   "acquisition": "methodology_v3_topup_20261020",
+   "decision": "accept",
+   "reason": "brown conical ceramic bowl"
+  },
+  {
+   "uid": "29a9f10274f04aedb1d5103a08ad011a",
+   "class_name": "bowl",
+   "name": "Clay bowl 16th century",
+   "acquisition": "methodology_v3_download_20261020",
+   "decision": "accept",
+   "reason": "dark carinated clay bowl"
+  },
+  {
+   "uid": "610e117860ed43d4bb0dbca1099eecdb",
+   "class_name": "bowl",
+   "name": "Vasija Precolombina MEMAB",
+   "acquisition": "methodology_v3_topup_20261020",
+   "decision": "accept",
+   "reason": "blue-and-white bowl on a pedestal foot"
+  },
+  {
+   "uid": "9e297d68214143b4a36c7514ee45ef7a",
+   "class_name": "bowl",
+   "name": "Vas Mic M",
+   "acquisition": "methodology_v3_topup_20261020",
+   "decision": "accept",
+   "reason": "shallow pale ceramic bowl"
+  },
+  {
+   "uid": "8487824860ab4ff7b9c54665eaf2f050",
+   "class_name": "bowl",
+   "name": "Old mortar",
+   "acquisition": "methodology_v3_download_20261020",
+   "decision": "reject",
+   "reason": "mortar with a separate pestle (two objects)"
+  },
+  {
+   "uid": "ac5b67af3ede4449a971355b60b3228a",
+   "class_name": "bowl",
+   "name": "Metal Pot",
+   "acquisition": "methodology_v3_download_20261020",
+   "decision": "reject",
+   "reason": "pot with a long handle, nearly invisible"
+  },
+  {
+   "uid": "608a5332c9d848db9e22ca189aa0ed7d",
+   "class_name": "bowl",
+   "name": "Vaso de fondo plano",
+   "acquisition": "methodology_v3_download_20261020",
+   "decision": "reserve",
+   "reason": "vessel with a damaged rim; the intact vessels were preferred"
+  },
+  {
+   "uid": "842e26f631d948b08fcf178b557aa99f",
+   "class_name": "bowl",
+   "name": "Bowl",
+   "acquisition": "methodology_v3_download_20261020",
+   "decision": "reserve",
+   "reason": "plain white bowl; low contrast"
+  },
+  {
+   "uid": "072a06f2900a4807865dc9aa90f28ad2",
+   "class_name": "camera",
+   "name": "Camera_Leica_low_poly",
+   "acquisition": "v2_candidate_unused_20261007",
+   "decision": "accept",
+   "reason": "rangefinder camera (Leica style)"
+  },
+  {
+   "uid": "0e0b88c0baf8434fbd236ee93dc8d107",
+   "class_name": "camera",
+   "name": "Vintage camera - Certo SONNY - Dolly Vest Pocket",
+   "acquisition": "methodology_v3_download_20261020",
+   "decision": "accept",
+   "reason": "folding bellows camera"
+  },
+  {
+   "uid": "384ae2f1edf44f76849cfbc0321aace4",
+   "class_name": "camera",
+   "name": "курсовая работа \"Фотоапапрат\".",
+   "acquisition": "v2_candidate_unused_20261007",
+   "decision": "accept",
+   "reason": "twin-lens reflex camera"
+  },
+  {
+   "uid": "c9f7688b9b0d4e2ea8e660c2b08de980",
+   "class_name": "camera",
+   "name": "Vintage Camera",
+   "acquisition": "v2_candidate_unused_20261007",
+   "decision": "accept",
+   "reason": "SLR camera with a large lens"
+  },
+  {
+   "uid": "4a8fe5925e1f4c7089befdf00de3a768",
+   "class_name": "camera",
+   "name": "Cámara antigua",
+   "acquisition": "methodology_v3_download_20261020",
+   "decision": "reject",
+   "reason": "renders as a flat disk with a tiny camera (extra geometry, wrong scale)"
+  },
+  {
+   "uid": "96b035df0c4641e39614db40c535000e",
+   "class_name": "camera",
+   "name": "Watanabe",
+   "acquisition": "methodology_v3_download_20261020",
+   "decision": "reject",
+   "reason": "not a camera: a near-invisible white figure"
+  },
+  {
+   "uid": "e83f4e4af55540c286ec7de102379ad3",
+   "class_name": "camera",
+   "name": "Aparat foto",
+   "acquisition": "methodology_v3_download_20261020",
+   "decision": "reject",
+   "reason": "white bellows camera, nearly invisible"
+  },
+  {
+   "uid": "3db1f4b37cf24982a353e52bb330f534",
+   "class_name": "camera",
+   "name": "Leitz Anastigmat",
+   "acquisition": "methodology_v3_download_20261020",
+   "decision": "reserve",
+   "reason": "second rangefinder camera, redundant with the Leica"
+  },
+  {
+   "uid": "10ac5e64861a4cb4868a244d08496b97",
+   "class_name": "can",
+   "name": "Spray Can - Textures",
+   "acquisition": "methodology_v3_download_20261020",
+   "decision": "accept",
+   "reason": "blue aerosol spray can"
+  },
+  {
+   "uid": "476b23ffca3f43b2a8cad354a35072eb",
+   "class_name": "can",
+   "name": "A Realistic Textured Can",
+   "acquisition": "v2_candidate_unused_20261007",
+   "decision": "accept",
+   "reason": "realistic red drink can"
+  },
+  {
+   "uid": "663b5edc92a543668c1b602981e724a4",
+   "class_name": "can",
+   "name": "Canned Fecies (Poo Tin)",
+   "acquisition": "methodology_v3_download_20261020",
+   "decision": "accept",
+   "reason": "patterned food tin"
+  },
+  {
+   "uid": "e867291098e44a55920a1f59fc69dfd4",
+   "class_name": "can",
+   "name": "Lubricante 6 en 1",
+   "acquisition": "methodology_v3_download_20261020",
+   "decision": "accept",
+   "reason": "yellow lubricant aerosol can"
+  },
+  {
+   "uid": "38baa418ff3e4f42b5b71c82388560e6",
+   "class_name": "can",
+   "name": "Coke's bin",
+   "acquisition": "methodology_v3_download_20261020",
+   "decision": "reserve",
+   "reason": "can-shaped Coca-Cola bin; category less clear than the selected cans"
+  },
+  {
+   "uid": "3e0903b811fb42e89fdec0fe24212047",
+   "class_name": "can",
+   "name": "Gold Acrylic Spray Paint #3DST46",
+   "acquisition": "methodology_v3_download_20261020",
+   "decision": "reserve",
+   "reason": "second spray can, redundant with the selected aerosols"
+  },
+  {
+   "uid": "434f6bbbf54a4a7482ba0afea619861d",
+   "class_name": "can",
+   "name": "Can",
+   "acquisition": "v2_candidate_unused_20261007",
+   "decision": "reserve",
+   "reason": "plain dark red can, redundant with the selected red can"
+  },
+  {
+   "uid": "5e1c5212624041a8901dfe3503107bde",
+   "class_name": "can",
+   "name": "low  metal coke can  Coca Cola",
+   "acquisition": "v2_candidate_unused_20261007",
+   "decision": "reserve",
+   "reason": "plain red drink can, redundant with the selected red can"
+  },
+  {
+   "uid": "f16ccbacda724e27ba5112b5b6355558",
+   "class_name": "can",
+   "name": "Textured Easy Prop",
+   "acquisition": "methodology_v3_download_20261020",
+   "decision": "reserve",
+   "reason": "third aerosol can, redundant"
+  },
+  {
+   "uid": "4c23ef1cb8d2476cae143f3025be9857",
+   "class_name": "laptop",
+   "name": "Surface Pro Black [Download]",
+   "acquisition": "methodology_v3_download_20261020",
+   "decision": "accept",
+   "reason": "2-in-1 with kickstand screen and keyboard; reads as an opened laptop"
+  },
+  {
+   "uid": "6f4a0b64512f412aa46403796201ac1c",
+   "class_name": "laptop",
+   "name": "Laptop",
+   "acquisition": "v2_candidate_unused_20261007",
+   "decision": "accept",
+   "reason": "laptop with a red backlit keyboard, opened"
+  },
+  {
+   "uid": "933b943b67664ab692052bdceaf11f4e",
+   "class_name": "laptop",
+   "name": "Baked 3d Shortcut",
+   "acquisition": "methodology_v3_download_20261020",
+   "decision": "accept",
+   "reason": "textured laptop with a printed screen, opened"
+  },
+  {
+   "uid": "e1211c160a9a414a9c4788a1bd4b0c2c",
+   "class_name": "laptop",
+   "name": "Minimal Laptop",
+   "acquisition": "v2_candidate_unused_20261007",
+   "decision": "accept",
+   "reason": "minimal dark laptop, opened"
+  },
+  {
+   "uid": "1171ec9c8dc9475db82270c1461aa933",
+   "class_name": "laptop",
+   "name": "Gaming divices props",
+   "acquisition": "methodology_v3_download_20261020",
+   "decision": "reject",
+   "reason": "multi-object props scene"
+  },
+  {
+   "uid": "c591ac5a800846cea4d0861275e32570",
+   "class_name": "laptop",
+   "name": "HP Laptop",
+   "acquisition": "v2_candidate_unused_20261007",
+   "decision": "reject",
+   "reason": "extra geometry next to the laptop; the laptop renders tiny"
+  },
+  {
+   "uid": "0c9b25af73464d978658dbf17c5ac4ab",
+   "class_name": "laptop",
+   "name": "Laptop from Poly by Google",
+   "acquisition": "v2_candidate_unused_20261007",
+   "decision": "reserve",
+   "reason": "laptop lying on its side; would need a pose correction"
+  },
+  {
+   "uid": "047462f5fdc244339511f87f4df49446",
+   "class_name": "mug",
+   "name": "Wooden Mug",
+   "acquisition": "methodology_v3_topup_20261020",
+   "decision": "accept",
+   "reason": "striped wooden mug with a drawn face"
+  },
+  {
+   "uid": "543c9a06fc8f47648f440b2c36b354d0",
+   "class_name": "mug",
+   "name": "\"Włocławek\" mug from the house of Szymon Kluger",
+   "acquisition": "methodology_v3_download_20261020",
+   "decision": "accept",
+   "reason": "beige mug with a red rim stripe; clear contrast and handle"
+  },
+  {
+   "uid": "82e943e3cfac4da5a20d189ddbd6abdf",
+   "class_name": "mug",
+   "name": "Mug with Snake Decal",
+   "acquisition": "methodology_v3_topup_20261020",
+   "decision": "accept",
+   "reason": "dark gradient mug with a red snake decal"
+  },
+  {
+   "uid": "a564a11174be455bbce4698f7da92fdf",
+   "class_name": "mug",
+   "name": "Scene",
+   "acquisition": "methodology_v3_download_20261020",
+   "decision": "accept",
+   "reason": "red mug with a yellow arrow print"
+  },
+  {
+   "uid": "0166cd3012284d0cb89d0c6548f9680c",
+   "class_name": "mug",
+   "name": "Simple Mug",
+   "acquisition": "v2_candidate_unused_20261007",
+   "decision": "reject",
+   "reason": "plain white mug, nearly invisible against the grey background"
+  },
+  {
+   "uid": "3cea231970204cdd82696c90fc1ade2e",
+   "class_name": "mug",
+   "name": "Ed's Mug",
+   "acquisition": "methodology_v3_topup_20261020",
+   "decision": "reject",
+   "reason": "photogrammetry scan that includes a slab of the ground under the mug"
+  },
+  {
+   "uid": "63660b72eff64e63947bd7fd84629d94",
+   "class_name": "mug",
+   "name": "Cup made in blender",
+   "acquisition": "methodology_v3_download_20261020",
+   "decision": "reject",
+   "reason": "plain white mug, nearly invisible against the grey background"
+  },
+  {
+   "uid": "74f2d58ffb5f4fc8951be72cd13f64d6",
+   "class_name": "mug",
+   "name": "Кружка",
+   "acquisition": "methodology_v3_download_20261020",
+   "decision": "reject",
+   "reason": "plain white mug, nearly invisible against the grey background"
+  },
+  {
+   "uid": "76c92ae8920e4bd4b553122fadc8d570",
+   "class_name": "mug",
+   "name": "Character Design Mug",
+   "acquisition": "methodology_v3_topup_20261020",
+   "decision": "reject",
+   "reason": "white mug, nearly invisible against the grey background"
+  },
+  {
+   "uid": "7cc9e64d7ffd4e369595062abb3ab177",
+   "class_name": "mug",
+   "name": "Coffee Mug",
+   "acquisition": "v2_candidate_unused_20261007",
+   "decision": "reject",
+   "reason": "plain white mug; low-contrast appearance"
+  },
+  {
+   "uid": "97ddd7db0b5b471983db0d6526991dc1",
+   "class_name": "mug",
+   "name": "Mighty Amberis- Lappi",
+   "acquisition": "methodology_v3_download_20261020",
+   "decision": "reject",
+   "reason": "white mug with faint embossing, nearly invisible"
+  },
+  {
+   "uid": "9f57c839da2b49ba9fbdbcf0a8868ab0",
+   "class_name": "mug",
+   "name": "Jug",
+   "acquisition": "methodology_v3_download_20261020",
+   "decision": "reject",
+   "reason": "automatic: malformed USD, an empty mesh breaks the renderer's bounds computation"
+  },
+  {
+   "uid": "2ce176f569cf41709629e713ece8d1bb",
+   "class_name": "mug",
+   "name": "Cute Coffee Cup",
+   "acquisition": "v2_candidate_unused_20261007",
+   "decision": "reserve",
+   "reason": "white cup with a printed face and coffee; low contrast, kept as a spare"
+  },
+  {
+   "uid": "b4e5f0e6367e442c995eb1e241e61f74",
+   "class_name": "mug",
+   "name": "Mario taza",
+   "acquisition": "methodology_v3_topup_20261020",
+   "decision": "reserve",
+   "reason": "white mug with a print on one side only; low contrast from most views"
+  },
+  {
+   "uid": "f173eedc45904558824415d09646753e",
+   "class_name": "mug",
+   "name": "Pikachu Mug",
+   "acquisition": "methodology_v3_topup_20261020",
+   "decision": "reserve",
+   "reason": "white mug with a small decal; low contrast"
+  }
+ ]
+}

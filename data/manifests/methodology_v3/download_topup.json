@@ -1,0 +1,83 @@
+[
+ {
+  "class_name": "mug",
+  "uid": "82e943e3cfac4da5a20d189ddbd6abdf",
+  "object_path": "glbs/000-062/82e943e3cfac4da5a20d189ddbd6abdf.glb",
+  "name": "Mug with Snake Decal",
+  "author": "gottalovehana",
+  "faces": 1700,
+  "bytes": 409568
+ },
+ {
+  "class_name": "mug",
+  "uid": "76c92ae8920e4bd4b553122fadc8d570",
+  "object_path": "glbs/000-062/76c92ae8920e4bd4b553122fadc8d570.glb",
+  "name": "Character Design Mug",
+  "author": "denisfontes",
+  "faces": 79080,
+  "bytes": 2640348
+ },
+ {
+  "class_name": "mug",
+  "uid": "b4e5f0e6367e442c995eb1e241e61f74",
+  "object_path": "glbs/000-051/b4e5f0e6367e442c995eb1e241e61f74.glb",
+  "name": "Mario taza",
+  "author": "molinacesar.angeluz",
+  "faces": 9664,
+  "bytes": 534572
+ },
+ {
+  "class_name": "mug",
+  "uid": "f173eedc45904558824415d09646753e",
+  "object_path": "glbs/000-070/f173eedc45904558824415d09646753e.glb",
+  "name": "Pikachu Mug",
+  "author": "bbop1999",
+  "faces": 1762,
+  "bytes": 101884
+ },
+ {
+  "class_name": "mug",
+  "uid": "047462f5fdc244339511f87f4df49446",
+  "object_path": "glbs/000-000/047462f5fdc244339511f87f4df49446.glb",
+  "name": "Wooden Mug",
+  "author": "CHRISRAM",
+  "faces": 352,
+  "bytes": 876072
+ },
+ {
+  "class_name": "mug",
+  "uid": "3cea231970204cdd82696c90fc1ade2e",
+  "object_path": "glbs/000-150/3cea231970204cdd82696c90fc1ade2e.glb",
+  "name": "Ed's Mug",
+  "author": "beldridg",
+  "faces": 58681,
+  "bytes": 2204864
+ },
+ {
+  "class_name": "bowl",
+  "uid": "9e297d68214143b4a36c7514ee45ef7a",
+  "object_path": "glbs/000-110/9e297d68214143b4a36c7514ee45ef7a.glb",
+  "bytes": 17390916,
+  "name": "Vas Mic M",
+  "author": "cimec",
+  "faces": 486013
+ },
+ {
+  "class_name": "bowl",
+  "uid": "610e117860ed43d4bb0dbca1099eecdb",
+  "object_path": "glbs/000-147/610e117860ed43d4bb0dbca1099eecdb.glb",
+  "bytes": 3975268,
+  "name": "Vasija Precolombina MEMAB",
+  "author": "projectoscan",
+  "faces": 18612
+ },
+ {
+  "class_name": "bowl",
+  "uid": "15b103f822ef4d92a386e95746a9aebe",
+  "object_path": "glbs/000-071/15b103f822ef4d92a386e95746a9aebe.glb",
+  "bytes": 2890184,
+  "name": "4-cleaned",
+  "author": "Kristina.Ilieva",
+  "faces": 90342
+ }
+]

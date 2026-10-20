@@ -192,17 +192,31 @@ def _stack_groups(datasets, source_root, image_size):
     return groups, stacks, positions, radii
 
 
+def filter_train_val_conditions(groups, stacks, positions, radii, conditions):
+    """Drop train/val groups outside ``conditions``; test groups keep every condition (evaluation)."""
+    if conditions is None:
+        return groups, stacks, positions, radii
+    keep = [i for i, g in enumerate(groups) if g["split"] == "test" or g["condition"] in conditions]
+    return [groups[i] for i in keep], stacks[keep], positions[keep], radii[keep]
+
+
 def build_shift_bank(prepared_dir, checkpoint_path, calibration_path, output_dir, *, device="cpu",
                      low_light_scale: float = SYNTHETIC_LOW_LIGHT_SCALE, oof_config=None, batch_size=64,
-                     supplement_dir=None, synthetic: bool = True, exclude_instance_ids=()) -> FeatureBank:
+                     supplement_dir=None, synthetic: bool = True, exclude_instance_ids=(),
+                     train_val_conditions=None) -> FeatureBank:
     """Build (or verify and reuse) the bank with OOF training probabilities.
 
     Always holds the real v2 groups. ``supplement_dir`` adds real shifted train/val groups
     from a prepared supplement; ``synthetic`` adds image-space shifted copies of the normal
-    train/val groups. A bank needs at least one of the two to carry shifted training data.
+    train/val groups. A bank needs at least one of the two to carry shifted training data,
+    unless ``train_val_conditions`` restricts training and validation groups to those
+    conditions (methodology v3: Normal only); test groups always keep every condition.
     """
-    if supplement_dir is None and not synthetic:
+    conditions = None if train_val_conditions is None else tuple(train_val_conditions)
+    if supplement_dir is None and not synthetic and conditions is None:
         raise ValueError("A shift bank needs real shifted groups, synthetic ones, or both")
+    if conditions is not None and synthetic:
+        raise ValueError("Synthetic shifts cannot be combined with a train/validation condition filter")
     prepared_dir, output_dir = Path(prepared_dir).resolve(), Path(output_dir).resolve()
     checkpoint_path, calibration_path = Path(checkpoint_path).resolve(), Path(calibration_path).resolve()
     root = Path(__file__).resolve().parents[1]
@@ -225,6 +239,8 @@ def build_shift_bank(prepared_dir, checkpoint_path, calibration_path, output_dir
                   occluder_grey=OCCLUDER_GREY, synthetic_conditions=list(SYNTHETIC_CONDITIONS),
                   oof=_oof_config(oof_config), torch_version=str(torch.__version__),
                   code_sha256={name: file_sha256(root / name) for name in CODE_DEPENDENCIES})
+    if conditions is not None:
+        recipe["train_val_conditions"] = sorted(conditions)
     if (output_dir / MANIFEST_NAME).exists():
         bank = load_feature_bank(output_dir)
         if bank.manifest["recipe"] != recipe:
@@ -237,12 +253,15 @@ def build_shift_bank(prepared_dir, checkpoint_path, calibration_path, output_dir
     size = recognizer.image_size
     if size != prepared_manifest["image_size"]:
         raise ValueError("Recognizer input size differs from the prepared cache")
+    def kept(groups, stacks, positions, radii):
+        return filter_train_val_conditions(groups, stacks, positions, radii, conditions)
+
     datasets = {split: PreparedImageDataset(prepared_dir, split) for split in SPLITS}
-    groups, stacks, positions, radii = _stack_groups(datasets, prepared_manifest["source_root"], size)
+    groups, stacks, positions, radii = kept(*_stack_groups(datasets, prepared_manifest["source_root"], size))
     all_groups, all_stacks, all_positions, all_radii = [list(groups)], [stacks], [positions], [radii]
     for directory, supplement_manifest in zip(supplement_dirs, supplement_manifests):
         supplement = {split: PreparedImageDataset(directory, split) for split in ("train", "val")}
-        s_groups, s_stacks, s_positions, s_radii = _stack_groups(supplement, supplement_manifest["source_root"], size)
+        s_groups, s_stacks, s_positions, s_radii = kept(*_stack_groups(supplement, supplement_manifest["source_root"], size))
         all_groups.append(s_groups)
         all_stacks.append(s_stacks)
         all_positions.append(s_positions)
@@ -271,6 +290,8 @@ def build_shift_bank(prepared_dir, checkpoint_path, calibration_path, output_dir
     merged_groups = [group for part in all_groups for group in part]
     if any(g["split"] == FINAL_TEST_SPLIT or g["instance_id"] in excluded for g in merged_groups):
         raise FinalTestAccessError("Final-test objects must never enter the training/selection bank")
+    if conditions is not None and any(g["split"] != "test" and g["condition"] not in conditions for g in merged_groups):
+        raise ValueError("A training or validation group outside the condition filter entered the bank")
     stack = np.concatenate(all_stacks)
     print(f"INFERRING {len(merged_groups)} groups", flush=True)
     probabilities, embeddings = recognizer_outputs(recognizer, stack.reshape(-1, 3, size, size), batch_size)

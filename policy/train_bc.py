@@ -1,4 +1,9 @@
-"""Train four masked BC ablations using only observed decision-state features."""
+"""Train four masked BC ablations using only observed decision-state features.
+
+``belief_state`` (methodology v3, off by default) adds the fused six-class posterior of the
+acquired views to the input: 531 numbers instead of 525. ``normalization`` fixes the embedding
+standardization (the shared policy normalization) instead of deriving it from the demonstrations.
+"""
 from __future__ import annotations
 
 import csv
@@ -23,8 +28,9 @@ from policy.behavioral_cloning import BehavioralCloningModel
 VARIANTS = {"vanilla": (False, False), "uncertainty": (True, False),
             "history": (False, True), "full": (True, True)}
 DEFAULT_CONFIG = dict(hidden_dim=128, lr=1e-3, weight_decay=1e-4, batch_size=256,
-                      epochs=60, patience=10, cpu_threads=4, embedding_std_floor=1e-4)
+                      epochs=60, patience=10, cpu_threads=4, embedding_std_floor=1e-4, belief_state=False)
 FEATURES = ("embedding", "uncertainty", "current_view", "history_mask", "legal_action_mask")
+PROBABILITIES = "class_probabilities"
 
 
 def _sha_file(path):
@@ -58,7 +64,7 @@ def _read_json(path):
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
-def _validate_data(data):
+def _validate_data(data, belief=False):
     labels = np.asarray(data["actions"])
     if labels.ndim != 1 or not labels.size or not np.issubdtype(labels.dtype, np.integer):
         raise ValueError("BC requires nonempty integer demonstration actions")
@@ -76,12 +82,17 @@ def _validate_data(data):
         scores = np.asarray(data["action_scores"])
         if scores.shape != (count, 6) or not np.isfinite(scores[legal]).all():
             raise ValueError("Oracle scores must be finite for legal actions")
+    if belief:
+        probabilities = np.asarray(data.get(PROBABILITIES, np.empty(0)))
+        if (probabilities.shape != (count, 6) or not np.isfinite(probabilities).all() or (probabilities < 0).any()
+                or not np.allclose(probabilities.sum(axis=1), 1, atol=1e-4)):
+            raise ValueError("Belief-state BC needs the fused six-class probabilities of every decision state")
     return count
 
 
-def _data_sha(data):
+def _data_sha(data, belief=False):
     digest = hashlib.sha256()
-    names = FEATURES + ("actions",) + (("action_scores",) if "action_scores" in data else ())
+    names = FEATURES + ("actions",) + (("action_scores",) if "action_scores" in data else ()) + ((PROBABILITIES,) if belief else ())
     for name in names:
         array = np.ascontiguousarray(data[name])
         digest.update(name.encode())
@@ -91,22 +102,32 @@ def _data_sha(data):
     return digest.hexdigest()
 
 
-def _model(variant, hidden_dim):
+def _model(variant, hidden_dim, belief=False):
     if variant not in VARIANTS:
         raise ValueError(f"Unknown BC variant: {variant}")
     uncertainty, history = VARIANTS[variant]
     return BehavioralCloningModel(512, 6, 6, use_uncertainty=uncertainty,
-                                 use_history=history, hidden_dim=hidden_dim)
+                                 use_history=history, hidden_dim=hidden_dim, use_probabilities=belief)
 
 
-def _tensors(data, mean, std):
+def _tensors(data, mean, std, belief=False):
+    """[embedding, uncertainty, current view, history, legal mask, (probabilities), actions]."""
     result = []
     for name in FEATURES:
         dtype = torch.bool if name == "legal_action_mask" else torch.float32
         tensor = torch.tensor(np.asarray(data[name]), dtype=dtype)
         result.append((tensor - mean) / std if name == "embedding" else tensor)
+    if belief:
+        result.append(torch.tensor(np.asarray(data[PROBABILITIES]), dtype=torch.float32))
     result.append(torch.tensor(np.asarray(data["actions"]), dtype=torch.long))
     return result
+
+
+def _logits(model, inputs):
+    """Call the BC model on batched inputs (probabilities, when present, are the sixth tensor)."""
+    if len(inputs) == 6:
+        return model(*inputs[:5], class_probabilities=inputs[5])
+    return model(*inputs)
 
 
 def _epoch(model, tensors, batch_size, *, optimizer=None, generator=None, scores=None):
@@ -121,7 +142,7 @@ def _epoch(model, tensors, batch_size, *, optimizer=None, generator=None, scores
             batch = [value[indices] for value in tensors]
             if training:
                 optimizer.zero_grad(set_to_none=True)
-            logits = model(*batch[:-1])
+            logits = _logits(model, batch[:-1])
             loss = nn.functional.cross_entropy(logits, batch[-1])
             if not torch.isfinite(loss):
                 raise FloatingPointError("Non-finite BC loss")
@@ -133,7 +154,7 @@ def _epoch(model, tensors, batch_size, *, optimizer=None, generator=None, scores
             correct += int((predicted == batch[-1]).sum())
             if scores is not None:
                 candidates = np.asarray(scores)[indices.numpy()].copy()
-                candidates[~batch[-2].numpy()] = -np.inf
+                candidates[~batch[4].numpy()] = -np.inf
                 regret += float((candidates.max(axis=1)
                                  - candidates[np.arange(len(indices)), predicted.numpy()]).sum())
     return dict(loss=total_loss / count, agreement=correct / count,
@@ -163,7 +184,7 @@ def _save_metrics(path, history):
     os.replace(temporary, path)
 
 
-def train_bc(train, val, output_dir, *, variant, seed, config, identity, resume=True):
+def train_bc(train, val, output_dir, *, variant, seed, config, identity, resume=True, normalization=None):
     """Fit one CPU BC variant, binding all decisions and settings to its output.
 
     Resume uses the last durable epoch, optimizer, RNG and early-stop counters.
@@ -181,15 +202,26 @@ def train_bc(train, val, output_dir, *, variant, seed, config, identity, resume=
     for name in ("lr", "weight_decay", "embedding_std_floor"):
         if isinstance(cfg[name], bool) or not math.isfinite(cfg[name]) or cfg[name] <= 0:
             raise ValueError(f"{name} must be positive and finite")
+    if not isinstance(cfg["belief_state"], bool):
+        raise ValueError("belief_state must be boolean")
+    belief = cfg["belief_state"]
+    if normalization is not None:
+        fixed_mean, fixed_std = (torch.as_tensor(v, dtype=torch.float32).detach().clone() for v in normalization)
+        if fixed_mean.shape != (512,) or fixed_std.shape != (512,) or not (fixed_std > 0).all() \
+                or not torch.isfinite(fixed_mean).all() or not torch.isfinite(fixed_std).all():
+            raise ValueError("Invalid fixed BC embedding normalization")
     if type(seed) is not int or not 0 <= seed < 2**32:
         raise ValueError("seed must be an integer in [0,2**32)")
-    train_count, val_count = _validate_data(train), _validate_data(val)
+    train_count, val_count = _validate_data(train, belief), _validate_data(val, belief)
     root = Path(__file__).resolve().parents[1]
     recipe = dict(variant=variant, seed=seed, config=cfg, identity=identity,
-                  train_sha256=_data_sha(train), val_sha256=_data_sha(val),
+                  train_sha256=_data_sha(train, belief), val_sha256=_data_sha(val, belief),
                   action_names=list(ACTION_NAMES), torch_version=str(torch.__version__),
                   code_sha256={name: _sha_file(root / name) for name in
                                ("policy/train_bc.py", "policy/behavioral_cloning.py", "policy/actions.py")})
+    if normalization is not None:
+        recipe["normalization"] = dict(source="fixed (shared policy normalization)",
+                                       sha256=hashlib.sha256(fixed_mean.numpy().tobytes() + fixed_std.numpy().tobytes()).hexdigest())
     recipe_hash = _sha_json(recipe)
     output = Path(output_dir)
     output.mkdir(parents=True, exist_ok=True)
@@ -247,11 +279,14 @@ def train_bc(train, val, output_dir, *, variant, seed, config, identity, resume=
 
     publish()
     try:
-        model = _model(variant, cfg["hidden_dim"])
+        model = _model(variant, cfg["hidden_dim"], belief)
         optimizer = torch.optim.AdamW(model.parameters(), lr=cfg["lr"], weight_decay=cfg["weight_decay"])
-        mean = torch.from_numpy(np.asarray(train["embedding"], np.float64).mean(axis=0).astype(np.float32))
-        std = torch.from_numpy(np.maximum(np.asarray(train["embedding"], np.float64).std(axis=0),
-                                         cfg["embedding_std_floor"]).astype(np.float32))
+        if normalization is not None:
+            mean, std = fixed_mean, fixed_std
+        else:
+            mean = torch.from_numpy(np.asarray(train["embedding"], np.float64).mean(axis=0).astype(np.float32))
+            std = torch.from_numpy(np.maximum(np.asarray(train["embedding"], np.float64).std(axis=0),
+                                             cfg["embedding_std_floor"]).astype(np.float32))
         history, best_loss, best_epoch, bad_epochs, first_epoch = [], math.inf, 0, 0, 0
         early_stopped = False
         last_path = output / "last.pt"
@@ -270,7 +305,7 @@ def train_bc(train, val, output_dir, *, variant, seed, config, identity, resume=
             early_stopped = checkpoint["early_stopped"]
             _restore_rng(checkpoint["rng_state"])
             logger.info("RESUMED %s seed=%s after epoch=%s", variant, seed, first_epoch)
-        train_tensors, val_tensors = _tensors(train, mean, std), _tensors(val, mean, std)
+        train_tensors, val_tensors = _tensors(train, mean, std, belief), _tensors(val, mean, std, belief)
         generator = torch.Generator()
         for epoch in range(first_epoch, cfg["epochs"]):
             if early_stopped:
@@ -289,7 +324,7 @@ def train_bc(train, val, output_dir, *, variant, seed, config, identity, resume=
                                 train_agreement=training["agreement"], val_loss=validation["loss"],
                                 val_agreement=validation["agreement"], val_oracle_regret=validation["oracle_regret"],
                                 seconds=time.monotonic() - begin))
-            payload = dict(architecture="bc_mlp", model_state=model.state_dict(), variant=variant,
+            payload = dict(architecture="bc_mlp", model_state=model.state_dict(), variant=variant, belief_state=belief,
                            hidden_dim=cfg["hidden_dim"], embedding_mean=mean, embedding_std=std,
                            action_names=list(ACTION_NAMES), identity=identity, recipe_sha256=recipe_hash,
                            config=cfg, seed=seed, epoch=epoch + 1, history=history,
@@ -347,13 +382,15 @@ class LearnedBCPolicy:
             raise ValueError("Incompatible BC checkpoint architecture or action order")
         self.variant = checkpoint["variant"]
         self.identity = checkpoint["identity"]
+        # Checkpoints written before belief states existed are 525-d.
+        self.belief_state = bool(checkpoint.get("belief_state", False))
         self.device = torch.device(device)
         self.mean = checkpoint["embedding_mean"].to(self.device)
         self.std = checkpoint["embedding_std"].to(self.device)
         if (self.mean.shape != (512,) or self.std.shape != (512,) or not torch.isfinite(self.mean).all()
                 or not torch.isfinite(self.std).all() or not (self.std > 0).all()):
             raise ValueError("Invalid BC embedding normalization")
-        self.model = _model(self.variant, checkpoint["hidden_dim"]).to(self.device)
+        self.model = _model(self.variant, checkpoint["hidden_dim"], self.belief_state).to(self.device)
         self.model.load_state_dict(checkpoint["model_state"])
         self.model.eval()
 
@@ -369,8 +406,15 @@ class LearnedBCPolicy:
                 raise ValueError("legal_action_mask must be boolean")
             tensor = torch.tensor(array, dtype=torch.bool if index == 4 else torch.float32, device=self.device)
             inputs.append(((tensor - self.mean) / self.std if index == 0 else tensor).unsqueeze(0))
+        if self.belief_state:
+            if state.class_probabilities is None:
+                raise ValueError("The belief-state BC policy needs the fused class probabilities")
+            probabilities = np.asarray(state.class_probabilities)
+            if probabilities.shape != (6,) or not np.isfinite(probabilities).all():
+                raise ValueError("Invalid observed BC state: class_probabilities")
+            inputs.append(torch.tensor(probabilities, dtype=torch.float32, device=self.device).unsqueeze(0))
         with torch.inference_mode():
-            return self.model(*inputs)[0].cpu().numpy()
+            return _logits(self.model, inputs)[0].cpu().numpy()
 
     def select(self, state):
         return ACTIONS[int(self.logits(state).argmax())]

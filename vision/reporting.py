@@ -18,13 +18,15 @@ def save_validation_report(output_dir, logits, labels, rows, class_names, temper
     x,y = _inputs(logits, labels)
     if len(rows) != len(y) or len(class_names) != 6 or len(set(class_names)) != 6:
         raise ValueError('Expected one row per prediction and six unique class names')
-    if any(row.get('split', 'val') != 'val' for row in rows):
+    # Recognizer selection rows only: 'val', or methodology v3's separate 'recognizer_val' split.
+    partitions = {row.get('split', 'val') for row in rows}
+    if len(partitions) != 1 or not partitions <= {'val', 'recognizer_val'}:
         raise ValueError('Validation reports require validation rows only')
     destination = Path(output_dir)
     destination.mkdir(parents=True,exist_ok=True)
     metrics = classification_metrics(logits,labels,temperature)
     metrics['class_names'] = list(class_names)
-    metrics['evaluation_partition'] = 'val'
+    metrics['evaluation_partition'] = partitions.pop()
     metrics['per_class'] = [{**r,'class_name':class_names[r['class_index']]} for r in metrics['per_class']]
     for key,name in [('view_id','per_view'),('instance_id','per_instance')]:
         groups = {}

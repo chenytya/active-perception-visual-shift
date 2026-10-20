@@ -8,6 +8,10 @@ split only, and runs it on the held-out instances to produce their probabilities
 embeddings. Concatenated over the folds, every training group gets exactly one prediction
 from a recognizer that never trained on (or calibrated with) its instance.
 
+Methodology v3 gives each fold recognizer separate selection objects: early stopping on the
+``recognizer_val`` development split and the temperature on the ``calibration`` split, with
+Normal-only training data; the fold record then proves all four object sets disjoint.
+
 Fold recognizers only build training features. The production recognizer and its bank stay
 the only recognizer for validation, the development benchmark and the final test.
 """
@@ -70,7 +74,10 @@ def fold_record(fold: dict, directory, summary: dict, recognizer_config: dict) -
                   heldout_instance_ids=list(fold["heldout_instance_ids"]),
                   expected_training_instance_ids=list(fold["recognizer_training_instance_ids"]),
                   recognizer_training_instance_ids=list(summary["training_instance_ids"]),
+                  early_stopping_instance_ids=list(summary.get("early_stopping_instance_ids", summary["calibration_instance_ids"])),
                   calibration_instance_ids=list(summary["calibration_instance_ids"]),
+                  calibration_split=summary.get("calibration_split", "val"),
+                  train_conditions=summary.get("train_conditions"),
                   recognizer_config=recognizer_config, recognizer_dir=str(directory),
                   recognizer_checkpoint_sha256=file_sha(directory / "best.pt"),
                   calibration_sha256=file_sha(directory / "calibration.json"),
@@ -84,10 +91,17 @@ def verify_fold_record(record: dict) -> dict:
     """Raise unless the fold's held-out instances are absent from its training and calibration data."""
     held = set(record["heldout_instance_ids"])
     trained, calibrated = set(record["recognizer_training_instance_ids"]), set(record["calibration_instance_ids"])
-    checks = dict(heldout_count=len(held), training_count=len(trained), calibration_count=len(calibrated),
-                  heldout_not_in_training=not held & trained, heldout_not_in_calibration=not held & calibrated,
+    stopped = set(record.get("early_stopping_instance_ids", record["calibration_instance_ids"]))
+    checks = dict(heldout_count=len(held), training_count=len(trained), early_stopping_count=len(stopped),
+                  calibration_count=len(calibrated),
+                  heldout_not_in_training=not held & trained, heldout_not_in_early_stopping=not held & stopped,
+                  heldout_not_in_calibration=not held & calibrated,
                   training_matches_fold=trained == set(record["expected_training_instance_ids"]),
+                  training_not_in_early_stopping=not trained & stopped,
                   training_not_in_calibration=not trained & calibrated)
+    if record.get("calibration_split") == "calibration":
+        # A separate calibration set must not share objects with early stopping.
+        checks["early_stopping_not_in_calibration"] = not stopped & calibrated
     failed = [name for name, value in checks.items() if value is False]
     if failed:
         raise ValueError(f"Strict OOF fold {record['outer_fold']} leaks: {failed}")
@@ -95,7 +109,7 @@ def verify_fold_record(record: dict) -> dict:
 
 
 def train_fold_recognizers(output_dir, prepared_dir, folds, recognizer_config, *, device, supplement_dir=None,
-                           exclude_instance_ids=()) -> list[dict]:
+                           exclude_instance_ids=(), development_dir=None, train_conditions=None) -> list[dict]:
     """Train (or verify and reuse) one recognizer per outer fold; return their fold records."""
     from vision.train import run_training
 
@@ -105,7 +119,8 @@ def train_fold_recognizers(output_dir, prepared_dir, folds, recognizer_config, *
         directory = output_dir / f"fold_{fold['outer_fold']}"
         summary = run_training(prepared_dir, directory, dict(recognizer_config), device=device, resume=True,
                                supplement_dir=supplement_dir, exclude_instance_ids=sorted(exclude_instance_ids),
-                               holdout_instance_ids=fold["heldout_instance_ids"])
+                               holdout_instance_ids=fold["heldout_instance_ids"], development_dir=development_dir,
+                               train_conditions=train_conditions)
         if summary.get("state") != "COMPLETE":
             raise RuntimeError(f"Fold {fold['outer_fold']} recognizer did not complete")
         record = fold_record(fold, directory, summary, dict(recognizer_config))

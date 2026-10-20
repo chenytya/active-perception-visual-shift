@@ -29,14 +29,14 @@ from torch.distributions import Categorical
 from evaluation.bc_report import summarize_episodes
 from policy.actions import ACTIONS, ACTION_NAMES
 from policy.offline import EpisodeProtocol, OfflineEpisode, run_episode
-from policy.ppo import ActorCritic, state_tensors
+from policy.ppo import ActorCritic, state_tensors, state_widths
 from simulation.offline_ppo_environment import PPOEpisode
 
 
 DEFAULT_CONFIG = dict(updates=50, episodes_per_update=256, ppo_epochs=4, minibatch_size=128,
                       lr=.0001, gamma=1., gae_lambda=.95, clip_range=.2, value_coef=.5,
                       entropy_coef=.01, max_grad_norm=.5, target_kl=.02, cost_weight=.02,
-                      eval_interval=5, cpu_threads=4, init="bc", allow_stop=True)
+                      eval_interval=5, cpu_threads=4, init="bc", allow_stop=True, belief_state=False)
 INIT_MODES = ("bc", "random")
 ARCHITECTURES = {"bc": "bc_initialized_actor_critic", "random": "random_initialized_actor_critic"}
 EMBEDDING_STD_FLOOR = 1e-4      # the BC default (policy.train_bc.DEFAULT_CONFIG)
@@ -55,13 +55,13 @@ def validate_config(config):
     cfg = DEFAULT_CONFIG | config
     if cfg["init"] not in INIT_MODES:
         raise ValueError(f"init must be one of {INIT_MODES}")
-    if not isinstance(cfg["allow_stop"], bool):
-        raise ValueError("allow_stop must be boolean")
+    if not isinstance(cfg["allow_stop"], bool) or not isinstance(cfg["belief_state"], bool):
+        raise ValueError("allow_stop and belief_state must be boolean")
     for name in ("updates", "episodes_per_update", "ppo_epochs", "minibatch_size", "eval_interval", "cpu_threads"):
         if type(cfg[name]) is not int or cfg[name] <= 0:
             raise ValueError(f"{name} must be a positive integer")
     for name in set(DEFAULT_CONFIG) - {"updates", "episodes_per_update", "ppo_epochs", "minibatch_size", "eval_interval",
-                                       "cpu_threads", "init", "allow_stop"}:
+                                       "cpu_threads", "init", "allow_stop", "belief_state"}:
         value = cfg[name]
         if (isinstance(value, bool) or not isinstance(value, (int, float))
                 or not math.isfinite(value)):
@@ -131,7 +131,7 @@ def collect_rollouts(model, bank, protocol, cfg, rng):
             episode_return, decisions = float(info["reward"]), 0
             done = bool(info["done"])
             while not done:
-                tensors = state_tensors([state], device="cpu")
+                tensors = state_tensors([state], device="cpu", belief=cfg["belief_state"])
                 distribution, value = _distribution(model, tensors)
                 selected = distribution.sample()
                 action = int(selected.item())
@@ -153,9 +153,10 @@ def collect_rollouts(model, bank, protocol, cfg, rng):
             records.append(info["record"])
             episode_returns.append(episode_return)
             zero_action_episodes += decisions == 0
-    batch_inputs = (tuple(torch.cat([item[i] for item in inputs]) for i in range(5)) if inputs
-                    else tuple(torch.empty((0, width), dtype=torch.bool if i == 4 else torch.float32)
-                               for i, width in enumerate((512, 1, 6, 6, 6))))
+    widths = state_widths(cfg["belief_state"])
+    batch_inputs = (tuple(torch.cat([item[i] for item in inputs]) for i in range(len(widths))) if inputs
+                    else tuple(torch.empty((0, width), dtype=torch.bool if i == len(widths) - 1 else torch.float32)
+                               for i, width in enumerate(widths)))
     old_values = torch.tensor(values, dtype=torch.float32)
     advantages, returns = compute_gae(rewards, old_values, dones, gamma=cfg["gamma"], gae_lambda=cfg["gae_lambda"])
     return dict(inputs=batch_inputs, actions=torch.tensor(actions, dtype=torch.long),
@@ -312,20 +313,27 @@ def embedding_normalization(bank, std_floor=EMBEDDING_STD_FLOOR):
             torch.from_numpy(np.maximum(values.std(axis=0), std_floor).astype(np.float32)))
 
 
-def _initialization(cfg, bc):
-    """Record how the actor starts and whether a BC checkpoint is a dependency at all."""
+def _normalization_sha(normalization):
+    mean, std = (torch.as_tensor(v, dtype=torch.float32) for v in normalization)
+    return hashlib.sha256(mean.numpy().tobytes() + std.numpy().tobytes()).hexdigest()
+
+
+def _initialization(cfg, bc, normalization=None):
+    """Record how the actor starts, whether a BC checkpoint is a dependency, and the normalization."""
+    shared = None if normalization is None else dict(embedding_normalization="shared (fixed by the caller)",
+                                                     embedding_normalization_sha256=_normalization_sha(normalization))
     if cfg["init"] == "bc":
         if bc is None:
             raise ValueError("init=bc requires a Full BC checkpoint")
         return dict(init="bc", bc_checkpoint_dependency=True, bc_checkpoint_sha256=_sha_file(bc),
-                    embedding_normalization="bc_checkpoint")
+                    embedding_normalization="bc_checkpoint") | (shared or {})
     if bc is not None:
         raise ValueError("init=random must not receive a BC checkpoint")
     return dict(init="random", bc_checkpoint_dependency=False, bc_checkpoint_sha256=None,
-                embedding_normalization="training_bank_all_views", embedding_std_floor=EMBEDDING_STD_FLOOR)
+                embedding_normalization="training_bank_all_views", embedding_std_floor=EMBEDDING_STD_FLOOR) | (shared or {})
 
 
-def _recipe(train, val, bc, seed, protocol, cfg, identity):
+def _recipe(train, val, bc, seed, protocol, cfg, identity, normalization=None):
     train_identity, val_identity = _bank_identity(train, "train"), _bank_identity(val, "val")
     for field in ("instance_id", "source_uid", "source_sha256", "geometry_sha256"):
         a = {group[field] for group in train.groups if group.get(field)}
@@ -333,7 +341,7 @@ def _recipe(train, val, bc, seed, protocol, cfg, identity):
         if a & b:
             raise ValueError(f"PPO train/val identity overlap via {field}; splits must be disjoint")
     root = Path(__file__).resolve().parents[1]
-    initialization = _initialization(cfg, bc)
+    initialization = _initialization(cfg, bc, normalization)
     return dict(schema_version=1, seed=seed, config=cfg, identity=identity, protocol=asdict(protocol),
                 train=train_identity, val=val_identity, bc_checkpoint_sha256=initialization["bc_checkpoint_sha256"],
                 initialization=initialization,
@@ -391,10 +399,12 @@ def _metric_row(update, stats, metrics=None, rollout=None):
     return row
 
 
-def train_ppo(train_bank, val_bank, bc_checkpoint, output_dir, *, seed, protocol, config, identity):
+def train_ppo(train_bank, val_bank, bc_checkpoint, output_dir, *, seed, protocol, config, identity, normalization=None):
     """Train one registered CPU experiment; resume only durable complete updates.
 
     ``bc_checkpoint`` is the Full BC checkpoint for ``init=bc`` and must be None for ``init=random``.
+    ``normalization`` (mean, std) fixes the embedding standardization for every variant (the shared
+    policy normalization); a BC checkpoint must then carry exactly the same statistics.
     """
     cfg = validate_config(config)
     if type(seed) is not int or not 0 <= seed < 2**32:
@@ -402,7 +412,7 @@ def train_ppo(train_bank, val_bank, bc_checkpoint, output_dir, *, seed, protocol
     if not isinstance(protocol, EpisodeProtocol) or not isinstance(identity, dict):
         raise ValueError("PPO requires EpisodeProtocol and a JSON source identity dictionary")
     try:
-        recipe = _recipe(train_bank, val_bank, bc_checkpoint, seed, protocol, cfg, identity)
+        recipe = _recipe(train_bank, val_bank, bc_checkpoint, seed, protocol, cfg, identity, normalization)
         recipe_hash = _sha_json(recipe)
     except (TypeError, OverflowError) as error:
         raise ValueError("PPO source identity and recipe must contain finite JSON values") from error
@@ -438,10 +448,14 @@ def train_ppo(train_bank, val_bank, bc_checkpoint, output_dir, *, seed, protocol
     random.seed(seed)
     rng = np.random.default_rng(seed)
     if cfg["init"] == "bc":
-        model = ActorCritic.from_bc(bc_checkpoint, allow_stop=cfg["allow_stop"]).cpu()
+        model = ActorCritic.from_bc(bc_checkpoint, allow_stop=cfg["allow_stop"], belief_state=cfg["belief_state"]).cpu()
+        if normalization is not None and (not torch.equal(model.embedding_mean, torch.as_tensor(normalization[0], dtype=torch.float32))
+                                          or not torch.equal(model.embedding_std, torch.as_tensor(normalization[1], dtype=torch.float32))):
+            raise ValueError("The BC checkpoint was not trained with the shared policy normalization")
     else:
-        mean, std = embedding_normalization(train_bank)
-        model = ActorCritic.from_random(embedding_mean=mean, embedding_std=std, allow_stop=cfg["allow_stop"]).cpu()
+        mean, std = embedding_normalization(train_bank) if normalization is None else normalization
+        model = ActorCritic.from_random(embedding_mean=mean, embedding_std=std, allow_stop=cfg["allow_stop"],
+                                        belief_state=cfg["belief_state"]).cpu()
     optimizer = torch.optim.Adam(model.parameters(), lr=cfg["lr"])
     initial_mean, initial_std = model.embedding_mean.clone(), model.embedding_std.clone()
     first_update, history, rollout_records, validation_records = 0, [], [], []
@@ -556,7 +570,7 @@ def train_ppo(train_bank, val_bank, bc_checkpoint, output_dir, *, seed, protocol
                         " val_utility=%.8f" % metrics["utility"] if metrics is not None else "")
             handler.flush()
             publish(updates_completed=update, best_update=best_update)
-        if _recipe(train_bank, val_bank, bc_checkpoint, seed, protocol, cfg, identity) != recipe:
+        if _recipe(train_bank, val_bank, bc_checkpoint, seed, protocol, cfg, identity, normalization) != recipe:
             raise ValueError("PPO source recipe changed during training")
         logger.info("COMPLETE seed=%s updates=%s best_update=%s utility=%.8f", seed, cfg["updates"], best_update, best_metrics["utility"])
         handler.flush()
@@ -589,7 +603,8 @@ class LearnedPPOPolicy:
                 or checkpoint.get("action_names") != list(ACTION_NAMES) or checkpoint.get("hidden_dim") != 128):
             raise ValueError("Incompatible PPO checkpoint architecture, initialization or action order")
         self.identity = checkpoint["identity"]
-        self.model = ActorCritic(allow_stop=self.allow_stop).cpu()
+        self.belief_state = bool(checkpoint.get("config", {}).get("belief_state", False))
+        self.model = ActorCritic(allow_stop=self.allow_stop, belief_state=self.belief_state).cpu()
         self.model.load_state_dict(checkpoint["model_state_dict"])
         self.model.requires_grad_(False).eval()
         if (not all(torch.isfinite(value).all() for value in self.model.state_dict().values())
@@ -598,7 +613,7 @@ class LearnedPPOPolicy:
 
     def logits(self, state):
         with torch.inference_mode():
-            logits, _ = self.model(*state_tensors([state], device="cpu"))
+            logits, _ = self.model(*state_tensors([state], device="cpu", belief=self.belief_state))
         return logits[0].cpu().numpy()
 
     def select(self, state):

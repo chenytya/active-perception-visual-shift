@@ -21,7 +21,10 @@ CLASS_NAMES = ("mug", "bottle", "can", "bowl", "camera", "laptop")
 SPLITS = ("train", "val", "test")
 # The diversity-v3 final test: kept out of every training and selection path (see FinalTestAccessError).
 FINAL_TEST_SPLIT = "final_test"
-ALL_SPLITS = SPLITS + (FINAL_TEST_SPLIT,)
+# Methodology v3: independent Normal-only development objects. recognizer_val drives recognizer
+# early stopping and checkpoint selection; calibration fits the temperature only.
+DEVELOPMENT_SPLITS = ("recognizer_val", "calibration")
+ALL_SPLITS = SPLITS + (FINAL_TEST_SPLIT,) + DEVELOPMENT_SPLITS
 
 
 class FinalTestAccessError(PermissionError):
@@ -73,13 +76,16 @@ def _contained_path(root: Path, relative: str) -> Path:
 SUPPLEMENT_SPLITS = ("train", "val")
 
 
-def _read_source_rows(source_root: Path, *, supplement: bool = False, final_test: bool = False):
+def _read_source_rows(source_root: Path, *, supplement: bool = False, final_test: bool = False,
+                      development: bool = False):
     """Validate a source index. A supplement holds only train/validation groups, and
     may carry real shifted conditions there; the primary dataset keeps normal light.
-    A final-test source holds only final_test groups (all conditions)."""
-    if supplement and final_test:
-        raise ValueError("A source is either a train/val supplement or the final test")
-    splits = (FINAL_TEST_SPLIT,) if final_test else SUPPLEMENT_SPLITS if supplement else SPLITS
+    A final-test source holds only final_test groups (all conditions). A development
+    source holds only recognizer_val and calibration groups, in normal light only."""
+    if supplement + final_test + development > 1:
+        raise ValueError("A source is a train/val supplement, the final test or a development set, not several")
+    splits = ((FINAL_TEST_SPLIT,) if final_test else SUPPLEMENT_SPLITS if supplement
+              else DEVELOPMENT_SPLITS if development else SPLITS)
     index_path = source_root / "dataset_index.jsonl"
     index_bytes = index_path.read_bytes()
     rows = [json.loads(line) for line in index_bytes.decode("utf-8").splitlines() if line.strip()]
@@ -183,7 +189,7 @@ def _verify_manifest(manifest: dict):
 
 
 def prepare_dataset(source_root, output_dir, image_size: int = 224, *, supplement: bool = False,
-                    final_test: bool = False, allow_final_test: bool = False) -> dict:
+                    final_test: bool = False, allow_final_test: bool = False, development: bool = False) -> dict:
     """Validate every original image and save separate uint8 NCHW split caches.
 
     Existing directories are reused only after all source and cache hashes pass.
@@ -197,7 +203,8 @@ def prepare_dataset(source_root, output_dir, image_size: int = 224, *, supplemen
         raise ValueError("Prepared output must be separate from source root")
     if final_test and not allow_final_test:
         raise FinalTestAccessError("Preparing the final test requires allow_final_test=True")
-    grouped, source_fingerprint = _read_source_rows(source_root, supplement=supplement, final_test=final_test)
+    grouped, source_fingerprint = _read_source_rows(source_root, supplement=supplement, final_test=final_test,
+                                                    development=development)
     splits = tuple(grouped)
     recipe = {
         "schema_version": 1, "source_fingerprint": source_fingerprint,
@@ -341,6 +348,37 @@ class CombinedPreparedDataset(Dataset):
             raise IndexError(index)
         part = int(np.searchsorted(self._offsets, index, side="right") - 1)
         image, label, _ = self.parts[part][index - int(self._offsets[part])]
+        return image, label, index
+
+
+class ConditionSubsetDataset(Dataset):
+    """A prepared split restricted to the listed visual conditions (Normal-only training).
+
+    Rows of other conditions are never returned; the fingerprint binds the kept conditions.
+    """
+
+    def __init__(self, dataset, conditions):
+        kept = tuple(conditions)
+        if not kept or not set(kept) <= set(CONDITIONS):
+            raise ValueError(f"conditions must be a nonempty subset of {CONDITIONS}")
+        self.dataset = dataset
+        self.split = dataset.split
+        self.manifest = dataset.manifest
+        self.conditions = sorted(kept)
+        self._indices = [index for index, row in enumerate(dataset.rows) if row["condition"] in kept]
+        if not self._indices:
+            raise ValueError("No rows remain after the condition filter")
+        self.rows = [dataset.rows[index] for index in self._indices]
+        self.fingerprint = _json_hash(dict(base=dataset.fingerprint, conditions=self.conditions))
+
+    def __len__(self):
+        return len(self._indices)
+
+    def __getitem__(self, index):
+        index = int(index)
+        if not 0 <= index < len(self):
+            raise IndexError(index)
+        image, label, _ = self.dataset[self._indices[index]]
         return image, label, index
 
 

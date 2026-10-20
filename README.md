@@ -21,7 +21,7 @@ One movable RGB camera in Isaac Sim → multi-view images → OpenCV 5 preproces
 | Component | Role |
 | --- | --- |
 | Recognizer and uncertainty estimator | Produce class probabilities, embedding, and uncertainty from current and past observations; calibrate on validation instances |
-| One-step lookahead oracle | Inspect candidate future views in simulation, choosing expected uncertainty reduction minus movement cost; provide BC demonstrations and an expert reference |
+| Privileged one-step entropy-reduction Oracle | Inspect the actual candidate next view in the offline bank and choose the largest resulting reduction in fused predictive entropy minus movement cost (one-step greedy; no ground truth; not optimal and not an upper bound); provides BC demonstrations and an expert reference |
 | BC policy | Learn discrete actions from embedding, uncertainty, current view, history, and legal-action mask |
 | PPO policy | Phase 2 comparison using the same inputs and action interface |
 | Evaluation | Apply shared scenes, starts, budgets, classifier, uncertainty, and cost definition to each policy |
@@ -37,6 +37,14 @@ Measure final recognition accuracy, average views, Success@K, total movement cos
 ## Current state and workstreams
 
 The CPU demo adapts the earlier binary defect fixture to named actions and predictive entropy. The Isaac Sim RGB adapter, fixed six-class dataset and trained ResNet18 recognizer are available: see [recognizer training](docs/resnet18_training.md) and [validation results](docs/resnet18_training_result.md). The offline four-view loop includes frozen features, observed probability fusion, oracle demonstrations, random/coverage baselines, four BC variants and matched evaluation. PPO training and full matched robustness evaluation are implemented. The consolidated Phase 1 comparison of random, heuristic, oracle and the four BC variants under normal light, low light and occlusion is in [Phase 1 results](docs/phase1_results.md), with compact evidence under `docs/results/phase1/`. See also the [current roadmap and delivery status](docs/project_roadmap_zh.md), [BC architecture](docs/nbv_bc_training.md), and the historical [first BC run](docs/nbv_bc_result.md). `configs/bc.yaml` and `configs/ppo.yaml` configure the policy experiments.
+
+[Methodology v3](docs/methodology_v3.md) (2026-10-20, `configs/methodology_v3.yaml`) is the standardized protocol for the final study. It is implemented and tested, but not yet run end to end, so it has no results yet.
+- **Object roles:** 72 train, 12 new `recognizer_val`, 12 new `calibration` and 18 `policy_val` objects, all Normal only, each set used for one selection role. Low light and occlusion are evaluation only.
+- **Training features:** strict out-of-fold features for policy training.
+- **Costs:** a single movement-cost coefficient of 0.02.
+- **Policy state:** a 531-d belief state (embedding, fused class probabilities, entropy, view one-hot, history).
+- **PPO:** one embedding normalization for BC and all four PPO variants.
+- **Ceiling:** an evaluation-only clairvoyant task-utility ceiling.
 
 [Methodology v2](docs/methodology_v2.md) (2026-10-19, `configs/methodology_v2.yaml`) adds three changes to the diversity-v3 pipeline, all off by default:
 - Strict out-of-fold recognizer features for BC and PPO training, from fold-specific recognizers.

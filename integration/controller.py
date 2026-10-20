@@ -70,6 +70,7 @@ def run_recognition(
         state = PolicyState(
             output.visual_embedding, output.uncertainty, env.current_view.copy(),
             env.history_mask.copy(), env.legal_action_mask.copy(),
+            np.asarray(output.class_probabilities, dtype=np.float32).copy(),
         )
         if not state.legal_action_mask.any():
             reason = "no_legal_action"

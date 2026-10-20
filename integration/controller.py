@@ -7,6 +7,7 @@ import numpy as np
 
 from policy.actions import ACTIONS, Action
 from policy.inference import ActionPolicy, PolicyState
+from policy.offline import CONFIDENCE_STOP_MIN_VIEWS, ShiftProtocol
 from vision.inference import RecognitionOutput
 
 TerminationReason = Literal["policy_stop", "confidence_threshold", "budget_exhausted", "no_legal_action"]
@@ -49,10 +50,17 @@ def run_recognition(
     *,
     stop_threshold: float,
     max_views: int = 4,
+    min_views: int = CONFIDENCE_STOP_MIN_VIEWS,
 ) -> RecognitionResult:
-    """Count the initial image as one view and keep stop cause separate from outcome."""
+    """Count the initial image as one view and keep stop cause separate from outcome.
+
+    Same termination rule as the offline replay (``ShiftProtocol.may_stop``): the budget check
+    comes first; the automatic confidence stop needs ``min_views`` observations (2 in the formal
+    protocol); a learned policy may still choose STOP right after the initial FRONT view.
+    """
     if max_views < 1 or not np.isfinite(stop_threshold) or stop_threshold < 0:
         raise ValueError("Invalid view budget or entropy threshold")
+    rule = ShiftProtocol(stop_threshold, max_views=max_views, min_views=min(min_views, max_views))
     image = env.reset()
     history: list[str] = []
     actions: list[Action] = []
@@ -64,7 +72,7 @@ def run_recognition(
         if len(history) >= max_views:
             reason: TerminationReason = "budget_exhausted"
             break
-        if not unresolved:
+        if rule.may_stop(len(history), output.uncertainty):
             reason = "confidence_threshold"
             break
         state = PolicyState(

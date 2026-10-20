@@ -78,6 +78,25 @@ def test_all_roles_are_object_disjoint_and_development_objects_are_new_and_indep
     assert all(i["quality_accepted"] and i["license"]["slug"] in ("by", "cc0") for i in development)
 
 
+def test_development_roles_are_subtype_balanced_and_recorded_once():
+    manifest, _ = _manifest()
+    development = [i for i in manifest["instances"] if i["split"] in DEVELOPMENT_SPLITS]
+    assert all(i.get("subtype") for i in development) and "development_assignment" in manifest
+    paired = {"can": {"aerosol can", "conventional drink/food can"}, "bottle": {"wine bottle", "non-wine bottle"},
+              "bowl": {"unglazed earthenware bowl", "glazed ceramic bowl"}}
+    for cls, subtypes in paired.items():
+        for role in DEVELOPMENT_SPLITS:
+            assert {i["subtype"] for i in development if i["class_name"] == cls and i["split"] == role} == subtypes
+    for cls in CLASS_NAMES:
+        members = [i for i in development if i["class_name"] == cls]
+        for subtype, count in Counter(i["subtype"] for i in members).items():
+            if count == 2:
+                assert {i["split"] for i in members if i["subtype"] == subtype} == set(DEVELOPMENT_SPLITS), (cls, subtype)
+    review = json.loads((ROOT / "data/manifests/methodology_v3/qa_review.json").read_text(encoding="utf-8"))
+    recorded = {r["uid"]: (r["development_role"], r["subtype"]) for r in review["records"] if r.get("development_role")}
+    assert {i["uid"]: (i["split"], i["subtype"]) for i in development} == recorded
+
+
 def test_validator_rejects_role_leakage_and_imbalance():
     manifest, diversity = _manifest()
     broken = json.loads(json.dumps(manifest))

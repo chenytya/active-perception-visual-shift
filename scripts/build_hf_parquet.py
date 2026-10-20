@@ -25,7 +25,7 @@ SOURCES = (("v2", DEMO / "outputs/six_class_v2_7200_20261007"),
            ("v4_shifted_trainval", DEMO / "outputs/shifted_trainval_20261013"),
            ("diversity_v3_trainval", DEMO / "outputs/diversity_v3_trainval_20261019"),
            ("diversity_v3_final_test", DEMO / "outputs/diversity_v3_final_test_20261019"),
-           ("methodology_v3_development", DEMO / "outputs/methodology_v3_development_20261020"))
+           ("methodology_v3_development", DEMO / "outputs/methodology_v3_development_balanced_20261020"))
 ROLES = ("train", "policy_val", "recognizer_val", "calibration", "dev_test", "final_test")
 CONDITIONS = ("iid_normal", "low_light", "partial_occlusion")
 SHARD_BYTES = 250_000_000
@@ -104,7 +104,7 @@ def card(rows, manifest, repo_name, shard_names):
     objects = Counter(i["split"] for i in manifest["instances"])
     total = sum(len(rows[r]) for r in ROLES)
     scenes = sum(len({(r["scene_id"], r["condition"]) for r in rows[role]}) for role in ROLES)
-    use = {"train": "recognizer training; policy-training pool", "policy_val": "BC/PPO checkpoint and model selection",
+    use = {"train": "recognizer training; policy-training pool", "policy_val": "BC checkpoint selection; update selection within each PPO variant",
            "recognizer_val": "recognizer early stopping / checkpoint selection", "calibration": "temperature scaling only",
            "dev_test": "evaluation (repeated development benchmark)", "final_test": "evaluation only (see note)"}
     table = "\n".join(f"| `{role}` | {objects[role]} | " + " | ".join(f"{counts[role][c]:,}" for c in CONDITIONS)

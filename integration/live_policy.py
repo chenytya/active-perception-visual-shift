@@ -5,6 +5,7 @@ import subprocess
 import numpy as np
 from policy.actions import ACTIONS, Action
 from policy.inference import PolicyState
+from policy.offline import CONFIDENCE_STOP_MIN_VIEWS, ShiftProtocol
 from vision.inference import RecognitionOutput
 from vision.uncertainty import predictive_entropy
 
@@ -63,11 +64,13 @@ class FusedRecognizer:
 
 
 class ObservedPolicyWorker:
-    def __init__(self, recognizer, policy, max_views=4, threshold=THRESHOLD):
+    def __init__(self, recognizer, policy, max_views=4, threshold=THRESHOLD, min_views=CONFIDENCE_STOP_MIN_VIEWS):
         if max_views < 1:
             raise ValueError('max_views must be positive')
         self.recognizer = FusedRecognizer(recognizer)
         self.policy, self.max_views, self.threshold = policy, max_views, threshold
+        # The offline replay's rule: the confidence stop needs min_views views; learned STOP after FRONT stays legal.
+        self.rule = ShiftProtocol(threshold, max_views=max_views, min_views=min(min_views, max_views))
 
     def handle(self, request):
         if request == {'operation': 'reset'}:
@@ -85,7 +88,7 @@ class ObservedPolicyWorker:
         reason, action = None, None
         if count >= self.max_views:
             reason = 'budget_exhausted'
-        elif output.uncertainty <= self.threshold:
+        elif self.rule.may_stop(count, output.uncertainty):
             reason = 'confidence_threshold'
         elif not legal.any():
             reason = 'no_legal_action'

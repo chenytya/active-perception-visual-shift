@@ -5,7 +5,9 @@ Pure Python (no Isaac Sim). Roles and per-class counts:
 - train: the 72 diversity-v3 training objects (12/class), unchanged; the policy-training pool.
 - recognizer_val: 12 new objects (2/class); recognizer early stopping and checkpoint selection only.
 - calibration: 12 new objects (2/class); temperature scaling only.
-- policy_val: the 18 diversity-v3 validation objects (3/class); BC/PPO checkpoint and model selection only.
+- policy_val: the 18 diversity-v3 validation objects (3/class); BC checkpoint selection and
+  checkpoint/update selection within each PPO variant only (all four PPO variants are kept as
+  separate experimental conditions).
 - dev_test: the 12 v2 test objects (repeated development benchmark); evaluation only.
 - final_test: the 30 diversity-v3 final-test objects (already used three times); evaluation only.
 
@@ -27,7 +29,7 @@ SPLITS = ("train", "recognizer_val", "calibration", "policy_val", "dev_test", "f
 DEVELOPMENT_SPLITS = ("recognizer_val", "calibration")
 SELECTION_ROLES = {"recognizer_val": "recognizer early stopping and checkpoint selection",
                    "calibration": "recognizer temperature scaling",
-                   "policy_val": "BC and PPO checkpoint and model selection"}
+                   "policy_val": "BC checkpoint selection and checkpoint/update selection within each PPO variant"}
 TARGET_PER_CLASS = {"train": 12, "recognizer_val": 2, "calibration": 2, "policy_val": 3, "dev_test": 2, "final_test": 5}
 ROLE_FROM_DIVERSITY = {"train": "train", "val": "policy_val", "dev_test": "dev_test", "final_test": "final_test"}
 DATA_SPLIT = {"train": "train", "recognizer_val": "recognizer_val", "calibration": "calibration",

@@ -1,0 +1,25 @@
+version,split,condition,class_index,class_name,states,total_groups,represented_groups,total_instances,represented_instances,action_counts,stop_count,stop_fraction
+v1,train,iid_normal,0,mug,87,120,8,6,3,"{""BACK"": 0, ""CLOSER"": 22, ""LEFT"": 10, ""RIGHT"": 23, ""STOP"": 8, ""TOP"": 24}",8,0.09195402298850575
+v1,train,iid_normal,1,bottle,0,120,0,6,0,"{""BACK"": 0, ""CLOSER"": 0, ""LEFT"": 0, ""RIGHT"": 0, ""STOP"": 0, ""TOP"": 0}",0,
+v1,train,iid_normal,2,can,40,120,2,6,1,"{""BACK"": 0, ""CLOSER"": 30, ""LEFT"": 1, ""RIGHT"": 4, ""STOP"": 5, ""TOP"": 0}",5,0.125
+v1,train,iid_normal,3,bowl,0,120,0,6,0,"{""BACK"": 0, ""CLOSER"": 0, ""LEFT"": 0, ""RIGHT"": 0, ""STOP"": 0, ""TOP"": 0}",0,
+v1,train,iid_normal,4,camera,163,120,11,6,4,"{""BACK"": 2, ""CLOSER"": 68, ""LEFT"": 45, ""RIGHT"": 22, ""STOP"": 25, ""TOP"": 1}",25,0.15337423312883436
+v1,train,iid_normal,5,laptop,61,120,8,6,4,"{""BACK"": 10, ""CLOSER"": 30, ""LEFT"": 9, ""RIGHT"": 10, ""STOP"": 2, ""TOP"": 0}",2,0.03278688524590164
+v1,val,iid_normal,0,mug,150,20,9,2,2,"{""BACK"": 8, ""CLOSER"": 59, ""LEFT"": 18, ""RIGHT"": 11, ""STOP"": 31, ""TOP"": 23}",31,0.20666666666666667
+v1,val,iid_normal,1,bottle,234,20,9,2,1,"{""BACK"": 13, ""CLOSER"": 39, ""LEFT"": 10, ""RIGHT"": 24, ""STOP"": 148, ""TOP"": 0}",148,0.6324786324786325
+v1,val,iid_normal,2,can,255,20,10,2,1,"{""BACK"": 1, ""CLOSER"": 98, ""LEFT"": 11, ""RIGHT"": 1, ""STOP"": 124, ""TOP"": 20}",124,0.48627450980392156
+v1,val,iid_normal,3,bowl,0,20,0,2,0,"{""BACK"": 0, ""CLOSER"": 0, ""LEFT"": 0, ""RIGHT"": 0, ""STOP"": 0, ""TOP"": 0}",0,
+v1,val,iid_normal,4,camera,0,20,0,2,0,"{""BACK"": 0, ""CLOSER"": 0, ""LEFT"": 0, ""RIGHT"": 0, ""STOP"": 0, ""TOP"": 0}",0,
+v1,val,iid_normal,5,laptop,148,20,8,2,1,"{""BACK"": 5, ""CLOSER"": 77, ""LEFT"": 1, ""RIGHT"": 3, ""STOP"": 44, ""TOP"": 18}",44,0.2972972972972973
+v2,train,iid_normal,0,mug,1303,120,60,6,6,"{""BACK"": 12, ""CLOSER"": 354, ""LEFT"": 90, ""RIGHT"": 141, ""STOP"": 512, ""TOP"": 194}",512,0.39293937068303914
+v2,train,iid_normal,1,bottle,1054,120,41,6,3,"{""BACK"": 36, ""CLOSER"": 190, ""LEFT"": 38, ""RIGHT"": 28, ""STOP"": 762, ""TOP"": 0}",762,0.7229601518026565
+v2,train,iid_normal,2,can,1096,120,53,6,6,"{""BACK"": 16, ""CLOSER"": 441, ""LEFT"": 56, ""RIGHT"": 65, ""STOP"": 454, ""TOP"": 64}",454,0.4142335766423358
+v2,train,iid_normal,3,bowl,462,120,21,6,2,"{""BACK"": 55, ""CLOSER"": 224, ""LEFT"": 69, ""RIGHT"": 50, ""STOP"": 64, ""TOP"": 0}",64,0.13852813852813853
+v2,train,iid_normal,4,camera,1556,120,68,6,6,"{""BACK"": 138, ""CLOSER"": 346, ""LEFT"": 112, ""RIGHT"": 149, ""STOP"": 794, ""TOP"": 17}",794,0.5102827763496144
+v2,train,iid_normal,5,laptop,1197,120,54,6,6,"{""BACK"": 147, ""CLOSER"": 160, ""LEFT"": 137, ""RIGHT"": 166, ""STOP"": 564, ""TOP"": 23}",564,0.47117794486215536
+v2,val,iid_normal,0,mug,150,20,9,2,2,"{""BACK"": 8, ""CLOSER"": 59, ""LEFT"": 18, ""RIGHT"": 11, ""STOP"": 31, ""TOP"": 23}",31,0.20666666666666667
+v2,val,iid_normal,1,bottle,234,20,9,2,1,"{""BACK"": 13, ""CLOSER"": 39, ""LEFT"": 10, ""RIGHT"": 24, ""STOP"": 148, ""TOP"": 0}",148,0.6324786324786325
+v2,val,iid_normal,2,can,255,20,10,2,1,"{""BACK"": 1, ""CLOSER"": 98, ""LEFT"": 11, ""RIGHT"": 1, ""STOP"": 124, ""TOP"": 20}",124,0.48627450980392156
+v2,val,iid_normal,3,bowl,0,20,0,2,0,"{""BACK"": 0, ""CLOSER"": 0, ""LEFT"": 0, ""RIGHT"": 0, ""STOP"": 0, ""TOP"": 0}",0,
+v2,val,iid_normal,4,camera,0,20,0,2,0,"{""BACK"": 0, ""CLOSER"": 0, ""LEFT"": 0, ""RIGHT"": 0, ""STOP"": 0, ""TOP"": 0}",0,
+v2,val,iid_normal,5,laptop,148,20,8,2,1,"{""BACK"": 5, ""CLOSER"": 77, ""LEFT"": 1, ""RIGHT"": 3, ""STOP"": 44, ""TOP"": 18}",44,0.2972972972972973

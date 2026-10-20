@@ -1,0 +1,62 @@
+# Methodology v2 (docs/methodology_v2.md): the diversity-v3 data, recognizer recipe and frozen rule,
+# with three methodology changes and nothing else:
+#   1. strict out-of-fold recognizer features for BC and PPO training (oof_mode: strict),
+#   2. one cost-aware one-step oracle for the BC teacher and the benchmark (unified_oracle),
+#   3. a 2x2 PPO design: BC or random initialization x learned STOP on or off (ppo_variants).
+# Outputs go to a new root; diversity-v3 artifacts are never read for training or overwritten.
+prepared_dir: D:/robot_rl/YCB_Camera_Demo/prepared/resnet18_rgb224_v1
+device: cuda
+manifest: D:/robot_rl/YCB_Camera_Demo/assets/frozen_assets_diversity_v3.json
+supplement_sources:
+- D:/robot_rl/YCB_Camera_Demo/outputs/shifted_trainval_20261013   # v4 real shifts of the 48 v2 train/val objects
+- D:/robot_rl/YCB_Camera_Demo/outputs/diversity_v3_trainval_20261019   # 42 new train/val objects, all conditions
+final_test_source: D:/robot_rl/YCB_Camera_Demo/outputs/diversity_v3_final_test_20261019   # only --stage final --allow-final-test
+synthetic_shifts: false
+fixed_protocol:            # the v4 rule, frozen; only the temperature is refitted
+  stop_threshold: 0.7000000000000001
+  fusion: mean
+  min_views: 2
+recognizer:                # production recognizer and every fold recognizer use this unchanged
+  augmentation: {}
+low_light_scale: 0.35
+oof: {}                    # shared-embedding OOF of the production bank (kept for comparison)
+oof_mode: strict           # BC and PPO train on strict_bank (fold-specific recognizers)
+strict_oof:
+  seed: 20261008           # outer-fold assignment (policy.oof.make_instance_folds)
+max_views: 4
+unified_oracle: true       # BC teacher = benchmark oracle = oracle diagnostics
+oracle_cost_weight: 0.05
+teacher_cost_weight: 0.05
+utility_cost_weight: 0.02
+seeds: [11, 23, 37]
+bc:
+  variants: [full]
+  training: {}
+ppo_parallel_seeds: true
+ppo:                       # shared by all four variants
+  updates: 200
+  episodes_per_update: 256
+  ppo_epochs: 4
+  minibatch_size: 128
+  lr: 0.0003
+  gamma: 1.0
+  gae_lambda: 0.95
+  clip_range: 0.2
+  value_coef: 0.5
+  entropy_coef: 0.01
+  max_grad_norm: 0.5
+  target_kl: 0.02
+  cost_weight: 0.02
+  eval_interval: 10
+  cpu_threads: 4
+ppo_variants:              # only init and allow_stop may differ
+  ppo_bc: {init: bc, allow_stop: true}
+  ppo_bc_nostop: {init: bc, allow_stop: false}
+  ppo_scratch: {init: random, allow_stop: true}
+  ppo_scratch_nostop: {init: random, allow_stop: false}
+limitations:
+- The development benchmark (v2 test objects) was evaluated in earlier experiments; it is a repeated benchmark.
+- Validation (18 objects, real normal light, low light and occlusion) was reused for every selection.
+- Fold recognizers train on two thirds of the training objects, so strict OOF features are slightly weaker than the production recognizer's.
+- Seed dispersion is sample SD, not a confidence interval.
+- Front, coverage, fixed sequence and oracle have one deterministic seed; random and learned methods have three.

@@ -1,5 +1,20 @@
 # Vision & Uncertainty
 
-Phase 1 plans OpenCV 5 preprocessing and a pretrained ResNet18 fine-tuned for closed-set multiclass classification. Recognition output includes class probabilities, the penultimate embedding, and predictive entropy. Calibration and fusion are TBD; see [the Phase 1 specification](../docs/phase1_spec.md).
+`ResNet18Classifier` uses ImageNet V1 pretrained weights, a six-class head and
+a 512-dimensional pooled embedding. `ResNet18Recognizer` loads saved weights,
+accepts uint8 RGB, and returns the shared `RecognitionOutput`. An optional
+calibration file must match the exact checkpoint SHA-256. Prediction entropy is
+in nats. Multi-view fusion is the arithmetic mean of calibrated probabilities
+over observed views, implemented in `policy/offline.py`; `calibration.py` also
+provides the 15-bin ECE used for final fused predictions.
 
-`InspectionVision` and `VisualEncoder` retain the binary dark-patch fixture and small encoder stub. `FixtureRecognizer` exposes its probabilities and embedding through `RecognitionOutput`, with predictive entropy. Its confidence values are illustrative. `uncertainty_from_confidence` remains a legacy helper; `predictive_entropy` is the Phase 1 measure.
+`preprocessing.py` contains the shared full-frame resize and ImageNet
+normalization. `dataset.py` validates the frozen source index and prepares
+separate checksummed uint8 NCHW caches. `train.py` implements two-stage training,
+checkpoint recovery, validation-only model selection and temperature calibration.
+See [training instructions](../docs/resnet18_training.md) and the
+[first run results](../docs/resnet18_training_result.md).
+
+`InspectionVision` and `VisualEncoder` retain the binary dark-patch fixture and
+small encoder stub. `FixtureRecognizer` remains for CPU integration tests. Its
+confidence values are illustrative; it is separate from the trained ResNet18.

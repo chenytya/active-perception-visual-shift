@@ -1,0 +1,251 @@
+{
+  "scope": "train and validation only; no deployment changes",
+  "stop_counts": {
+    "episodes": 15120,
+    "train_episodes": 12960,
+    "val_episodes": 2160,
+    "counterfactual_states": 72,
+    "counterfactual_candidates": 327
+  },
+  "oracle_state_count": 8593,
+  "extra_subset_fits": 6,
+  "reused_full_models": 3,
+  "learning_curve_aggregate": [
+    {
+      "instances": 12,
+      "pairs": 3,
+      "fixed_state_agreement": {
+        "mean": 0.39771283354510795,
+        "sample_sd": 0.014653827947485135
+      },
+      "fixed_state_oracle_regret": {
+        "mean": 0.05346780281987418,
+        "sample_sd": 0.003606764899867927
+      },
+      "validation_cross_entropy": {
+        "mean": 1.3883812824885051,
+        "sample_sd": 0.07109662108323146
+      },
+      "training_cross_entropy": {
+        "mean": 0.7358034054438273,
+        "sample_sd": 0.051740066999939466
+      },
+      "episode_accuracy": {
+        "mean": 0.8722222222222222,
+        "sample_sd": 0.03469443332443553
+      },
+      "episode_mean_views": {
+        "mean": 1.2972222222222223,
+        "sample_sd": 0.04110735718596871
+      }
+    },
+    {
+      "instances": 24,
+      "pairs": 3,
+      "fixed_state_agreement": {
+        "mean": 0.43879711986446424,
+        "sample_sd": 0.03652606634875117
+      },
+      "fixed_state_oracle_regret": {
+        "mean": 0.04546743235789142,
+        "sample_sd": 0.006154711958895535
+      },
+      "validation_cross_entropy": {
+        "mean": 1.3221838474273682,
+        "sample_sd": 0.030069302994562116
+      },
+      "training_cross_entropy": {
+        "mean": 0.6574278473854065,
+        "sample_sd": 0.1045464685419822
+      },
+      "episode_accuracy": {
+        "mean": 0.888888888888889,
+        "sample_sd": 0.004811252243246929
+      },
+      "episode_mean_views": {
+        "mean": 1.3,
+        "sample_sd": 0.05464532103585003
+      }
+    },
+    {
+      "instances": 36,
+      "pairs": 3,
+      "fixed_state_agreement": {
+        "mean": 0.40872511647606946,
+        "sample_sd": 0.022741878456008113
+      },
+      "fixed_state_oracle_regret": {
+        "mean": 0.05240781092210817,
+        "sample_sd": 0.004082712641520027
+      },
+      "validation_cross_entropy": {
+        "mean": 1.3833309412002563,
+        "sample_sd": 0.02790150706212063
+      },
+      "training_cross_entropy": {
+        "mean": 0.7735287745793661,
+        "sample_sd": 0.016029470657010787
+      },
+      "episode_accuracy": {
+        "mean": 0.8833333333333333,
+        "sample_sd": 0.00833333333333336
+      },
+      "episode_mean_views": {
+        "mean": 1.4305555555555554,
+        "sample_sd": 0.039381796885438476
+      }
+    }
+  ],
+  "oracle_validation": {
+    "version": "v2",
+    "split": "val",
+    "states": 787,
+    "split_state_share": 1.0,
+    "instances": 5,
+    "groups": 36,
+    "movement_states": 440,
+    "stop_states": 347,
+    "wrong_stop_states": 192,
+    "repairable_wrong_stop_states": 103,
+    "repairable_wrong_stop_rate": 0.5364583333333334,
+    "stop_reasons": {
+      "all_moves_nonpositive_entropy_gain": 127,
+      "positive_entropy_gain_blocked_by_cost": 220
+    },
+    "no_cost_action_changes": 243,
+    "before_accuracy": 0.5857687420584498,
+    "before_true_probability_mean": 0.4133700465184685,
+    "before_entropy_mean": 1.2091246048598292,
+    "teacher_movement_transitions": {
+      "wrong_to_right": 72,
+      "right_to_wrong": 15,
+      "wrong_to_wrong": 62,
+      "right_to_right": 291
+    },
+    "teacher_transitions": {
+      "wrong_to_right": 72,
+      "right_to_wrong": 15,
+      "wrong_to_wrong": 254,
+      "right_to_right": 446
+    },
+    "teacher_after_accuracy": 0.6581956797966964,
+    "teacher_entropy_gain_mean": 0.06805735047497403,
+    "teacher_true_probability_gain_mean": 0.0492809952009108,
+    "teacher_cost_normalized_mean": 0.6825488105125359,
+    "teacher_net_score_mean": 0.03392990994934725,
+    "no_cost_transitions": {
+      "wrong_to_right": 119,
+      "right_to_wrong": 29,
+      "wrong_to_wrong": 207,
+      "right_to_right": 432
+    },
+    "no_cost_after_accuracy": 0.7001270648030495,
+    "no_cost_entropy_gain_mean": 0.07926339804110012,
+    "no_cost_true_probability_gain_mean": 0.059154570388281466,
+    "no_cost_cost_normalized_mean": 1.092789829848926,
+    "no_cost_net_score_mean": 0.07926339804110012,
+    "label_best_transitions": {
+      "wrong_to_right": 212,
+      "right_to_wrong": 0,
+      "wrong_to_wrong": 114,
+      "right_to_right": 461
+    },
+    "label_best_after_accuracy": 0.855146124523507,
+    "label_best_entropy_gain_mean": 0.04750056311660919,
+    "label_best_true_probability_gain_mean": 0.10711331062227147,
+    "label_best_cost_normalized_mean": 1.1372609656401174,
+    "label_best_net_score_mean": -0.009362485165396683
+  },
+  "fixed_validation": [
+    {
+      "version": "v1",
+      "method": "always_stop",
+      "seed": null,
+      "states": 787,
+      "agreement": 0.4409148665819568,
+      "oracle_regret": 0.03392990994934725,
+      "cross_entropy": null
+    },
+    {
+      "version": "v1",
+      "method": "full",
+      "seed": 11,
+      "states": 787,
+      "agreement": 0.4078780177890724,
+      "oracle_regret": 0.06653840693190927,
+      "cross_entropy": 1.3430253267288208
+    },
+    {
+      "version": "v1",
+      "method": "full",
+      "seed": 23,
+      "states": 787,
+      "agreement": 0.3240152477763659,
+      "oracle_regret": 0.07711416563047727,
+      "cross_entropy": 1.4120762348175049
+    },
+    {
+      "version": "v1",
+      "method": "full",
+      "seed": 37,
+      "states": 787,
+      "agreement": 0.2604828462515883,
+      "oracle_regret": 0.09720511724978918,
+      "cross_entropy": 1.5960172414779663
+    },
+    {
+      "version": "v2",
+      "method": "always_stop",
+      "seed": null,
+      "states": 787,
+      "agreement": 0.4409148665819568,
+      "oracle_regret": 0.03392990994934725,
+      "cross_entropy": null
+    },
+    {
+      "version": "v2",
+      "method": "full",
+      "seed": 11,
+      "states": 787,
+      "agreement": 0.42820838627700125,
+      "oracle_regret": 0.04910135497350721,
+      "cross_entropy": 1.3713608980178833
+    },
+    {
+      "version": "v2",
+      "method": "full",
+      "seed": 23,
+      "states": 787,
+      "agreement": 0.38373570520965694,
+      "oracle_regret": 0.056971202862270094,
+      "cross_entropy": 1.4152202606201172
+    },
+    {
+      "version": "v2",
+      "method": "full",
+      "seed": 37,
+      "states": 787,
+      "agreement": 0.4142312579415502,
+      "oracle_regret": 0.05115087493054718,
+      "cross_entropy": 1.3634116649627686
+    }
+  ],
+  "source_sha256": {
+    "diagnostic_recipe.json": "d8bd15315a3dbe3bb18a0b139de7775df6ad808c247b30b59097885033ebd87f",
+    "complete.json": "532cc7ab919848141078de6afdf6a93b5373e609a30d96701886f016f5c95e27",
+    "stop/summary.json": "23ed8654e1b717481d91125c0cc8cd8c8756477b03c638f4beff64ad7e33a7a4",
+    "oracle/summary.json": "39a5ed54931afcd36450c49d62bf5dfc804f484d41dae71d1e133ddfe44a09ec",
+    "data/summary.json": "928b59934e0dc1806b0ff328ce653c9920766a51b054383398395d6fc3bffa4f"
+  },
+  "runtime_root": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\issue3_diagnostics_20261008",
+  "limits": [
+    "Descriptive probe of BC training amount; no deployment model is selected or replaced.",
+    "The OOF recognizer and its original 36-object fitting population remain fixed for all subsets.",
+    "This does not measure newly collected object diversity or prove that more data solves the problem.",
+    "States from the same instance and scene are dependent; state counts are not independent sample counts.",
+    "Three nested subset draws are paired with three optimizer seeds; sampling and optimizer effects are not separated.",
+    "The same validation set selects each run's checkpoint by cross entropy and supplies these descriptive metrics.",
+    "No test episodes are evaluated and no threshold, architecture, optimizer or deployment selection is changed."
+  ],
+  "local_test_result": "219 passed in 21.82s"
+}

@@ -1,0 +1,718 @@
+{
+  "stop_threshold": 0.7000000000000001,
+  "privileged": true,
+  "results": {
+    "val/iid_normal": {
+      "scenes": 120,
+      "single_view": {
+        "FRONT": 0.8083333333333333,
+        "LEFT": 0.8083333333333333,
+        "RIGHT": 0.8416666666666667,
+        "TOP": 0.7416666666666667,
+        "BACK": 0.8416666666666667,
+        "CLOSER": 0.9583333333333334
+      },
+      "initial_stop": {
+        "stopped_fraction": 0.7,
+        "wrong_stopped_fraction": 0.016666666666666666,
+        "stopped_accuracy": 0.9761904761904762
+      },
+      "all_six": {
+        "mean": 0.9083333333333333,
+        "geo": 0.9083333333333333,
+        "maxconf": 0.9416666666666667,
+        "latest": 0.9583333333333334
+      },
+      "best_subset": {
+        "mean": {
+          "correct": 1.0,
+          "correct_confident": 0.775
+        },
+        "geo": {
+          "correct": 0.9916666666666667,
+          "correct_confident": 0.825
+        }
+      },
+      "fixed_orders": {
+        "CLOSER,TOP,BACK|mean|min1": {
+          "accuracy": 0.9166666666666666,
+          "mean_views": 1.7333333333333334,
+          "mean_cost_normalized": 0.6986536291283881,
+          "utility": 0.9026935940840989
+        },
+        "CLOSER,TOP,BACK|mean|min2": {
+          "accuracy": 0.9333333333333333,
+          "mean_views": 2.4833333333333334,
+          "mean_cost_normalized": 1.1119598180145376,
+          "utility": 0.9110941369730426
+        },
+        "CLOSER,TOP,BACK|geo|min1": {
+          "accuracy": 0.9166666666666666,
+          "mean_views": 1.6416666666666666,
+          "mean_cost_normalized": 0.5788900390856903,
+          "utility": 0.9050888658849529
+        },
+        "CLOSER,TOP,BACK|geo|min2": {
+          "accuracy": 0.9333333333333333,
+          "mean_views": 2.375,
+          "mean_cost_normalized": 0.9710941661606715,
+          "utility": 0.91391145001012
+        },
+        "CLOSER,TOP,BACK|maxconf|min1": {
+          "accuracy": 0.925,
+          "mean_views": 1.4333333333333333,
+          "mean_cost_normalized": 0.3138801747989883,
+          "utility": 0.9187223965040203
+        },
+        "CLOSER,TOP,BACK|maxconf|min2": {
+          "accuracy": 0.925,
+          "mean_views": 2.1333333333333333,
+          "mean_cost_normalized": 0.6638801760980333,
+          "utility": 0.9117223964780394
+        },
+        "CLOSER,TOP,BACK|latest|min1": {
+          "accuracy": 0.9083333333333333,
+          "mean_views": 1.425,
+          "mean_cost_normalized": 0.3045632247693286,
+          "utility": 0.9022420688379468
+        },
+        "CLOSER,TOP,BACK|latest|min2": {
+          "accuracy": 0.925,
+          "mean_views": 2.158333333333333,
+          "mean_cost_normalized": 0.6967673514302389,
+          "utility": 0.9110646529713953
+        },
+        "BACK,CLOSER,TOP|mean|min1": {
+          "accuracy": 0.9166666666666666,
+          "mean_views": 1.8166666666666667,
+          "mean_cost_normalized": 1.2795084807514243,
+          "utility": 0.8910764970516382
+        },
+        "BACK,CLOSER,TOP|mean|min2": {
+          "accuracy": 0.9333333333333333,
+          "mean_views": 2.6,
+          "mean_cost_normalized": 2.791776286617365,
+          "utility": 0.8774978076009861
+        },
+        "BACK,CLOSER,TOP|geo|min1": {
+          "accuracy": 0.9166666666666666,
+          "mean_views": 1.7916666666666667,
+          "mean_cost_normalized": 1.24837458179111,
+          "utility": 0.8916991750308444
+        },
+        "BACK,CLOSER,TOP|geo|min2": {
+          "accuracy": 0.9333333333333333,
+          "mean_views": 2.533333333333333,
+          "mean_cost_normalized": 2.704508487242301,
+          "utility": 0.8792431635884873
+        },
+        "BACK,CLOSER,TOP|maxconf|min1": {
+          "accuracy": 0.925,
+          "mean_views": 1.6,
+          "mean_cost_normalized": 1.0245355848296511,
+          "utility": 0.904509288303407
+        },
+        "BACK,CLOSER,TOP|maxconf|min2": {
+          "accuracy": 0.925,
+          "mean_views": 2.3,
+          "mean_cost_normalized": 2.424535590025831,
+          "utility": 0.8765092881994834
+        },
+        "BACK,CLOSER,TOP|latest|min1": {
+          "accuracy": 0.925,
+          "mean_views": 1.6,
+          "mean_cost_normalized": 1.0245355848296511,
+          "utility": 0.904509288303407
+        },
+        "BACK,CLOSER,TOP|latest|min2": {
+          "accuracy": 0.9416666666666667,
+          "mean_views": 2.375,
+          "mean_cost_normalized": 2.530669491054978,
+          "utility": 0.8910532768455671
+        },
+        "TOP,CLOSER,BACK|mean|min1": {
+          "accuracy": 0.9166666666666666,
+          "mean_views": 1.7833333333333334,
+          "mean_cost_normalized": 1.0537725555586888,
+          "utility": 0.8955912155554928
+        },
+        "TOP,CLOSER,BACK|mean|min2": {
+          "accuracy": 0.9333333333333333,
+          "mean_views": 2.841666666666667,
+          "mean_cost_normalized": 2.49209665668416,
+          "utility": 0.8834914001996501
+        },
+        "TOP,CLOSER,BACK|geo|min1": {
+          "accuracy": 0.9166666666666666,
+          "mean_views": 1.7,
+          "mean_cost_normalized": 0.9415047570082548,
+          "utility": 0.8978365715265015
+        },
+        "TOP,CLOSER,BACK|geo|min2": {
+          "accuracy": 0.925,
+          "mean_views": 2.466666666666667,
+          "mean_cost_normalized": 2.012355955827751,
+          "utility": 0.8847528808834451
+        },
+        "TOP,CLOSER,BACK|maxconf|min1": {
+          "accuracy": 0.8916666666666667,
+          "mean_views": 1.4833333333333334,
+          "mean_cost_normalized": 0.6483352628156638,
+          "utility": 0.8786999614103534
+        },
+        "TOP,CLOSER,BACK|maxconf|min2": {
+          "accuracy": 0.875,
+          "mean_views": 2.183333333333333,
+          "mean_cost_normalized": 1.6382847610005402,
+          "utility": 0.8422343047799892
+        },
+        "TOP,CLOSER,BACK|latest|min1": {
+          "accuracy": 0.8833333333333333,
+          "mean_views": 1.4833333333333334,
+          "mean_cost_normalized": 0.6483352628156638,
+          "utility": 0.87036662807702
+        },
+        "TOP,CLOSER,BACK|latest|min2": {
+          "accuracy": 0.8333333333333334,
+          "mean_views": 2.433333333333333,
+          "mean_cost_normalized": 1.9241593631329714,
+          "utility": 0.794850146070674
+        }
+      }
+    },
+    "test/iid_normal": {
+      "scenes": 120,
+      "single_view": {
+        "FRONT": 0.9166666666666666,
+        "LEFT": 0.8916666666666667,
+        "RIGHT": 0.8916666666666667,
+        "TOP": 0.725,
+        "BACK": 0.9083333333333333,
+        "CLOSER": 0.9166666666666666
+      },
+      "initial_stop": {
+        "stopped_fraction": 0.7916666666666666,
+        "wrong_stopped_fraction": 0.03333333333333333,
+        "stopped_accuracy": 0.9578947368421052
+      },
+      "all_six": {
+        "mean": 0.9166666666666666,
+        "geo": 0.9166666666666666,
+        "maxconf": 0.925,
+        "latest": 0.9166666666666666
+      },
+      "best_subset": {
+        "mean": {
+          "correct": 0.975,
+          "correct_confident": 0.85
+        },
+        "geo": {
+          "correct": 0.9416666666666667,
+          "correct_confident": 0.9166666666666666
+        }
+      },
+      "fixed_orders": {
+        "CLOSER,TOP,BACK|mean|min1": {
+          "accuracy": 0.9166666666666666,
+          "mean_views": 1.4583333333333333,
+          "mean_cost_normalized": 0.420697612269859,
+          "utility": 0.9082527144212694
+        },
+        "CLOSER,TOP,BACK|mean|min2": {
+          "accuracy": 0.9166666666666666,
+          "mean_views": 2.316666666666667,
+          "mean_cost_normalized": 0.9009391990996621,
+          "utility": 0.8986478826846734
+        },
+        "CLOSER,TOP,BACK|geo|min1": {
+          "accuracy": 0.9166666666666666,
+          "mean_views": 1.275,
+          "mean_cost_normalized": 0.18857491947023017,
+          "utility": 0.912895168277262
+        },
+        "CLOSER,TOP,BACK|geo|min2": {
+          "accuracy": 0.9166666666666666,
+          "mean_views": 2.075,
+          "mean_cost_normalized": 0.5937252044270406,
+          "utility": 0.9047921625781258
+        },
+        "CLOSER,TOP,BACK|maxconf|min1": {
+          "accuracy": 0.9416666666666667,
+          "mean_views": 1.2583333333333333,
+          "mean_cost_normalized": 0.16500469338725648,
+          "utility": 0.9383665727989215
+        },
+        "CLOSER,TOP,BACK|maxconf|min2": {
+          "accuracy": 0.9416666666666667,
+          "mean_views": 2.05,
+          "mean_cost_normalized": 0.5608380284616004,
+          "utility": 0.9304499060974346
+        },
+        "CLOSER,TOP,BACK|latest|min1": {
+          "accuracy": 0.9333333333333333,
+          "mean_views": 1.2583333333333333,
+          "mean_cost_normalized": 0.16500469338725648,
+          "utility": 0.9300332394655882
+        },
+        "CLOSER,TOP,BACK|latest|min2": {
+          "accuracy": 0.95,
+          "mean_views": 2.091666666666667,
+          "mean_cost_normalized": 0.6098909411770718,
+          "utility": 0.9378021811764585
+        },
+        "BACK,CLOSER,TOP|mean|min1": {
+          "accuracy": 0.9166666666666666,
+          "mean_views": 1.4916666666666667,
+          "mean_cost_normalized": 0.7971039706756184,
+          "utility": 0.9007245872531543
+        },
+        "BACK,CLOSER,TOP|mean|min2": {
+          "accuracy": 0.9166666666666666,
+          "mean_views": 2.283333333333333,
+          "mean_cost_normalized": 2.380437310972994,
+          "utility": 0.8690579204472068
+        },
+        "BACK,CLOSER,TOP|geo|min1": {
+          "accuracy": 0.9166666666666666,
+          "mean_views": 1.3916666666666666,
+          "mean_cost_normalized": 0.6757514209460337,
+          "utility": 0.9031516382477459
+        },
+        "BACK,CLOSER,TOP|geo|min2": {
+          "accuracy": 0.9166666666666666,
+          "mean_views": 2.183333333333333,
+          "mean_cost_normalized": 2.2590847612434093,
+          "utility": 0.8714849714417985
+        },
+        "BACK,CLOSER,TOP|maxconf|min1": {
+          "accuracy": 0.925,
+          "mean_views": 1.35,
+          "mean_cost_normalized": 0.6259836215679938,
+          "utility": 0.9124803275686402
+        },
+        "BACK,CLOSER,TOP|maxconf|min2": {
+          "accuracy": 0.925,
+          "mean_views": 2.1416666666666666,
+          "mean_cost_normalized": 2.20931696186537,
+          "utility": 0.8808136607626926
+        },
+        "BACK,CLOSER,TOP|latest|min1": {
+          "accuracy": 0.9166666666666666,
+          "mean_views": 1.35,
+          "mean_cost_normalized": 0.6259836215679938,
+          "utility": 0.9041469942353068
+        },
+        "BACK,CLOSER,TOP|latest|min2": {
+          "accuracy": 0.9166666666666666,
+          "mean_views": 2.158333333333333,
+          "mean_cost_normalized": 2.2343169606686053,
+          "utility": 0.8719803274532946
+        },
+        "TOP,CLOSER,BACK|mean|min1": {
+          "accuracy": 0.9166666666666666,
+          "mean_views": 1.6,
+          "mean_cost_normalized": 0.805734625478541,
+          "utility": 0.9005519741570958
+        },
+        "TOP,CLOSER,BACK|mean|min2": {
+          "accuracy": 0.9166666666666666,
+          "mean_views": 2.783333333333333,
+          "mean_cost_normalized": 2.4141458142023566,
+          "utility": 0.8683837503826195
+        },
+        "TOP,CLOSER,BACK|geo|min1": {
+          "accuracy": 0.9166666666666666,
+          "mean_views": 1.475,
+          "mean_cost_normalized": 0.6277837747406347,
+          "utility": 0.9041109911718539
+        },
+        "TOP,CLOSER,BACK|geo|min2": {
+          "accuracy": 0.9166666666666666,
+          "mean_views": 2.4166666666666665,
+          "mean_cost_normalized": 1.9405390131188034,
+          "utility": 0.8778558864042906
+        },
+        "TOP,CLOSER,BACK|maxconf|min1": {
+          "accuracy": 0.95,
+          "mean_views": 1.35,
+          "mean_cost_normalized": 0.4593820756030055,
+          "utility": 0.9408123584879399
+        },
+        "TOP,CLOSER,BACK|maxconf|min2": {
+          "accuracy": 0.9583333333333334,
+          "mean_views": 2.1416666666666666,
+          "mean_cost_normalized": 1.5789678146686792,
+          "utility": 0.9267539770399598
+        },
+        "TOP,CLOSER,BACK|latest|min1": {
+          "accuracy": 0.9416666666666667,
+          "mean_views": 1.35,
+          "mean_cost_normalized": 0.4593820756030055,
+          "utility": 0.9324790251546066
+        },
+        "TOP,CLOSER,BACK|latest|min2": {
+          "accuracy": 0.8666666666666667,
+          "mean_views": 2.4583333333333335,
+          "mean_cost_normalized": 1.9361949592843528,
+          "utility": 0.8279427674809796
+        }
+      }
+    },
+    "test/low_light": {
+      "scenes": 120,
+      "single_view": {
+        "FRONT": 0.7333333333333333,
+        "LEFT": 0.7166666666666667,
+        "RIGHT": 0.6916666666666667,
+        "TOP": 0.8083333333333333,
+        "BACK": 0.7166666666666667,
+        "CLOSER": 0.925
+      },
+      "initial_stop": {
+        "stopped_fraction": 0.8166666666666667,
+        "wrong_stopped_fraction": 0.14166666666666666,
+        "stopped_accuracy": 0.826530612244898
+      },
+      "all_six": {
+        "mean": 0.8083333333333333,
+        "geo": 0.8166666666666667,
+        "maxconf": 0.8166666666666667,
+        "latest": 0.925
+      },
+      "best_subset": {
+        "mean": {
+          "correct": 0.8833333333333333,
+          "correct_confident": 0.775
+        },
+        "geo": {
+          "correct": 0.85,
+          "correct_confident": 0.8083333333333333
+        }
+      },
+      "fixed_orders": {
+        "CLOSER,TOP,BACK|mean|min1": {
+          "accuracy": 0.7666666666666667,
+          "mean_views": 1.4666666666666666,
+          "mean_cost_normalized": 0.4504017353451857,
+          "utility": 0.757658631959763
+        },
+        "CLOSER,TOP,BACK|mean|min2": {
+          "accuracy": 0.8083333333333333,
+          "mean_views": 2.466666666666667,
+          "mean_cost_normalized": 1.0908577637284376,
+          "utility": 0.7865161780587646
+        },
+        "CLOSER,TOP,BACK|geo|min1": {
+          "accuracy": 0.7833333333333333,
+          "mean_views": 1.4416666666666667,
+          "mean_cost_normalized": 0.41751455995604964,
+          "utility": 0.7749830421342123
+        },
+        "CLOSER,TOP,BACK|geo|min2": {
+          "accuracy": 0.8083333333333333,
+          "mean_views": 2.275,
+          "mean_cost_normalized": 0.8469499588328105,
+          "utility": 0.7913943341566771
+        },
+        "CLOSER,TOP,BACK|maxconf|min1": {
+          "accuracy": 0.7583333333333333,
+          "mean_views": 1.325,
+          "mean_cost_normalized": 0.2574593042146869,
+          "utility": 0.7531841472490396
+        },
+        "CLOSER,TOP,BACK|maxconf|min2": {
+          "accuracy": 0.7833333333333333,
+          "mean_views": 2.1416666666666666,
+          "mean_cost_normalized": 0.665792639641132,
+          "utility": 0.7700174805405107
+        },
+        "CLOSER,TOP,BACK|latest|min1": {
+          "accuracy": 0.7583333333333333,
+          "mean_views": 1.325,
+          "mean_cost_normalized": 0.2574593042146869,
+          "utility": 0.7531841472490396
+        },
+        "CLOSER,TOP,BACK|latest|min2": {
+          "accuracy": 0.825,
+          "mean_views": 2.2916666666666665,
+          "mean_cost_normalized": 0.8507748799634692,
+          "utility": 0.8079845024007306
+        },
+        "BACK,CLOSER,TOP|mean|min1": {
+          "accuracy": 0.7666666666666667,
+          "mean_views": 1.4916666666666667,
+          "mean_cost_normalized": 0.7750548165829282,
+          "utility": 0.7511655703350082
+        },
+        "BACK,CLOSER,TOP|mean|min2": {
+          "accuracy": 0.7583333333333333,
+          "mean_views": 2.375,
+          "mean_cost_normalized": 2.4988390095434974,
+          "utility": 0.7083565531424634
+        },
+        "BACK,CLOSER,TOP|geo|min1": {
+          "accuracy": 0.7833333333333333,
+          "mean_views": 1.4583333333333333,
+          "mean_cost_normalized": 0.7282378669202935,
+          "utility": 0.7687685759949274
+        },
+        "BACK,CLOSER,TOP|geo|min2": {
+          "accuracy": 0.775,
+          "mean_views": 2.316666666666667,
+          "mean_cost_normalized": 2.4208881602482575,
+          "utility": 0.7265822367950349
+        },
+        "BACK,CLOSER,TOP|maxconf|min1": {
+          "accuracy": 0.7583333333333333,
+          "mean_views": 1.425,
+          "mean_cost_normalized": 0.6877870184290437,
+          "utility": 0.7445775929647525
+        },
+        "BACK,CLOSER,TOP|maxconf|min2": {
+          "accuracy": 0.7416666666666667,
+          "mean_views": 2.2416666666666667,
+          "mean_cost_normalized": 2.3211203601348234,
+          "utility": 0.6952442594639703
+        },
+        "BACK,CLOSER,TOP|latest|min1": {
+          "accuracy": 0.7666666666666667,
+          "mean_views": 1.4166666666666667,
+          "mean_cost_normalized": 0.6752870185798583,
+          "utility": 0.7531609262950696
+        },
+        "BACK,CLOSER,TOP|latest|min2": {
+          "accuracy": 0.7666666666666667,
+          "mean_views": 2.3333333333333335,
+          "mean_cost_normalized": 2.4554373101660567,
+          "utility": 0.7175579204633455
+        },
+        "TOP,CLOSER,BACK|mean|min1": {
+          "accuracy": 0.7666666666666667,
+          "mean_views": 1.5166666666666666,
+          "mean_cost_normalized": 0.6956114831728816,
+          "utility": 0.7527544370032091
+        },
+        "TOP,CLOSER,BACK|mean|min2": {
+          "accuracy": 0.8083333333333333,
+          "mean_views": 2.7416666666666667,
+          "mean_cost_normalized": 2.3771102082291895,
+          "utility": 0.7607911291687496
+        },
+        "TOP,CLOSER,BACK|geo|min1": {
+          "accuracy": 0.7833333333333333,
+          "mean_views": 1.425,
+          "mean_cost_normalized": 0.5708436845326245,
+          "utility": 0.7719164596426809
+        },
+        "TOP,CLOSER,BACK|geo|min2": {
+          "accuracy": 0.825,
+          "mean_views": 2.325,
+          "mean_cost_normalized": 1.8316864640792048,
+          "utility": 0.7883662707184158
+        },
+        "TOP,CLOSER,BACK|maxconf|min1": {
+          "accuracy": 0.7666666666666667,
+          "mean_views": 1.2666666666666666,
+          "mean_cost_normalized": 0.36199113532354,
+          "utility": 0.7594268439601959
+        },
+        "TOP,CLOSER,BACK|maxconf|min2": {
+          "accuracy": 0.7916666666666666,
+          "mean_views": 2.0833333333333335,
+          "mean_cost_normalized": 1.5169322142765789,
+          "utility": 0.7613280223811351
+        },
+        "TOP,CLOSER,BACK|latest|min1": {
+          "accuracy": 0.7666666666666667,
+          "mean_views": 1.2666666666666666,
+          "mean_cost_normalized": 0.36199113532354,
+          "utility": 0.7594268439601959
+        },
+        "TOP,CLOSER,BACK|latest|min2": {
+          "accuracy": 0.8333333333333334,
+          "mean_views": 2.35,
+          "mean_cost_normalized": 1.8373559628387555,
+          "utility": 0.7965862140765583
+        }
+      }
+    },
+    "test/partial_occlusion": {
+      "scenes": 120,
+      "single_view": {
+        "FRONT": 0.5833333333333334,
+        "LEFT": 0.8166666666666667,
+        "RIGHT": 0.775,
+        "TOP": 0.7166666666666667,
+        "BACK": 0.9,
+        "CLOSER": 0.8333333333333334
+      },
+      "initial_stop": {
+        "stopped_fraction": 0.5083333333333333,
+        "wrong_stopped_fraction": 0.09166666666666666,
+        "stopped_accuracy": 0.819672131147541
+      },
+      "all_six": {
+        "mean": 0.8666666666666667,
+        "geo": 0.8166666666666667,
+        "maxconf": 0.8833333333333333,
+        "latest": 0.8333333333333334
+      },
+      "best_subset": {
+        "mean": {
+          "correct": 0.9583333333333334,
+          "correct_confident": 0.65
+        },
+        "geo": {
+          "correct": 0.9666666666666667,
+          "correct_confident": 0.8
+        }
+      },
+      "fixed_orders": {
+        "CLOSER,TOP,BACK|mean|min1": {
+          "accuracy": 0.8666666666666667,
+          "mean_views": 2.325,
+          "mean_cost_normalized": 1.300936480463434,
+          "utility": 0.840647937057398
+        },
+        "CLOSER,TOP,BACK|mean|min2": {
+          "accuracy": 0.9166666666666666,
+          "mean_views": 3.066666666666667,
+          "mean_cost_normalized": 1.8480638673828855,
+          "utility": 0.8797053893190089
+        },
+        "CLOSER,TOP,BACK|geo|min1": {
+          "accuracy": 0.8333333333333334,
+          "mean_views": 2.1333333333333333,
+          "mean_cost_normalized": 1.0471560252831738,
+          "utility": 0.8123902128276699
+        },
+        "CLOSER,TOP,BACK|geo|min2": {
+          "accuracy": 0.875,
+          "mean_views": 2.7916666666666665,
+          "mean_cost_normalized": 1.488773097049031,
+          "utility": 0.8452245380590194
+        },
+        "CLOSER,TOP,BACK|maxconf|min1": {
+          "accuracy": 0.7583333333333333,
+          "mean_views": 1.875,
+          "mean_cost_normalized": 0.7089673150753539,
+          "utility": 0.7441539870318262
+        },
+        "CLOSER,TOP,BACK|maxconf|min2": {
+          "accuracy": 0.7916666666666666,
+          "mean_views": 2.3833333333333333,
+          "mean_cost_normalized": 0.9631339834785283,
+          "utility": 0.7724039869970961
+        },
+        "CLOSER,TOP,BACK|latest|min1": {
+          "accuracy": 0.7666666666666667,
+          "mean_views": 1.8666666666666667,
+          "mean_cost_normalized": 0.6996503651616465,
+          "utility": 0.7526736593634338
+        },
+        "CLOSER,TOP,BACK|latest|min2": {
+          "accuracy": 0.8333333333333334,
+          "mean_views": 2.5083333333333333,
+          "mean_cost_normalized": 1.110292720622322,
+          "utility": 0.8111274789208869
+        },
+        "BACK,CLOSER,TOP|mean|min1": {
+          "accuracy": 0.875,
+          "mean_views": 2.216666666666667,
+          "mean_cost_normalized": 1.937145235390346,
+          "utility": 0.836257095292193
+        },
+        "BACK,CLOSER,TOP|mean|min2": {
+          "accuracy": 0.925,
+          "mean_views": 2.8916666666666666,
+          "mean_cost_normalized": 3.175164455992308,
+          "utility": 0.8614967108801539
+        },
+        "BACK,CLOSER,TOP|geo|min1": {
+          "accuracy": 0.85,
+          "mean_views": 2.025,
+          "mean_cost_normalized": 1.684658783750949,
+          "utility": 0.816306824324981
+        },
+        "BACK,CLOSER,TOP|geo|min2": {
+          "accuracy": 0.8833333333333333,
+          "mean_views": 2.625,
+          "mean_cost_normalized": 2.8229102064565468,
+          "utility": 0.8268751292042024
+        },
+        "BACK,CLOSER,TOP|maxconf|min1": {
+          "accuracy": 0.85,
+          "mean_views": 1.75,
+          "mean_cost_normalized": 1.3262706343236468,
+          "utility": 0.8234745873135271
+        },
+        "BACK,CLOSER,TOP|maxconf|min2": {
+          "accuracy": 0.875,
+          "mean_views": 2.2583333333333333,
+          "mean_cost_normalized": 2.3429373079363445,
+          "utility": 0.8281412538412731
+        },
+        "BACK,CLOSER,TOP|latest|min1": {
+          "accuracy": 0.8416666666666667,
+          "mean_views": 1.725,
+          "mean_cost_normalized": 1.295136735192274,
+          "utility": 0.8157639319628212
+        },
+        "BACK,CLOSER,TOP|latest|min2": {
+          "accuracy": 0.9,
+          "mean_views": 2.325,
+          "mean_cost_normalized": 2.4365712075930617,
+          "utility": 0.8512685758481388
+        },
+        "TOP,CLOSER,BACK|mean|min1": {
+          "accuracy": 0.875,
+          "mean_views": 2.4,
+          "mean_cost_normalized": 1.8827539113395317,
+          "utility": 0.8373449217732094
+        },
+        "TOP,CLOSER,BACK|mean|min2": {
+          "accuracy": 0.925,
+          "mean_views": 3.2333333333333334,
+          "mean_cost_normalized": 3.0223017587909853,
+          "utility": 0.8645539648241803
+        },
+        "TOP,CLOSER,BACK|geo|min1": {
+          "accuracy": 0.85,
+          "mean_views": 2.1333333333333333,
+          "mean_cost_normalized": 1.527316619312056,
+          "utility": 0.8194536676137588
+        },
+        "TOP,CLOSER,BACK|geo|min2": {
+          "accuracy": 0.9,
+          "mean_views": 2.7583333333333333,
+          "mean_cost_normalized": 2.3957441141756095,
+          "utility": 0.8520851177164879
+        },
+        "TOP,CLOSER,BACK|maxconf|min1": {
+          "accuracy": 0.775,
+          "mean_views": 1.825,
+          "mean_cost_normalized": 1.1125623642414249,
+          "utility": 0.7527487527151715
+        },
+        "TOP,CLOSER,BACK|maxconf|min2": {
+          "accuracy": 0.8166666666666667,
+          "mean_views": 2.3333333333333335,
+          "mean_cost_normalized": 1.8314542613861273,
+          "utility": 0.7800375814389441
+        },
+        "TOP,CLOSER,BACK|latest|min1": {
+          "accuracy": 0.7916666666666666,
+          "mean_views": 1.825,
+          "mean_cost_normalized": 1.1125623642414249,
+          "utility": 0.7694154193818381
+        },
+        "TOP,CLOSER,BACK|latest|min2": {
+          "accuracy": 0.8666666666666667,
+          "mean_views": 2.5,
+          "mean_cost_normalized": 2.027342409526802,
+          "utility": 0.8261198184761307
+        }
+      }
+    }
+  }
+}

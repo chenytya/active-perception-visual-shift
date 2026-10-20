@@ -1,0 +1,45 @@
+{
+ "train_states": 34988,
+ "val_states": 3815,
+ "train_action_counts": [
+  3569,
+  3261,
+  3662,
+  2609,
+  6588,
+  15299
+ ],
+ "teacher": {
+  "stop_threshold": 0.7000000000000001,
+  "cost_weight": 0.05,
+  "max_views": 4,
+  "fusion": "mean",
+  "min_views": 2
+ },
+ "runs": [
+  {
+   "seed": 11,
+   "best_epoch": 3,
+   "val_loss": 1.8903466796187554,
+   "val_agreement": 0.34285714285714286,
+   "val_oracle_regret": 0.056469171725610834,
+   "best_checkpoint_sha256": "2eff453fb59de378f9188671cfe1cec69d36efc90cccf1e0c8b9fff7c69c4d15"
+  },
+  {
+   "seed": 23,
+   "best_epoch": 2,
+   "val_loss": 1.852923636667694,
+   "val_agreement": 0.35517693315858456,
+   "val_oracle_regret": 0.05791730979810483,
+   "best_checkpoint_sha256": "64b4a41c8435a692f9554fd4d2e3c3674c5d64831b6914838139b1eaa7094e07"
+  },
+  {
+   "seed": 37,
+   "best_epoch": 2,
+   "val_loss": 1.9493031681755737,
+   "val_agreement": 0.363826998689384,
+   "val_oracle_regret": 0.05561847123603933,
+   "best_checkpoint_sha256": "7587be5f586fffff58d4fd3043813386c2c4770ca03f8a6cc46ffe5a9685b6a0"
+  }
+ ]
+}

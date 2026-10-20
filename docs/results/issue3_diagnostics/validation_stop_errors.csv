@@ -1,0 +1,9 @@
+version,termination_bucket,errors,repeated_seed_episodes
+v1,initial_automatic_confidence,6,360
+v1,later_automatic_confidence,1,360
+v1,policy_stop,10,360
+v1,budget_exhausted,14,360
+v2,initial_automatic_confidence,6,360
+v2,later_automatic_confidence,0,360
+v2,policy_stop,26,360
+v2,budget_exhausted,10,360

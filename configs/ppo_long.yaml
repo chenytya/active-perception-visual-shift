@@ -1,0 +1,19 @@
+# Longer PPO budget than the 2026-10-11 pilot (configs/ppo.yaml): ten times the
+# updates and a larger step, after the pilot's post-update KL stayed at 0.001-0.005
+# against a 0.02 target and validation accuracy never left 0.89-0.91. Same reward,
+# clipping, trust-region stop, validation-only selection and train-only rollouts.
+updates: 500
+episodes_per_update: 256
+ppo_epochs: 4
+minibatch_size: 128
+lr: 0.0003
+gamma: 1.0
+gae_lambda: 0.95
+clip_range: 0.2
+value_coef: 0.5
+entropy_coef: 0.01
+max_grad_norm: 0.5
+target_kl: 0.02
+cost_weight: 0.02
+eval_interval: 10
+cpu_threads: 4

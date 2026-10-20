@@ -1,0 +1,174 @@
+{
+  "local_tests_passed": 345,
+  "training": [
+    {
+      "seed": 11,
+      "updates": 50,
+      "train_episodes": 12800,
+      "validation_selection_episodes": 1320,
+      "best_update": 50,
+      "zero_action_episodes": 7570,
+      "max_post_update_kl": 0.005516465287655592,
+      "kl_early_stops": 0
+    },
+    {
+      "seed": 23,
+      "updates": 50,
+      "train_episodes": 12800,
+      "validation_selection_episodes": 1320,
+      "best_update": 5,
+      "zero_action_episodes": 7579,
+      "max_post_update_kl": 0.005495909601449966,
+      "kl_early_stops": 0
+    },
+    {
+      "seed": 37,
+      "updates": 50,
+      "train_episodes": 12800,
+      "validation_selection_episodes": 1320,
+      "best_update": 40,
+      "zero_action_episodes": 7439,
+      "max_post_update_kl": 0.006775268819183111,
+      "kl_early_stops": 0
+    }
+  ],
+  "total_training_episodes": 38400,
+  "selection_validation_episodes": 3960,
+  "comparison_validation_episodes": 1320,
+  "reused_files_unchanged": 40,
+  "original_source_files_unchanged": 12,
+  "rsi_status": "PAUSED",
+  "metrics": [
+    {
+      "accuracy": 0.8083333333333333,
+      "macro_f1": 0.8030892671078093,
+      "mean_views": 1.0,
+      "mean_cost_normalized": 0.0,
+      "utility": 0.8083333333333333,
+      "method": "front_only",
+      "seeds": 1,
+      "wrong_policy_stop_count": 21
+    },
+    {
+      "accuracy": 0.8666666666666667,
+      "macro_f1": 0.8603959025470654,
+      "mean_views": 1.8333333333333333,
+      "mean_cost_normalized": 1.5104569186972079,
+      "utility": 0.8364575282927226,
+      "method": "coverage",
+      "seeds": 1,
+      "wrong_policy_stop_count": 0
+    },
+    {
+      "accuracy": 0.8916666666666666,
+      "macro_f1": 0.8884909685722694,
+      "mean_views": 1.7805555555555557,
+      "mean_cost_normalized": 1.0503093629484823,
+      "utility": 0.870660479407697,
+      "method": "random",
+      "seeds": 3,
+      "wrong_policy_stop_count": 0
+    },
+    {
+      "accuracy": 0.8972222222222223,
+      "macro_f1": 0.8940684073317842,
+      "mean_views": 1.6500000000000001,
+      "mean_cost_normalized": 0.7249234390051456,
+      "utility": 0.8827237534421194,
+      "method": "bc",
+      "seeds": 3,
+      "wrong_policy_stop_count": 9
+    },
+    {
+      "accuracy": 0.9083333333333333,
+      "macro_f1": 0.905536086603376,
+      "mean_views": 1.563888888888889,
+      "mean_cost_normalized": 0.5971395707018858,
+      "utility": 0.8963905419192956,
+      "method": "ppo",
+      "seeds": 3,
+      "wrong_policy_stop_count": 8
+    }
+  ],
+  "promotion": {
+    "retain": true,
+    "reasons": [],
+    "deltas": {
+      "accuracy": 0.011111111111111072,
+      "macro_f1": 0.011467679271591794,
+      "mean_views": -0.0861111111111111,
+      "mean_cost_normalized": -0.1277838683032597
+    },
+    "mean_utility_gain": 0.013666788477176265,
+    "paired_seed_utility_deltas": {
+      "11": 0.00529325875828044,
+      "23": 0.016901638328868613,
+      "37": 0.018805468344379742
+    },
+    "per_class_deltas": {
+      "mug": 0.033333333333333326,
+      "bottle": 0.01666666666666668,
+      "can": 0.01666666666666668,
+      "bowl": 0.0,
+      "camera": 0.0,
+      "laptop": 0.0
+    }
+  },
+  "training_runs": [
+    {
+      "seed": 11,
+      "updates_completed": 50,
+      "best_update": 50,
+      "validation_metrics": {
+        "accuracy": 0.9,
+        "macro_f1": 0.8974957272829615,
+        "mean_views": 1.4833333333333334,
+        "mean_cost_normalized": 0.5032612841077173,
+        "wrong_policy_stop_count": 6,
+        "utility": 0.8899347743178456
+      },
+      "best_checkpoint_sha256": "d39511fa88b1a40605d0d7d82bd211d8eaca7c7a3e68dee3ea073eeae390b84b",
+      "initial_checkpoint_sha256": "e013fe9a78d96cb624d306d1391643b9c5b2c797bb28e1f8cd30cc7c7c67d669"
+    },
+    {
+      "seed": 23,
+      "updates_completed": 50,
+      "best_update": 5,
+      "validation_metrics": {
+        "accuracy": 0.9166666666666666,
+        "macro_f1": 0.914072039072039,
+        "mean_views": 1.6666666666666667,
+        "mean_cost_normalized": 0.7411395929145413,
+        "wrong_policy_stop_count": 0,
+        "utility": 0.9018438748083758
+      },
+      "best_checkpoint_sha256": "2da97813c6bdf50b98d3d9f5cfe8c05d0bbe82e4ce4efdf172678a5550853bda",
+      "initial_checkpoint_sha256": "e155166bbc6be423fb1431d4bcbbf10d97631f602c317d55cc33624831e81869"
+    },
+    {
+      "seed": 37,
+      "updates_completed": 50,
+      "best_update": 40,
+      "validation_metrics": {
+        "accuracy": 0.9083333333333333,
+        "macro_f1": 0.9050404934551275,
+        "mean_views": 1.5416666666666667,
+        "mean_cost_normalized": 0.547017835083399,
+        "wrong_policy_stop_count": 2,
+        "utility": 0.8973929766316654
+      },
+      "best_checkpoint_sha256": "364fcf8fe5ba6cf4ea9db48ec306f873cbfd4558421f9c9f7ee66341e50f4d33",
+      "initial_checkpoint_sha256": "c6aea8b9fc6688da2a422e0faae5080f4722cce0ae04ce762d339bb666b09d7c"
+    }
+  ],
+  "source_hashes": {
+    "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\issue3_bc_oof_v2_20261008\\oof_bank\\feature_bank_manifest.json": "f599c8699a1a8c5597703a416281cf42dcc89ca4aa4bc477e8f4b389d51e1bb7",
+    "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\issue3_bc_oof_v2_20261008\\experiment\\protocol.json": "89d23373a4ed5556a6f0844253e7ba6bff0bdafcbfe4de58cd988874e49dd83e",
+    "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\rsi_bc_loop_recovered_20261009\\candidates\\round1_cost0\\complete.json": "f96dccfe61a00d1587b1b65b4d073ed7cdf98fee820815ec61bb7ab95089fffb",
+    "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\rsi_bc_loop_recovered_20261009\\candidates\\round1_cost0\\seeds\\seed_11\\model\\best.pt": "5786871eeb83c30b4a55dd5583afcb6e17a9bec37007f4f09c2acf8769e24f97",
+    "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\rsi_bc_loop_recovered_20261009\\candidates\\round1_cost0\\seeds\\seed_23\\model\\best.pt": "c6a116fc8c98f27257ffe71114496e68ee95ba920b660be109200c460d395297",
+    "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\rsi_bc_loop_recovered_20261009\\candidates\\round1_cost0\\seeds\\seed_37\\model\\best.pt": "441f24ba958558e64fb0ae4f766544ee7af0c112e0e1548f5629c9ec65dac7c2"
+  },
+  "test_evaluated": false,
+  "model_deployed": false
+}

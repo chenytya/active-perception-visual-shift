@@ -1,0 +1,106 @@
+{
+  "source_summary": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\robustness_20261012\\summary.json",
+  "source_summary_sha256": "3f21316268bdac56afdedd4c4f28a72bf652152fadb284615ce309e36319840e",
+  "recipe_sha256": "abf0fd6df77f625b8a25f6c6eeaaadf8b84da5320f574f150ea02799bbd292cf",
+  "benchmark": "repeated benchmark",
+  "unseen_definition": "train-disjoint object instances",
+  "protocol": {
+    "stop_threshold": 0.7000000000000001,
+    "cost_weight": 0.05,
+    "max_views": 4
+  },
+  "utility_cost_weight": 0.02,
+  "oracle_privileged_future_views": true,
+  "episodes_in_source": {
+    "total": 10080,
+    "validation": 2520,
+    "test": 7560
+  },
+  "phase1_methods": [
+    [
+      "front_only",
+      0
+    ],
+    [
+      "coverage",
+      0
+    ],
+    [
+      "oracle",
+      0
+    ],
+    [
+      "random",
+      11
+    ],
+    [
+      "random",
+      23
+    ],
+    [
+      "random",
+      37
+    ],
+    [
+      "bc_vanilla",
+      11
+    ],
+    [
+      "bc_vanilla",
+      23
+    ],
+    [
+      "bc_vanilla",
+      37
+    ],
+    [
+      "bc_uncertainty",
+      11
+    ],
+    [
+      "bc_uncertainty",
+      23
+    ],
+    [
+      "bc_uncertainty",
+      37
+    ],
+    [
+      "bc_history",
+      11
+    ],
+    [
+      "bc_history",
+      23
+    ],
+    [
+      "bc_history",
+      37
+    ],
+    [
+      "bc_full",
+      11
+    ],
+    [
+      "bc_full",
+      23
+    ],
+    [
+      "bc_full",
+      37
+    ]
+  ],
+  "phase1_episodes": {
+    "validation": 2160,
+    "test": 6480
+  },
+  "excluded_methods": [
+    "ppo"
+  ],
+  "limitations": [
+    "Test bank was previously evaluated; this is a repeated benchmark.",
+    "Validation was reused for development and checkpoint selection.",
+    "Seed dispersion is sample SD, not a confidence interval.",
+    "Front, coverage and oracle have one deterministic seed; random and learned methods have three."
+  ]
+}

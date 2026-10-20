@@ -1,4 +1,4 @@
-"""Legacy numeric-view coverage helper; the Phase 1 heuristic rule is TBD."""
+"""Legacy numeric-view coverage helper; the Phase 1 heuristic is CoveragePolicy in policy/offline.py."""
 
 from collections.abc import Sequence
 

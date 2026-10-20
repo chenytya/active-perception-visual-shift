@@ -1,0 +1,105 @@
+{
+ "group": "final_test",
+ "pilot": false,
+ "configuration_sha256": "49fa70230a1a11545749fcea437ce62be68c21db60ea8cd4cbb6e9915e31d87d",
+ "groups": 900,
+ "images": 5400,
+ "images_per_split_condition": {
+  "final_test/iid_normal": 1800,
+  "final_test/low_light": 1800,
+  "final_test/partial_occlusion": 1800
+ },
+ "objects": 30,
+ "labels_correct": 5400,
+ "labels_wrong": 0,
+ "scale_errors": [],
+ "scale_error_count": 0,
+ "split_leakage_groups": [],
+ "split_leakage_count": 0,
+ "pairing": {
+  "low_light": 300,
+  "partial_occlusion": 300
+ },
+ "visibility": {
+  "iid_normal/BACK": {
+   "views": 300,
+   "visible": 300,
+   "inside_frame": 300
+  },
+  "iid_normal/CLOSER": {
+   "views": 300,
+   "visible": 300,
+   "inside_frame": 300
+  },
+  "iid_normal/FRONT": {
+   "views": 300,
+   "visible": 300,
+   "inside_frame": 300
+  },
+  "iid_normal/LEFT": {
+   "views": 300,
+   "visible": 300,
+   "inside_frame": 300
+  },
+  "iid_normal/RIGHT": {
+   "views": 300,
+   "visible": 300,
+   "inside_frame": 300
+  },
+  "iid_normal/TOP": {
+   "views": 300,
+   "visible": 300,
+   "inside_frame": 300
+  },
+  "low_light/BACK": {
+   "views": 300,
+   "visible": 300
+  },
+  "low_light/CLOSER": {
+   "views": 300,
+   "visible": 300
+  },
+  "low_light/FRONT": {
+   "views": 300,
+   "visible": 300
+  },
+  "low_light/LEFT": {
+   "views": 300,
+   "visible": 300
+  },
+  "low_light/RIGHT": {
+   "views": 300,
+   "visible": 300
+  },
+  "low_light/TOP": {
+   "views": 300,
+   "visible": 300
+  },
+  "partial_occlusion/BACK": {
+   "views": 300,
+   "visible": 300
+  },
+  "partial_occlusion/CLOSER": {
+   "views": 300,
+   "visible": 300
+  },
+  "partial_occlusion/FRONT": {
+   "views": 300,
+   "visible": 300
+  },
+  "partial_occlusion/LEFT": {
+   "views": 300,
+   "visible": 300
+  },
+  "partial_occlusion/RIGHT": {
+   "views": 300,
+   "visible": 300
+  },
+  "partial_occlusion/TOP": {
+   "views": 300,
+   "visible": 300
+  }
+ },
+ "views_without_visible_object": [],
+ "views_without_visible_object_count": 0
+}

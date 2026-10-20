@@ -1,0 +1,117 @@
+{
+  "train_states": 23390,
+  "val_states": 3873,
+  "train_action_counts": [
+    3483,
+    3784,
+    2443,
+    5996,
+    4612,
+    3072
+  ],
+  "teacher": {
+    "stop_threshold": 0.6000000000000001,
+    "cost_weight": 0.0,
+    "max_views": 4,
+    "fusion": "mean",
+    "min_views": 2
+  },
+  "runs": [
+    {
+      "variant": "vanilla",
+      "seed": 11,
+      "best_epoch": 1,
+      "val_agreement": 0.4203459850245288,
+      "val_loss": 1.42326166301681,
+      "best_checkpoint_sha256": "973ea319073e7344e2b55316704fdfde857425a94c716b8be4cff499fe3cdc8b"
+    },
+    {
+      "variant": "vanilla",
+      "seed": 23,
+      "best_epoch": 1,
+      "val_agreement": 0.39555899819261553,
+      "val_loss": 1.429378137427216,
+      "best_checkpoint_sha256": "64ddaee9dbfae6387131cbe545784c1eca51603c9c0a2583fad13d7f22432b50"
+    },
+    {
+      "variant": "vanilla",
+      "seed": 37,
+      "best_epoch": 1,
+      "val_agreement": 0.4195713916860315,
+      "val_loss": 1.448053029012594,
+      "best_checkpoint_sha256": "4ae4a2ffcfafd40fa443081c92ff4a37dcc94ac3a7026732afe278b315a37d48"
+    },
+    {
+      "variant": "uncertainty",
+      "seed": 11,
+      "best_epoch": 1,
+      "val_agreement": 0.4255099406145107,
+      "val_loss": 1.4160389381879497,
+      "best_checkpoint_sha256": "65f28f8677c7bb9f23a78c49dd1a6a9455daa5e23d0834fa2f31cdc3ec5aee13"
+    },
+    {
+      "variant": "uncertainty",
+      "seed": 23,
+      "best_epoch": 1,
+      "val_agreement": 0.4115672605215595,
+      "val_loss": 1.4221696839479092,
+      "best_checkpoint_sha256": "e29b20b26e265b37af94789d39022dbaa140c9ef599f1c033986710d50625311"
+    },
+    {
+      "variant": "uncertainty",
+      "seed": 37,
+      "best_epoch": 1,
+      "val_agreement": 0.41647301833204237,
+      "val_loss": 1.4749354243801756,
+      "best_checkpoint_sha256": "9812611a5e4ca5b3bd9ead12c2ce2665063e5b3fe6a8440625aacc5820d13505"
+    },
+    {
+      "variant": "history",
+      "seed": 11,
+      "best_epoch": 1,
+      "val_agreement": 0.41750580945003873,
+      "val_loss": 1.4083499502464687,
+      "best_checkpoint_sha256": "d87da1a5aaa28b6c21f1e15d8e07151293d409c9b32ec2743be6ba7e18786f3e"
+    },
+    {
+      "variant": "history",
+      "seed": 23,
+      "best_epoch": 1,
+      "val_agreement": 0.42137877614252517,
+      "val_loss": 1.4321031039179126,
+      "best_checkpoint_sha256": "e49c5e3ab1bc4f07f2cccb1d823ca4115203262e20bc7b59a23da7dedb9404b4"
+    },
+    {
+      "variant": "history",
+      "seed": 37,
+      "best_epoch": 1,
+      "val_agreement": 0.41027627162406405,
+      "val_loss": 1.470735654946664,
+      "best_checkpoint_sha256": "04bc2861c5c1e45f864d19fb8c7176a429bb8a9b44ee3bea0bb0f9b2dc9702d5"
+    },
+    {
+      "variant": "full",
+      "seed": 11,
+      "best_epoch": 1,
+      "val_agreement": 0.4270591272915053,
+      "val_loss": 1.4159151981143474,
+      "best_checkpoint_sha256": "b47d4d600e2624d4711324992ad8ab0d6938156ca5d69f551b49177a7ae7a446"
+    },
+    {
+      "variant": "full",
+      "seed": 23,
+      "best_epoch": 1,
+      "val_agreement": 0.41079266718306223,
+      "val_loss": 1.4330537170825803,
+      "best_checkpoint_sha256": "adc9a91600f53ff53a468d55f65ef4dcbb820f69d87ab4e8e4c2213f47bd0b40"
+    },
+    {
+      "variant": "full",
+      "seed": 37,
+      "best_epoch": 1,
+      "val_agreement": 0.4138910405370514,
+      "val_loss": 1.4832089655226341,
+      "best_checkpoint_sha256": "22999ad6ed35486e7b4801ac25b606c654dc8b65b0666e5441c9bf2294339a52"
+    }
+  ]
+}

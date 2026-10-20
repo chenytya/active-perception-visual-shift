@@ -1,0 +1,68 @@
+{
+ "selection_split": "val",
+ "validation_groups": 540,
+ "validation_conditions": [
+  "iid_normal",
+  "low_light",
+  "partial_occlusion"
+ ],
+ "stop_threshold": {
+  "threshold": 0.7000000000000001,
+  "fixed": true,
+  "fallback": false,
+  "note": "frozen rule from the earlier experiment; not re-selected"
+ },
+ "candidates": [
+  {
+   "fusion": "mean",
+   "min_views": 2,
+   "per_method": {
+    "front_only": {
+     "utility": 0.8888888888888888,
+     "accuracy": 0.8888888888888888,
+     "cost": 0.0,
+     "views": 1.0
+    },
+    "coverage": {
+     "utility": 0.8915776255351391,
+     "accuracy": 0.9481481481481482,
+     "cost": 2.8285261306504554,
+     "views": 2.490740740740741
+    },
+    "fixed_sequence": {
+     "utility": 0.9400626303297629,
+     "accuracy": 0.9611111111111111,
+     "cost": 1.0524240390674138,
+     "views": 2.4425925925925926
+    },
+    "random": {
+     "utility": 0.9212034150639278,
+     "accuracy": 0.9611111111111111,
+     "cost": 1.9953848023591658,
+     "views": 2.496913580246914
+    }
+   },
+   "mean_baseline_utility": 0.9104331399544296
+  }
+ ],
+ "chosen": {
+  "fusion": "mean",
+  "min_views": 2
+ },
+ "protocol": {
+  "stop_threshold": 0.7000000000000001,
+  "cost_weight": 0.05,
+  "max_views": 4,
+  "fusion": "mean",
+  "min_views": 2
+ },
+ "utility_cost_weight": 0.02,
+ "teacher_protocol": {
+  "stop_threshold": 0.7000000000000001,
+  "cost_weight": 0.05,
+  "max_views": 4,
+  "fusion": "mean",
+  "min_views": 2
+ },
+ "teacher_matches_oracle": true
+}

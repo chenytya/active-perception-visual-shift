@@ -1,0 +1,139 @@
+{
+ "group": "trainval",
+ "pilot": false,
+ "configuration_sha256": "fb618aff125bc7326836fa0dcd4a78f8dbeef47404951458e42e572321b09440",
+ "groups": 2340,
+ "images": 14040,
+ "images_per_split_condition": {
+  "train/iid_normal": 4320,
+  "train/low_light": 4320,
+  "train/partial_occlusion": 4320,
+  "val/iid_normal": 360,
+  "val/low_light": 360,
+  "val/partial_occlusion": 360
+ },
+ "objects": 42,
+ "labels_correct": 14040,
+ "labels_wrong": 0,
+ "scale_errors": [],
+ "scale_error_count": 0,
+ "split_leakage_groups": [],
+ "split_leakage_count": 0,
+ "pairing": {
+  "low_light": 780,
+  "partial_occlusion": 780
+ },
+ "visibility": {
+  "iid_normal/BACK": {
+   "views": 780,
+   "visible": 776,
+   "inside_frame": 780
+  },
+  "iid_normal/CLOSER": {
+   "views": 780,
+   "visible": 780,
+   "inside_frame": 780
+  },
+  "iid_normal/FRONT": {
+   "views": 780,
+   "visible": 779,
+   "inside_frame": 780
+  },
+  "iid_normal/LEFT": {
+   "views": 780,
+   "visible": 780,
+   "inside_frame": 780
+  },
+  "iid_normal/RIGHT": {
+   "views": 780,
+   "visible": 779,
+   "inside_frame": 780
+  },
+  "iid_normal/TOP": {
+   "views": 780,
+   "visible": 780,
+   "inside_frame": 780
+  },
+  "low_light/BACK": {
+   "views": 780,
+   "visible": 780
+  },
+  "low_light/CLOSER": {
+   "views": 780,
+   "visible": 780
+  },
+  "low_light/FRONT": {
+   "views": 780,
+   "visible": 780
+  },
+  "low_light/LEFT": {
+   "views": 780,
+   "visible": 780
+  },
+  "low_light/RIGHT": {
+   "views": 780,
+   "visible": 780
+  },
+  "low_light/TOP": {
+   "views": 780,
+   "visible": 780
+  },
+  "partial_occlusion/BACK": {
+   "views": 780,
+   "visible": 780
+  },
+  "partial_occlusion/CLOSER": {
+   "views": 780,
+   "visible": 780
+  },
+  "partial_occlusion/FRONT": {
+   "views": 780,
+   "visible": 780
+  },
+  "partial_occlusion/LEFT": {
+   "views": 780,
+   "visible": 780
+  },
+  "partial_occlusion/RIGHT": {
+   "views": 780,
+   "visible": 780
+  },
+  "partial_occlusion/TOP": {
+   "views": 780,
+   "visible": 780
+  }
+ },
+ "views_without_visible_object": [
+  [
+   "objaverse_95fe6a8daebb4ea5846ace8c0806d108_start_002_iid_normal",
+   "BACK",
+   0.00048
+  ],
+  [
+   "objaverse_95fe6a8daebb4ea5846ace8c0806d108_start_003_iid_normal",
+   "RIGHT",
+   0.00014
+  ],
+  [
+   "objaverse_95fe6a8daebb4ea5846ace8c0806d108_start_006_iid_normal",
+   "BACK",
+   0.0004
+  ],
+  [
+   "objaverse_95fe6a8daebb4ea5846ace8c0806d108_start_008_iid_normal",
+   "FRONT",
+   0.00018
+  ],
+  [
+   "objaverse_95fe6a8daebb4ea5846ace8c0806d108_start_014_iid_normal",
+   "BACK",
+   0.0004
+  ],
+  [
+   "objaverse_5369d70668b441eda59a5e1dba46ef1c_start_014_iid_normal",
+   "BACK",
+   0.00032
+  ]
+ ],
+ "views_without_visible_object_count": 6
+}

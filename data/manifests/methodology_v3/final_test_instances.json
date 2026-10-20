@@ -1,0 +1,242 @@
+[
+ {
+  "instance_id": "objaverse_2b3e80b25a434b15b31cd5078b7f059a",
+  "class_name": "mug",
+  "uid": "2b3e80b25a434b15b31cd5078b7f059a",
+  "name": "Mini Mug",
+  "family_id": "family_2b3e80b25a43",
+  "origin": "diversity_v3"
+ },
+ {
+  "instance_id": "objaverse_31b7048a2fbe4a038a9f216f1a966bb2",
+  "class_name": "mug",
+  "uid": "31b7048a2fbe4a038a9f216f1a966bb2",
+  "name": "Cup",
+  "family_id": "family_31b7048a2fbe",
+  "origin": "diversity_v3"
+ },
+ {
+  "instance_id": "objaverse_3a87a55210db4fd9a27565671824f894",
+  "class_name": "mug",
+  "uid": "3a87a55210db4fd9a27565671824f894",
+  "name": "Coffee Mug",
+  "family_id": "family_3a87a55210db",
+  "origin": "diversity_v3"
+ },
+ {
+  "instance_id": "objaverse_44b45ae8126a4358ac49321c538e2c31",
+  "class_name": "mug",
+  "uid": "44b45ae8126a4358ac49321c538e2c31",
+  "name": "Chocolate Cup",
+  "family_id": "family_44b45ae8126a",
+  "origin": "diversity_v3"
+ },
+ {
+  "instance_id": "objaverse_6142a5564edb4a7ba1c948673460afe0",
+  "class_name": "mug",
+  "uid": "6142a5564edb4a7ba1c948673460afe0",
+  "name": "Jack Skellington cup",
+  "family_id": "family_6142a5564edb",
+  "origin": "diversity_v3"
+ },
+ {
+  "instance_id": "objaverse_13ef8c3671204fd3924b0db9a05b21aa",
+  "class_name": "bottle",
+  "uid": "13ef8c3671204fd3924b0db9a05b21aa",
+  "name": "Айс Tea",
+  "family_id": "family_13ef8c367120",
+  "origin": "diversity_v3"
+ },
+ {
+  "instance_id": "objaverse_87d061ccab964209953b1622dee66182",
+  "class_name": "bottle",
+  "uid": "87d061ccab964209953b1622dee66182",
+  "name": "Bottiglia-video2",
+  "family_id": "family_87d061ccab96",
+  "origin": "diversity_v3"
+ },
+ {
+  "instance_id": "objaverse_a3a17b679da64cbf9f30e68336bc7af5",
+  "class_name": "bottle",
+  "uid": "a3a17b679da64cbf9f30e68336bc7af5",
+  "name": "Vodka (Tuica)",
+  "family_id": "family_a3a17b679da6",
+  "origin": "diversity_v3"
+ },
+ {
+  "instance_id": "objaverse_a76ab0a3f26745a1812694187f4c059c",
+  "class_name": "bottle",
+  "uid": "a76ab0a3f26745a1812694187f4c059c",
+  "name": "Bottle01 0.15x0.15x0.6",
+  "family_id": "family_a76ab0a3f267",
+  "origin": "diversity_v3"
+ },
+ {
+  "instance_id": "objaverse_edb077bdea8446b89b9af51cbae345e0",
+  "class_name": "bottle",
+  "uid": "edb077bdea8446b89b9af51cbae345e0",
+  "name": "Low-poly Wine Bottle",
+  "family_id": "family_edb077bdea84",
+  "origin": "diversity_v3"
+ },
+ {
+  "instance_id": "objaverse_0e1ae51d32784728bb61d3f24e78573e",
+  "class_name": "can",
+  "uid": "0e1ae51d32784728bb61d3f24e78573e",
+  "name": "Dharma tin can",
+  "family_id": "family_0e1ae51d3278",
+  "origin": "diversity_v3"
+ },
+ {
+  "instance_id": "objaverse_1362fdf6c7d341a48efc217b71b69e1e",
+  "class_name": "can",
+  "uid": "1362fdf6c7d341a48efc217b71b69e1e",
+  "name": "Latinha",
+  "family_id": "family_1362fdf6c7d3",
+  "origin": "diversity_v3"
+ },
+ {
+  "instance_id": "objaverse_34822be490d847059f91481ab91bd2a2",
+  "class_name": "can",
+  "uid": "34822be490d847059f91481ab91bd2a2",
+  "name": "Voltage",
+  "family_id": "family_34822be490d8",
+  "origin": "diversity_v3"
+ },
+ {
+  "instance_id": "objaverse_4e5d012176e5459d9b8cad929999072e",
+  "class_name": "can",
+  "uid": "4e5d012176e5459d9b8cad929999072e",
+  "name": "Soda can from Poly by Google",
+  "family_id": "family_4e5d012176e5",
+  "origin": "diversity_v3"
+ },
+ {
+  "instance_id": "objaverse_b95b68673c824c8ebb15e16ffe5e1449",
+  "class_name": "can",
+  "uid": "b95b68673c824c8ebb15e16ffe5e1449",
+  "name": "EinScanPro2XP CAN TEST",
+  "family_id": "family_b95b68673c82",
+  "origin": "diversity_v3"
+ },
+ {
+  "instance_id": "objaverse_0c5f7031737b4f14a3855930f02226a4",
+  "class_name": "bowl",
+  "uid": "0c5f7031737b4f14a3855930f02226a4",
+  "name": "Cuenco restaurado",
+  "family_id": "family_0c5f7031737b",
+  "origin": "diversity_v3"
+ },
+ {
+  "instance_id": "objaverse_40c81b7afcc344648c599488c587e4a4",
+  "class_name": "bowl",
+  "uid": "40c81b7afcc344648c599488c587e4a4",
+  "name": "Bowl (2020)",
+  "family_id": "family_40c81b7afcc3",
+  "origin": "diversity_v3"
+ },
+ {
+  "instance_id": "objaverse_8ef413e5235e42e4982f81c0d07448a4",
+  "class_name": "bowl",
+  "uid": "8ef413e5235e42e4982f81c0d07448a4",
+  "name": "Bronze bowl",
+  "family_id": "family_8ef413e5235e",
+  "origin": "diversity_v3"
+ },
+ {
+  "instance_id": "objaverse_a926d5a38d4842bda586c40ad3d482ac",
+  "class_name": "bowl",
+  "uid": "a926d5a38d4842bda586c40ad3d482ac",
+  "name": "縄文中期初頭椀形土器（東金市鉢ヶ谷遺跡）　観察記録3Dモデル",
+  "family_id": "family_a926d5a38d48",
+  "origin": "diversity_v3"
+ },
+ {
+  "instance_id": "objaverse_e5c6cae2c71b45fe8fee9657af246c2c",
+  "class_name": "bowl",
+  "uid": "e5c6cae2c71b45fe8fee9657af246c2c",
+  "name": "Cuenco Waru",
+  "family_id": "family_e5c6cae2c71b",
+  "origin": "diversity_v3"
+ },
+ {
+  "instance_id": "objaverse_46de6f5c28cf45d1bcfc2f634f921b5f",
+  "class_name": "camera",
+  "uid": "46de6f5c28cf45d1bcfc2f634f921b5f",
+  "name": "Leica",
+  "family_id": "family_46de6f5c28cf",
+  "origin": "diversity_v3"
+ },
+ {
+  "instance_id": "objaverse_62829a25b4634d63a2ba2b0220335b3e",
+  "class_name": "camera",
+  "uid": "62829a25b4634d63a2ba2b0220335b3e",
+  "name": "Camera Zorki - 4",
+  "family_id": "family_62829a25b463",
+  "origin": "diversity_v3"
+ },
+ {
+  "instance_id": "objaverse_81b3eaf9958b444781323c733255db0e",
+  "class_name": "camera",
+  "uid": "81b3eaf9958b444781323c733255db0e",
+  "name": "Smith Michael Project 483-L 17014",
+  "family_id": "family_81b3eaf9958b",
+  "origin": "diversity_v3"
+ },
+ {
+  "instance_id": "objaverse_84a8514571034064862b36e61a026b61",
+  "class_name": "camera",
+  "uid": "84a8514571034064862b36e61a026b61",
+  "name": "Kodak camera",
+  "family_id": "family_84a851457103",
+  "origin": "diversity_v3"
+ },
+ {
+  "instance_id": "objaverse_8d89bff741d1486398a3a1bab4626abe",
+  "class_name": "camera",
+  "uid": "8d89bff741d1486398a3a1bab4626abe",
+  "name": "Video camera",
+  "family_id": "family_8d89bff741d1",
+  "origin": "diversity_v3"
+ },
+ {
+  "instance_id": "objaverse_2df262e6815f4c2eb7572607ae5e0321",
+  "class_name": "laptop",
+  "uid": "2df262e6815f4c2eb7572607ae5e0321",
+  "name": "NoteBook no estilo de ps1",
+  "family_id": "family_2df262e6815f",
+  "origin": "diversity_v3"
+ },
+ {
+  "instance_id": "objaverse_8330c89e8431451db3aa9d15c5836ddf",
+  "class_name": "laptop",
+  "uid": "8330c89e8431451db3aa9d15c5836ddf",
+  "name": "CyberPunk Laptop",
+  "family_id": "family_8330c89e8431",
+  "origin": "diversity_v3"
+ },
+ {
+  "instance_id": "objaverse_9e37ff6c22094e91a81e9e3be1e32b80",
+  "class_name": "laptop",
+  "uid": "9e37ff6c22094e91a81e9e3be1e32b80",
+  "name": "LAPTOP 2",
+  "family_id": "family_9e37ff6c2209",
+  "origin": "diversity_v3"
+ },
+ {
+  "instance_id": "objaverse_b87137a7189a46679de99a0b09fc9e7e",
+  "class_name": "laptop",
+  "uid": "b87137a7189a46679de99a0b09fc9e7e",
+  "name": "Nebula Learning Device",
+  "family_id": "family_b87137a7189a",
+  "origin": "diversity_v3"
+ },
+ {
+  "instance_id": "objaverse_d62cdacba902477ea16ad2268627fdf4",
+  "class_name": "laptop",
+  "uid": "d62cdacba902477ea16ad2268627fdf4",
+  "name": "laptop",
+  "family_id": "family_d62cdacba902",
+  "origin": "diversity_v3"
+ }
+]

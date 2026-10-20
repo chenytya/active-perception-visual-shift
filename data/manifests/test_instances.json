@@ -1,5 +1,814 @@
 {
   "split": "test_instances",
-  "status": "template",
-  "instances": []
+  "status": "frozen_v2",
+  "class_names": [
+    "mug",
+    "bottle",
+    "can",
+    "bowl",
+    "camera",
+    "laptop"
+  ],
+  "asset_root": "D:/robot_rl/YCB_Camera_Demo",
+  "instances": [
+    {
+      "instance_id": "objaverse_6734e6f2fc6e4f80a887e6cfc9c92cc4",
+      "class_name": "mug",
+      "split": "test",
+      "source": "Objaverse-LVIS",
+      "uid": "6734e6f2fc6e4f80a887e6cfc9c92cc4",
+      "name": "Nordic Mug",
+      "author": "biliam",
+      "author_url": "https://sketchfab.com/biliam",
+      "source_url": "https://sketchfab.com/3d-models/nordic-mug-6734e6f2fc6e4f80a887e6cfc9c92cc4",
+      "license": {
+        "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+        "label": "CC Attribution",
+        "fullName": "Creative Commons Attribution",
+        "requirements": "Author must be credited. Commercial use is allowed.",
+        "url": "http://creativecommons.org/licenses/by/4.0/",
+        "slug": "by"
+      },
+      "object_path": "glbs/000-046/6734e6f2fc6e4f80a887e6cfc9c92cc4.glb",
+      "source_asset": "assets/objaverse/6734e6f2fc6e4f80a887e6cfc9c92cc4.glb",
+      "asset_path": "assets/usd/6734e6f2fc6e4f80a887e6cfc9c92cc4/model.usd",
+      "normalization_max_dimension_m": 0.25,
+      "pose_euler_xyz_deg": [
+        90,
+        0,
+        0
+      ],
+      "pose_review_note": "Static upright correction based on actual rendered side/top views; animations ignored",
+      "source_sha256": "3c558c85c460d883f5da9ee29aebb438d593f29575fc534af400bd15c2a210f1",
+      "source_bytes": 2336088,
+      "geometry_sha256": "49f4065747e8ad368f5a885018c74d7c84b7e026d90d473355a2d817246995af",
+      "geometry_signature_method": "rotation_invariant_covariance_and_radial_distribution_v1",
+      "usd_sha256": "1490b78147404ea040d2effc64e0ea2ad86804e35b8f8f9be27f247ff2cb4744",
+      "geometry_unique_points": 1193,
+      "mesh_count": 2,
+      "source_bounds_size": [
+        1.8661060333251953,
+        1.9999999999999998,
+        1.329676032066345
+      ],
+      "usd_meters_per_unit": 1.0,
+      "usd_up_axis": "Z",
+      "converted": true,
+      "previous_split": "test",
+      "quality_accepted": true,
+      "quality_acceptance": {
+        "preview_metadata": "D:/robot_rl/YCB_Camera_Demo/outputs/qa_v2_20261007_171133_891/mug/objaverse_6734e6f2fc6e4f80a887e6cfc9c92cc4/metadata.json",
+        "preview_metadata_sha256": "e511954799b77d9d243cc8726464bdef64dcd9bf1c79424477a3c27b60d9923f",
+        "source_sha256": "3c558c85c460d883f5da9ee29aebb438d593f29575fc534af400bd15c2a210f1",
+        "usd_sha256": "1490b78147404ea040d2effc64e0ea2ad86804e35b8f8f9be27f247ff2cb4744",
+        "pose_euler_xyz_deg": [
+          90,
+          0,
+          0
+        ],
+        "checks": {
+          "category_correct": true,
+          "upright_pose": true,
+          "material_valid": true,
+          "complete_target_visible": true,
+          "view_dependent_features": true,
+          "fixed_laptop_lid": null
+        },
+        "review_method": "Rendered six-view inspection, close/top category mosaics and repaired-pose recheck"
+      },
+      "conversion_receipt_sha256": "a07c0aea7eb2b41914456d36585d8bbd21732402fdedd2ab695c7c90dad789b5"
+    },
+    {
+      "instance_id": "objaverse_6702d5d92c9c416eac5cc99ee383ff46",
+      "class_name": "mug",
+      "split": "test",
+      "source": "Objaverse-LVIS",
+      "uid": "6702d5d92c9c416eac5cc99ee383ff46",
+      "name": "LeCreuset - Mug",
+      "author": "mwheatley",
+      "author_username": "mwheatley",
+      "author_url": "https://sketchfab.com/mwheatley",
+      "source_url": "https://sketchfab.com/3d-models/lecreuset-mug-6702d5d92c9c416eac5cc99ee383ff46",
+      "license": {
+        "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+        "label": "CC Attribution",
+        "fullName": "Creative Commons Attribution",
+        "requirements": "Author must be credited. Commercial use is allowed.",
+        "url": "http://creativecommons.org/licenses/by/4.0/",
+        "slug": "by"
+      },
+      "object_path": "glbs/000-151/6702d5d92c9c416eac5cc99ee383ff46.glb",
+      "source_asset": "assets/objaverse/6702d5d92c9c416eac5cc99ee383ff46.glb",
+      "asset_path": "assets/usd/6702d5d92c9c416eac5cc99ee383ff46/model.usd",
+      "pose_euler_xyz_deg": [
+        90,
+        0,
+        0
+      ],
+      "normalization_max_dimension_m": 0.25,
+      "source_sha256": "193e54f0a6ff0cd54ee7bb1d3acefdd4f48fb20adbd30654bfd690eed053211c",
+      "source_bytes": 629024,
+      "geometry_sha256": "ed2166bc34669fef8b9db6d6cab531cf42c8a3e1bea9239ebc77a462ea5172f9",
+      "geometry_signature_method": "rotation_invariant_covariance_and_radial_distribution_v1",
+      "usd_sha256": "e2a8be701f29e59b00cba023c228bf5371afc9a4a6303f4a4c655cbc13986a70",
+      "geometry_unique_points": 9850,
+      "mesh_count": 1,
+      "source_bounds_size": [
+        0.12243948131799698,
+        0.10470578074455258,
+        0.089245717972517
+      ],
+      "usd_meters_per_unit": 1.0,
+      "usd_up_axis": "Z",
+      "converted": true,
+      "quality_accepted": true,
+      "quality_acceptance": {
+        "preview_metadata": "D:/robot_rl/YCB_Camera_Demo/outputs/qa_v2_20261007_171133_891/mug/objaverse_6702d5d92c9c416eac5cc99ee383ff46/metadata.json",
+        "preview_metadata_sha256": "ff95f315cfe7914ed8f8752ce3a7fccbcd3c61c3145f65733c7679be7adc9aad",
+        "source_sha256": "193e54f0a6ff0cd54ee7bb1d3acefdd4f48fb20adbd30654bfd690eed053211c",
+        "usd_sha256": "e2a8be701f29e59b00cba023c228bf5371afc9a4a6303f4a4c655cbc13986a70",
+        "pose_euler_xyz_deg": [
+          90,
+          0,
+          0
+        ],
+        "checks": {
+          "category_correct": true,
+          "upright_pose": true,
+          "material_valid": true,
+          "complete_target_visible": true,
+          "view_dependent_features": true,
+          "fixed_laptop_lid": null
+        },
+        "review_method": "Rendered six-view inspection, close/top category mosaics and repaired-pose recheck"
+      },
+      "conversion_receipt_sha256": "f4daf7ebfa1e0b33173c8ee9281d970b08de8875e691075613f184df6ee3423a"
+    },
+    {
+      "instance_id": "objaverse_4049954e376d4fae9e9fac0b6397ab26",
+      "class_name": "bottle",
+      "split": "test",
+      "source": "Objaverse-LVIS",
+      "uid": "4049954e376d4fae9e9fac0b6397ab26",
+      "name": "Beer bottle",
+      "author": "r3mnantt3D",
+      "author_url": "https://sketchfab.com/r3mt3D",
+      "source_url": "https://sketchfab.com/3d-models/beer-bottle-4049954e376d4fae9e9fac0b6397ab26",
+      "license": {
+        "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+        "label": "CC Attribution",
+        "fullName": "Creative Commons Attribution",
+        "requirements": "Author must be credited. Commercial use is allowed.",
+        "url": "http://creativecommons.org/licenses/by/4.0/",
+        "slug": "by"
+      },
+      "object_path": "glbs/000-078/4049954e376d4fae9e9fac0b6397ab26.glb",
+      "source_asset": "assets/objaverse/4049954e376d4fae9e9fac0b6397ab26.glb",
+      "asset_path": "assets/usd/4049954e376d4fae9e9fac0b6397ab26/model.usd",
+      "normalization_max_dimension_m": 0.25,
+      "source_sha256": "840ceae07bb80968e149bcccdd49082f1ad38455df1c23ed448f701a16a51e34",
+      "source_bytes": 562912,
+      "pose_euler_xyz_deg": [
+        90,
+        0,
+        0
+      ],
+      "pose_review_note": "Upright static model; check front/top views after conversion",
+      "geometry_sha256": "ed4c148d0a25f56864c1354be9dc02e60f7453e38097bb72d05c492be29fe98c",
+      "geometry_signature_method": "rotation_invariant_covariance_and_radial_distribution_v1",
+      "usd_sha256": "84b579d87584e5970e4155c23663c926857baaf4f2a73f6498950a46269489ed",
+      "geometry_unique_points": 4504,
+      "mesh_count": 2,
+      "source_bounds_size": [
+        0.8609741407209235,
+        3.189436047661861,
+        0.8609739743147021
+      ],
+      "usd_meters_per_unit": 1.0,
+      "usd_up_axis": "Z",
+      "converted": true,
+      "previous_split": "test",
+      "quality_accepted": true,
+      "quality_acceptance": {
+        "preview_metadata": "D:/robot_rl/YCB_Camera_Demo/outputs/qa_v2_20261007_171133_891/bottle/objaverse_4049954e376d4fae9e9fac0b6397ab26/metadata.json",
+        "preview_metadata_sha256": "d0477160e4cac706150404736a43f4943595af634ab51e6737ee4ce3ffad458e",
+        "source_sha256": "840ceae07bb80968e149bcccdd49082f1ad38455df1c23ed448f701a16a51e34",
+        "usd_sha256": "84b579d87584e5970e4155c23663c926857baaf4f2a73f6498950a46269489ed",
+        "pose_euler_xyz_deg": [
+          90,
+          0,
+          0
+        ],
+        "checks": {
+          "category_correct": true,
+          "upright_pose": true,
+          "material_valid": true,
+          "complete_target_visible": true,
+          "view_dependent_features": true,
+          "fixed_laptop_lid": null
+        },
+        "review_method": "Rendered six-view inspection, close/top category mosaics and repaired-pose recheck"
+      },
+      "conversion_receipt_sha256": "25b52d46c1422d0b1faded9cd0177bc8654f9541ba24ca2e1bb15e731c96aae3"
+    },
+    {
+      "instance_id": "objaverse_328a3c9a6be7472eb217d755466c42c9",
+      "class_name": "bottle",
+      "split": "test",
+      "source": "Objaverse-LVIS",
+      "uid": "328a3c9a6be7472eb217d755466c42c9",
+      "name": "Ipa15",
+      "author": "AL Studios",
+      "author_username": "ALstudio",
+      "author_url": "https://sketchfab.com/ALstudio",
+      "source_url": "https://sketchfab.com/3d-models/ipa15-328a3c9a6be7472eb217d755466c42c9",
+      "license": {
+        "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+        "label": "CC Attribution",
+        "fullName": "Creative Commons Attribution",
+        "requirements": "Author must be credited. Commercial use is allowed.",
+        "url": "http://creativecommons.org/licenses/by/4.0/",
+        "slug": "by"
+      },
+      "object_path": "glbs/000-065/328a3c9a6be7472eb217d755466c42c9.glb",
+      "source_asset": "assets/objaverse/328a3c9a6be7472eb217d755466c42c9.glb",
+      "asset_path": "assets/usd/328a3c9a6be7472eb217d755466c42c9/model.usd",
+      "pose_euler_xyz_deg": [
+        90,
+        0,
+        0
+      ],
+      "normalization_max_dimension_m": 0.25,
+      "source_sha256": "230b9b50c4f770e86a4080bf9e1c2f599cf6193ea13d71db5d462a10972e775d",
+      "source_bytes": 631036,
+      "geometry_sha256": "f9cc44b9d5de38044cb3ee563d10672fe9121c5a35f75ac28e7efb3641a80f2d",
+      "geometry_signature_method": "rotation_invariant_covariance_and_radial_distribution_v1",
+      "usd_sha256": "2a854993ccf7901135753b73576aa4b928f9833f543e4173d59656b9571cc3ba",
+      "geometry_unique_points": 950,
+      "mesh_count": 2,
+      "source_bounds_size": [
+        50.71956681460149,
+        202.0052800746788,
+        50.719566814601485
+      ],
+      "usd_meters_per_unit": 1.0,
+      "usd_up_axis": "Z",
+      "converted": true,
+      "quality_accepted": true,
+      "quality_acceptance": {
+        "preview_metadata": "D:/robot_rl/YCB_Camera_Demo/outputs/qa_v2_20261007_171133_891/bottle/objaverse_328a3c9a6be7472eb217d755466c42c9/metadata.json",
+        "preview_metadata_sha256": "4568e9f89039a15f82ef932c3fed84caeda1ce1f96cd9c94dc45910d9b7b72c8",
+        "source_sha256": "230b9b50c4f770e86a4080bf9e1c2f599cf6193ea13d71db5d462a10972e775d",
+        "usd_sha256": "2a854993ccf7901135753b73576aa4b928f9833f543e4173d59656b9571cc3ba",
+        "pose_euler_xyz_deg": [
+          90,
+          0,
+          0
+        ],
+        "checks": {
+          "category_correct": true,
+          "upright_pose": true,
+          "material_valid": true,
+          "complete_target_visible": true,
+          "view_dependent_features": true,
+          "fixed_laptop_lid": null
+        },
+        "review_method": "Rendered six-view inspection, close/top category mosaics and repaired-pose recheck"
+      },
+      "conversion_receipt_sha256": "e1d8fcb8092a85fb22a22228c205549e8d6bf920cf05ba50eeae06ff0f9a683e"
+    },
+    {
+      "instance_id": "objaverse_1df6f3e239ad46d191b6d51e04fde3b8",
+      "class_name": "can",
+      "split": "test",
+      "source": "Objaverse-LVIS",
+      "uid": "1df6f3e239ad46d191b6d51e04fde3b8",
+      "name": "Blikje_01",
+      "author": "RubenHennessy",
+      "author_url": "https://sketchfab.com/ruben.hennissennn",
+      "source_url": "https://sketchfab.com/3d-models/blikje-01-1df6f3e239ad46d191b6d51e04fde3b8",
+      "license": {
+        "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+        "label": "CC Attribution",
+        "fullName": "Creative Commons Attribution",
+        "requirements": "Author must be credited. Commercial use is allowed.",
+        "url": "http://creativecommons.org/licenses/by/4.0/",
+        "slug": "by"
+      },
+      "object_path": "glbs/000-078/1df6f3e239ad46d191b6d51e04fde3b8.glb",
+      "source_asset": "assets/objaverse/1df6f3e239ad46d191b6d51e04fde3b8.glb",
+      "asset_path": "assets/usd/1df6f3e239ad46d191b6d51e04fde3b8/model.usd",
+      "normalization_max_dimension_m": 0.25,
+      "pose_euler_xyz_deg": [
+        90,
+        0,
+        0
+      ],
+      "pose_review_note": "Static upright correction based on actual rendered side/top views; animations ignored",
+      "source_sha256": "9cd32095ca90a2f97c29f7a719806dc7e4547f62dc0d4b8ee2ddf9fcdaecd906",
+      "source_bytes": 1116436,
+      "geometry_sha256": "afbc720b57ebbf741b18fa876386a9887785a74f1365c1a013f0a7f104866e6c",
+      "geometry_signature_method": "rotation_invariant_covariance_and_radial_distribution_v1",
+      "usd_sha256": "331eef0ccd69311fadf32a53a59ae92f35d31cd251a933c9265e32af699011fb",
+      "geometry_unique_points": 1730,
+      "mesh_count": 2,
+      "source_bounds_size": [
+        113.00206756591797,
+        230.20127013096388,
+        112.98882975647297
+      ],
+      "usd_meters_per_unit": 1.0,
+      "usd_up_axis": "Z",
+      "converted": true,
+      "previous_split": "test",
+      "quality_accepted": true,
+      "quality_acceptance": {
+        "preview_metadata": "D:/robot_rl/YCB_Camera_Demo/outputs/qa_v2_20261007_171133_891/can/objaverse_1df6f3e239ad46d191b6d51e04fde3b8/metadata.json",
+        "preview_metadata_sha256": "a07148bbe0cd34e8d51585ea2f533c9a2be05090c9c0c1b346e44901df7038a1",
+        "source_sha256": "9cd32095ca90a2f97c29f7a719806dc7e4547f62dc0d4b8ee2ddf9fcdaecd906",
+        "usd_sha256": "331eef0ccd69311fadf32a53a59ae92f35d31cd251a933c9265e32af699011fb",
+        "pose_euler_xyz_deg": [
+          90,
+          0,
+          0
+        ],
+        "checks": {
+          "category_correct": true,
+          "upright_pose": true,
+          "material_valid": true,
+          "complete_target_visible": true,
+          "view_dependent_features": true,
+          "fixed_laptop_lid": null
+        },
+        "review_method": "Rendered six-view inspection, close/top category mosaics and repaired-pose recheck"
+      },
+      "conversion_receipt_sha256": "508549c3efc108bff6c707b3481acd8204bd03dbbb5910fa4b9536490e78883d"
+    },
+    {
+      "instance_id": "objaverse_b521c9a1162d45d2b4f138206e114fd2",
+      "class_name": "can",
+      "split": "test",
+      "source": "Objaverse-LVIS",
+      "uid": "b521c9a1162d45d2b4f138206e114fd2",
+      "name": "Soft-drink Can",
+      "author": "maypassamon",
+      "author_username": "maypassamon",
+      "author_url": "https://sketchfab.com/maypassamon",
+      "source_url": "https://sketchfab.com/3d-models/soft-drink-can-b521c9a1162d45d2b4f138206e114fd2",
+      "license": {
+        "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+        "label": "CC Attribution",
+        "fullName": "Creative Commons Attribution",
+        "requirements": "Author must be credited. Commercial use is allowed.",
+        "url": "http://creativecommons.org/licenses/by/4.0/",
+        "slug": "by"
+      },
+      "object_path": "glbs/000-070/b521c9a1162d45d2b4f138206e114fd2.glb",
+      "source_asset": "assets/objaverse/b521c9a1162d45d2b4f138206e114fd2.glb",
+      "asset_path": "assets/usd/b521c9a1162d45d2b4f138206e114fd2/model.usd",
+      "pose_euler_xyz_deg": [
+        90,
+        0,
+        0
+      ],
+      "normalization_max_dimension_m": 0.25,
+      "source_sha256": "2bf0fe05a3e84c365d10172d1f08ccf1c5251212c0f8b8cc74aecf2c5486f150",
+      "source_bytes": 267260,
+      "geometry_sha256": "95a798d9374130ad1de2b5e61aa9354872425847d35d03f9d0e72c660c81693c",
+      "geometry_signature_method": "rotation_invariant_covariance_and_radial_distribution_v1",
+      "usd_sha256": "31744173dd7ae51696832dc0b9bf5d23f63294e7cd5164c5e626beca57cb7c2e",
+      "geometry_unique_points": 1642,
+      "mesh_count": 2,
+      "source_bounds_size": [
+        0.44728803634643555,
+        0.6616489333917527,
+        0.44728709115477194
+      ],
+      "usd_meters_per_unit": 1.0,
+      "usd_up_axis": "Z",
+      "converted": true,
+      "quality_accepted": true,
+      "quality_acceptance": {
+        "preview_metadata": "D:/robot_rl/YCB_Camera_Demo/outputs/qa_v2_20261007_171133_891/can/objaverse_b521c9a1162d45d2b4f138206e114fd2/metadata.json",
+        "preview_metadata_sha256": "3f2b753197cc1a98f78a92a05302ce69fc013f0a93ace4caf7b150ed2c0f88ee",
+        "source_sha256": "2bf0fe05a3e84c365d10172d1f08ccf1c5251212c0f8b8cc74aecf2c5486f150",
+        "usd_sha256": "31744173dd7ae51696832dc0b9bf5d23f63294e7cd5164c5e626beca57cb7c2e",
+        "pose_euler_xyz_deg": [
+          90,
+          0,
+          0
+        ],
+        "checks": {
+          "category_correct": true,
+          "upright_pose": true,
+          "material_valid": true,
+          "complete_target_visible": true,
+          "view_dependent_features": true,
+          "fixed_laptop_lid": null
+        },
+        "review_method": "Rendered six-view inspection, close/top category mosaics and repaired-pose recheck"
+      },
+      "conversion_receipt_sha256": "07acd39db320cb3ab70fbf06436e08da9b423ac3db351347f6ea6a65d5678ee2"
+    },
+    {
+      "instance_id": "objaverse_4f6e6b0d481a48fab1cecd0700d9846c",
+      "class_name": "bowl",
+      "split": "test",
+      "source": "Objaverse-LVIS",
+      "uid": "4f6e6b0d481a48fab1cecd0700d9846c",
+      "name": "Stylised Bowl",
+      "author": "deangothard",
+      "author_url": "https://sketchfab.com/deangothard",
+      "source_url": "https://sketchfab.com/3d-models/stylised-bowl-4f6e6b0d481a48fab1cecd0700d9846c",
+      "license": {
+        "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+        "label": "CC Attribution",
+        "fullName": "Creative Commons Attribution",
+        "requirements": "Author must be credited. Commercial use is allowed.",
+        "url": "http://creativecommons.org/licenses/by/4.0/",
+        "slug": "by"
+      },
+      "object_path": "glbs/000-047/4f6e6b0d481a48fab1cecd0700d9846c.glb",
+      "source_asset": "assets/objaverse/4f6e6b0d481a48fab1cecd0700d9846c.glb",
+      "asset_path": "assets/usd/4f6e6b0d481a48fab1cecd0700d9846c/model.usd",
+      "pose_euler_xyz_deg": [
+        90,
+        0,
+        0
+      ],
+      "normalization_max_dimension_m": 0.25,
+      "source_sha256": "f66606aa0e7fcb927351a76fae84bda5c8a96c6d6e0ce44c1765669e6d19caee",
+      "source_bytes": 538292,
+      "geometry_sha256": "b256d1df6e0cf38e641693a549efa1809a1987e3d046b65ee5242dbe916a3056",
+      "geometry_unique_points": 322,
+      "mesh_count": 1,
+      "source_bounds_size": [
+        2.0,
+        0.6619039773941039,
+        1.9999999999999998
+      ],
+      "usd_meters_per_unit": 1.0,
+      "usd_up_axis": "Z",
+      "converted": true,
+      "pose_review_note": "Static upright correction based on actual rendered side/top views; animations ignored",
+      "geometry_signature_method": "rotation_invariant_covariance_and_radial_distribution_v1",
+      "usd_sha256": "4480c20cabdd6c4173f5c29c07ed58553746f9e9fc816766c8aba5f3d7422e3f",
+      "previous_split": "test",
+      "quality_accepted": true,
+      "quality_acceptance": {
+        "preview_metadata": "D:/robot_rl/YCB_Camera_Demo/outputs/qa_v2_20261007_171133_891/bowl/objaverse_4f6e6b0d481a48fab1cecd0700d9846c/metadata.json",
+        "preview_metadata_sha256": "19a20e246b026acef5b38ce432199d830d8469cb71686d6dcc9a413418f5c5ab",
+        "source_sha256": "f66606aa0e7fcb927351a76fae84bda5c8a96c6d6e0ce44c1765669e6d19caee",
+        "usd_sha256": "4480c20cabdd6c4173f5c29c07ed58553746f9e9fc816766c8aba5f3d7422e3f",
+        "pose_euler_xyz_deg": [
+          90,
+          0,
+          0
+        ],
+        "checks": {
+          "category_correct": true,
+          "upright_pose": true,
+          "material_valid": true,
+          "complete_target_visible": true,
+          "view_dependent_features": true,
+          "fixed_laptop_lid": null
+        },
+        "review_method": "Rendered six-view inspection, close/top category mosaics and repaired-pose recheck"
+      },
+      "conversion_receipt_sha256": "5f417bd69b2177e9d81273472ade2920fe7f6f711e49541da00b0dd49a0236b5"
+    },
+    {
+      "instance_id": "objaverse_da0ddb490f214ed9a5c4afddad1aea27",
+      "class_name": "bowl",
+      "split": "test",
+      "source": "Objaverse-LVIS",
+      "uid": "da0ddb490f214ed9a5c4afddad1aea27",
+      "name": "Catawba Earthenware Bowl (2554p3022)",
+      "author": "RLA Archaeology",
+      "author_username": "rla-archaeology",
+      "author_url": "https://sketchfab.com/rla-archaeology",
+      "source_url": "https://sketchfab.com/3d-models/catawba-earthenware-bowl-2554p3022-da0ddb490f214ed9a5c4afddad1aea27",
+      "license": {
+        "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+        "label": "CC Attribution",
+        "fullName": "Creative Commons Attribution",
+        "requirements": "Author must be credited. Commercial use is allowed.",
+        "url": "http://creativecommons.org/licenses/by/4.0/",
+        "slug": "by"
+      },
+      "object_path": "glbs/000-140/da0ddb490f214ed9a5c4afddad1aea27.glb",
+      "source_asset": "assets/objaverse/da0ddb490f214ed9a5c4afddad1aea27.glb",
+      "asset_path": "assets/usd/da0ddb490f214ed9a5c4afddad1aea27/model.usd",
+      "pose_euler_xyz_deg": [
+        90,
+        0,
+        0
+      ],
+      "normalization_max_dimension_m": 0.25,
+      "source_sha256": "fbb672b6230e7ced32c2b71ae33336e009f1011c7e4f33fcd9b0dbb5c298fbb1",
+      "source_bytes": 9754968,
+      "geometry_sha256": "37d7f8662da93e83e83960cb21fcd8a8297010ad5ddf38437a70af71527f5657",
+      "geometry_signature_method": "rotation_invariant_covariance_and_radial_distribution_v1",
+      "usd_sha256": "c5b2f3dc85991c8bd9ae66a9a7d92b731c69ca3401e69624329fc4feaf454b5b",
+      "geometry_unique_points": 142950,
+      "mesh_count": 3,
+      "source_bounds_size": [
+        1.445218739569892,
+        0.4487720626381084,
+        1.451205137446081
+      ],
+      "usd_meters_per_unit": 1.0,
+      "usd_up_axis": "Z",
+      "converted": true,
+      "quality_accepted": true,
+      "quality_acceptance": {
+        "preview_metadata": "D:/robot_rl/YCB_Camera_Demo/outputs/qa_v2_20261007_171133_891/bowl/objaverse_da0ddb490f214ed9a5c4afddad1aea27/metadata.json",
+        "preview_metadata_sha256": "7888b92201951222213abfbce1341b8194f484cf69acecafa28bdad49237b051",
+        "source_sha256": "fbb672b6230e7ced32c2b71ae33336e009f1011c7e4f33fcd9b0dbb5c298fbb1",
+        "usd_sha256": "c5b2f3dc85991c8bd9ae66a9a7d92b731c69ca3401e69624329fc4feaf454b5b",
+        "pose_euler_xyz_deg": [
+          90,
+          0,
+          0
+        ],
+        "checks": {
+          "category_correct": true,
+          "upright_pose": true,
+          "material_valid": true,
+          "complete_target_visible": true,
+          "view_dependent_features": true,
+          "fixed_laptop_lid": null
+        },
+        "review_method": "Rendered six-view inspection, close/top category mosaics and repaired-pose recheck"
+      },
+      "conversion_receipt_sha256": "fc1669b06cb8583079cba0ee2bcf9ca49a6ab559b7613071fe7f87185c793a74"
+    },
+    {
+      "instance_id": "objaverse_31564ba77f5a468c911c1573869b5f69",
+      "class_name": "camera",
+      "split": "test",
+      "source": "Objaverse-LVIS",
+      "uid": "31564ba77f5a468c911c1573869b5f69",
+      "name": "Yashica Mat - 124 G Camera",
+      "author": "Dungar Singh Balecha",
+      "author_url": "https://sketchfab.com/DungarSinghBalecha",
+      "source_url": "https://sketchfab.com/3d-models/yashica-mat-124-g-camera-31564ba77f5a468c911c1573869b5f69",
+      "license": {
+        "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+        "label": "CC Attribution",
+        "fullName": "Creative Commons Attribution",
+        "requirements": "Author must be credited. Commercial use is allowed.",
+        "url": "http://creativecommons.org/licenses/by/4.0/",
+        "slug": "by"
+      },
+      "object_path": "glbs/000-066/31564ba77f5a468c911c1573869b5f69.glb",
+      "source_asset": "assets/objaverse/31564ba77f5a468c911c1573869b5f69.glb",
+      "asset_path": "assets/usd/31564ba77f5a468c911c1573869b5f69/model.usd",
+      "pose_euler_xyz_deg": [
+        90,
+        0,
+        0
+      ],
+      "normalization_max_dimension_m": 0.25,
+      "source_sha256": "45f1272ff4062199db2e7077b3d3d7c00e639a4995889cb0a77f19ce23ddf688",
+      "source_bytes": 5722784,
+      "geometry_sha256": "5ea64b2bf90039b67e29321b836ae45c1ce5694313c4591334e3fa8e33cb5c7d",
+      "geometry_unique_points": 9029,
+      "mesh_count": 1,
+      "source_bounds_size": [
+        48.7623233795166,
+        71.38093578070401,
+        55.1203384399414
+      ],
+      "usd_meters_per_unit": 1.0,
+      "usd_up_axis": "Z",
+      "converted": true,
+      "pose_review_note": "Static upright correction based on actual rendered side/top views; animations ignored",
+      "geometry_signature_method": "rotation_invariant_covariance_and_radial_distribution_v1",
+      "usd_sha256": "71f776ab55db0662636ceda3db9758147e2643e8485eead86a458a2bef97252a",
+      "previous_split": "test",
+      "quality_accepted": true,
+      "quality_acceptance": {
+        "preview_metadata": "D:/robot_rl/YCB_Camera_Demo/outputs/qa_v2_20261007_171133_891/camera/objaverse_31564ba77f5a468c911c1573869b5f69/metadata.json",
+        "preview_metadata_sha256": "0c5bd8db2b619e93b9db3e3a105bb1ce2339fb116da2a575486e4a3b49ad08d7",
+        "source_sha256": "45f1272ff4062199db2e7077b3d3d7c00e639a4995889cb0a77f19ce23ddf688",
+        "usd_sha256": "71f776ab55db0662636ceda3db9758147e2643e8485eead86a458a2bef97252a",
+        "pose_euler_xyz_deg": [
+          90,
+          0,
+          0
+        ],
+        "checks": {
+          "category_correct": true,
+          "upright_pose": true,
+          "material_valid": true,
+          "complete_target_visible": true,
+          "view_dependent_features": true,
+          "fixed_laptop_lid": null
+        },
+        "review_method": "Rendered six-view inspection, close/top category mosaics and repaired-pose recheck"
+      },
+      "conversion_receipt_sha256": "256431215d5ceca48d01e8b6105ea38061f444c1361f08faf0d5f34e23b0591b"
+    },
+    {
+      "instance_id": "objaverse_03b0ac7d99c44197a09640179f360f3c",
+      "class_name": "camera",
+      "split": "test",
+      "source": "Objaverse-LVIS",
+      "uid": "03b0ac7d99c44197a09640179f360f3c",
+      "name": "Canon AE-1 Program 35mm Film Camera",
+      "author": "Marc Sawyer",
+      "author_username": "whitewashstudio",
+      "author_url": "https://sketchfab.com/whitewashstudio",
+      "source_url": "https://sketchfab.com/3d-models/canon-ae-1-program-35mm-film-camera-03b0ac7d99c44197a09640179f360f3c",
+      "license": {
+        "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+        "label": "CC Attribution",
+        "fullName": "Creative Commons Attribution",
+        "requirements": "Author must be credited. Commercial use is allowed.",
+        "url": "http://creativecommons.org/licenses/by/4.0/",
+        "slug": "by"
+      },
+      "object_path": "glbs/000-000/03b0ac7d99c44197a09640179f360f3c.glb",
+      "source_asset": "assets/objaverse/03b0ac7d99c44197a09640179f360f3c.glb",
+      "asset_path": "assets/usd/03b0ac7d99c44197a09640179f360f3c/model.usd",
+      "pose_euler_xyz_deg": [
+        90,
+        0,
+        0
+      ],
+      "normalization_max_dimension_m": 0.25,
+      "source_sha256": "d1535d624c7489181679d0dad50eaf07e2d68dfc0d326cd8ca6eb87db6437f7f",
+      "source_bytes": 3602852,
+      "geometry_sha256": "f5163fbf2424a329541b4daf155feb27d7457e4dbb6c84ca3a68d196d7a89ac0",
+      "geometry_signature_method": "rotation_invariant_covariance_and_radial_distribution_v1",
+      "usd_sha256": "e43bac996a0454e665d327d98b8a8828d28d001a3f829cf05c65c236341d2572",
+      "geometry_unique_points": 38724,
+      "mesh_count": 1,
+      "source_bounds_size": [
+        0.9389440535785885,
+        0.9140873441962087,
+        1.4413090010609646
+      ],
+      "usd_meters_per_unit": 1.0,
+      "usd_up_axis": "Z",
+      "converted": true,
+      "quality_accepted": true,
+      "quality_acceptance": {
+        "preview_metadata": "D:/robot_rl/YCB_Camera_Demo/outputs/qa_v2_20261007_171133_891/camera/objaverse_03b0ac7d99c44197a09640179f360f3c/metadata.json",
+        "preview_metadata_sha256": "c8220aba311ea67f20f2a538e2cad84f914f82f2ac77fc57aec383ad5de7d8c1",
+        "source_sha256": "d1535d624c7489181679d0dad50eaf07e2d68dfc0d326cd8ca6eb87db6437f7f",
+        "usd_sha256": "e43bac996a0454e665d327d98b8a8828d28d001a3f829cf05c65c236341d2572",
+        "pose_euler_xyz_deg": [
+          90,
+          0,
+          0
+        ],
+        "checks": {
+          "category_correct": true,
+          "upright_pose": true,
+          "material_valid": true,
+          "complete_target_visible": true,
+          "view_dependent_features": true,
+          "fixed_laptop_lid": null
+        },
+        "review_method": "Rendered six-view inspection, close/top category mosaics and repaired-pose recheck"
+      },
+      "conversion_receipt_sha256": "0e858744f840542d5764d5dd5ba11e00ed94ad5d8e56c9c83e4e9b5893790663"
+    },
+    {
+      "instance_id": "objaverse_4dea8c988c6141acad8c2217ad739a02",
+      "class_name": "laptop",
+      "split": "test",
+      "source": "Objaverse-LVIS",
+      "uid": "4dea8c988c6141acad8c2217ad739a02",
+      "name": "Laptop",
+      "author": "Thor.Verstraeten",
+      "author_url": "https://sketchfab.com/Thor.Verstraeten",
+      "source_url": "https://sketchfab.com/3d-models/laptop-4dea8c988c6141acad8c2217ad739a02",
+      "license": {
+        "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+        "label": "CC Attribution",
+        "fullName": "Creative Commons Attribution",
+        "requirements": "Author must be credited. Commercial use is allowed.",
+        "url": "http://creativecommons.org/licenses/by/4.0/",
+        "slug": "by"
+      },
+      "object_path": "glbs/000-073/4dea8c988c6141acad8c2217ad739a02.glb",
+      "source_asset": "assets/objaverse/4dea8c988c6141acad8c2217ad739a02.glb",
+      "asset_path": "assets/usd/4dea8c988c6141acad8c2217ad739a02/model.usd",
+      "pose_euler_xyz_deg": [
+        90,
+        0,
+        0
+      ],
+      "normalization_max_dimension_m": 0.25,
+      "source_sha256": "8f77526658f6f1bba5bf05f097c8898e29f1017006a038155d85793fdc8fbf2f",
+      "source_bytes": 212416,
+      "geometry_sha256": "f6e156efb4e3447aa11e30a25839f1008d67732db3b33636ec1196b6fac7d592",
+      "geometry_unique_points": 944,
+      "mesh_count": 118,
+      "source_bounds_size": [
+        1.2411651190854949,
+        1.2097873209454921,
+        2.22225275282646
+      ],
+      "usd_meters_per_unit": 1.0,
+      "usd_up_axis": "Z",
+      "converted": true,
+      "pose_review_note": "Static upright correction based on actual rendered side/top views; animations ignored",
+      "geometry_signature_method": "rotation_invariant_covariance_and_radial_distribution_v1",
+      "usd_sha256": "424df5e6180be2a7b678c66bcb19d49637449d91b953ad94a908de3e6baa3abc",
+      "previous_split": "test",
+      "quality_accepted": true,
+      "quality_acceptance": {
+        "preview_metadata": "D:/robot_rl/YCB_Camera_Demo/outputs/qa_v2_20261007_171133_891/laptop/objaverse_4dea8c988c6141acad8c2217ad739a02/metadata.json",
+        "preview_metadata_sha256": "d7ce26c2238cb4266db943002c70f2c9be5bd67e10da7c0c61459a273095410b",
+        "source_sha256": "8f77526658f6f1bba5bf05f097c8898e29f1017006a038155d85793fdc8fbf2f",
+        "usd_sha256": "424df5e6180be2a7b678c66bcb19d49637449d91b953ad94a908de3e6baa3abc",
+        "pose_euler_xyz_deg": [
+          90,
+          0,
+          0
+        ],
+        "checks": {
+          "category_correct": true,
+          "upright_pose": true,
+          "material_valid": true,
+          "complete_target_visible": true,
+          "view_dependent_features": true,
+          "fixed_laptop_lid": true
+        },
+        "review_method": "Rendered six-view inspection, close/top category mosaics and repaired-pose recheck"
+      },
+      "conversion_receipt_sha256": "0e9a74eb7ca0596709450e7c03379d5a16f542bbebdb4625e95f953beea504a9"
+    },
+    {
+      "instance_id": "objaverse_2cda50e73f69438598eabf8259e27cb7",
+      "class_name": "laptop",
+      "split": "test",
+      "source": "Objaverse-LVIS",
+      "uid": "2cda50e73f69438598eabf8259e27cb7",
+      "name": "PC DELL G5 5590",
+      "author": "CONTxE",
+      "author_username": "CONTxE",
+      "author_url": "https://sketchfab.com/CONTxE",
+      "source_url": "https://sketchfab.com/3d-models/pc-dell-g5-5590-2cda50e73f69438598eabf8259e27cb7",
+      "license": {
+        "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+        "label": "CC Attribution",
+        "fullName": "Creative Commons Attribution",
+        "requirements": "Author must be credited. Commercial use is allowed.",
+        "url": "http://creativecommons.org/licenses/by/4.0/",
+        "slug": "by"
+      },
+      "object_path": "glbs/000-025/2cda50e73f69438598eabf8259e27cb7.glb",
+      "source_asset": "assets/objaverse/2cda50e73f69438598eabf8259e27cb7.glb",
+      "asset_path": "assets/usd/2cda50e73f69438598eabf8259e27cb7/model.usd",
+      "pose_euler_xyz_deg": [
+        90,
+        0,
+        0
+      ],
+      "normalization_max_dimension_m": 0.25,
+      "source_sha256": "b3dc5d62ab1e2d5c755c0fb184ef58bd5cd7ec9321a376abe869d081f11b3ad5",
+      "source_bytes": 5167236,
+      "geometry_sha256": "c35899ac16d7f8cc6ee916e1d9cdbc31f46f2251cdee3043d7ec591c6cb17893",
+      "geometry_signature_method": "rotation_invariant_covariance_and_radial_distribution_v1",
+      "usd_sha256": "ed1bbf9a81bf83c2eeac01528810fde7e6e7db7ecdb0e77d7bd2957113e4ef52",
+      "geometry_unique_points": 43179,
+      "mesh_count": 242,
+      "source_bounds_size": [
+        0.3507786840200422,
+        0.24115986441286424,
+        0.3176255487490285
+      ],
+      "usd_meters_per_unit": 1.0,
+      "usd_up_axis": "Z",
+      "converted": true,
+      "quality_accepted": true,
+      "quality_acceptance": {
+        "preview_metadata": "D:/robot_rl/YCB_Camera_Demo/outputs/qa_v2_20261007_171133_891/laptop/objaverse_2cda50e73f69438598eabf8259e27cb7/metadata.json",
+        "preview_metadata_sha256": "21cc78bea0b48c1aab24aa39de2db8d46347f58a3be25301ba4e05a8593d8fbe",
+        "source_sha256": "b3dc5d62ab1e2d5c755c0fb184ef58bd5cd7ec9321a376abe869d081f11b3ad5",
+        "usd_sha256": "ed1bbf9a81bf83c2eeac01528810fde7e6e7db7ecdb0e77d7bd2957113e4ef52",
+        "pose_euler_xyz_deg": [
+          90,
+          0,
+          0
+        ],
+        "checks": {
+          "category_correct": true,
+          "upright_pose": true,
+          "material_valid": true,
+          "complete_target_visible": true,
+          "view_dependent_features": true,
+          "fixed_laptop_lid": true
+        },
+        "review_method": "Rendered six-view inspection, close/top category mosaics and repaired-pose recheck"
+      },
+      "conversion_receipt_sha256": "1dc15df43d5831f0de0d72e5891ef96c117d312690a40f503cd5085c22dbab2b"
+    }
+  ],
+  "dataset_directory": "D:/robot_rl/YCB_Camera_Demo/outputs/six_class_v2_7200_20261007"
 }

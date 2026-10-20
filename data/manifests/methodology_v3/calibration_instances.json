@@ -1,0 +1,98 @@
+[
+ {
+  "instance_id": "objaverse_543c9a06fc8f47648f440b2c36b354d0",
+  "class_name": "mug",
+  "uid": "543c9a06fc8f47648f440b2c36b354d0",
+  "name": "\"Włocławek\" mug from the house of Szymon Kluger",
+  "family_id": "family_543c9a06fc8f",
+  "origin": "methodology_v3"
+ },
+ {
+  "instance_id": "objaverse_a564a11174be455bbce4698f7da92fdf",
+  "class_name": "mug",
+  "uid": "a564a11174be455bbce4698f7da92fdf",
+  "name": "Scene",
+  "family_id": "family_a564a11174be",
+  "origin": "methodology_v3"
+ },
+ {
+  "instance_id": "objaverse_13f29fef23f5432f8e179118ae3c14c7",
+  "class_name": "bottle",
+  "uid": "13f29fef23f5432f8e179118ae3c14c7",
+  "name": "GARRAFA",
+  "family_id": "family_13f29fef23f5",
+  "origin": "methodology_v3"
+ },
+ {
+  "instance_id": "objaverse_d81bcea0168440f486e67b0ba9caf95a",
+  "class_name": "bottle",
+  "uid": "d81bcea0168440f486e67b0ba9caf95a",
+  "name": "Wine",
+  "family_id": "family_d81bcea01684",
+  "origin": "methodology_v3"
+ },
+ {
+  "instance_id": "objaverse_476b23ffca3f43b2a8cad354a35072eb",
+  "class_name": "can",
+  "uid": "476b23ffca3f43b2a8cad354a35072eb",
+  "name": "A Realistic Textured Can",
+  "family_id": "family_476b23ffca3f",
+  "origin": "methodology_v3"
+ },
+ {
+  "instance_id": "objaverse_663b5edc92a543668c1b602981e724a4",
+  "class_name": "can",
+  "uid": "663b5edc92a543668c1b602981e724a4",
+  "name": "Canned Fecies (Poo Tin)",
+  "family_id": "family_663b5edc92a5",
+  "origin": "methodology_v3"
+ },
+ {
+  "instance_id": "objaverse_610e117860ed43d4bb0dbca1099eecdb",
+  "class_name": "bowl",
+  "uid": "610e117860ed43d4bb0dbca1099eecdb",
+  "name": "Vasija Precolombina MEMAB",
+  "family_id": "family_610e117860ed",
+  "origin": "methodology_v3"
+ },
+ {
+  "instance_id": "objaverse_9e297d68214143b4a36c7514ee45ef7a",
+  "class_name": "bowl",
+  "uid": "9e297d68214143b4a36c7514ee45ef7a",
+  "name": "Vas Mic M",
+  "family_id": "family_9e297d682141",
+  "origin": "methodology_v3"
+ },
+ {
+  "instance_id": "objaverse_0e0b88c0baf8434fbd236ee93dc8d107",
+  "class_name": "camera",
+  "uid": "0e0b88c0baf8434fbd236ee93dc8d107",
+  "name": "Vintage camera - Certo SONNY - Dolly Vest Pocket",
+  "family_id": "family_0e0b88c0baf8",
+  "origin": "methodology_v3"
+ },
+ {
+  "instance_id": "objaverse_c9f7688b9b0d4e2ea8e660c2b08de980",
+  "class_name": "camera",
+  "uid": "c9f7688b9b0d4e2ea8e660c2b08de980",
+  "name": "Vintage Camera",
+  "family_id": "family_c9f7688b9b0d",
+  "origin": "methodology_v3"
+ },
+ {
+  "instance_id": "objaverse_4c23ef1cb8d2476cae143f3025be9857",
+  "class_name": "laptop",
+  "uid": "4c23ef1cb8d2476cae143f3025be9857",
+  "name": "Surface Pro Black [Download]",
+  "family_id": "family_4c23ef1cb8d2",
+  "origin": "methodology_v3"
+ },
+ {
+  "instance_id": "objaverse_e1211c160a9a414a9c4788a1bd4b0c2c",
+  "class_name": "laptop",
+  "uid": "e1211c160a9a414a9c4788a1bd4b0c2c",
+  "name": "Minimal Laptop",
+  "family_id": "family_e1211c160a9a",
+  "origin": "methodology_v3"
+ }
+]

@@ -1,0 +1,281 @@
+[
+ {
+  "class_name": "mug",
+  "uid": "74f2d58ffb5f4fc8951be72cd13f64d6",
+  "object_path": "glbs/000-013/74f2d58ffb5f4fc8951be72cd13f64d6.glb",
+  "name": "Кружка",
+  "author": "Yakavori",
+  "faces": 893952,
+  "bytes": 29987660
+ },
+ {
+  "class_name": "mug",
+  "uid": "63660b72eff64e63947bd7fd84629d94",
+  "object_path": "glbs/000-042/63660b72eff64e63947bd7fd84629d94.glb",
+  "name": "Cup made in blender",
+  "author": "jokerito",
+  "faces": 811008,
+  "bytes": 61661372
+ },
+ {
+  "class_name": "mug",
+  "uid": "543c9a06fc8f47648f440b2c36b354d0",
+  "object_path": "glbs/000-088/543c9a06fc8f47648f440b2c36b354d0.glb",
+  "name": "\"Włocławek\" mug from the house of Szymon Kluger",
+  "author": "WirtualneMuzeaMalopolski",
+  "faces": 272532,
+  "bytes": 24532532
+ },
+ {
+  "class_name": "mug",
+  "uid": "9f57c839da2b49ba9fbdbcf0a8868ab0",
+  "object_path": "glbs/000-070/9f57c839da2b49ba9fbdbcf0a8868ab0.glb",
+  "name": "Jug",
+  "author": "StereoJunkie",
+  "faces": 856,
+  "bytes": 90900
+ },
+ {
+  "class_name": "mug",
+  "uid": "97ddd7db0b5b471983db0d6526991dc1",
+  "object_path": "glbs/000-122/97ddd7db0b5b471983db0d6526991dc1.glb",
+  "name": "Mighty Amberis- Lappi",
+  "author": "Daniela_Santos",
+  "faces": 15314,
+  "bytes": 534992
+ },
+ {
+  "class_name": "mug",
+  "uid": "a564a11174be455bbce4698f7da92fdf",
+  "object_path": "glbs/000-104/a564a11174be455bbce4698f7da92fdf.glb",
+  "name": "Scene",
+  "author": "wmich50",
+  "faces": 37054,
+  "bytes": 1134180
+ },
+ {
+  "class_name": "bottle",
+  "uid": "7f2daeea9eea45f8a9ef854661e99ee4",
+  "object_path": "glbs/000-064/7f2daeea9eea45f8a9ef854661e99ee4.glb",
+  "name": "Beer Bottle",
+  "author": "LinkBA",
+  "faces": 272384,
+  "bytes": 29608460
+ },
+ {
+  "class_name": "bottle",
+  "uid": "9fdec344b69d4cc89fc18b7171ef2e00",
+  "object_path": "glbs/000-064/9fdec344b69d4cc89fc18b7171ef2e00.glb",
+  "name": "Wine Bottle Deconstructed",
+  "author": "chrisnashstudios",
+  "faces": 12925,
+  "bytes": 474452
+ },
+ {
+  "class_name": "bottle",
+  "uid": "c872c2c0346b486c85e2978284841a00",
+  "object_path": "glbs/000-025/c872c2c0346b486c85e2978284841a00.glb",
+  "name": "1940s Wine Bottle Molotov",
+  "author": "Lukas.Galdiano",
+  "faces": 258288,
+  "bytes": 14360956
+ },
+ {
+  "class_name": "bottle",
+  "uid": "40f7bac9be754b928f24c52d9f6b340e",
+  "object_path": "glbs/000-071/40f7bac9be754b928f24c52d9f6b340e.glb",
+  "name": "Bagnoschiuma Felce Azzurra del 1979",
+  "author": "archeoplastica",
+  "faces": 653972,
+  "bytes": 25554592
+ },
+ {
+  "class_name": "bottle",
+  "uid": "8a816cc6304942a9829f567ddf39ddcd",
+  "object_path": "glbs/000-093/8a816cc6304942a9829f567ddf39ddcd.glb",
+  "name": "HW14_3",
+  "author": "evgensbk9",
+  "faces": 1132,
+  "bytes": 594540
+ },
+ {
+  "class_name": "bottle",
+  "uid": "7ef22083747845b696838f2412fb7652",
+  "object_path": "glbs/000-103/7ef22083747845b696838f2412fb7652.glb",
+  "name": "Sketchfab_2018_09_30_15_18_53",
+  "author": "Angela.Pasquale",
+  "faces": 2432,
+  "bytes": 74520
+ },
+ {
+  "class_name": "can",
+  "uid": "10ac5e64861a4cb4868a244d08496b97",
+  "object_path": "glbs/000-076/10ac5e64861a4cb4868a244d08496b97.glb",
+  "name": "Spray Can - Textures",
+  "author": "ipattycake",
+  "faces": 1041,
+  "bytes": 854760
+ },
+ {
+  "class_name": "can",
+  "uid": "3e0903b811fb42e89fdec0fe24212047",
+  "object_path": "glbs/000-069/3e0903b811fb42e89fdec0fe24212047.glb",
+  "name": "Gold Acrylic Spray Paint #3DST46",
+  "author": "james",
+  "faces": 50000,
+  "bytes": 1693364
+ },
+ {
+  "class_name": "can",
+  "uid": "e867291098e44a55920a1f59fc69dfd4",
+  "object_path": "glbs/000-138/e867291098e44a55920a1f59fc69dfd4.glb",
+  "name": "Lubricante 6 en 1",
+  "author": "badwolfmx3",
+  "faces": 223914,
+  "bytes": 7439236
+ },
+ {
+  "class_name": "can",
+  "uid": "38baa418ff3e4f42b5b71c82388560e6",
+  "object_path": "glbs/000-100/38baa418ff3e4f42b5b71c82388560e6.glb",
+  "name": "Coke's bin",
+  "author": "Rodrigo.Moraes",
+  "faces": 958,
+  "bytes": 156232
+ },
+ {
+  "class_name": "can",
+  "uid": "663b5edc92a543668c1b602981e724a4",
+  "object_path": "glbs/000-096/663b5edc92a543668c1b602981e724a4.glb",
+  "name": "Canned Fecies (Poo Tin)",
+  "author": "unfa",
+  "faces": 1422,
+  "bytes": 2358080
+ },
+ {
+  "class_name": "can",
+  "uid": "f16ccbacda724e27ba5112b5b6355558",
+  "object_path": "glbs/000-060/f16ccbacda724e27ba5112b5b6355558.glb",
+  "name": "Textured Easy Prop",
+  "author": "jdevans008",
+  "faces": 1393,
+  "bytes": 1114168
+ },
+ {
+  "class_name": "camera",
+  "uid": "0e0b88c0baf8434fbd236ee93dc8d107",
+  "object_path": "glbs/000-005/0e0b88c0baf8434fbd236ee93dc8d107.glb",
+  "name": "Vintage camera - Certo SONNY - Dolly Vest Pocket",
+  "author": "DonCoasn",
+  "faces": 1000000,
+  "bytes": 45788900
+ },
+ {
+  "class_name": "camera",
+  "uid": "4a8fe5925e1f4c7089befdf00de3a768",
+  "object_path": "glbs/000-133/4a8fe5925e1f4c7089befdf00de3a768.glb",
+  "name": "Cámara antigua",
+  "author": "tomasgomez421",
+  "faces": 343764,
+  "bytes": 40115256
+ },
+ {
+  "class_name": "camera",
+  "uid": "e83f4e4af55540c286ec7de102379ad3",
+  "object_path": "glbs/000-148/e83f4e4af55540c286ec7de102379ad3.glb",
+  "name": "Aparat foto",
+  "author": "cimec",
+  "faces": 576324,
+  "bytes": 24624168
+ },
+ {
+  "class_name": "camera",
+  "uid": "96b035df0c4641e39614db40c535000e",
+  "object_path": "glbs/000-035/96b035df0c4641e39614db40c535000e.glb",
+  "name": "Watanabe",
+  "author": "dgnl",
+  "faces": 300000,
+  "bytes": 13491376
+ },
+ {
+  "class_name": "camera",
+  "uid": "3db1f4b37cf24982a353e52bb330f534",
+  "object_path": "glbs/000-097/3db1f4b37cf24982a353e52bb330f534.glb",
+  "name": "Leitz Anastigmat",
+  "author": "firaira",
+  "faces": 14560,
+  "bytes": 49564904
+ },
+ {
+  "class_name": "laptop",
+  "uid": "4c23ef1cb8d2476cae143f3025be9857",
+  "object_path": "glbs/000-016/4c23ef1cb8d2476cae143f3025be9857.glb",
+  "name": "Surface Pro Black [Download]",
+  "author": "wackyblocks",
+  "faces": 2256,
+  "bytes": 173172
+ },
+ {
+  "class_name": "laptop",
+  "uid": "933b943b67664ab692052bdceaf11f4e",
+  "object_path": "glbs/000-107/933b943b67664ab692052bdceaf11f4e.glb",
+  "name": "Baked 3d Shortcut",
+  "author": "funkypixie",
+  "faces": 3524,
+  "bytes": 349828
+ },
+ {
+  "class_name": "laptop",
+  "uid": "1171ec9c8dc9475db82270c1461aa933",
+  "object_path": "glbs/000-037/1171ec9c8dc9475db82270c1461aa933.glb",
+  "name": "Gaming divices props",
+  "author": "chaniban",
+  "faces": 7231,
+  "bytes": 1070472
+ },
+ {
+  "class_name": "bowl",
+  "uid": "842e26f631d948b08fcf178b557aa99f",
+  "object_path": "glbs/000-042/842e26f631d948b08fcf178b557aa99f.glb",
+  "name": "Bowl",
+  "author": "TechnicianUoM",
+  "faces": 485754,
+  "bytes": 22149104
+ },
+ {
+  "class_name": "bowl",
+  "uid": "29a9f10274f04aedb1d5103a08ad011a",
+  "object_path": "glbs/000-092/29a9f10274f04aedb1d5103a08ad011a.glb",
+  "name": "Clay bowl 16th century",
+  "author": "Viktoryia_Makouskaya",
+  "faces": 750000,
+  "bytes": 24215892
+ },
+ {
+  "class_name": "bowl",
+  "uid": "8487824860ab4ff7b9c54665eaf2f050",
+  "object_path": "glbs/000-150/8487824860ab4ff7b9c54665eaf2f050.glb",
+  "name": "Old mortar",
+  "author": "luizgu3d",
+  "faces": 6464,
+  "bytes": 3884800
+ },
+ {
+  "class_name": "bowl",
+  "uid": "ac5b67af3ede4449a971355b60b3228a",
+  "object_path": "glbs/000-133/ac5b67af3ede4449a971355b60b3228a.glb",
+  "name": "Metal Pot",
+  "author": "iperbole",
+  "faces": 108469,
+  "bytes": 2793924
+ },
+ {
+  "class_name": "bowl",
+  "uid": "608a5332c9d848db9e22ca189aa0ed7d",
+  "object_path": "glbs/000-110/608a5332c9d848db9e22ca189aa0ed7d.glb",
+  "name": "Vaso de fondo plano",
+  "author": "virtual3Dugr",
+  "faces": 27642,
+  "bytes": 1588100
+ }
+]

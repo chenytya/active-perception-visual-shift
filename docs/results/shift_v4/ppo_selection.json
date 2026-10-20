@@ -1,0 +1,50 @@
+{
+  "selection_split": "val",
+  "cost_weight": 0.02,
+  "training_updates": 200,
+  "best_updates": [
+    0,
+    10,
+    20
+  ],
+  "validation_metrics": {
+    "11": {
+      "accuracy": 0.9583333333333334,
+      "macro_f1": 0.9587229221375563,
+      "mean_views": 2.4,
+      "mean_cost_normalized": 1.777830609594595,
+      "wrong_policy_stop_count": 0,
+      "utility": 0.9227767211414415
+    },
+    "23": {
+      "accuracy": 0.9666666666666667,
+      "macro_f1": 0.9665200345858316,
+      "mean_views": 2.433333333333333,
+      "mean_cost_normalized": 1.5086905949553209,
+      "wrong_policy_stop_count": 1,
+      "utility": 0.9364928547675603
+    },
+    "37": {
+      "accuracy": 0.9583333333333334,
+      "macro_f1": 0.9587229221375564,
+      "mean_views": 2.275,
+      "mean_cost_normalized": 1.17037134711508,
+      "wrong_policy_stop_count": 12,
+      "utility": 0.9349259063910318
+    }
+  },
+  "checkpoints": {
+    "11": {
+      "path": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\shift_v4_real_20261013\\ppo\\seed_11\\best.pt",
+      "sha256": "a887f2bf013ef7135808294a73aa972e43c330fc271d0b0c134033044618959c"
+    },
+    "23": {
+      "path": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\shift_v4_real_20261013\\ppo\\seed_23\\best.pt",
+      "sha256": "9e778a02c35675cd01bf2ad412b82eb14436de0c42eb3825946e7951e60af8ae"
+    },
+    "37": {
+      "path": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\shift_v4_real_20261013\\ppo\\seed_37\\best.pt",
+      "sha256": "81eb387b85877e8e2a4e37da5345b6a75c9111ccb266dc09be94b5495f262310"
+    }
+  }
+}

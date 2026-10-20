@@ -1,0 +1,138 @@
+{
+ "selection_split": "val",
+ "no_test_selection": true,
+ "recipe_sha256": "11026e67ba16d18bd3220c3b6cc995178e52e1d1fd11e4a12a9bb0b69b4e7733",
+ "protocol": {
+  "stop_threshold": 0.7000000000000001,
+  "cost_weight": 0.05,
+  "max_views": 4,
+  "fusion": "mean",
+  "min_views": 2
+ },
+ "recognizer": {
+  "checkpoint_sha256": "18f4b32646299bec0d69435bd77934f7ef8eb042e834dedc77784ece50099454",
+  "calibration_sha256": "6946504f19809e81ab49714a80725fcf809e71aa754240bc77edeaae15c98324"
+ },
+ "final_test_evaluated": false,
+ "final_test_instances": 30,
+ "teacher": {
+  "stop_threshold": 0.7000000000000001,
+  "cost_weight": 0.05,
+  "max_views": 4,
+  "fusion": "mean",
+  "min_views": 2
+ },
+ "protocol_selection": {
+  "fusion": "mean",
+  "min_views": 2
+ },
+ "stop_threshold": 0.7000000000000001,
+ "models": {
+  "bc_full:11": {
+   "path": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\methodology_v2_20261019\\bc\\models\\full\\seed_11\\best.pt",
+   "sha256": "2eff453fb59de378f9188671cfe1cec69d36efc90cccf1e0c8b9fff7c69c4d15"
+  },
+  "bc_full:23": {
+   "path": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\methodology_v2_20261019\\bc\\models\\full\\seed_23\\best.pt",
+   "sha256": "64b4a41c8435a692f9554fd4d2e3c3674c5d64831b6914838139b1eaa7094e07"
+  },
+  "bc_full:37": {
+   "path": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\methodology_v2_20261019\\bc\\models\\full\\seed_37\\best.pt",
+   "sha256": "7587be5f586fffff58d4fd3043813386c2c4770ca03f8a6cc46ffe5a9685b6a0"
+  },
+  "ppo_bc:11": {
+   "path": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\methodology_v2_20261019\\ppo\\ppo_bc\\seed_11\\best.pt",
+   "sha256": "11c557b15f51737bfaef0680e6b40c979bff88f8284209a7e4c3a8fc217a25b0"
+  },
+  "ppo_bc:23": {
+   "path": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\methodology_v2_20261019\\ppo\\ppo_bc\\seed_23\\best.pt",
+   "sha256": "2db045325afe1b5de6624adf153102df260c4960d197ba875254dcf65c956bc9"
+  },
+  "ppo_bc:37": {
+   "path": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\methodology_v2_20261019\\ppo\\ppo_bc\\seed_37\\best.pt",
+   "sha256": "61fe322aec643a78ca751c4a33ef17139cf7462dc482748aa832a3bc86d06d5c"
+  },
+  "ppo_bc_nostop:11": {
+   "path": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\methodology_v2_20261019\\ppo\\ppo_bc_nostop\\seed_11\\best.pt",
+   "sha256": "e69fd621cd116d2d8d5d98c1eac3de5010bfff05782d2b536a9a871236b172be"
+  },
+  "ppo_bc_nostop:23": {
+   "path": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\methodology_v2_20261019\\ppo\\ppo_bc_nostop\\seed_23\\best.pt",
+   "sha256": "d91a5da6311e7ba0c6a34af0ccac9a806d39bef39c748833502b550e5040d887"
+  },
+  "ppo_bc_nostop:37": {
+   "path": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\methodology_v2_20261019\\ppo\\ppo_bc_nostop\\seed_37\\best.pt",
+   "sha256": "3ccf43a1e20d64208c485335a0c77ae9b6f255a3312f4720bfcd6094150b6f4a"
+  },
+  "ppo_scratch:11": {
+   "path": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\methodology_v2_20261019\\ppo\\ppo_scratch\\seed_11\\best.pt",
+   "sha256": "b0eb871c52f6fa1e662cfc205ab249c9b0e1fcb3d65cb8f7024ff2720684dab3"
+  },
+  "ppo_scratch:23": {
+   "path": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\methodology_v2_20261019\\ppo\\ppo_scratch\\seed_23\\best.pt",
+   "sha256": "8a1814b4e92df2e61b4db88ee83fec462f022d2137b05b7627360185bce32d4e"
+  },
+  "ppo_scratch:37": {
+   "path": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\methodology_v2_20261019\\ppo\\ppo_scratch\\seed_37\\best.pt",
+   "sha256": "bfaf18b7339a12fdfd95ae5d1055751d4382e7aa024aa283fecce4bd80d6df16"
+  },
+  "ppo_scratch_nostop:11": {
+   "path": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\methodology_v2_20261019\\ppo\\ppo_scratch_nostop\\seed_11\\best.pt",
+   "sha256": "576f393899214f85ae124c833bcb94be4122ea7bef427f43775b474fd804f273"
+  },
+  "ppo_scratch_nostop:23": {
+   "path": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\methodology_v2_20261019\\ppo\\ppo_scratch_nostop\\seed_23\\best.pt",
+   "sha256": "8a01d8f5b1537b42fec714924abb844a37d430323d24f16121bf13b966eaf77e"
+  },
+  "ppo_scratch_nostop:37": {
+   "path": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\methodology_v2_20261019\\ppo\\ppo_scratch_nostop\\seed_37\\best.pt",
+   "sha256": "66fb5f6fa369ed205d3d2312b221dc9d98c8c4afc3f6400e299b45fb351fe685"
+  }
+ },
+ "ppo_best_updates": {
+  "ppo_bc": [
+   30,
+   10,
+   50
+  ],
+  "ppo_bc_nostop": [
+   170,
+   130,
+   170
+  ],
+  "ppo_scratch": [
+   10,
+   20,
+   10
+  ],
+  "ppo_scratch_nostop": [
+   50,
+   170,
+   180
+  ]
+ },
+ "oracle_privileged_future_views": true,
+ "methodology": {
+  "oof_mode": "strict",
+  "policy_bank_fingerprint": "1116b67092496ab09c75e450d4f9ab92b2c468f1c2c246b40efd7b457365da6d",
+  "unified_oracle": true,
+  "ppo_variants": {
+   "ppo_bc": {
+    "init": "bc",
+    "allow_stop": true
+   },
+   "ppo_bc_nostop": {
+    "init": "bc",
+    "allow_stop": false
+   },
+   "ppo_scratch": {
+    "init": "random",
+    "allow_stop": true
+   },
+   "ppo_scratch_nostop": {
+    "init": "random",
+    "allow_stop": false
+   }
+  }
+ }
+}

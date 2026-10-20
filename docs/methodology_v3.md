@@ -240,6 +240,38 @@ D:\robot_rl\YCB_Camera_Demo\run_methodology_v3.ps1
 D:\robot_rl\YCB_Camera_Demo\run_methodology_v3_development.ps1
 ```
 
+## Smoke validation on the real data (2026-10-20)
+
+The stages `prepare` through `bc` ran once into `YCB_Camera_Demo/outputs/methodology_v3_20261020`
+to check the real-data path. The PPO and benchmark stages are covered by the CPU tests only. These
+are protocol checks, not results.
+
+| Stage | What it checked |
+| --- | --- |
+| Recognizer | 8,640 Normal training images from 72 objects; early stopping on 720 recognizer_val images (12 objects); temperature fitted on 720 calibration images (12 objects) only; flip-only augmentation |
+| Banks | train 1,440 and val (policy_val) 180 groups, all Normal; dev_test 360 groups in all three conditions |
+| Fold recognizers | 48 training, 24 held-out, 12 early-stopping and 12 calibration objects each; every recomputed disjointness check passed |
+| Rule | Cost weight 0.02, with the teacher protocol identical to the benchmark protocol |
+| Full BC | 531-d input on all three seeds; embedding normalization identical to the shared file, whose hash is in the recipe |
+
+**Finding that needs a decision before the full run: the recognizer early-stops before
+fine-tuning.**
+- **What happened.** recognizer_val loss is lowest at epoch 2 of the five head-only epochs. After
+  backbone fine-tuning, recognizer_val accuracy rises (up to 81% at epoch 8), but the loss rises
+  too. Loss-based selection therefore keeps a linear probe on the ImageNet backbone. The fold
+  recognizers behave the same way (best epochs 2, 4 and 2).
+- **Why.** Almost all of the gap comes from the two aerosol cans, which the fixed-seed assignment
+  put in recognizer_val. The training set's 12 cans are all drink or food cans, so the aerosols
+  are a can sub-type absent from training. The recognizer classifies them as bottles about 90% of
+  the time (10% and 15% accuracy).
+- **Side effect.** The calibration split holds no aerosols, so the two 12-object selection sets
+  differ: 70% vs 90% accuracy at the selected checkpoint.
+- **Consequence.** With a backbone that was never fine-tuned, strict and shared OOF features
+  barely differ (held-out single-view accuracy 73–83% for both).
+- **Options.** Keep the split as frozen, or rebalance it (for example, one aerosol per selection
+  set, or drink/food cans in place of the aerosols). Either change happens before any policy
+  result exists, but it is informed by recognizer_val behavior.
+
 ## Implementation notes and limitations
 
 - **Defaults unchanged.** Every option is off by default. With defaults, a tiny PPO run and a tiny

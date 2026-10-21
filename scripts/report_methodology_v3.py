@@ -6,11 +6,13 @@ Read-only over the run root; nothing here selects anything. Writes:
 - ppo_selections.csv/.json (per variant and seed: selected update and its policy_val metrics, plus the
   benchmark's termination shares on policy_val) and ppo_validation_curves.csv;
 - termination.csv (termination reasons per method, seed, split and condition);
-- the development and validation tables of evaluation.diversity_report (development benchmark only);
-- the clairvoyant-ceiling summaries when <run>/analysis/clairvoyant_ceiling exists;
+- the development and validation tables of evaluation.diversity_report, plus the final-test tables
+  with --include-final-test (only after the guarded final stage has completed);
+- the clairvoyant-ceiling summaries from <run>/analysis/clairvoyant_ceiling, or from
+  clairvoyant_ceiling_with_final_test with --include-final-test;
 - evidence.json (bank fingerprints, stage receipts, freeze, summary, episode and ceiling hashes).
 
-    python scripts/report_methodology_v3.py --run-root <run> --output-dir docs/results/methodology_v3
+    python scripts/report_methodology_v3.py --run-root <run> --output-dir docs/results/methodology_v3 [--include-final-test]
 """
 import argparse
 from collections import Counter, defaultdict
@@ -98,13 +100,12 @@ def ppo_tables(root, cfg, terminations):
     return selections, curves
 
 
-def evidence(root, out_files):
+def evidence(root, out_files, ceiling):
     bank = lambda name: dict(fingerprint=_json(root / name / "feature_bank_manifest.json")["fingerprint"],
                              groups=len(_json(root / name / "groups.json")))
     stages = {}
     for receipt in sorted(root.glob("*/complete.json")) + sorted(root.glob("ppo/*/complete.json")):
         stages[str(receipt.parent.relative_to(root)).replace("\\", "/")] = _sha(receipt)
-    ceiling = root / "analysis" / "clairvoyant_ceiling"
     try:
         commit = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD"], capture_output=True, text=True,
                                 check=True).stdout.strip()
@@ -120,6 +121,8 @@ def evidence(root, out_files):
         clairvoyant_ceiling={name: _sha(ceiling / name) for name in ("report.json", "scene_ceilings.csv",
                                                                      "episode_gaps.csv") if (ceiling / name).exists()},
         final_test_evaluated=(root / "final_test" / "complete.json").exists(),
+        final_test={name: _sha(root / "final_test" / name) for name in ("summary.json", "episodes.jsonl")
+                    if (root / "final_test" / name).exists()},
         files={name: _sha(path) for name, path in sorted(out_files.items())})
 
 
@@ -127,6 +130,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--run-root", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--include-final-test", action="store_true",
+                        help="also report the guarded final stage (it must have completed)")
     args = parser.parse_args()
     from evaluation import recognizer_report
     from evaluation.diversity_report import write_report
@@ -134,6 +139,8 @@ def main():
     root, out = args.run_root, args.output_dir
     if not (root / "benchmark" / "complete.json").exists():
         raise SystemExit("The benchmark has not completed")
+    if args.include_final_test and not (root / "final_test" / "complete.json").exists():
+        raise SystemExit("The guarded final stage has not completed")
     out.mkdir(parents=True, exist_ok=True)
     cfg = _json(root / "config.json")
     recognizer_report.write(recognizer_report.build(root), out)
@@ -141,21 +148,22 @@ def main():
         shutil.copyfile(root / "strict_bank" / name, out / name)
     shutil.copyfile(root / "benchmark/selection_frozen.json", out / "selection_frozen.json")
     (out / "bc_summary.json").write_text(json.dumps(bc_summary(root), indent=1) + "\n", encoding="utf-8")
-    episodes = [json.loads(line) for line in (root / "benchmark/episodes.jsonl").read_text(encoding="utf-8").splitlines()
-                if line.strip()]
+    sources = ["benchmark"] + (["final_test"] if args.include_final_test else [])
+    episodes = [json.loads(line) for source in sources
+                for line in (root / source / "episodes.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
     terminations = termination_rows(episodes)
     _write_csv(out / "termination.csv", terminations)
     selections, curves = ppo_tables(root, cfg, terminations)
     _write_csv(out / "ppo_selections.csv", selections)
     (out / "ppo_selections.json").write_text(json.dumps(selections, indent=1) + "\n", encoding="utf-8")
     _write_csv(out / "ppo_validation_curves.csv", curves)
-    write_report(root, out)
-    ceiling = root / "analysis" / "clairvoyant_ceiling"
+    write_report(root, out, include_final_test=args.include_final_test)
+    ceiling = root / "analysis" / ("clairvoyant_ceiling_with_final_test" if args.include_final_test else "clairvoyant_ceiling")
     for name in CEILING_FILES:
         if (ceiling / name).exists():
             shutil.copyfile(ceiling / name, out / f"ceiling_{name}")
     files = {p.name: p for p in out.iterdir() if p.is_file() and p.name not in ("evidence.json", "README.md")}
-    (out / "evidence.json").write_text(json.dumps(evidence(root, files), indent=1) + "\n", encoding="utf-8")
+    (out / "evidence.json").write_text(json.dumps(evidence(root, files, ceiling), indent=1) + "\n", encoding="utf-8")
     print(f"Wrote {len(files) + 1} files to {out}")
 
 

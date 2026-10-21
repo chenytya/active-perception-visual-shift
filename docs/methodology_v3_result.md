@@ -27,7 +27,7 @@ roles, other selection data and other costs, so they are not the comparison here
 | `calibration` | 12 | 2 | Temperature scaling only |
 | `policy_val` | 18 | 3 | BC checkpoint selection and checkpoint/update selection within each PPO variant |
 | `dev_test` | 12 | 2 | Evaluation in Normal, Low light and Partial occlusion (repeated benchmark) |
-| `final_test` | 30 | 5 | Not evaluated in this run |
+| `final_test` | 30 | 5 | Evaluated once after the freeze, in all three conditions (section E); its fourth use |
 
 **Development-role correction (made once, before this run).**
 - The 24 development objects are unchanged. Their roles and subtypes are recorded in
@@ -90,6 +90,10 @@ moved to `recognizer_val`; `29a9f102`, `7f2daeea`, `e8672910` moved to `calibrat
 - **Benchmark:** frozen models, `selection_frozen.json` written before any `dev_test` replay.
   - 22 method/seed runs; 11,880 episodes (3,960 `policy_val`, 7,920 `dev_test`).
 - **Ceiling:** the evaluation-only clairvoyant ceiling ran after the benchmark.
+- **Final test:** after the benchmark and the write-up of sections A–D, the frozen models were
+  replayed once on the 30 final-test objects through the guarded `--stage final
+  --allow-final-test` (19,800 episodes), and the ceiling was recomputed with them. Nothing was
+  changed or selected afterwards.
 
 ## B. Recognizer smoke and gate
 
@@ -397,10 +401,106 @@ ends correct.
 - **Recognizer.** Every recognizer selected a head-only epoch, so the features are frozen ImageNet
   embeddings with a trained head. This follows from the frozen selection rule and was not changed.
 - **BC.** Every BC seed selected epoch 1.
-- **Final test.** The final test was not evaluated in this run. It has been used three times
-  before and is not untouched.
+- **Final test.** Section E is the final test's fourth use (after diversity v3, the v4 reference
+  and methodology v2). It is a held-out evaluation for this protocol's models, not an untouched
+  test set.
 - **Development renders.** The renders are pixel-level re-renders of the first development
   collection: same scene parameters, different pixel hashes.
 
 No setting was tuned after the benchmark. The four PPO variants are four experimental conditions,
 not a model-selection search.
+
+## E. Final-test evaluation (30 objects, evaluated once after the freeze)
+
+`final_test`: 5 objects per class, 10 starts, 300 scenes per condition; 22 method/seed runs,
+19,800 episodes. Tables: `final_test_*.csv`; ceiling: `ceiling_*` (now including the final test).
+
+| Method | Normal acc (%) | Normal utility | Low light acc (%) | Low light utility | Occlusion acc (%) | Occlusion utility |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Front only | 86.33 | 0.8633 | 82.00 | 0.8200 | 57.67 | 0.5767 |
+| Random | 90.89 ± 0.84 | 0.8572 ± 0.0085 | 89.56 ± 0.69 | 0.8321 ± 0.0067 | 83.67 ± 1.15 | 0.7659 ± 0.0116 |
+| Coverage | 90.67 | 0.8386 | 85.67 | 0.7733 | 82.67 | 0.7366 |
+| Fixed sequence | 90.33 | 0.8767 | 89.67 | 0.8596 | 83.33 | 0.7873 |
+| Oracle (privileged) | 89.67 | 0.8792 | 88.00 | 0.8615 | 75.00 | 0.7184 |
+| Full BC | 91.44 ± 0.69 | **0.8923 ± 0.0080** | 87.56 ± 0.84 | 0.8534 ± 0.0057 | 78.44 ± 3.02 | 0.7492 ± 0.0277 |
+| PPO-BC | 88.56 ± 0.51 | 0.8731 ± 0.0047 | 85.33 ± 1.76 | 0.8387 ± 0.0126 | 72.44 ± 0.77 | 0.7024 ± 0.0083 |
+| PPO-BC-NoSTOP | 90.44 ± 0.19 | 0.8759 ± 0.0026 | 88.67 ± 1.20 | 0.8468 ± 0.0120 | 83.89 ± 0.51 | 0.7895 ± 0.0050 |
+| PPO-Scratch | 87.44 ± 0.19 | 0.8637 ± 0.0003 | 86.56 ± 2.14 | 0.8508 ± 0.0194 | 70.22 ± 0.69 | 0.6847 ± 0.0084 |
+| PPO-Scratch-NoSTOP | 90.67 ± 0.33 | 0.8780 ± 0.0026 | 88.89 ± 1.35 | 0.8473 ± 0.0138 | 83.67 ± 1.53 | 0.7870 ± 0.0148 |
+
+Mean views (Normal / Low light / Occlusion):
+- Fixed sequence 2.66 / 3.07 / 3.43; Full BC 2.28 / 2.23 / 2.89.
+- PPO-BC 1.95 / 1.93 / 2.40; PPO-Scratch 1.78 / 1.92 / 2.18.
+- Both NoSTOP variants about 2.65 / 3.07 / 3.43.
+
+The STOP variants end 47–71% of final-test episodes with a learned `STOP` (61–71% under
+occlusion).
+
+**Seed-paired PPO minus Full BC** (utility; seeds where PPO is better):
+
+| Variant | Normal | Low light | Occlusion |
+| --- | --- | --- | --- |
+| PPO-BC | −0.019 ± 0.003 (0/3) | −0.015 ± 0.018 (1/3) | −0.047 ± 0.028 (0/3) |
+| PPO-BC-NoSTOP | −0.016 ± 0.006 (0/3) | −0.007 ± 0.007 (0/3) | +0.040 ± 0.032 (3/3) |
+| PPO-Scratch | −0.029 ± 0.008 (0/3) | −0.003 ± 0.021 (1/3) | −0.064 ± 0.028 (0/3) |
+| PPO-Scratch-NoSTOP | −0.014 ± 0.006 (0/3) | −0.006 ± 0.010 (1/3) | +0.038 ± 0.036 (3/3) |
+
+**Object-level bootstrap.** 36 of the 108 intervals exclude zero. With 30 objects the intervals
+are narrower than on `dev_test`; there is still no multiplicity correction. The intervals that
+bear on the questions of this study:
+
+| A − B | Condition | Field | Difference | 95% interval | Objects A / B better |
+| --- | --- | --- | ---: | --- | --- |
+| Full BC − Fixed | Normal | utility | +0.016 | [+0.003, +0.032] | 21 / 7 |
+| Full BC − Fixed | Occlusion | accuracy | −4.9 pt | [−9.6, −0.8] | 3 / 10 |
+| PPO-BC-NoSTOP − Full BC | Normal | utility | −0.016 | [−0.032, −0.005] | 6 / 21 |
+| PPO-Scratch − Full BC | Normal | utility | −0.029 | [−0.058, −0.002] | 17 / 13 |
+| PPO-Scratch-NoSTOP − Full BC | Normal | utility | −0.014 | [−0.031, −0.002] | 7 / 19 |
+| PPO-BC-NoSTOP − Full BC | Occlusion | utility | +0.040 | [+0.003, +0.081] | 13 / 16 |
+| PPO-Scratch-NoSTOP − Full BC | Occlusion | utility | +0.038 | [+0.006, +0.076] | 12 / 17 |
+| PPO-BC − PPO-BC-NoSTOP | Occlusion | utility | −0.087 | [−0.184, −0.006] | 17 / 12 |
+| PPO-Scratch − PPO-Scratch-NoSTOP | Occlusion | utility | −0.102 | [−0.202, −0.021] | 18 / 12 |
+| PPO-BC − Fixed | Occlusion | utility | −0.085 | [−0.182, −0.003] | 16 / 13 |
+| PPO-Scratch − Fixed | Occlusion | utility | −0.103 | [−0.208, −0.015] | 16 / 14 |
+
+- **BC vs random initialization:** every utility interval includes zero, with STOP and without.
+- **NoSTOP PPO vs Fixed sequence:** every utility interval includes zero, in all conditions.
+
+**Ceiling on the final test**
+- Ceiling accuracy: 95.3% (Normal), 96.3% (Low light) and 94.3% (Occlusion), so some scenes have
+  no correct legal trajectory.
+- Ceiling utility: 0.951 / 0.961 / 0.933.
+- Mean gaps, Normal / Low light / Occlusion:
+  - Full BC 0.059 / 0.107 / 0.184;
+  - Fixed sequence 0.075 / 0.101 / 0.146;
+  - NoSTOP variants about 0.075 / 0.114 / 0.145;
+  - STOP variants 0.078–0.088 / 0.110–0.122 / 0.231–0.248.
+
+**Per class.** Occlusion of bottles separates the methods:
+
+| Method | Bottle accuracy under occlusion |
+| --- | ---: |
+| Front only | 0.06 |
+| PPO-BC | 0.31 |
+| PPO-Scratch | 0.30 |
+| Full BC | 0.61 |
+| Fixed sequence and NoSTOP variants | 0.80 |
+
+- Mug is the weakest class on Normal for every method (0.52–0.67).
+- Can is the weakest under Low light (0.56–0.73).
+
+**What the final test adds**
+- **Full BC is the strongest method on Normal here.** Its utility is highest (0.892), above Fixed
+  sequence; the interval excludes zero, 21 vs 7 objects. On `dev_test` Fixed sequence led on
+  Normal. The two test sets disagree on Normal, which is consistent with how few objects
+  `dev_test` has.
+- **On Normal, every PPO variant is below Full BC**, in all three seeds.
+- **The STOP-variant finding replicates and is larger.** Under occlusion PPO-BC and PPO-Scratch
+  fall to 72.4% and 70.2% accuracy. Their utility is below their NoSTOP counterparts and below
+  Fixed sequence, and those intervals exclude zero.
+- **NoSTOP is the PPO variant that helps under occlusion.**
+  - Both NoSTOP variants beat Full BC under occlusion in all three seeds (about +0.04 utility).
+  - Their utility equals Fixed sequence within the interval in every condition.
+- **The Oracle is not an upper bound.** Under occlusion its utility (0.718) is below Fixed
+  sequence, Full BC and both NoSTOP variants.
+- **No selection or setting was changed after this evaluation.**

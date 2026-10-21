@@ -1,0 +1,102 @@
+{
+  "used_for_selection": false,
+  "label_use": "Held-out labels are read only for this report, after every fold recognizer and temperature is fixed.",
+  "folds": [
+    {
+      "outer_fold": 0,
+      "checks": {
+        "heldout_count": 24,
+        "training_count": 48,
+        "early_stopping_count": 12,
+        "calibration_count": 12,
+        "heldout_not_in_training": true,
+        "heldout_not_in_early_stopping": true,
+        "heldout_not_in_calibration": true,
+        "training_matches_fold": true,
+        "training_not_in_early_stopping": true,
+        "training_not_in_calibration": true,
+        "early_stopping_not_in_calibration": true
+      },
+      "strict": {
+        "groups": 480,
+        "single_view_accuracy": 0.8503472222222223,
+        "front_accuracy": 0.8541666666666666,
+        "mean_entropy": 0.7852231428827846,
+        "front_entropy_below_0_7": 0.4979166666666667,
+        "nll": 0.47153435553631023
+      },
+      "shared_embedding_oof": {
+        "groups": 480,
+        "single_view_accuracy": 0.8430555555555556,
+        "front_accuracy": 0.84375,
+        "mean_entropy": 0.5951459635295023,
+        "front_entropy_below_0_7": 0.6395833333333333,
+        "nll": 0.4249160637605459
+      }
+    },
+    {
+      "outer_fold": 1,
+      "checks": {
+        "heldout_count": 24,
+        "training_count": 48,
+        "early_stopping_count": 12,
+        "calibration_count": 12,
+        "heldout_not_in_training": true,
+        "heldout_not_in_early_stopping": true,
+        "heldout_not_in_calibration": true,
+        "training_matches_fold": true,
+        "training_not_in_early_stopping": true,
+        "training_not_in_calibration": true,
+        "early_stopping_not_in_calibration": true
+      },
+      "strict": {
+        "groups": 480,
+        "single_view_accuracy": 0.7270833333333333,
+        "front_accuracy": 0.7125,
+        "mean_entropy": 0.6727468573953979,
+        "front_entropy_below_0_7": 0.53125,
+        "nll": 0.7057230963219255
+      },
+      "shared_embedding_oof": {
+        "groups": 480,
+        "single_view_accuracy": 0.7284722222222222,
+        "front_accuracy": 0.7208333333333333,
+        "mean_entropy": 0.4467943929681384,
+        "front_entropy_below_0_7": 0.6979166666666666,
+        "nll": 0.76364148116644
+      }
+    },
+    {
+      "outer_fold": 2,
+      "checks": {
+        "heldout_count": 24,
+        "training_count": 48,
+        "early_stopping_count": 12,
+        "calibration_count": 12,
+        "heldout_not_in_training": true,
+        "heldout_not_in_early_stopping": true,
+        "heldout_not_in_calibration": true,
+        "training_matches_fold": true,
+        "training_not_in_early_stopping": true,
+        "training_not_in_calibration": true,
+        "early_stopping_not_in_calibration": true
+      },
+      "strict": {
+        "groups": 480,
+        "single_view_accuracy": 0.7947916666666667,
+        "front_accuracy": 0.7958333333333333,
+        "mean_entropy": 0.7601841921437981,
+        "front_entropy_below_0_7": 0.41875,
+        "nll": 0.63062462754767
+      },
+      "shared_embedding_oof": {
+        "groups": 480,
+        "single_view_accuracy": 0.8055555555555556,
+        "front_accuracy": 0.80625,
+        "mean_entropy": 0.3971638154230241,
+        "front_entropy_below_0_7": 0.7270833333333333,
+        "nll": 0.6524014602129581
+      }
+    }
+  ]
+}

@@ -48,6 +48,9 @@ class EpisodeProtocol:
 
 
 FUSION_RULES = ("mean", "geo")
+# The frozen rule of the v4/diversity-v3/methodology-v3 experiments: the automatic confidence stop
+# needs two observed views. Learned (explicit) STOP stays legal right after FRONT.
+CONFIDENCE_STOP_MIN_VIEWS = 2
 
 
 @dataclass(frozen=True)

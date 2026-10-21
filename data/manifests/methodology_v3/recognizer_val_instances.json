@@ -16,19 +16,19 @@
   "origin": "methodology_v3"
  },
  {
+  "instance_id": "objaverse_13f29fef23f5432f8e179118ae3c14c7",
+  "class_name": "bottle",
+  "uid": "13f29fef23f5432f8e179118ae3c14c7",
+  "name": "GARRAFA",
+  "family_id": "family_13f29fef23f5",
+  "origin": "methodology_v3"
+ },
+ {
   "instance_id": "objaverse_40f7bac9be754b928f24c52d9f6b340e",
   "class_name": "bottle",
   "uid": "40f7bac9be754b928f24c52d9f6b340e",
   "name": "Bagnoschiuma Felce Azzurra del 1979",
   "family_id": "family_40f7bac9be75",
-  "origin": "methodology_v3"
- },
- {
-  "instance_id": "objaverse_7f2daeea9eea45f8a9ef854661e99ee4",
-  "class_name": "bottle",
-  "uid": "7f2daeea9eea45f8a9ef854661e99ee4",
-  "name": "Beer Bottle",
-  "family_id": "family_7f2daeea9eea",
   "origin": "methodology_v3"
  },
  {
@@ -40,11 +40,11 @@
   "origin": "methodology_v3"
  },
  {
-  "instance_id": "objaverse_e867291098e44a55920a1f59fc69dfd4",
+  "instance_id": "objaverse_476b23ffca3f43b2a8cad354a35072eb",
   "class_name": "can",
-  "uid": "e867291098e44a55920a1f59fc69dfd4",
-  "name": "Lubricante 6 en 1",
-  "family_id": "family_e867291098e4",
+  "uid": "476b23ffca3f43b2a8cad354a35072eb",
+  "name": "A Realistic Textured Can",
+  "family_id": "family_476b23ffca3f",
   "origin": "methodology_v3"
  },
  {
@@ -56,11 +56,11 @@
   "origin": "methodology_v3"
  },
  {
-  "instance_id": "objaverse_29a9f10274f04aedb1d5103a08ad011a",
+  "instance_id": "objaverse_610e117860ed43d4bb0dbca1099eecdb",
   "class_name": "bowl",
-  "uid": "29a9f10274f04aedb1d5103a08ad011a",
-  "name": "Clay bowl 16th century",
-  "family_id": "family_29a9f10274f0",
+  "uid": "610e117860ed43d4bb0dbca1099eecdb",
+  "name": "Vasija Precolombina MEMAB",
+  "family_id": "family_610e117860ed",
   "origin": "methodology_v3"
  },
  {

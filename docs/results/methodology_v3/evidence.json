@@ -1,0 +1,76 @@
+{
+ "run_root": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\methodology_v3_formal_20261020",
+ "report_commit": "19fb4152fad8d4013c07470dab0e9e6e601e079c",
+ "config_sha256": "02b29893bfd3289445090409d5f78669f8508cbcf91e9bead6e0854214ffb154",
+ "production_bank": {
+  "fingerprint": "f268201d95f69694ad5a7af13937e5834d4a71f5cfcf4e1fe0f0ea22baad0fe7",
+  "groups": 1980
+ },
+ "strict_bank": {
+  "fingerprint": "8ae62e62a4b7d9abd7c8fa2a5cac150d2fcc06e4145f0fdd6d8b3ce5e8aece55",
+  "groups": 1980
+ },
+ "stage_receipts_sha256": {
+  "bc": "b2aa4b04cf88040689c2fcdc3184ca06fc67022fc14891705b65a1a9622da04d",
+  "benchmark": "908a1fc60ac3799e142847aa24a17c2d291103c5f1ae8129533ca2581087adc3",
+  "final_test": "32a70f8597a4bac7e6c8928f99a9e8ee4dc077f80ed08e57d4a6194dbfd6ee12",
+  "oof_recognizers": "0f9dbac053218577aa4a7fbbeb44e7ba84cfb1b7f24906380abdc93d5751ba16",
+  "protocol": "e9d1591d0dd0c0af98e1af3055271459ce36cddd31bd28e26398c047ce5681fc",
+  "ppo/ppo_bc": "6a0e12560048f9d1e5be74a3a41f6f45e0d46591bee26b64f71d8d86229bbaa1",
+  "ppo/ppo_bc_nostop": "414bfc7f630f09240dfa425cd000384595100a252d0d21272daedcfca37d1179",
+  "ppo/ppo_scratch": "d9a5d924cacb8081344b18e7009b5fd3f8273eb9e58483ae1ecd95a876a915ae",
+  "ppo/ppo_scratch_nostop": "2d9d1df2ed39bfa24728ee0026084f5ac7eca65f5fafae7440659346c933c79b"
+ },
+ "benchmark": {
+  "selection_frozen_sha256": "8c1eae2394d8d71ef0b8de1ac8ff49680d14d7fca40740445b72865bb3736583",
+  "summary_sha256": "268d4b42e42d6eadc5d0ed8e662c2e2d5840b69913f53deaa7143830762e856a",
+  "episodes_sha256": "ef2c567a42735568e7848fbf315fa83a88438f0226cc9c4c190619e529717634"
+ },
+ "clairvoyant_ceiling": {
+  "report.json": "6fdddd369a9252d9b6d80d72a93644d6d83a79e8d0972f0746e6334029849262",
+  "scene_ceilings.csv": "39c3cf1ba006354f3a33372299c9c196fca444ceca73fae04bda6b6a59b7a403",
+  "episode_gaps.csv": "18b6bacec8134d388155ad07686353db651ebcbd5eabf44ed5e50a356d3ec13b"
+ },
+ "final_test_evaluated": true,
+ "final_test": {
+  "summary.json": "641773a671b1af4f5ada920d6cd6244b1957b10e4bebc53a373b87ade697d7b1",
+  "episodes.jsonl": "c22a3cc2cf4f98c2985281d833ff78bc4546bb975d7da110f243a7db262531b3"
+ },
+ "files": {
+  "bc_summary.json": "bd0dfa573e13cb524aeef7b5e996772967a3dbfb9cbb8ad9b300d03f01481c0d",
+  "ceiling_ceiling_summary.csv": "2eb0f6292702e83e0cb3ebcedadb1a9a2292f05d07a02070233844e05f29367a",
+  "ceiling_policy_gap_summary.csv": "61ad4cf80f24d1440b5c940283cf297b52935806985731e3c6804fe692118e0a",
+  "ceiling_report.json": "6fdddd369a9252d9b6d80d72a93644d6d83a79e8d0972f0746e6334029849262",
+  "development_ceilings.csv": "7629ec79216579d88b03ffce55a3d081def1bb246e7ee0ad3d52ecfcf206c068",
+  "development_conditions.csv": "4fb3812588f6ab27a54e868faca9fa10d664d0adac9c8b684d17bf1e5734a884",
+  "development_instance_distribution.csv": "913290ef6b555de43beb3b7ca0083b35166a1784e2fbac5e926de2e0a5bf3034",
+  "development_method_bootstrap.csv": "fb0467f583d46f46443db453b90e14ac83238230019a37d775523c5226ec8944",
+  "development_objects.csv": "afce65870f455b349dece1647438bb74eaa3f37c7fa23df94f7cba06d69ccdab",
+  "development_paired_shift_drops.csv": "2aff6e30ca87aebb38198b6c4bbcc995ba68b6a17cc9a385068836883bb2031b",
+  "development_per_class.csv": "c8aa4385ca4766c51a7b920cd5a78b88544e130bc7b6e12793a05fb95cdc223b",
+  "development_ppo_vs_bc.csv": "167758053a9e59668b93c8ef4b4d42ac66bb10dc81981a475b0f7c73343e724e",
+  "development_single_object_influence.csv": "1104b9038fd800c7d1fcf077d0ee77322ae9da7ecf545059f99974a42eb53751",
+  "final_test_ceilings.csv": "26c72f4c72d9247ecd2f5f13a7c5bf0cf194a1b022c3c245cfe8379d436c0879",
+  "final_test_conditions.csv": "e6a887b40ec334a74071091054315702665aba37f9097a2e6d70e2e8745e094b",
+  "final_test_instance_distribution.csv": "52309a186c2a935b677d8337035a00cfaa145da3a56af04db8bbec816bbe1af9",
+  "final_test_method_bootstrap.csv": "f625d984e644ffdc1b63292fe8283cb10c24a4c52119378f4a8cf7723e9e9187",
+  "final_test_objects.csv": "d354d05993bcbc4ee0da9209cd47236dcfb70bd18a1e3694eaa2e3535d5ca108",
+  "final_test_paired_shift_drops.csv": "1b52d3bd940ec606735d90ccc36699690796210523e83a9d243fe1320b6d59d5",
+  "final_test_per_class.csv": "808dfb0b91f1ec6a1321100bd901332d7211f2d62103bd6a53663d7624051d37",
+  "final_test_ppo_vs_bc.csv": "f7653c749e33c49fb3e334a172b3b41fdea47e3820f8ea3e824b414cd13f6b59",
+  "final_test_single_object_influence.csv": "644942f22db497704e2d188cee4b3877cd30400288f6eadb86cdb71616075cf0",
+  "fold_records.json": "bd3c79a4fad4fc0ee128853fead4b24f91a1fbf9da4dc4579debaf3aee582d1c",
+  "ppo_selections.csv": "7603a9a53940ba8292fe454bfc516d281257bf6e6a7a41e6c974f46c7c4f2940",
+  "ppo_selections.json": "0a8152c55918979a74169f4e6b14109fb7e8413239627c9d23c84f04f406378e",
+  "ppo_validation_curves.csv": "a1adb1036a8d279dcaa36defc8e07cb7c0c477b79d142331469fb915de89b5ff",
+  "recognizer_epochs.csv": "f6dfc16fd2c95efb111c92540aa1cd068b50c44e8d4c4dbf56de7805c84e1033",
+  "recognizer_models.csv": "137c29970f3df5b7a5216b95bd08d3e5f4a23aaf06a200e083fe224561fd12eb",
+  "recognizer_per_class.csv": "164b6bd8b1477b09c694bc3df8cbc21c48cdf3856698c69529923d964e9da37c",
+  "recognizer_summary.json": "2ef33611e1cb57122a3ce0a7c3d3b300b7ab663f2da2c02b84b66e31ff8bf195",
+  "report.json": "40e64657fc77205d58b513d7e269a3241ff42fdf7061ebd1e66b10407233ebf3",
+  "selection_frozen.json": "8c1eae2394d8d71ef0b8de1ac8ff49680d14d7fca40740445b72865bb3736583",
+  "strict_oof_report.json": "d80b833c56a0d56f06cdeb24a383ec0e702c681f7c9a2b1be569ff093abea592",
+  "termination.csv": "c10305b61ee7f4b35bcb459a97b999b39b6c2831847fa256578705988f0cd9c6",
+  "validation_conditions.csv": "9b3324de6b254ece96196f448ee8c2418ef4186ff310ddfb8d5e8a72e684dc64"
+ }
+}

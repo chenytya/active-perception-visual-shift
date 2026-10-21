@@ -1,0 +1,5 @@
+model,best_epoch,best_stage,completed_epochs,temperature,recognizer_val_accuracy,recognizer_val_nll,recognizer_val_ece_uncal,recognizer_val_ece_cal,calibration_accuracy,calibration_nll_uncal,calibration_nll_cal,calibration_ece_uncal,calibration_ece_cal,heldout_strict_accuracy,heldout_strict_nll,heldout_shared_accuracy,heldout_shared_nll
+production,3,head,12,1.330253,0.781944,0.613716,0.081433,0.083598,0.826389,0.557928,0.527175,0.074388,0.058619,,,,
+fold_0,5,head,12,1.464911,0.823611,0.642870,0.100323,0.148333,0.823611,0.656340,0.596369,0.119266,0.084512,0.850347,0.471534,0.843056,0.424916
+fold_1,4,head,12,1.086992,0.750000,0.591267,0.043624,0.033595,0.833333,0.424603,0.422505,0.045650,0.041861,0.727083,0.705723,0.728472,0.763641
+fold_2,2,head,12,1.014948,0.736111,0.692966,0.027572,0.025712,0.765278,0.605438,0.605356,0.035185,0.032730,0.794792,0.630625,0.805556,0.652401

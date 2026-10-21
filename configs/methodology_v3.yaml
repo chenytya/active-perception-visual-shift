@@ -2,7 +2,8 @@
 #   train           72 objects (12/class), Normal only: recognizer training and the policy-training pool
 #   recognizer_val  12 new objects (2/class), Normal only: recognizer early stopping / checkpoint selection
 #   calibration     12 new objects (2/class), Normal only: temperature scaling only
-#   policy_val      18 objects (3/class; prepared split label "val"), Normal only: BC and PPO selection only
+#   policy_val      18 objects (3/class; prepared split label "val"), Normal only: BC checkpoint selection and
+#                   checkpoint/update selection within each PPO variant (all four variants are kept and benchmarked)
 #   evaluation      dev_test (12 v2 test objects) in Normal, low light and partial occlusion;
 #                   final_test (30 objects, already used three times) only via --stage final --allow-final-test
 prepared_dir: D:/robot_rl/YCB_Camera_Demo/prepared/resnet18_rgb224_v1
@@ -10,7 +11,7 @@ device: cuda
 manifest: D:/robot_rl/YCB_Camera_Demo/assets/frozen_assets_methodology_v3.json
 supplement_sources:
 - D:/robot_rl/YCB_Camera_Demo/outputs/diversity_v3_trainval_20261019   # the 42 diversity-v3 train/val objects (Normal kept)
-development_source: D:/robot_rl/YCB_Camera_Demo/outputs/methodology_v3_development_20261020
+development_source: D:/robot_rl/YCB_Camera_Demo/outputs/methodology_v3_development_balanced_20261020   # subtype-balanced roles
 final_test_source: D:/robot_rl/YCB_Camera_Demo/outputs/diversity_v3_final_test_20261019
 synthetic_shifts: false
 normal_only: true          # low light and occlusion never enter training or any selection

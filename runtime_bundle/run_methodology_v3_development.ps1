@@ -1,5 +1,5 @@
 param(
-    [string]$OutputDirectory = 'D:\robot_rl\YCB_Camera_Demo\outputs\methodology_v3_development_20261020',
+    [string]$OutputDirectory = 'D:\robot_rl\YCB_Camera_Demo\outputs\methodology_v3_development_balanced_20261020',
     [string[]]$Classes = @('mug','bottle','can','bowl','camera','laptop')
 )
 # Render the 24 methodology-v3 development objects (Normal only, 10 starts), one Isaac Sim session

@@ -1,7 +1,8 @@
 # Methodology v3: the standardized protocol for the final study (2026-10-20)
 
 This document defines the protocol of the next complete experiment. The main analysis compares
-methods within this protocol only. It reports no results; nothing below has been run end to end.
+methods within this protocol only. It defines the protocol; the formal run and its results are
+in [methodology_v3_result.md](methodology_v3_result.md).
 
 - **Config:** `configs/methodology_v3.yaml`.
 - **Manifest:** `data/manifests/methodology_v3/`, also at
@@ -20,7 +21,7 @@ v3, methodology v2) are historical evidence, not baselines for this study.
 | `train` | 72 | 12 | Normal | Recognizer training; the policy-training pool (strict OOF states, BC demonstrations, PPO rollouts) |
 | `recognizer_val` | 12 (new) | 2 | Normal | Recognizer early stopping and checkpoint selection only |
 | `calibration` | 12 (new) | 2 | Normal | Recognizer temperature scaling only |
-| `policy_val` | 18 | 3 | Normal | BC and PPO checkpoint selection, PPO 2×2 model selection only |
+| `policy_val` | 18 | 3 | Normal | BC checkpoint selection and checkpoint/update selection within each PPO variant only |
 | `dev_test` | 12 | 2 | Normal, low light, partial occlusion | Evaluation (a repeated development benchmark) |
 | `final_test` | 30 | 5 | Normal, low light, partial occlusion | Evaluation only, through `--stage final --allow-final-test`; already used three times |
 
@@ -52,8 +53,14 @@ v3, methodology v2) are historical evidence, not baselines for this study.
 - **Independence**, enforced by `scripts/build_methodology_v3_manifest.py` and the tests: no
   accepted object shares a uid, source checksum, geometry signature or author with any of the 132
   existing objects or with another new object. Each is its own family.
-- **Split.** A fixed-seed (20261020) permutation per class sends 2 objects to `recognizer_val` and
-  2 to `calibration`.
+- **Split.** Each accepted object's role and subtype are recorded in `qa_review.json`, and the
+  manifest builder honors and checks that assignment.
+  - In the classes with two subtype pairs, each role gets one object of each subtype, the lower
+    uid going to `recognizer_val`: can (aerosol vs conventional drink/food can), bottle (wine vs
+    non-wine) and bowl (unglazed earthenware vs glazed ceramic).
+  - Mug, camera and laptop keep the original seed-20261020 assignment.
+  - This correction was made once, before the formal run, after the first smoke run showed both
+    aerosol cans in `recognizer_val`; it was not searched against recognizer performance.
 - **Renders.** `scripts/collect_methodology_v3.py` reuses the diversity-v3 render loop unchanged:
   - the v2 renderer: same six views, FRONT definition, LEFT/RIGHT/TOP/BACK/CLOSER geometry,
     camera-distance convention, 0.25 m normalization, 512×512 resolution, background, Normal
@@ -61,7 +68,9 @@ v3, methodology v2) are historical evidence, not baselines for this study.
   - Normal only, 10 starts per object.
 
   Result: 240 groups and 1,440 images, all labels correct, no scale error, no role leakage,
-  every view visible (`outputs/methodology_v3_development_20261020/quality_report.json`).
+  every view visible. The current renders are
+  `outputs/methodology_v3_development_balanced_20261020/` (same protocol, corrected role labels);
+  the first renders under the original split remain in `outputs/methodology_v3_development_20261020/`.
 
 ## Normal-only data flow
 
@@ -101,7 +110,11 @@ A test checks that the configured augmentation only ever returns each image or i
 | --- | --- | --- |
 | Recognizer early stopping and best checkpoint | `recognizer_val` (`run_training(development_dir=...)`) | `policy_val`, `calibration` |
 | Recognizer temperature | `calibration` only (`calibration.json` records `fitted_on: calibration` and its instance IDs) | `recognizer_val`, `policy_val` |
-| BC checkpoint (early stopping), PPO update, PPO 2×2 comparison | `policy_val` (prepared label `val`) | the recognizer's sets |
+| BC checkpoint (early stopping); checkpoint/update selection within each PPO variant | `policy_val` (prepared label `val`) | the recognizer's sets |
+
+`policy_val` is used for BC checkpoint selection and for checkpoint/update selection within each
+PPO variant. All four PPO variants are retained as separate experimental conditions for comparison;
+none is chosen as a winner.
 
 `run_training` raises in three cases:
 - calibration objects overlap training or early-stopping objects;
@@ -146,6 +159,9 @@ trains on them.
   `budget_exhausted`) and the `unresolved` flag are recorded separately.
 - **NoSTOP PPO variants** mask `STOP` (six outputs kept). Their episodes end only by the automatic
   rules.
+- **One rule everywhere.** The offline replay, the PPO environment, the online controller
+  (`integration/controller.py`) and the live Isaac worker (`integration/live_policy.py`) all apply
+  `ShiftProtocol.may_stop`, with `CONFIDENCE_STOP_MIN_VIEWS = 2` as the shared default.
 
 ## One movement-cost coefficient: 0.02
 
@@ -240,10 +256,10 @@ D:\robot_rl\YCB_Camera_Demo\run_methodology_v3.ps1
 D:\robot_rl\YCB_Camera_Demo\run_methodology_v3_development.ps1
 ```
 
-## Smoke validation on the real data (2026-10-20)
+## First smoke validation, before the split correction (2026-10-20)
 
-The stages `prepare` through `bc` ran once into `YCB_Camera_Demo/outputs/methodology_v3_20261020`
-to check the real-data path. The PPO and benchmark stages are covered by the CPU tests only. These
+This section is kept as a record. The stages `prepare` through `bc` ran once into
+`YCB_Camera_Demo/outputs/methodology_v3_20261020` (now superseded) to check the real-data path. The PPO and benchmark stages are covered by the CPU tests only. These
 are protocol checks, not results.
 
 | Stage | What it checked |
@@ -254,7 +270,7 @@ are protocol checks, not results.
 | Rule | Cost weight 0.02, with the teacher protocol identical to the benchmark protocol |
 | Full BC | 531-d input on all three seeds; embedding normalization identical to the shared file, whose hash is in the recipe |
 
-**Finding that needs a decision before the full run: the recognizer early-stops before
+**Finding (resolved by the one-time split correction above): the recognizer early-stopped before
 fine-tuning.**
 - **What happened.** recognizer_val loss is lowest at epoch 2 of the five head-only epochs. After
   backbone fine-tuning, recognizer_val accuracy rises (up to 81% at epoch 8), but the loss rises
@@ -268,9 +284,10 @@ fine-tuning.**
   differ: 70% vs 90% accuracy at the selected checkpoint.
 - **Consequence.** With a backbone that was never fine-tuned, strict and shared OOF features
   barely differ (held-out single-view accuracy 73–83% for both).
-- **Options.** Keep the split as frozen, or rebalance it (for example, one aerosol per selection
-  set, or drink/food cans in place of the aerosols). Either change happens before any policy
-  result exists, but it is informed by recognizer_val behavior.
+- **Resolution.** The development roles were rebalanced by subtype (one aerosol per role, and
+  likewise for bottles and bowls). The checkpoint-selection metric, architecture, learning rate,
+  data and augmentation were not changed. The recognizer smoke after the correction is reported in
+  [methodology_v3_result.md](methodology_v3_result.md).
 
 ## Implementation notes and limitations
 

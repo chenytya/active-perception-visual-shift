@@ -1,0 +1,143 @@
+{
+  "selection_split": "val",
+  "no_test_selection": true,
+  "recipe_sha256": "a59928c0a8dbdec2438e6c0b770a0d401678d80bbfc3bd00a88a870e6cb3e4a4",
+  "protocol": {
+    "stop_threshold": 0.7000000000000001,
+    "cost_weight": 0.02,
+    "max_views": 4,
+    "fusion": "mean",
+    "min_views": 2
+  },
+  "recognizer": {
+    "checkpoint_sha256": "a5c10115c2270f0e5e4cfe2c164d3c45d543e467ad8c3dbc6db53a9c78368a68",
+    "calibration_sha256": "e1fc0d1beef51e4e0ba466d459ba5d8f758861a36d1527e21021ed2e5b68a4c2"
+  },
+  "final_test_evaluated": false,
+  "final_test_instances": 30,
+  "teacher": {
+    "stop_threshold": 0.7000000000000001,
+    "cost_weight": 0.02,
+    "max_views": 4,
+    "fusion": "mean",
+    "min_views": 2
+  },
+  "protocol_selection": {
+    "fusion": "mean",
+    "min_views": 2
+  },
+  "stop_threshold": 0.7000000000000001,
+  "models": {
+    "bc_full:11": {
+      "path": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\methodology_v3_formal_20261020\\bc\\models\\full\\seed_11\\best.pt",
+      "sha256": "0bc9fd5ccc03a5f0c353585819fc6d43afe896a4ba6b92ac329b29d92e8bdd5a"
+    },
+    "bc_full:23": {
+      "path": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\methodology_v3_formal_20261020\\bc\\models\\full\\seed_23\\best.pt",
+      "sha256": "7b92f7b68087c5b5500aa012bd880bc55a0d42a7841232bfd25cc92928fb6f0f"
+    },
+    "bc_full:37": {
+      "path": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\methodology_v3_formal_20261020\\bc\\models\\full\\seed_37\\best.pt",
+      "sha256": "86a7a75614966d8a0807cc4a973b8d013845bd06afa7d7986a13995316405c8d"
+    },
+    "ppo_bc:11": {
+      "path": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\methodology_v3_formal_20261020\\ppo\\ppo_bc\\seed_11\\best.pt",
+      "sha256": "b9b2db19ef3e2f7716d09ac88817e30df2891f143c5b1ef3819eb58c71449271"
+    },
+    "ppo_bc:23": {
+      "path": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\methodology_v3_formal_20261020\\ppo\\ppo_bc\\seed_23\\best.pt",
+      "sha256": "279ef81a2b0987708e0600759f6e580452f3811f90caa37e85c89ce6e8bb419d"
+    },
+    "ppo_bc:37": {
+      "path": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\methodology_v3_formal_20261020\\ppo\\ppo_bc\\seed_37\\best.pt",
+      "sha256": "f7d3d480a73d62321de38c8d8f8eb09787f3f997a83c27dd8ef798922c2f04f8"
+    },
+    "ppo_bc_nostop:11": {
+      "path": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\methodology_v3_formal_20261020\\ppo\\ppo_bc_nostop\\seed_11\\best.pt",
+      "sha256": "7a410f9936cc83ed01ffa838ec0a5b7dc23c54b307c1025a7771e3d65434ede5"
+    },
+    "ppo_bc_nostop:23": {
+      "path": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\methodology_v3_formal_20261020\\ppo\\ppo_bc_nostop\\seed_23\\best.pt",
+      "sha256": "a0e85d4dfb8e3785d5c1b7e71c435321786a3d1a571d73861003568229dbd906"
+    },
+    "ppo_bc_nostop:37": {
+      "path": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\methodology_v3_formal_20261020\\ppo\\ppo_bc_nostop\\seed_37\\best.pt",
+      "sha256": "744562e8103af8829c60bebb14beae76a5fe8905226e907d24e8d2f700149bb6"
+    },
+    "ppo_scratch:11": {
+      "path": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\methodology_v3_formal_20261020\\ppo\\ppo_scratch\\seed_11\\best.pt",
+      "sha256": "f862e75709781320d6d95c7803ab666a77984a95b21969e45293bee62abb2f2f"
+    },
+    "ppo_scratch:23": {
+      "path": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\methodology_v3_formal_20261020\\ppo\\ppo_scratch\\seed_23\\best.pt",
+      "sha256": "2cfb2e2d0bffd39b94b6b26d661b0c9963d008eddce0fb86fe5069337bb78f00"
+    },
+    "ppo_scratch:37": {
+      "path": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\methodology_v3_formal_20261020\\ppo\\ppo_scratch\\seed_37\\best.pt",
+      "sha256": "c1be5c750bf5efb9e33d8be039f3fb55b341dc11e18ff2f88bb6a46d5643f048"
+    },
+    "ppo_scratch_nostop:11": {
+      "path": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\methodology_v3_formal_20261020\\ppo\\ppo_scratch_nostop\\seed_11\\best.pt",
+      "sha256": "8bf00d69755e185463fc23a2aa519a555e487144e76bea1e5864ec37f2ab3a1d"
+    },
+    "ppo_scratch_nostop:23": {
+      "path": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\methodology_v3_formal_20261020\\ppo\\ppo_scratch_nostop\\seed_23\\best.pt",
+      "sha256": "f15773e3a9f563fd1a375d11a7a3f481e6817e19357c56e90b67b585b47d748e"
+    },
+    "ppo_scratch_nostop:37": {
+      "path": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\methodology_v3_formal_20261020\\ppo\\ppo_scratch_nostop\\seed_37\\best.pt",
+      "sha256": "12afcf6ff659dc20733ae53fa985b5239804e4163e2b348ce6d430dfbfe0cf5d"
+    }
+  },
+  "ppo_best_updates": {
+    "ppo_bc": [
+      30,
+      40,
+      60
+    ],
+    "ppo_bc_nostop": [
+      150,
+      110,
+      160
+    ],
+    "ppo_scratch": [
+      30,
+      50,
+      40
+    ],
+    "ppo_scratch_nostop": [
+      90,
+      180,
+      40
+    ]
+  },
+  "oracle_privileged_future_views": true,
+  "methodology": {
+    "normal_only": true,
+    "development_source": "D:/robot_rl/YCB_Camera_Demo/outputs/methodology_v3_development_balanced_20261020",
+    "movement_cost_weight": 0.02,
+    "belief_state": true,
+    "shared_policy_normalization_sha256": "77517d82a8bd9f9aace959ed8eb537604d8f936d9140df0704787168d7330bd1",
+    "oof_mode": "strict",
+    "policy_bank_fingerprint": "8ae62e62a4b7d9abd7c8fa2a5cac150d2fcc06e4145f0fdd6d8b3ce5e8aece55",
+    "unified_oracle": true,
+    "ppo_variants": {
+      "ppo_bc": {
+        "init": "bc",
+        "allow_stop": true
+      },
+      "ppo_bc_nostop": {
+        "init": "bc",
+        "allow_stop": false
+      },
+      "ppo_scratch": {
+        "init": "random",
+        "allow_stop": true
+      },
+      "ppo_scratch_nostop": {
+        "init": "random",
+        "allow_stop": false
+      }
+    }
+  }
+}

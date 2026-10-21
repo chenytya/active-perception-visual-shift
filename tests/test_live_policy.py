@@ -40,14 +40,33 @@ def test_fusion_uses_only_observed_probs_and_latest_embedding():
     assert fused.predict(None).class_probabilities.tolist() == a
 
 
-def test_initial_confidence_gate_and_budget_precedence(tmp_path):
-    policy = Policy()
-    worker = ObservedPolicyWorker(Recognizer([[1,0,0,0,0,0]]),policy)
-    assert worker.handle(request(tmp_path))['termination_reason'] == 'confidence_threshold'
-    assert not policy.calls
-    worker = ObservedPolicyWorker(Recognizer([[1,0,0,0,0,0]]),policy,max_views=1)
+CONFIDENT = [1,0,0,0,0,0]
+
+
+def test_confident_front_and_learned_stop_ends_as_policy_stop_with_one_view(tmp_path):
+    policy = Policy(Action.STOP)
+    result = ObservedPolicyWorker(Recognizer([CONFIDENT]),policy).handle(request(tmp_path))
+    assert result['termination_reason'] == 'policy_stop' and result['num_views'] == 1 and len(policy.calls) == 1
+
+
+def test_confident_front_never_auto_stops_and_the_second_view_may(tmp_path):
+    policy = Policy(Action.LEFT)
+    worker = ObservedPolicyWorker(Recognizer([CONFIDENT, CONFIDENT]),policy)
+    first = worker.handle(request(tmp_path))
+    assert first['termination_reason'] is None and first['action'] == 'LEFT' and len(policy.calls) == 1
+    second = worker.handle(request(tmp_path))
+    assert second['termination_reason'] == 'confidence_threshold' and second['num_views'] == 2
+    assert len(policy.calls) == 1                     # the automatic stop fires before the policy is asked
+
+
+def test_budget_precedes_the_confidence_stop(tmp_path):
+    policy = Policy(Action.LEFT)
+    worker = ObservedPolicyWorker(Recognizer([CONFIDENT]),policy,max_views=1)
     assert worker.handle(request(tmp_path))['termination_reason'] == 'budget_exhausted'
     assert not policy.calls
+    worker = ObservedPolicyWorker(Recognizer([CONFIDENT, CONFIDENT]),policy,max_views=2)
+    worker.handle(request(tmp_path))
+    assert worker.handle(request(tmp_path))['termination_reason'] == 'budget_exhausted'
 
 
 def test_worker_rejects_ground_truth_and_policy_receives_fused_entropy(tmp_path):

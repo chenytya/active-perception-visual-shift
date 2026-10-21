@@ -22,8 +22,8 @@ One movable RGB camera in Isaac Sim → multi-view images → OpenCV 5 preproces
 | --- | --- |
 | Recognizer and uncertainty estimator | Produce class probabilities, embedding, and uncertainty from current and past observations; calibrate on validation instances |
 | Privileged one-step entropy-reduction Oracle | Inspect the actual candidate next view in the offline bank and choose the largest resulting reduction in fused predictive entropy minus movement cost (one-step greedy; no ground truth; not optimal and not an upper bound); provides BC demonstrations and an expert reference |
-| BC policy | Learn discrete actions from embedding, uncertainty, current view, history, and legal-action mask |
-| PPO policy | Phase 2 comparison using the same inputs and action interface |
+| BC policy | Learn discrete actions from the observed state. Methodology v3 uses the 531-d state: latest view embedding (512), fused class probabilities (6), fused predictive entropy (1), current view (6) and view history (6); the legal-action mask restricts the outputs and is not a network input. Earlier phases used the 525-d state without the probabilities |
+| PPO policy | The same state, normalization and action interface as BC; four separate conditions (BC or random initialization × learned STOP on or off) |
 | Evaluation | Apply shared scenes, starts, budgets, classifier, uncertainty, and cost definition to each policy |
 
 Isaac Sim is accessed through an environment adapter. The proposed budget is four views, including the initial observation. Record the stop reason and remaining uncertainty separately; details are in the Phase 1 specification.

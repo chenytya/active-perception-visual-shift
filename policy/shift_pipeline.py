@@ -2,7 +2,7 @@
 
 Stages: prepare, recognizer, bank, oof_recognizers and strict_bank (methodology v2 only;
 skipped unless ``oof_mode: strict``), protocol, BC, PPO, benchmark (validation plus the
-development benchmark), and a separate final stage for the untouched final test that only
+development benchmark), and a separate, guarded final stage for the final-test evaluation that only
 runs with allow_final_test=True after the benchmark has frozen every selection.
 
 Methodology-v2 options, all off by default so older configs behave exactly as before:
@@ -137,7 +137,7 @@ def _supplement_dir(root, cfg):
 
 
 def _final_ids(cfg):
-    """Instance IDs of the untouched final test (empty for configs without a diversity manifest)."""
+    """Instance IDs of the final test (empty for configs without a diversity manifest)."""
     if not cfg.get("manifest"):
         return frozenset()
     return final_test_instance_ids(_read(cfg["manifest"]))
@@ -744,7 +744,7 @@ def verify_freeze(root):
 
 
 def stage_final(root, cfg, *, allow_final_test=False):
-    """Evaluate the untouched final test once, with everything frozen by the benchmark stage."""
+    """Final-test evaluation, once per output root, with everything frozen by the benchmark stage."""
     if not allow_final_test:
         raise FinalTestAccessError("The final test runs only with --allow-final-test")
     if not cfg.get("final_test_source"):
@@ -789,7 +789,7 @@ def stage_final(root, cfg, *, allow_final_test=False):
     reports = _metrics(records, evaluation.stop_threshold, paired_splits=(FINAL_TEST_SPLIT,))
     for name, rows in reports.items():
         _save_rows(directory, name, rows)
-    summary = dict(state="COMPLETE", recipe_sha256=json_sha(recipe), benchmark="untouched final test",
+    summary = dict(state="COMPLETE", recipe_sha256=json_sha(recipe), benchmark="final-test evaluation",
                    freeze_sha256=freeze_sha, episodes=len(records), final_test_groups=len(final.groups),
                    final_test_objects=len({g["instance_id"] for g in final.groups}),
                    protocol=frozen["protocol"], methods=[list(m) for m in method_seeds],

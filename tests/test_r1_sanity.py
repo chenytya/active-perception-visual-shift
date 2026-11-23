@@ -129,6 +129,8 @@ def test_sanity_gate_passes_on_a_consistent_run(tmp_path):
     checks = report["checks"]
     assert set(checks) == {"logit_recovery", "frozen_backbone", "fixed_sequence", "refusion"}
     assert checks["logit_recovery"]["production"]["max_abs_diff"] < 1e-6
+    assert checks["logit_recovery"]["production"]["splits"] == ["test", "val"]
+    assert checks["logit_recovery"]["production"]["excluded_train_groups"] == 12
     assert checks["frozen_backbone"]["embeddings"]["groups"] == 12
     assert checks["fixed_sequence"]["test"]["benchmark"]["replayed"] == 18
     assert checks["refusion"]["episodes"] == 2 * (6 + 18)
@@ -179,6 +181,24 @@ def test_logit_recovery_flags_a_wrong_temperature():
     p = s.softmax(s.recover_logits(e, w, b), 1.3)
     assert s.check_logit_recovery(p, e, w, b, 1.3, atol=1e-9)["passed"]
     assert not s.check_logit_recovery(p, e, w, b, 1.0, atol=1e-4)["passed"]
+
+
+def test_production_recovery_skips_out_of_fold_train_rows():
+    groups = [dict(split="train"), dict(split="val"), dict(split="train"), dict(split="test")]
+    assert s.production_recovery_rows(groups).tolist() == [1, 3]
+    with pytest.raises(ValueError, match="non-train"):
+        s.production_recovery_rows([dict(split="train")])
+
+
+def test_benchmark_comparison_tolerates_float32_cost_but_not_more():
+    record = dict(group_id="g", prediction=1, num_views=2, termination_reason="stop", total_cost_normalized=3.0322476,
+                  trace=[dict(view_id="FRONT", probabilities=[0.5, 0.5]), dict(view_id="LEFT", probabilities=[0.9, 0.1])])
+    near = dict(record, total_cost_normalized=record["total_cost_normalized"] + 1.2e-7)
+    far = dict(record, total_cost_normalized=record["total_cost_normalized"] + 1e-4)
+    result = s.compare_to_benchmark([record], [near], atol=1e-6)
+    assert result["passed"] and result["max_cost_diff"] > 1e-7
+    result = s.compare_to_benchmark([record], [far], atol=1e-6)
+    assert not result["passed"] and result["first_mismatches"][0]["reason"] == "cost"
 
 
 def test_compare_to_published_uses_table_rounding():

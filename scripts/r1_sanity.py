@@ -60,12 +60,16 @@ def main(argv=None) -> int:
                             benchmark_episodes_sha256=file_sha(art["benchmark_episodes"]),
                             benchmark_freeze_sha256=file_sha(art["benchmark_freeze"]))
 
-    # 1. Logit recovery: production head on every production-bank group; each fold head on its held-out groups.
+    # 1. Logit recovery: production head on the production bank's non-train groups (its train rows are v3
+    #    out-of-fold probabilities); each fold head on its held-out groups of the strict bank.
     calibration = json.loads(art["recognizer_calibration"].read_text(encoding="utf-8"))
     production_state = s.load_checkpoint_state(art["recognizer_checkpoint"])
-    recovery = dict(production=s.check_logit_recovery(
-        production.probabilities, production.embeddings, production_state[s.FC_WEIGHT], production_state[s.FC_BIAS],
-        calibration["temperature"], atol=tol["logit_atol"]))
+    production_rows = s.production_recovery_rows(production.groups)
+    recovery = dict(production=dict(s.check_logit_recovery(
+        production.probabilities[production_rows], production.embeddings[production_rows],
+        production_state[s.FC_WEIGHT], production_state[s.FC_BIAS], calibration["temperature"],
+        atol=tol["logit_atol"]), splits=sorted({production.groups[i]["split"] for i in production_rows}),
+        excluded_train_groups=len(production.groups) - len(production_rows)))
     records = json.loads(art["fold_records"].read_text(encoding="utf-8"))
     backbone = {}
     for record in records:
@@ -101,7 +105,8 @@ def main(argv=None) -> int:
         reference = [r for r in recorded if r["method"] == "fixed_sequence" and r["split"] == split]
         fixed[split] = dict(summary=summary,
                             published=s.compare_to_published(summary, tol["expected_fixed_sequence"][split]),
-                            benchmark=s.compare_to_benchmark(replayed, reference, atol=tol["replay_prob_atol"]))
+                            benchmark=s.compare_to_benchmark(replayed, reference, atol=tol["replay_prob_atol"],
+                                                             cost_atol=tol["cost_atol"]))
     report["checks"]["fixed_sequence"] = dict(
         protocol=dict(stop_threshold=protocol.stop_threshold, fusion=protocol.fusion, min_views=protocol.min_views,
                       max_views=protocol.max_views),

@@ -153,17 +153,18 @@ chosen on policy_val, vs entropy) and a scale-free T3.
   trains nothing, selects nothing, writes only `sanity.json` and never loads the final test. Four
   checks:
   1. **Logit recovery.** `softmax(fc(e)/T)` from the production checkpoint's `fc` and the bank's
-     embeddings is compared with the bank's `probabilities` on every production group, and each fold
-     head likewise on its held-out strict-bank train rows (tolerance 1e-4, float32 GPU vs float64
+     embeddings is compared with the bank's `probabilities` on every non-train production group (the
+     production bank's train rows hold v3's out-of-fold probabilities, which R1 never reads), and each
+     fold head likewise on its held-out strict-bank train rows (tolerance 1e-4, float32 GPU vs float64
      CPU). If it holds, logits can be recovered offline exactly.
   2. **Frozen backbone.** Every non-`fc` tensor (weights and BN buffers) of each fold checkpoint is
      compared with the production checkpoint, and the embeddings of the same training images in the
-     production and strict banks are compared (tolerance 1e-5). If they match, every later head can be
-     trained on embeddings alone.
+     production and strict banks are compared (tolerance 1e-4; the backbone tensors must be
+     bit-identical). If they match, every later head can be trained on embeddings alone.
   3. **Fixed-sequence reproduction.** `OfflineEpisode` + the frozen protocol from
      `protocol/selection.json` (`stop_threshold 0.7`, `fusion mean`, `min_views 2`, `max_views 4`) +
      `FixedSequencePolicy` are replayed on policy_val and dev_test and compared episode by episode with
-     the recorded benchmark and with the published table (dev_test Normal 98.33% / low light 93.33% /
+     the recorded benchmark (probabilities 1e-6, normalized cost 1e-6) and with the published table (dev_test Normal 98.33% / low light 93.33% /
      occlusion 95.83%; policy_val Normal 90.56%).
   4. **Re-fusion.** For every recorded benchmark episode of every method, mean-fusing the bank rows of
      the visited views must reproduce the recorded final posterior. This licenses E4 level 1.
@@ -554,12 +555,22 @@ freeze (`8c1eae23…`) of `docs/results/methodology_v3/evidence.json`.
 
 | Check (`sanity.json` → `checks.*`) | Passes when | If it fails |
 |---|---|---|
-| `logit_recovery` | `max_abs_diff` ≤ 1e-4 for `production` and every `fold_k`, `argmax_agreement` = 1 | Energy scores and EDL heads cannot be computed from the banks; check the temperature and checkpoint first, otherwise logits must be re-extracted from images |
-| `frozen_backbone` | every `checkpoints.fold_k_vs_production.differing_tensors` = 0 and `embeddings.max_abs_diff` ≤ 1e-5 | **Decides Step 7.** If the backbones differ (e.g. BN statistics updated during head training), new heads (Mahalanobis, EDL) must not be trained on cached embeddings alone; the plan is revised |
-| `fixed_sequence` | for `val` and `test`, `published.passed` and `benchmark.mismatches` = 0 | The offline replay differs from v3; stop and diagnose before any experiment |
+| `logit_recovery` | `max_abs_diff` ≤ 1e-4 for `production` (non-train groups) and every `fold_k`, `argmax_agreement` = 1 | Energy scores and EDL heads cannot be computed from the banks; check the temperature and checkpoint first, otherwise logits must be re-extracted from images |
+| `frozen_backbone` | every `checkpoints.fold_k_vs_production.differing_tensors` = 0 and `embeddings.max_abs_diff` ≤ 1e-4 | **Decides Step 7.** If the backbones differ (e.g. BN statistics updated during head training), new heads (Mahalanobis, EDL) must not be trained on cached embeddings alone; the plan is revised |
+| `fixed_sequence` | for `val` and `test`, `published.passed` and `benchmark.mismatches` = 0 (cost within 1e-6) | The offline replay differs from v3; stop and diagnose before any experiment |
 | `refusion` | `prediction_mismatches` = 0 and `max_abs_diff` ≤ 1e-6 | E4 level 1 cannot re-fuse the recorded episodes as is |
 
 `passed: true` at the top level means Step 1 is complete; `run_r1.py` refuses every stage otherwise.
+
+**Revision 2026-11-23 (first run on the real v3 tree, before any selection).** Three checks were scoped
+or toleranced too tightly for the real data; nothing else changed. (1) The production bank's 1,440
+train groups hold v3's out-of-fold probabilities, so the production head cannot reproduce them (its
+non-train rows match to 1.9e-7); the production check now covers non-train groups only. (2) The fold
+backbones are bit-identical to production, but the two banks' train embeddings differ by up to 3.7e-5
+(58% of groups bit-identical, relative gap ≤ 0.3%), consistent with GPU nondeterminism; `embedding_atol`
+went from 1e-5 to 1e-4. (3) Replayed fixed-sequence episodes match the recorded ones in views,
+predictions, probabilities and termination, but normalized cost differs by up to 1.2e-7 (float32
+positions); the hard-coded 1e-9 became `cost_atol: 1e-6`.
 
 Step 2 has no pass/fail: `headroom.json` → `decision.outcome` (`accuracy_lead`, `borderline`,
 `reliability_lead`) and the interval of the policy_val gap are read by the R1 owner, who records the call in

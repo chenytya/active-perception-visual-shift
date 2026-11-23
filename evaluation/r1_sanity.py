@@ -4,7 +4,10 @@ Four checks, all read-only and never touching the final test:
 
 1. Logit recovery: ``softmax(fc(embedding) / T)`` from a checkpoint's classifier and a bank's stored
    embeddings reproduces the bank's calibrated probabilities. If it holds, logits (energy score,
-   EDL heads) can be computed offline from the banks without images.
+   EDL heads) can be computed offline from the banks without images. The production head is checked on
+   the production bank's non-train rows only: its train rows hold v3's out-of-fold probabilities, which
+   no production head reproduces and R1 never reads (R1's train rows come from the strict bank, whose
+   rows are checked against their fold heads).
 2. Frozen backbone: the production and fold recognizers share every non-``fc`` tensor, and the
    strict bank's training embeddings equal the production bank's. If it holds, any new head can be
    trained on cached embeddings.
@@ -43,6 +46,14 @@ def softmax(logits, temperature: float = 1.0) -> np.ndarray:
     z = z - z.max(axis=-1, keepdims=True)
     p = np.exp(z)
     return p / p.sum(axis=-1, keepdims=True)
+
+
+def production_recovery_rows(groups) -> np.ndarray:
+    """Production-bank rows whose probabilities come from the production head (every non-train group)."""
+    rows = np.array([i for i, g in enumerate(groups) if g["split"] != "train"], dtype=np.int64)
+    if not len(rows):
+        raise ValueError("production bank has no non-train groups to check")
+    return rows
 
 
 def check_logit_recovery(probabilities, embeddings, weight, bias, temperature, *, atol: float) -> dict:
@@ -143,12 +154,16 @@ def compare_to_published(summary: dict, expected: dict) -> dict:
     return dict(passed=bool(passed), rows=rows)
 
 
-def compare_to_benchmark(replayed, recorded, *, atol: float) -> dict:
-    """Episode-by-episode comparison of replayed and recorded fixed-sequence episodes (key: group_id)."""
+def compare_to_benchmark(replayed, recorded, *, atol: float, cost_atol: float = 1e-6) -> dict:
+    """Episode-by-episode comparison of replayed and recorded fixed-sequence episodes (key: group_id).
+
+    ``cost_atol`` absorbs the float32 storage of the bank's camera positions (the v3 run recorded costs
+    from float64 positions; the observed gap is about 1e-7 on a normalized cost of order 1).
+    """
     by_group = {r["group_id"]: r for r in recorded}
     if len(by_group) != len(recorded):
         raise ValueError("recorded episodes repeat a group")
-    mismatches, worst = [], 0.0
+    mismatches, worst, worst_cost = [], 0.0, 0.0
     for record in replayed:
         other = by_group.get(record["group_id"])
         if other is None:
@@ -162,7 +177,9 @@ def compare_to_benchmark(replayed, recorded, *, atol: float) -> dict:
         reasons = [field for field in ("prediction", "num_views", "termination_reason") if record[field] != other[field]]
         if views != other_views:
             reasons.append("views")
-        if abs(record["total_cost_normalized"] - other["total_cost_normalized"]) > 1e-9:
+        cost_gap = abs(record["total_cost_normalized"] - other["total_cost_normalized"])
+        worst_cost = max(worst_cost, cost_gap)
+        if cost_gap > cost_atol:
             reasons.append("cost")
         if gap > atol:
             reasons.append("probabilities")
@@ -171,7 +188,7 @@ def compare_to_benchmark(replayed, recorded, *, atol: float) -> dict:
     missing = set(by_group) - {r["group_id"] for r in replayed}
     return dict(replayed=len(replayed), recorded=len(recorded), unmatched_recorded=len(missing),
                 mismatches=len(mismatches), first_mismatches=mismatches[:10], max_prob_diff=worst,
-                atol=atol, passed=not mismatches and not missing)
+                max_cost_diff=worst_cost, atol=atol, cost_atol=cost_atol, passed=not mismatches and not missing)
 
 
 # ---------------------------------------------------------------- 4. re-fusion of recorded episodes

@@ -184,11 +184,39 @@ are exploratory: the shifts are no longer unseen and `dev_test` is reused after 
 
 ## Headroom (Step 2)
 
-Pending the run on the data machine (`scripts/r1_headroom.py`, Normal `policy_val` and strict train).
 Pre-registered rule: policy_val gap any-correct − mean over k = 2..4 ≥ 3 points → accuracy stays the lead
 metric; < 2 points → the main conclusion moves to probability reliability (NLL, calibration, error
 detection); in between → decided with the published v3 shift results. The outcome, the gap with its
 object-level interval, and the decision are recorded here before E1 is run.
+
+**Outcome (recorded 2026-11-23): `accuracy_lead`. Accuracy stays the lead metric of C1 and C2.**
+
+Source: `docs/results/r1/headroom.json` (`scripts/r1_headroom.py`, run on the v3 tree after the Step 1 gate
+passed; production bank `f268201d…` and strict bank `8ae62e62…` match the v3 record). Recorded after the
+`select` stage froze the `policy_val` settings and before any R1 access to `dev_test`.
+
+| Fixed-sequence subsets, k = 2..4 pooled (Normal) | policy_val (18 objects, 180 scenes) | strict train (72 objects, 1,440 scenes) |
+| --- | ---: | ---: |
+| `mean` fusion accuracy | 89.16% | 84.59% |
+| any observed view correct | 95.62% | 92.28% |
+| **gap any-correct − mean** | **6.47 pts** | 7.69 pts |
+| 95% object-level interval (2,000 resamples, seed 0) | [0.56, 14.02] | [4.71, 11.04] |
+| oracle weighting on the 0.1 simplex grid, linear / log pool | 95.84% / 96.11% | 92.76% / 93.06% |
+| views disagree (conflict share) | 28.8% | 33.2% |
+| `mean` accuracy: views agree / conflict | 95.76% / 72.82% | 93.24% / 67.17% |
+| any-correct accuracy on conflict scenes | 95.29% | 90.36% |
+
+- The policy_val point estimate (6.47 points) is above the 3-point threshold, so the rule gives
+  `accuracy_lead` without consulting the shift results.
+- The rule is applied to the point estimate, as pre-registered. The policy_val interval is wide (18
+  objects) and its lower end lies below 2 points, so the size of the accuracy headroom is uncertain.
+  The strict-train interval, on 72 objects, lies wholly above 3 points.
+- The headroom sits in the conflict scenes: when the views disagree, `mean` is right on 73% of policy_val
+  scenes, whereas at least one view is right on 95%. When the views agree there is almost no headroom.
+- Both any-correct and the grid weighting are oracles (they use the label), so they bound what a
+  label-free reliability weighting can recover from above; they are not achievable accuracies.
+- NLL, calibration and error detection are still reported for every comparison (C1 and C2 already
+  include NLL; C3 is error detection). Only the lead metric is set here.
 
 ## Interfaces
 

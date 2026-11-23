@@ -1,10 +1,10 @@
 {
-  "formal_run": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\methodology_v3_formal_20261020",
-  "config_sha256": "6ebf46afd2a1620165d689d635b46556c1c57e15393b0f3f7b9fe7281b4f8b3a",
+  "formal_run": "methodology_v3_formal_20261020",
+  "config_sha256": "e5f4d4b2f013d94b1868a0919fbb1878c6c704e56e783d76fc923c2e0fab1982",
   "runtime": {
-    "python": "3.13.5",
-    "numpy": "2.2.6",
-    "platform": "Windows-11-10.0.26200-SP0"
+    "python": "3.12.7",
+    "numpy": "2.5.5",
+    "platform": "macOS-26.5.1-arm64-arm-64bit"
   },
   "inputs": {
     "production_bank_fingerprint": "f268201d95f69694ad5a7af13937e5834d4a71f5cfcf4e1fe0f0ea22baad0fe7",

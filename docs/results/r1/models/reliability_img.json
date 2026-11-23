@@ -1,0 +1,108 @@
+{
+  "spec": {
+    "group": "img",
+    "energy": false,
+    "quality": [
+      "brightness",
+      "dark_fraction",
+      "rms_contrast",
+      "laplacian_variance",
+      "edge_density",
+      "saturation",
+      "foreground_contrast",
+      "foreground_fraction"
+    ]
+  },
+  "feature_names": [
+    "brightness",
+    "dark_fraction",
+    "rms_contrast",
+    "laplacian_variance",
+    "edge_density",
+    "saturation",
+    "foreground_contrast",
+    "foreground_fraction"
+  ],
+  "model": {
+    "l2": 1.0,
+    "intercept": 1.328411087116143,
+    "coef": [
+      -0.011886749764512112,
+      0.008071377793338622,
+      0.025359059352962017,
+      0.002511606330383668,
+      0.01055544309730407,
+      0.018700319776397342,
+      0.034770194174678325,
+      0.015215037626297228
+    ],
+    "mean": [
+      0.8837100199075164,
+      0.0021648281068631816,
+      0.06095764291008766,
+      0.0007673907159879957,
+      0.003990470496388293,
+      0.006004404837237787,
+      0.40668100403333596,
+      0.02192371395226205
+    ],
+    "scale": [
+      0.01357891011893515,
+      0.008690187375020975,
+      0.04337458307777027,
+      0.0006324991266187108,
+      0.003163803354112065,
+      0.010515482761334552,
+      0.19452871447469722,
+      0.024308366316313668
+    ]
+  },
+  "cv": [
+    {
+      "l2": 0.001,
+      "cv_log_loss": 0.5527857303225004,
+      "cv_auroc": 0.4974974967949841,
+      "folds": 3,
+      "chosen": false
+    },
+    {
+      "l2": 0.01,
+      "cv_log_loss": 0.53895834684739,
+      "cv_auroc": 0.5055486981186752,
+      "folds": 3,
+      "chosen": false
+    },
+    {
+      "l2": 0.1,
+      "cv_log_loss": 0.5278560488983436,
+      "cv_auroc": 0.5209987320400287,
+      "folds": 3,
+      "chosen": false
+    },
+    {
+      "l2": 1.0,
+      "cv_log_loss": 0.5233097074499881,
+      "cv_auroc": 0.5405891366057939,
+      "folds": 3,
+      "chosen": true
+    },
+    {
+      "l2": 10.0,
+      "cv_log_loss": 0.5237861496121652,
+      "cv_auroc": 0.5433915684548762,
+      "folds": 3,
+      "chosen": false
+    }
+  ],
+  "training_rows": 116640,
+  "coefficients": {
+    "brightness": -0.011886749764512112,
+    "dark_fraction": 0.008071377793338622,
+    "rms_contrast": 0.025359059352962017,
+    "laplacian_variance": 0.002511606330383668,
+    "edge_density": 0.01055544309730407,
+    "saturation": 0.018700319776397342,
+    "foreground_contrast": 0.034770194174678325,
+    "foreground_fraction": 0.015215037626297228
+  }
+}

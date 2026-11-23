@@ -569,8 +569,10 @@ non-train rows match to 1.9e-7); the production check now covers non-train group
 backbones are bit-identical to production, but the two banks' train embeddings differ by up to 3.7e-5
 (58% of groups bit-identical, relative gap ≤ 0.3%), consistent with GPU nondeterminism; `embedding_atol`
 went from 1e-5 to 1e-4. (3) Replayed fixed-sequence episodes match the recorded ones in views,
-predictions, probabilities and termination, but normalized cost differs by up to 1.2e-7 (float32
-positions); the hard-coded 1e-9 became `cost_atol: 1e-6`.
+predictions, probabilities and termination, but normalized cost differs by up to 1.2e-7 on macOS
+arm64 (NumPy 2.5.5); the same replay on the Windows recording machine (NumPy 2.2.6) matched exactly
+(commit b2a566f), so the gap is cross-platform floating-point noise. The hard-coded 1e-9 became
+`cost_atol: 1e-6`.
 
 Step 2 has no pass/fail: `headroom.json` → `decision.outcome` (`accuracy_lead`, `borderline`,
 `reliability_lead`) and the interval of the policy_val gap are read by the R1 owner, who records the call in

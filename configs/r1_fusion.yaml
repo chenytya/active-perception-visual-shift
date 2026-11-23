@@ -34,7 +34,7 @@ sanity:
   embedding_atol: 1.0e-4         # production vs strict-bank embeddings of the same training image; the
                                  # backbones must still be bit-identical (GPU nondeterminism gave 3.7e-5)
   replay_prob_atol: 1.0e-6       # offline replay vs recorded benchmark trace
-  cost_atol: 1.0e-6              # replayed vs recorded normalized cost (float32 positions gave 1.2e-7)
+  cost_atol: 1.0e-6              # replayed vs recorded normalized cost (cross-platform replay gave 1.2e-7)
   # Published v3 fixed-sequence results (docs/methodology_v3_result.md, section C).
   expected_fixed_sequence:
     val:

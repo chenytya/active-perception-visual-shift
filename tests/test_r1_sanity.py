@@ -190,7 +190,7 @@ def test_production_recovery_skips_out_of_fold_train_rows():
         s.production_recovery_rows([dict(split="train")])
 
 
-def test_benchmark_comparison_tolerates_float32_cost_but_not_more():
+def test_benchmark_comparison_tolerates_platform_cost_noise_but_not_more():
     record = dict(group_id="g", prediction=1, num_views=2, termination_reason="stop", total_cost_normalized=3.0322476,
                   trace=[dict(view_id="FRONT", probabilities=[0.5, 0.5]), dict(view_id="LEFT", probabilities=[0.9, 0.1])])
     near = dict(record, total_cost_normalized=record["total_cost_normalized"] + 1.2e-7)

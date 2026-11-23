@@ -157,8 +157,9 @@ def compare_to_published(summary: dict, expected: dict) -> dict:
 def compare_to_benchmark(replayed, recorded, *, atol: float, cost_atol: float = 1e-6) -> dict:
     """Episode-by-episode comparison of replayed and recorded fixed-sequence episodes (key: group_id).
 
-    ``cost_atol`` absorbs the float32 storage of the bank's camera positions (the v3 run recorded costs
-    from float64 positions; the observed gap is about 1e-7 on a normalized cost of order 1).
+    ``cost_atol`` absorbs floating-point differences across platforms: replaying the Windows-recorded
+    episodes on macOS arm64 (NumPy 2.5) gave cost gaps of about 1.2e-7 on a normalized cost of order 1,
+    while the same replay on the recording machine matched exactly.
     """
     by_group = {r["group_id"]: r for r in recorded}
     if len(by_group) != len(recorded):

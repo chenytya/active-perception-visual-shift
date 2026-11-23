@@ -1,0 +1,48 @@
+# R1 reliability-aware multi-view evidence fusion (docs/r1_implementation_plan.md).
+# Track A: Normal-only. Low light and partial occlusion appear only in dev_test evaluation.
+#   strict OOF train bank  72 objects, Normal: reliability model / EDL head / Mahalanobis statistics
+#   calibration            12 objects, Normal: temperature scaling only (inherited from v3)
+#   policy_val (split val) 18 objects, Normal: fusion hyperparameter and E4 threshold selection
+#   dev_test   (split test) 12 objects, Normal / low light / occlusion: the only evaluation set
+#   final_test             not used by R1 (never loaded; no --allow-final-test path)
+track: A
+normal_only: true
+
+# The completed methodology-v3 formal run whose frozen artifacts R1 reuses (override with --formal-run).
+formal_run: D:/robot_rl/YCB_Camera_Demo/outputs/methodology_v3_formal_20261020
+artifacts:                       # relative to formal_run
+  recognizer_checkpoint: recognizer/best.pt
+  recognizer_calibration: recognizer/calibration.json
+  production_bank: bank
+  strict_bank: strict_bank
+  fold_records: strict_bank/fold_records.json
+  fold_recognizers: oof_recognizers          # fold_<k>/{best.pt,calibration.json}
+  protocol_selection: protocol/selection.json
+  benchmark_episodes: benchmark/episodes.jsonl
+  benchmark_freeze: benchmark/selection_frozen.json
+
+seeds: [11, 23, 37]
+max_views: 4
+movement_cost_weight: 0.02       # utility = correct - 0.02 x normalized travel (unchanged from v3)
+evaluation_split: test           # dev_test
+selection_split: val             # policy_val, Normal only in track A
+conditions: [iid_normal, low_light, partial_occlusion]
+
+# Step 1 sanity gate (scripts/r1_sanity.py)
+sanity:
+  logit_atol: 1.0e-4             # |softmax(fc(e)/T) - bank probability|, float32 GPU vs float64 CPU
+  embedding_atol: 1.0e-5         # production vs strict-bank embeddings of the same training image
+  replay_prob_atol: 1.0e-6       # offline replay vs recorded benchmark trace
+  # Published v3 fixed-sequence results (docs/methodology_v3_result.md, section C).
+  expected_fixed_sequence:
+    val:
+      iid_normal: {accuracy: 0.9056, views: 2.87, cost: 1.60, utility: 0.8736}
+    test:
+      iid_normal: {accuracy: 0.9833, views: 2.33, cost: 0.91, utility: 0.9651}
+      low_light: {accuracy: 0.9333, views: 2.76, cost: 1.46, utility: 0.9042}
+      partial_occlusion: {accuracy: 0.9583, views: 3.45, cost: 2.33, utility: 0.9117}
+
+limitations:
+- dev_test (12 objects) is a repeated benchmark used by every earlier experiment.
+- policy_val (18 objects, Normal only) is reused for every R1 selection.
+- Track B (shift-aware, R3-style) is deferred; it starts only if a pre-registered trigger in the plan fires.

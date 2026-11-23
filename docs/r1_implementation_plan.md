@@ -112,6 +112,11 @@ Track B is deferred. If it starts, strict train and policy_val gain real low lig
 matching R3's protocol; see Step 10.
 
 ### 3.3 Pre-registration (completed in Step 3, committed before dev_test is touched for the first time)
+
+The authoritative version is `docs/r1_fusion.md` (pre-registration v1, 2026-11-23); where this summary
+and that file differ, that file wins. It adds a third main comparison (C3: best non-softmax score,
+chosen on policy_val, vs entropy) and a scale-free T3.
+
 - Main comparisons (only these count as "main conclusions"): quality-aware (Q-all) vs mean, and
   confidence-weighted vs mean, on the three dev_test conditions, fixed sequence k = 2, 3, 4,
   metrics accuracy and NLL.
@@ -200,7 +205,7 @@ matching R3's protocol; see Step 10.
   and subset, fixed-sequence prefixes flagged), `headroom.json` (inputs, bootstrap, decision), and a
   conclusion paragraph in `docs/r1_fusion.md`.
 
-### Step 3 · Design document and pre-registration (about 0.5 day)
+### Step 3 · Design document and pre-registration (about 0.5 day) — written (`docs/r1_fusion.md`); headroom paragraph and team sign-off pending
 - **What to do**: write `docs/r1_fusion.md` (structured like `docs/r3_stopping.md`): problem, frozen
   items, data-role table (Section 3.2), method list and hyperparameter grids, pre-registered main
   comparisons and subset definitions, metrics, statistics, known limitations. **dev_test is not
@@ -400,7 +405,8 @@ After Track A's E2 and E3 are complete and frozen, Track B starts if **any one**
   (FRONT/CLOSER) is **not lower** than that of unoccluded views (BACK): the model has not learned to
   down-weight bad views.
 - **T3**: every E1 score's error-detection AUROC drops by more than 0.1 from Normal to shift, and the
-  uncertainty response is close to 0.
+  uncertainty response is close to 0 (made precise in `docs/r1_fusion.md`: mean score rises by less than
+  0.2 Normal standard deviations).
 
 When Track B starts:
 - Ask the R3 owner to merge `feature/r3-stop-diagnostics` into develop, or cherry-pick its `prepare`,

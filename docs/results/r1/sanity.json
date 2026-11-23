@@ -1,0 +1,410 @@
+{
+  "formal_run": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\methodology_v3_formal_20261020",
+  "config_sha256": "6ebf46afd2a1620165d689d635b46556c1c57e15393b0f3f7b9fe7281b4f8b3a",
+  "runtime": {
+    "python": "3.13.5",
+    "numpy": "2.2.6",
+    "platform": "Windows-11-10.0.26200-SP0"
+  },
+  "inputs": {
+    "production_bank_fingerprint": "f268201d95f69694ad5a7af13937e5834d4a71f5cfcf4e1fe0f0ea22baad0fe7",
+    "strict_bank_fingerprint": "8ae62e62a4b7d9abd7c8fa2a5cac150d2fcc06e4145f0fdd6d8b3ce5e8aece55",
+    "matches_v3_record": {
+      "production": true,
+      "strict": true
+    },
+    "recognizer_checkpoint_sha256": "a5c10115c2270f0e5e4cfe2c164d3c45d543e467ad8c3dbc6db53a9c78368a68",
+    "recognizer_calibration_sha256": "e1fc0d1beef51e4e0ba466d459ba5d8f758861a36d1527e21021ed2e5b68a4c2",
+    "protocol_selection_sha256": "92ea5f72a41b540d1c3a88a1b160801c41a444d1d911ad452199629c59e0f9e8",
+    "benchmark_episodes_sha256": "ef2c567a42735568e7848fbf315fa83a88438f0226cc9c4c190619e529717634",
+    "benchmark_freeze_sha256": "8c1eae2394d8d71ef0b8de1ac8ff49680d14d7fca40740445b72865bb3736583"
+  },
+  "checks": {
+    "logit_recovery": {
+      "passed": false,
+      "production": {
+        "groups": 1980,
+        "rows": 11880,
+        "temperature": 1.3302531720159052,
+        "max_abs_diff": 0.9751605833681762,
+        "mean_abs_diff": 0.038702847159486554,
+        "argmax_agreement": 0.8680976430976431,
+        "atol": 0.0001,
+        "passed": false
+      },
+      "fold_0": {
+        "groups": 480,
+        "rows": 2880,
+        "temperature": 1.4649113527778719,
+        "max_abs_diff": 1.7588644440902357e-07,
+        "mean_abs_diff": 1.2274075632547996e-08,
+        "argmax_agreement": 1.0,
+        "atol": 0.0001,
+        "passed": true
+      },
+      "fold_1": {
+        "groups": 480,
+        "rows": 2880,
+        "temperature": 1.0869924158390343,
+        "max_abs_diff": 1.7362306792279014e-07,
+        "mean_abs_diff": 1.2751286769507376e-08,
+        "argmax_agreement": 1.0,
+        "atol": 0.0001,
+        "passed": true
+      },
+      "fold_2": {
+        "groups": 480,
+        "rows": 2880,
+        "temperature": 1.0149483195126836,
+        "max_abs_diff": 2.0034409398128616e-07,
+        "mean_abs_diff": 1.3565243810085852e-08,
+        "argmax_agreement": 1.0,
+        "atol": 0.0001,
+        "passed": true
+      }
+    },
+    "frozen_backbone": {
+      "passed": false,
+      "embeddings": {
+        "split": "train",
+        "groups": 1440,
+        "max_abs_diff": 3.719329833984375e-05,
+        "mean_abs_diff": 6.506645872263209e-07,
+        "atol": 1e-05,
+        "passed": false
+      },
+      "checkpoints": {
+        "fold_0_vs_production": {
+          "tensors": 120,
+          "identical": true,
+          "max_abs_diff": 0.0,
+          "differing_tensors": 0,
+          "largest_differences": []
+        },
+        "fold_1_vs_production": {
+          "tensors": 120,
+          "identical": true,
+          "max_abs_diff": 0.0,
+          "differing_tensors": 0,
+          "largest_differences": []
+        },
+        "fold_2_vs_production": {
+          "tensors": 120,
+          "identical": true,
+          "max_abs_diff": 0.0,
+          "differing_tensors": 0,
+          "largest_differences": []
+        }
+      },
+      "note": "If this fails, new heads must not be trained on cached embeddings alone (plan Step 1)."
+    },
+    "fixed_sequence": {
+      "protocol": {
+        "stop_threshold": 0.7000000000000001,
+        "fusion": "mean",
+        "min_views": 2,
+        "max_views": 4
+      },
+      "passed": true,
+      "val": {
+        "summary": {
+          "iid_normal": {
+            "scenes": 180,
+            "accuracy": 0.9055555555555556,
+            "views": 2.8666666666666667,
+            "cost": 1.595661834591123,
+            "utility": 0.8736423188637331
+          }
+        },
+        "published": {
+          "passed": true,
+          "rows": [
+            {
+              "condition": "iid_normal",
+              "field": "accuracy",
+              "expected": 0.9056,
+              "observed": 0.9055555555555556,
+              "passed": true
+            },
+            {
+              "condition": "iid_normal",
+              "field": "views",
+              "expected": 2.87,
+              "observed": 2.8666666666666667,
+              "passed": true
+            },
+            {
+              "condition": "iid_normal",
+              "field": "cost",
+              "expected": 1.6,
+              "observed": 1.595661834591123,
+              "passed": true
+            },
+            {
+              "condition": "iid_normal",
+              "field": "utility",
+              "expected": 0.8736,
+              "observed": 0.8736423188637331,
+              "passed": true
+            }
+          ]
+        },
+        "benchmark": {
+          "replayed": 180,
+          "recorded": 180,
+          "unmatched_recorded": 0,
+          "mismatches": 0,
+          "first_mismatches": [],
+          "max_prob_diff": 0.0,
+          "atol": 1e-06,
+          "passed": true
+        }
+      },
+      "test": {
+        "summary": {
+          "iid_normal": {
+            "scenes": 120,
+            "accuracy": 0.9833333333333333,
+            "views": 2.325,
+            "cost": 0.910256147264082,
+            "utility": 0.9651282103880516
+          },
+          "low_light": {
+            "scenes": 120,
+            "accuracy": 0.9333333333333333,
+            "views": 2.7583333333333333,
+            "cost": 1.4564416231341384,
+            "utility": 0.9042045008706506
+          },
+          "partial_occlusion": {
+            "scenes": 120,
+            "accuracy": 0.9583333333333334,
+            "views": 3.45,
+            "cost": 2.3309431480730867,
+            "utility": 0.9117144703718716
+          }
+        },
+        "published": {
+          "passed": true,
+          "rows": [
+            {
+              "condition": "iid_normal",
+              "field": "accuracy",
+              "expected": 0.9833,
+              "observed": 0.9833333333333333,
+              "passed": true
+            },
+            {
+              "condition": "iid_normal",
+              "field": "views",
+              "expected": 2.33,
+              "observed": 2.325,
+              "passed": true
+            },
+            {
+              "condition": "iid_normal",
+              "field": "cost",
+              "expected": 0.91,
+              "observed": 0.910256147264082,
+              "passed": true
+            },
+            {
+              "condition": "iid_normal",
+              "field": "utility",
+              "expected": 0.9651,
+              "observed": 0.9651282103880516,
+              "passed": true
+            },
+            {
+              "condition": "low_light",
+              "field": "accuracy",
+              "expected": 0.9333,
+              "observed": 0.9333333333333333,
+              "passed": true
+            },
+            {
+              "condition": "low_light",
+              "field": "views",
+              "expected": 2.76,
+              "observed": 2.7583333333333333,
+              "passed": true
+            },
+            {
+              "condition": "low_light",
+              "field": "cost",
+              "expected": 1.46,
+              "observed": 1.4564416231341384,
+              "passed": true
+            },
+            {
+              "condition": "low_light",
+              "field": "utility",
+              "expected": 0.9042,
+              "observed": 0.9042045008706506,
+              "passed": true
+            },
+            {
+              "condition": "partial_occlusion",
+              "field": "accuracy",
+              "expected": 0.9583,
+              "observed": 0.9583333333333334,
+              "passed": true
+            },
+            {
+              "condition": "partial_occlusion",
+              "field": "views",
+              "expected": 3.45,
+              "observed": 3.45,
+              "passed": true
+            },
+            {
+              "condition": "partial_occlusion",
+              "field": "cost",
+              "expected": 2.33,
+              "observed": 2.3309431480730867,
+              "passed": true
+            },
+            {
+              "condition": "partial_occlusion",
+              "field": "utility",
+              "expected": 0.9117,
+              "observed": 0.9117144703718716,
+              "passed": true
+            }
+          ]
+        },
+        "benchmark": {
+          "replayed": 360,
+          "recorded": 360,
+          "unmatched_recorded": 0,
+          "mismatches": 0,
+          "first_mismatches": [],
+          "max_prob_diff": 0.0,
+          "atol": 1e-06,
+          "passed": true
+        }
+      }
+    },
+    "refusion": {
+      "rule": "mean",
+      "methods": {
+        "bc_full:11": {
+          "episodes": 540,
+          "prediction_mismatches": 0,
+          "max_abs_diff": 0.0
+        },
+        "bc_full:23": {
+          "episodes": 540,
+          "prediction_mismatches": 0,
+          "max_abs_diff": 0.0
+        },
+        "bc_full:37": {
+          "episodes": 540,
+          "prediction_mismatches": 0,
+          "max_abs_diff": 0.0
+        },
+        "coverage:0": {
+          "episodes": 540,
+          "prediction_mismatches": 0,
+          "max_abs_diff": 0.0
+        },
+        "fixed_sequence:0": {
+          "episodes": 540,
+          "prediction_mismatches": 0,
+          "max_abs_diff": 0.0
+        },
+        "front_only:0": {
+          "episodes": 540,
+          "prediction_mismatches": 0,
+          "max_abs_diff": 0.0
+        },
+        "oracle:0": {
+          "episodes": 540,
+          "prediction_mismatches": 0,
+          "max_abs_diff": 0.0
+        },
+        "ppo_bc:11": {
+          "episodes": 540,
+          "prediction_mismatches": 0,
+          "max_abs_diff": 0.0
+        },
+        "ppo_bc:23": {
+          "episodes": 540,
+          "prediction_mismatches": 0,
+          "max_abs_diff": 0.0
+        },
+        "ppo_bc:37": {
+          "episodes": 540,
+          "prediction_mismatches": 0,
+          "max_abs_diff": 0.0
+        },
+        "ppo_bc_nostop:11": {
+          "episodes": 540,
+          "prediction_mismatches": 0,
+          "max_abs_diff": 0.0
+        },
+        "ppo_bc_nostop:23": {
+          "episodes": 540,
+          "prediction_mismatches": 0,
+          "max_abs_diff": 0.0
+        },
+        "ppo_bc_nostop:37": {
+          "episodes": 540,
+          "prediction_mismatches": 0,
+          "max_abs_diff": 0.0
+        },
+        "ppo_scratch:11": {
+          "episodes": 540,
+          "prediction_mismatches": 0,
+          "max_abs_diff": 0.0
+        },
+        "ppo_scratch:23": {
+          "episodes": 540,
+          "prediction_mismatches": 0,
+          "max_abs_diff": 0.0
+        },
+        "ppo_scratch:37": {
+          "episodes": 540,
+          "prediction_mismatches": 0,
+          "max_abs_diff": 0.0
+        },
+        "ppo_scratch_nostop:11": {
+          "episodes": 540,
+          "prediction_mismatches": 0,
+          "max_abs_diff": 0.0
+        },
+        "ppo_scratch_nostop:23": {
+          "episodes": 540,
+          "prediction_mismatches": 0,
+          "max_abs_diff": 0.0
+        },
+        "ppo_scratch_nostop:37": {
+          "episodes": 540,
+          "prediction_mismatches": 0,
+          "max_abs_diff": 0.0
+        },
+        "random:11": {
+          "episodes": 540,
+          "prediction_mismatches": 0,
+          "max_abs_diff": 0.0
+        },
+        "random:23": {
+          "episodes": 540,
+          "prediction_mismatches": 0,
+          "max_abs_diff": 0.0
+        },
+        "random:37": {
+          "episodes": 540,
+          "prediction_mismatches": 0,
+          "max_abs_diff": 0.0
+        }
+      },
+      "episodes": 11880,
+      "max_abs_diff": 0.0,
+      "prediction_mismatches": 0,
+      "atol": 1e-06,
+      "passed": true
+    }
+  },
+  "passed": false
+}

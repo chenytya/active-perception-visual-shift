@@ -1,0 +1,96 @@
+{
+  "formal_run": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\methodology_v3_formal_20261020",
+  "config_sha256": "6ebf46afd2a1620165d689d635b46556c1c57e15393b0f3f7b9fe7281b4f8b3a",
+  "runtime": {
+    "python": "3.13.5",
+    "numpy": "2.2.6",
+    "platform": "Windows-11-10.0.26200-SP0"
+  },
+  "inputs": {
+    "production_bank_fingerprint": "f268201d95f69694ad5a7af13937e5834d4a71f5cfcf4e1fe0f0ea22baad0fe7",
+    "strict_bank_fingerprint": "8ae62e62a4b7d9abd7c8fa2a5cac150d2fcc06e4145f0fdd6d8b3ce5e8aece55",
+    "matches_v3_record": {
+      "production": true,
+      "strict": true
+    }
+  },
+  "settings": {
+    "grid_step": 0.1,
+    "uneven_msp_gap": 0.4,
+    "bootstrap_resamples": 2000,
+    "bootstrap_seed": 0,
+    "subsets": 26
+  },
+  "datasets": {
+    "policy_val": {
+      "split": "val",
+      "scenes": 180,
+      "shifted_groups_dropped": 0,
+      "objects": 18,
+      "gap_any_vs_mean_k2_4": {
+        "estimate": 0.06466666666666666,
+        "low": 0.005555555555555556,
+        "high": 0.14022222222222222,
+        "objects": 18,
+        "resamples": 2000,
+        "seed": 0
+      },
+      "pooled": {
+        "dataset": "policy_val",
+        "k": "2-4",
+        "scenes": 180,
+        "subsets": 25,
+        "mean_accuracy": 0.8915555555555555,
+        "geo_accuracy": 0.8846666666666667,
+        "any_correct": 0.9562222222222222,
+        "grid_linear": 0.9584444444444444,
+        "grid_log": 0.9611111111111111,
+        "gap_any_vs_mean": 0.06466666666666665,
+        "gap_grid_vs_mean": 0.06688888888888889,
+        "conflict_share": 0.2877777777777778,
+        "uneven_share": 0.1628888888888889,
+        "mean_accuracy_conflict": 0.7281853281853282,
+        "any_correct_conflict": 0.9528957528957529,
+        "mean_accuracy_agree": 0.9575663026521061
+      }
+    },
+    "strict_train": {
+      "split": "train",
+      "scenes": 1440,
+      "shifted_groups_dropped": 0,
+      "objects": 72,
+      "gap_any_vs_mean_k2_4": {
+        "estimate": 0.07691666666666666,
+        "low": 0.047138194444444455,
+        "high": 0.11042152777777778,
+        "objects": 72,
+        "resamples": 2000,
+        "seed": 0
+      },
+      "pooled": {
+        "dataset": "strict_train",
+        "k": "2-4",
+        "scenes": 1440,
+        "subsets": 25,
+        "mean_accuracy": 0.8459166666666667,
+        "geo_accuracy": 0.8511111111111112,
+        "any_correct": 0.9228333333333333,
+        "grid_linear": 0.9275833333333333,
+        "grid_log": 0.9305555555555556,
+        "gap_any_vs_mean": 0.07691666666666663,
+        "gap_grid_vs_mean": 0.08166666666666667,
+        "conflict_share": 0.33163888888888887,
+        "uneven_share": 0.18855555555555556,
+        "mean_accuracy_conflict": 0.6716642934919173,
+        "any_correct_conflict": 0.9035932657676522,
+        "mean_accuracy_agree": 0.932380200324176
+      }
+    }
+  },
+  "decision": {
+    "rule": "policy_val any_correct - mean over k=2..4: >= 0.03 accuracy_lead, < 0.02 reliability_lead, otherwise borderline",
+    "policy_val_gap": 0.06466666666666666,
+    "outcome": "accuracy_lead",
+    "note": "Normal only (track A). The shift headroom is read from the published v3 results (docs/methodology_v3_result.md); the final call is recorded in docs/r1_fusion.md."
+  }
+}

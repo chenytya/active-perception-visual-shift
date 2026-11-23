@@ -196,7 +196,7 @@ matching R3's protocol; see Step 10.
   touched before this commit.**
 - **Acceptance**: the team (especially the R3 and R4 owners) confirms the interfaces and data roles.
 
-### Step 4 · Uncertainty and reliability evaluation module (about 2 days)
+### Step 4 · Uncertainty and reliability evaluation module (about 2 days) — code done
 - **New files**: `vision/reliability.py` and `tests/test_r1_reliability.py`
 - **Principle** (D2): the PDF's Entropy, MSP and Margin and AUROC, NLL and ECE are **all kept**. Each
   added score represents a **different source** of uncertainty, rather than yet another way of
@@ -269,7 +269,7 @@ Notes:
 - **Statistics**: bootstrap over the 12 objects for AUROC and E-AURC intervals. One pre-registered
   main comparison: the best non-softmax score vs Entropy.
 
-### Step 6 · Fusion module (about 2 days)
+### Step 6 · Fusion module (about 2 days) — code done (evidential deferred to Step 7)
 - **New files**: `policy/r1_fusion.py` and `tests/test_r1_fusion.py`
 - **Common interface** (must be **causal**: reads only observed views):
 

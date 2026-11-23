@@ -89,15 +89,23 @@ def fuse_probabilities(rows: np.ndarray, rule: str) -> np.ndarray:
 class OfflineEpisode:
     """Reveal at most four views of one frozen, six-view scene."""
 
-    def __init__(self, bank, index: int, protocol: EpisodeProtocol) -> None:
+    def __init__(self, bank, index: int, protocol: EpisodeProtocol, *, fuser=None, features=None) -> None:
+        """``fuser`` (policy.r1_fusion) replaces the protocol's fusion rule; ``features`` is an optional
+        per-view array aligned with the bank ([G, 6, F]) passed to the fuser, defaulting to the
+        embeddings. Without a fuser the frozen v3 path is used unchanged."""
         if type(index) is not int or not 0 <= index < len(bank.groups):
             raise IndexError("group index is outside the feature bank")
+        if features is not None and np.shape(features)[:2] != np.shape(bank.probabilities)[:2]:
+            raise ValueError("features must be aligned with the bank as [G, 6, F]")
         self.bank = bank
         self.index = index
         self.group = bank.groups[index]
         self.protocol = protocol
+        self.fuser = fuser
+        self.features = features
         self._visited: list[int] = []
         self._output: RecognitionOutput | None = None
+        self.evidence = None
 
     @property
     def visited(self) -> tuple[int, ...]:
@@ -125,16 +133,25 @@ class OfflineEpisode:
         if not self._visited:
             raise RuntimeError("reset the episode before observing or acting")
 
-    def _recognition(self, indices: tuple[int, ...]) -> RecognitionOutput:
-        probabilities = fuse_probabilities(self.bank.probabilities[self.index, list(indices)],
-                                           self.protocol.fusion_rule)
+    def _recognize(self, indices: tuple[int, ...]):
+        """Fused output of the given observed views, and the fuser's EvidenceState (None without one)."""
+        rows = self.bank.probabilities[self.index, list(indices)]
+        if self.fuser is None:
+            evidence, probabilities = None, fuse_probabilities(rows, self.protocol.fusion_rule)
+        else:
+            source = self.bank.embeddings if self.features is None else self.features
+            evidence = self.fuser.fuse(rows, indices, np.asarray(source[self.index, list(indices)]))
+            probabilities = evidence.fused_probs
         embedding = np.array(self.bank.embeddings[self.index, indices[-1]],
                              dtype=np.float32, copy=True)
-        return RecognitionOutput(probabilities, embedding, predictive_entropy(probabilities))
+        return RecognitionOutput(probabilities, embedding, predictive_entropy(probabilities)), evidence
+
+    def _recognition(self, indices: tuple[int, ...]) -> RecognitionOutput:
+        return self._recognize(indices)[0]
 
     def reset(self) -> RecognitionOutput:
         self._visited = [0]
-        self._output = self._recognition((0,))
+        self._output, self.evidence = self._recognize((0,))
         return self._output
 
     def _movement_index(self, action: Action) -> int:
@@ -154,7 +171,7 @@ class OfflineEpisode:
     def step(self, action: Action) -> RecognitionOutput:
         target = self._movement_index(action)
         self._visited.append(target)
-        self._output = self._recognition(tuple(self._visited))
+        self._output, self.evidence = self._recognize(tuple(self._visited))
         return self._output
 
     def action_cost(self, action: Action, normalized: bool = True) -> float:

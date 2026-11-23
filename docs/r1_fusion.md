@@ -200,10 +200,20 @@ object-level interval, and the decision are recorded here before E1 is run.
 
 ## Pipeline
 
-Done: `scripts/r1_sanity.py` (Step 1), `scripts/r1_headroom.py` (Step 2), `vision/reliability.py`,
-`policy/r1_fusion.py` and the `fuser` hook in `OfflineEpisode`. Planned: `scripts/run_r1.py` with stages
-`reliability` (fit and freeze), `select` (policy_val, writes `selection_frozen.json`), `e1`, `e2`, `e3`
-and `e4`, each reading `--formal-run`, writing under `docs/results/r1/`, and refusing `final_test`.
+| Script | Step | Reads | Writes (under `docs/results/r1/`) |
+| --- | --- | --- | --- |
+| `scripts/r1_sanity.py` | 1 | all six v3 artifacts | `sanity.json` |
+| `scripts/r1_headroom.py` | 2 | Normal policy_val, strict train | `headroom*.csv`, `headroom.json` |
+| `scripts/r1_quality_bank.py` | 7 (optional) | the renders of every bank view | `quality_bank.npz` |
+| `scripts/run_r1.py --stage reliability` | 7 | strict train | `models/`, `reliability_model.json` |
+| `scripts/run_r1.py --stage select` | 8 | policy_val (+ frozen policies for E4) | `selection_frozen.json`, `selection_*.csv` |
+| `scripts/run_r1.py --stage e1 … e4` | 5, 9, 10, 11 | dev_test (refused without the freeze) | `e1_*`, `e2_*`, `e3_*`, `e4_*` |
+| `scripts/report_r1.py` | 12 | the files above | figures, `README.md`, `evidence.json` |
+
+Every `run_r1.py` stage refuses to run unless `sanity.json` reports a pass, and no R1 code path can load
+the final test. Modules: `vision/reliability.py`, `vision/quality_features.py`, `policy/r1_fusion.py`,
+`policy/r1_reliability_model.py`, `policy/r1_edl.py`, `evaluation/r1_data.py`, `evaluation/r1_methods.py`,
+`evaluation/r1_stages.py`. E4 level 3 (retraining) is not implemented.
 
 ## Limitations stated up front
 
@@ -219,4 +229,18 @@ and `e4`, each reading `--formal-run`, writing under `docs/results/r1/`, and ref
 
 ## Amendments
 
-None.
+**A1 (2026-11-23, before any R1 access to real data).** Implementation details the text above left open,
+fixed while writing the pipeline; no pre-registered comparison, grid or decision rule changes.
+
+- E1 fused level: the posterior is the v3 mean fusion of the fixed-sequence prefix; the C3 score is chosen
+  on that posterior.
+- Reliability-model CV folds are the three strict outer folds (objects never straddle folds); L2 ties go to
+  the stronger penalty.
+- Image-quality features: the seven listed plus the foreground fraction (eight in total).
+- EDL head: 60 epochs, Adam lr 1e-3, weight decay 1e-4, batch 256, seed 0, trained on every Normal
+  strict-train view. The banks hold no `calibration`-split embeddings, so it is not temperature-scaled.
+- E4 level 2 thresholds are chosen in the `select` stage, before any `dev_test` access: one threshold per
+  fusion method, the highest mean utility on Normal `policy_val` pooled over the fixed sequence and every
+  frozen BC / PPO checkpoint (Random excluded), ties → higher accuracy → fewer views.
+- T3: a score whose AUROC is undefined under a condition (no errors) cannot show the drop, so it does not
+  satisfy T3.

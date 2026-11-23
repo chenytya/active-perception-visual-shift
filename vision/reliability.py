@@ -207,16 +207,9 @@ def error_auroc(scores, correct) -> float:
     errors, n_err, n_ok = ~c, int((~c).sum()), int(c.sum())
     if not n_err or not n_ok:
         return float("nan")
-    order = np.argsort(s, kind="mergesort")
-    ranks = np.empty(len(s))
-    sorted_s = s[order]
-    start = 0
-    while start < len(s):                       # average ranks over ties
-        stop = start
-        while stop + 1 < len(s) and sorted_s[stop + 1] == sorted_s[start]:
-            stop += 1
-        ranks[order[start:stop + 1]] = 0.5 * (start + stop) + 1.0
-        start = stop + 1
+    _, inverse, counts = np.unique(s, return_inverse=True, return_counts=True)
+    starts = np.cumsum(counts) - counts                     # average (1-based) rank of each tie group
+    ranks = (starts + (counts + 1) / 2.0)[inverse]
     return float((ranks[errors].sum() - n_err * (n_err + 1) / 2) / (n_err * n_ok))
 
 
@@ -261,19 +254,12 @@ def risk_coverage(scores, correct) -> tuple[np.ndarray, np.ndarray]:
     """
     s, c = _detection_inputs(scores, correct)
     n = len(s)
-    order = np.argsort(s, kind="mergesort")                  # most certain first
-    sorted_s, sorted_err = s[order], (~c[order]).astype(float)
-    cumulative = np.empty(n)
-    done, start = 0.0, 0
-    while start < n:
-        stop = start
-        while stop + 1 < n and sorted_s[stop + 1] == sorted_s[start]:
-            stop += 1
-        size = stop - start + 1
-        rate = sorted_err[start:stop + 1].mean()
-        cumulative[start:stop + 1] = done + rate * np.arange(1, size + 1)
-        done += sorted_err[start:stop + 1].sum()
-        start = stop + 1
+    _, inverse, counts = np.unique(s, return_inverse=True, return_counts=True)   # ascending = most certain first
+    errors = np.bincount(inverse, weights=(~c).astype(float), minlength=len(counts))
+    before = np.cumsum(errors) - errors
+    group = np.repeat(np.arange(len(counts)), counts)
+    position = np.arange(n) - np.repeat(np.cumsum(counts) - counts, counts) + 1   # 1..size within its group
+    cumulative = before[group] + (errors / counts)[group] * position
     kept = np.arange(1, n + 1)
     return kept / n, cumulative / kept
 

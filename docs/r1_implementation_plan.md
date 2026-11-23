@@ -261,7 +261,7 @@ Notes:
   - MI = 0 when all per-view posteriors are equal.
   - Mahalanobis returns 0 at a training class centre.
 
-### Step 5 · E1 · Uncertainty comparison (about 1 day)
+### Step 5 · E1 · Uncertainty comparison (about 1 day) — code done (`run_r1.py --stage e1`)
 - **What to do** (`scripts/run_r1.py --stage e1`)
   1. **Single view**: on every `[6]` probability row of the three dev_test conditions × 6 views,
      compute the 4.2 metrics for every single-view score of 4.1.
@@ -285,7 +285,7 @@ Notes:
 - **Statistics**: bootstrap over the 12 objects for AUROC and E-AURC intervals. One pre-registered
   main comparison: the best non-softmax score vs Entropy.
 
-### Step 6 · Fusion module (about 2 days) — code done (evidential deferred to Step 7)
+### Step 6 · Fusion module (about 2 days) — code done
 - **New files**: `policy/r1_fusion.py` and `tests/test_r1_fusion.py`
 - **Common interface** (must be **causal**: reads only observed views):
 
@@ -326,7 +326,7 @@ Notes:
   every existing v3 test keeps passing. Do not change the `asdict` fields of `ShiftProtocol`, because
   they are written into frozen recipes.
 
-### Step 7 · Reliability model (the core of quality-aware fusion) (about 2–3 days)
+### Step 7 · Reliability model (the core of quality-aware fusion) (about 2–3 days) — code done (`r1_quality_bank.py`, `run_r1.py --stage reliability`)
 - **New files**: `policy/r1_reliability_model.py`; optionally `vision/quality_features.py` (OpenCV)
 - **Per-view features xᵢ**
   - **prob group**: Hᵢ, MSPᵢ, marginᵢ, energy score, view one-hot (6-d), JS divergence to the
@@ -356,7 +356,7 @@ Notes:
   train objects; temperature-scale on calibration. A few minutes on a CPU. **Requires Step 1's frozen
   backbone check to pass.**
 
-### Step 8 · Select hyperparameters on policy_val and freeze (about 0.5 day)
+### Step 8 · Select hyperparameters on policy_val and freeze (about 0.5 day) — code done (`run_r1.py --stage select`)
 - **What to do**: for each fusion method, select hyperparameters on Normal policy_val by mean **NLL**
   (primary) and accuracy (secondary) over fixed-sequence k = 2..4. Break ties toward the simpler
   setting (smaller β or γ).
@@ -365,7 +365,7 @@ Notes:
 - **Acceptance**: the pipeline's `evaluate` stage refuses to run when this file is missing (the same
   receipt mechanism as v3 and R3).
 
-### Step 9 · E2 · Fusion comparison (main experiment) (about 1.5 days)
+### Step 9 · E2 · Fusion comparison (main experiment) (about 1.5 days) — code done (`--stage e2`)
 - **What to do**: evaluate on dev_test with **NoSTOP** (D1): automatic stop off, learned STOP masked,
   only the fusion changes. Every method sees exactly the same view sequence per scene (asserted).
   Sequence sources:
@@ -385,7 +385,7 @@ Notes:
   else is descriptive.
 - **Outputs**: `docs/results/r1/e2_*.csv` and accuracy–views and NLL–views curves.
 
-### Step 10 · E3 · OOD robustness (about 1 day, mostly reorganizing E2)
+### Step 10 · E3 · OOD robustness (about 1 day, mostly reorganizing E2) — code done (`--stage e3`)
 - **What to do (Track A)**
   1. Every method is developed and selected on Normal only; report each method's dev_test low-light
      and occlusion performance and its OOD drop.
@@ -417,7 +417,7 @@ When Track B starts:
   after seeing Track A's dev_test results**, so dev_test is reused and Track B's conclusions are
   exploratory and secondary; (3) Track A remains the main conclusion with shifts unseen at selection.
 
-### Step 11 · E4 · Policy integration (three levels, each adding more)
+### Step 11 · E4 · Policy integration (three levels, each adding more) — levels 1–2 code done (`--stage e4`); level 3 not implemented
 - **Level 1 · Decision-level swap (about 0.5 day)**: view sequences and stop times identical to the
   v3 replay; only the **final prediction** uses the new fusion. Question: with the same observations,
   does a different fusion get more right?
@@ -437,7 +437,7 @@ When Track B starts:
   **separately** from level 2.
 - **Outputs**: `docs/results/r1/e4_level{1,2,3}.csv`
 
-### Step 12 · Report, freeze and hand-off (about 1.5 days)
+### Step 12 · Report, freeze and hand-off (about 1.5 days) — report script done (`report_r1.py`); result write-up pending
 - **What to do**
   1. `scripts/report_r1.py`: generate the compact evidence under `docs/results/r1/` from the run tree
      (CSV, JSON, sha256 of every file in `evidence.json`), formatted like
@@ -459,32 +459,41 @@ When Track B starts:
 
 ## 5. Running on the machine that holds the v3 run
 
-The v3 formal-run tree (`methodology_v3_formal_20261020`) exists only on the teammate machine with
-the full data. Like R2 and R4, R1 does not copy it: the teammate runs each R1 stage there and sends
-back the compact result. The first hand-off runs two read-only stages that never touch dev_test:
-Step 1 (`scripts/r1_sanity.py`) and Step 2 (`scripts/r1_headroom.py`). Later stages
-(`scripts/run_r1.py`) follow the same pattern and will be added to this section.
+The v3 formal-run tree (`methodology_v3_formal_20261020`) and the renders exist only on the teammate
+machine with the full data. Like R2 and R4, R1 does not copy them: the teammate runs the R1 scripts
+there and sends back `docs/results/r1/`. All R1 code is written and tested on synthetic data; the real
+runs need **two hand-offs**, because the pre-registration requires the headroom conclusion to be recorded
+before anything reads `dev_test`.
+
+| Hand-off | Runs | Touches dev_test? | Then, on the R1 side |
+|---|---|---|---|
+| 1 | Step 1 sanity, Step 2 headroom, quality bank, `run_r1.py --stage reliability`, `--stage select` | No (the quality bank reads dev_test renders but no labels or results) | read the gate and the headroom; record the headroom call in `docs/r1_fusion.md`; team sign-off |
+| 2 | `run_r1.py --stage evaluate` (E1–E4), `report_r1.py` | Yes, after the freeze | write `docs/r1_fusion_result.md` |
 
 ### 5.1 What the machine needs
 
-The completed v3 tree, unchanged. The Step 1 gate reads these six subdirectories (paths relative to
-the tree, as in `artifacts:` of `configs/r1_fusion.yaml`); Step 2 reads only `bank/` and `strict_bank/`:
+The completed v3 tree, unchanged, and the renders its banks reference. Paths relative to the tree, as in
+`artifacts:` of `configs/r1_fusion.yaml`:
 
-| Path | Content | Used for |
+| Path | Content | Used by |
 |---|---|---|
-| `recognizer/best.pt`, `recognizer/calibration.json` | production ResNet18, temperature 1.330 | logit recovery, reference backbone |
-| `bank/` | production feature bank (1,980 groups, no final test) | every replay and evaluation |
-| `strict_bank/` with `fold_records.json` | strict OOF bank and fold records | fold logit recovery, embedding comparison |
-| `oof_recognizers/fold_0..2/{best.pt,calibration.json}` | the three fold recognizers | fold logit recovery, frozen-backbone check |
-| `protocol/selection.json` | frozen protocol | fixed-sequence replay |
-| `benchmark/episodes.jsonl`, `benchmark/selection_frozen.json` | recorded policy_val and dev_test episodes of every method; the freeze | episode-by-episode replay, re-fusion |
+| `recognizer/best.pt`, `recognizer/calibration.json` | production ResNet18, temperature 1.330 | Step 1; energy scores |
+| `bank/` | production feature bank (1,980 groups, no final test) | every step |
+| `strict_bank/` with `fold_records.json` | strict OOF bank and fold records | Steps 1, 2, 7 |
+| `oof_recognizers/fold_0..2/{best.pt,calibration.json}` | the three fold recognizers | Step 1; strict-train energy |
+| `protocol/selection.json` | frozen protocol | Step 1 |
+| `benchmark/episodes.jsonl`, `benchmark/selection_frozen.json` | recorded episodes; the freeze (with the BC / PPO checkpoint paths) | Steps 1, 9, 11 |
+| `bc/`, `ppo/` checkpoints named in the benchmark freeze | frozen policies | E4 thresholds (select) and E4 level 2 |
+| the renders under each group's `source_root` | six-view images | quality bank only |
 
-`bc/`, `ppo/`, `final_test_cache/`, `final_test/`, `analysis/` and the renders are not read. The
-script refuses to run if a bank or the episodes contain final-test groups.
+`final_test_cache/`, `final_test/`, `analysis/` are never read; every script refuses banks or episodes with
+final-test groups. If the tree or the renders moved, checkpoints are re-rooted automatically and renders
+are mapped with `--root-map OLD=NEW`.
 
-Python: the project's existing environment (numpy, PyYAML, torch). **No GPU is used** (checkpoints are
-loaded with `map_location="cpu"`) and nothing is trained; do not change the CUDA install for this.
-Each stage takes well under a minute.
+Python: the project's existing environment (numpy, PyYAML, torch, opencv). **No GPU is used** and do not
+change the CUDA install. Steps 1 and 2 take under a minute; the quality bank reads 11,880 images; the
+`select` stage replays every frozen policy on policy_val for every fusion method and E4 threshold, and the
+evaluation stages do the same on dev_test, so allow up to about an hour on a CPU in total.
 
 ### 5.2 Run
 
@@ -493,57 +502,70 @@ The branch must be pushed before the teammate can fetch it.
 ```powershell
 git fetch origin
 git switch feature/r1-evidence-fusion
-python -m pytest -q tests/test_r1_sanity.py tests/test_r1_headroom.py tests/test_r1_reliability.py tests/test_r1_fusion.py tests/test_feature_bank.py tests/test_methodology_v3.py
-```
-
-Then, with the real v3 tree path, the two stages with the same arguments:
-
-```powershell
+python -m pytest -q tests/test_r1_sanity.py tests/test_r1_headroom.py tests/test_r1_reliability.py tests/test_r1_fusion.py tests/test_r1_models.py tests/test_r1_pipeline.py tests/test_feature_bank.py tests/test_methodology_v3.py
 $v3Root = 'D:/robot_rl/YCB_Camera_Demo/outputs/methodology_v3_formal_20261020'
 $r1Args = @('--config', 'configs/r1_fusion.yaml', '--formal-run', $v3Root, '--output-dir', 'docs/results/r1')
-
-# Step 1: sanity gate (exit code 1 if any check fails; sanity.json is still written).
-python scripts/r1_sanity.py @r1Args
-if ($LASTEXITCODE -ne 0) { Write-Warning 'R1 sanity gate did not pass; send sanity.json and the console output anyway' }
-
-# Step 2: headroom diagnostic (Normal policy_val and strict train only).
-python scripts/r1_headroom.py @r1Args
-if ($LASTEXITCODE -ne 0) { throw 'R1 headroom failed' }
 ```
 
-Run Step 2 even if Step 1 reports a failure: it reads only the banks' stored probabilities, which do
-not depend on the frozen-backbone or logit-recovery checks. The scripts write only under
-`docs/results/r1/` in the repository and never modify the v3 tree. If a script stops before writing
-its JSON (an artifact is missing, or a fold checkpoint does not match its fold record), it prints the
-reason.
+**Hand-off 1** (nothing reads dev_test labels or results):
+
+```powershell
+# Step 1: sanity gate (exit code 1 if any check fails; sanity.json is still written).
+python scripts/r1_sanity.py @r1Args
+if ($LASTEXITCODE -ne 0) { Write-Warning 'R1 sanity gate did not pass; send docs/results/r1 and the console output' }
+
+# Step 2: headroom diagnostic (Normal policy_val and strict train only); runs even if Step 1 failed.
+python scripts/r1_headroom.py @r1Args
+if ($LASTEXITCODE -ne 0) { throw 'R1 headroom failed' }
+
+# Step 7 input: image-quality features of every bank view (label-free).
+python scripts/r1_quality_bank.py --config configs/r1_fusion.yaml --formal-run $v3Root --output docs/results/r1/quality_bank.npz
+if ($LASTEXITCODE -ne 0) { throw 'R1 quality bank failed' }
+
+# Steps 7-8: fit the reliability models and EDL heads, then select and freeze on policy_val.
+# Both refuse to run unless the Step 1 gate passed.
+python scripts/run_r1.py @r1Args --stage reliability
+python scripts/run_r1.py @r1Args --stage select
+```
+
+**Hand-off 2** (only after the R1 owner has recorded the headroom call and the team has signed off; same
+checkout, nothing deleted from `docs/results/r1/`):
+
+```powershell
+git pull
+python scripts/run_r1.py @r1Args --stage evaluate
+if ($LASTEXITCODE -ne 0) { throw 'R1 evaluation failed' }
+python scripts/report_r1.py --output-dir docs/results/r1
+```
+
+The scripts write only under `docs/results/r1/` and never modify the v3 tree. `select` never overwrites
+an existing `selection_frozen.json`; the evaluation stages record `code_matches_freeze`, which is `false`
+if R1 code changed between the hand-offs.
 
 ### 5.3 What to send back and how it is judged
 
-Send back the whole `docs/results/r1/` folder (well under 1 MB; summaries and hashes only, no images or
-arrays), either as files or committed to the branch:
-- `sanity.json` (Step 1);
-- `headroom.csv`, `headroom_subsets.csv`, `headroom.json` (Step 2);
-- the console output (the `PASS` / `FAIL` lines and the headroom table, or any error message);
-- the commit that ran: `git rev-parse HEAD`.
+After each hand-off send back the whole `docs/results/r1/` folder (a few MB at most: summaries, small
+model files, the quality bank; no images), either as files or committed to the branch, plus the console
+output and `git rev-parse HEAD`.
 
-`sanity.json` records the sha256 of every input, so the R1 owner can confirm it came from the same run
-as `docs/results/methodology_v3/evidence.json` (production bank `f268201d…`, strict bank `8ae62e62…`,
-episodes `ef2c567a…`, freeze `8c1eae23…`).
+`sanity.json` and `headroom.json` record `inputs.matches_v3_record`, which must be `true` for both banks
+(production `f268201d…`, strict `8ae62e62…`); `sanity.json` also hashes the episodes (`ef2c567a…`) and the
+freeze (`8c1eae23…`) of `docs/results/methodology_v3/evidence.json`.
 
-| Check (`checks.*`) | Passes when | If it fails |
+| Check (`sanity.json` → `checks.*`) | Passes when | If it fails |
 |---|---|---|
 | `logit_recovery` | `max_abs_diff` ≤ 1e-4 for `production` and every `fold_k`, `argmax_agreement` = 1 | Energy scores and EDL heads cannot be computed from the banks; check the temperature and checkpoint first, otherwise logits must be re-extracted from images |
-| `frozen_backbone` | every `checkpoints.fold_k_vs_production.differing_tensors` = 0 and `embeddings.max_abs_diff` ≤ 1e-5 | **Decides Steps 4 and 7.** If the fold and production backbones differ (e.g. BN statistics updated during head training), new heads (reliability model on embeddings, Mahalanobis, EDL) must not be trained on cached embeddings alone; the plan is revised before Step 2 |
-| `fixed_sequence` | for `val` and `test`, `published.passed` (matches the v3 table within its rounding) and `benchmark.mismatches` = 0 | The offline replay differs from v3; stop and diagnose before any experiment |
+| `frozen_backbone` | every `checkpoints.fold_k_vs_production.differing_tensors` = 0 and `embeddings.max_abs_diff` ≤ 1e-5 | **Decides Step 7.** If the backbones differ (e.g. BN statistics updated during head training), new heads (Mahalanobis, EDL) must not be trained on cached embeddings alone; the plan is revised |
+| `fixed_sequence` | for `val` and `test`, `published.passed` and `benchmark.mismatches` = 0 | The offline replay differs from v3; stop and diagnose before any experiment |
 | `refusion` | `prediction_mismatches` = 0 and `max_abs_diff` ≤ 1e-6 | E4 level 1 cannot re-fuse the recorded episodes as is |
 
-`passed: true` at the top level means Step 1 is complete.
+`passed: true` at the top level means Step 1 is complete; `run_r1.py` refuses every stage otherwise.
 
-For Step 2 there is no pass/fail: `headroom.json` → `decision.outcome` (`accuracy_lead`, `borderline` or
-`reliability_lead`) and the bootstrap interval of the policy_val gap are read by the R1 owner, who
-records the final call in `docs/r1_fusion.md` (Step 3). Both reports carry
-`inputs.matches_v3_record`, which must be `true` for both banks; otherwise the run used a different v3
-tree.
+Step 2 has no pass/fail: `headroom.json` → `decision.outcome` (`accuracy_lead`, `borderline`,
+`reliability_lead`) and the interval of the policy_val gap are read by the R1 owner, who records the call in
+`docs/r1_fusion.md` before hand-off 2. After hand-off 1, also check `reliability_model.json` (CV log loss and
+chosen L2 per model) and `selection_frozen.json` (selected settings, C3 score, E4 thresholds). After hand-off
+2, `README.md` (from `report_r1.py`) summarizes C1–C3 and the Track B triggers.
 
 ---
 

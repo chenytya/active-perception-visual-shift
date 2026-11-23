@@ -53,6 +53,31 @@ headroom:
   bootstrap_resamples: 2000      # object-level bootstrap of the policy_val gap
   bootstrap_seed: 0
 
+# Steps 5-11 (scripts/run_r1.py); grids and rules as pre-registered in docs/r1_fusion.md.
+reliability:
+  l2_grid: [0.001, 0.01, 0.1, 1.0, 10.0]   # object-grouped CV over the strict outer folds
+  energy: true                             # energy is a probability-group feature
+fusion_grids:
+  conf_lin: {beta: [0, 0.5, 1, 2, 4, 8]}
+  conf_log: {beta: [0, 0.5, 1, 2, 4, 8]}
+  quality: {gamma: [0, 0.5, 1, 2, 4], pool: [linear, log]}   # quality_prob / quality_img / quality_all
+  evidential: {anneal_epochs: [10, 20, 40]}
+edl:
+  enabled: true                 # optional H3 head; needs the Step 1 frozen-backbone check to pass
+  epochs: 60
+  lr: 0.001
+  seed: 0
+scores:
+  mahalanobis_ridge: 0.001
+  knn_k: 10
+selection:
+  tie_tolerance: 0.0001         # NLL ties -> higher accuracy -> simpler setting
+e4:
+  thresholds: [0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.1, 1.2, 1.3]
+statistics:
+  bootstrap_resamples: 10000
+  bootstrap_seed: 0
+
 limitations:
 - dev_test (12 objects) is a repeated benchmark used by every earlier experiment.
 - policy_val (18 objects, Normal only) is reused for every R1 selection.

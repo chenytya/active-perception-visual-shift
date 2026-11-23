@@ -7,6 +7,7 @@ from that state instead of inverting a mean fusion.
     mean, geo            the v3 rules, bit-for-bit identical to policy.offline.fuse_probabilities
     conf_lin, conf_log   weights exp(-beta * H_i), linear or logarithmic pool (beta = 0 is mean / geo)
     reliability          weights r_i ** gamma from a fitted reliability model (quality_* of Step 7)
+    evidential           per-view Dirichlets (EDL head) combined by the reduced Dempster rule (TMC)
     oracle_weight        diagnostic only: weights the views whose argmax is the true class
 
 ``OfflineEpisode(..., fuser=...)`` uses a fuser in place of the protocol's fusion rule; without one the
@@ -74,11 +75,11 @@ def _normalize(weights) -> np.ndarray:
 
 
 def evidence_state(rows: np.ndarray, view_ids: tuple[int, ...], weights: np.ndarray,
-                   fused: np.ndarray) -> EvidenceState:
+                   fused: np.ndarray, **extra_uncertainty) -> EvidenceState:
     fused = np.asarray(fused, dtype=np.float64)
     uncertainty = dict(entropy=float(rel.entropy(fused)), msp=float(rel.msp(fused)), margin=float(rel.margin(fused)),
                        mutual_information=float(rel.mutual_information(rows)),
-                       disagreement=float(rel.disagreement(rows, fused)))
+                       disagreement=float(rel.disagreement(rows, fused)), **extra_uncertainty)
     return EvidenceState(view_ids, rows.copy(), np.asarray(weights, dtype=np.float64), fused, uncertainty)
 
 
@@ -178,6 +179,50 @@ class OracleWeightFuser:
         w = _normalize(hit.astype(float)) if hit.any() else np.full(len(rows), 1.0 / len(rows))
         fused = fuse_probabilities(rows[hit], "mean") if hit.any() else fuse_probabilities(rows, "mean")
         return evidence_state(rows, view_ids, w, fused)
+
+
+def combine_dirichlets(alphas) -> tuple[np.ndarray, float]:
+    """Reduced Dempster combination of per-view Dirichlet opinions (TMC, Han et al.): fused alpha and vacuity.
+
+    Opinion of a Dirichlet alpha: belief b = (alpha - 1) / S, vacuity u = K / S. Two opinions combine as
+    b = (b1 b2 + b1 u2 + b2 u1) / (1 - C), u = u1 u2 / (1 - C), with conflict C = sum_{i != j} b1_i b2_j.
+    """
+    alphas = np.asarray(alphas, dtype=np.float64)
+    if alphas.ndim != 2 or not len(alphas) or not np.isfinite(alphas).all() or (alphas < 1).any():
+        raise ValueError("expected [k, K] Dirichlet parameters >= 1")
+    k_classes = alphas.shape[1]
+    s = alphas.sum(axis=1, keepdims=True)
+    beliefs, vacuities = (alphas - 1) / s, (k_classes / s)[:, 0]
+    b, u = beliefs[0], vacuities[0]
+    for b2, u2 in zip(beliefs[1:], vacuities[1:]):
+        conflict = b.sum() * b2.sum() - (b * b2).sum()
+        scale = max(1.0 - conflict, 1e-12)
+        b, u = (b * b2 + b * u2 + b2 * u) / scale, u * u2 / scale
+    total = k_classes / u
+    return b * total + 1.0, float(u)
+
+
+class EvidentialFuser:
+    """Fuse per-view Dirichlets from an evidential head with the reduced Dempster rule.
+
+    ``alpha_source(rows, view_ids, features)`` returns [k, 6] Dirichlet parameters (e.g. ``EDLHead`` on the
+    observed views' embeddings). The fused posterior is the Dirichlet mean; the fused vacuity is reported
+    as ``uncertainty["vacuity"]``. Unlike the other fusers, k = 1 returns the head's Dirichlet mean, not the
+    calibrated row.
+    """
+
+    def __init__(self, alpha_source, name: str = "evidential") -> None:
+        self.alpha_source, self.name = alpha_source, name
+
+    def fuse(self, probs, view_ids, features=None) -> EvidenceState:
+        rows, view_ids = _rows(probs, view_ids)
+        alphas = np.asarray(self.alpha_source(rows, view_ids, features), dtype=np.float64)
+        if alphas.shape != rows.shape:
+            raise ValueError("alpha_source must return one Dirichlet per observed view")
+        alpha, u = combine_dirichlets(alphas)
+        belief_mass = 1.0 - rows.shape[1] / alphas.sum(axis=1)
+        weights = _normalize(belief_mass) if belief_mass.sum() > 0 else np.full(len(rows), 1.0 / len(rows))
+        return evidence_state(rows, view_ids, weights, alpha / alpha.sum(), vacuity=u)
 
 
 def make_fuser(name: str, **params) -> Fuser:

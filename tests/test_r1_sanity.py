@@ -10,6 +10,7 @@ import yaml
 from evaluation import r1_sanity as s
 from policy.offline import RandomPolicy, ShiftProtocol, OfflineEpisode, run_episode
 from policy.shift_bank import save_feature_bank
+from policy.strict_oof import KIND
 from simulation.camera_views import CameraViewPlanner
 from vision.dataset import CLASS_NAMES, VIEW_IDS
 
@@ -79,7 +80,7 @@ def make_formal_run(tmp_path):
         rows = [i for i, g in enumerate(groups) if g["split"] == "train" and i % 2 == fold]
         strict_probs[rows] = s.softmax(s.recover_logits(embeddings[rows], fold_weight, fold_bias), fold_temperature)
         for i in rows:
-            strict_groups[i]["oof"] = dict(kind="strict", outer_fold=fold)
+            strict_groups[i]["oof"] = dict(kind=KIND, outer_fold=fold)
         records.append(dict(outer_fold=fold, temperature=fold_temperature,
                             recognizer_checkpoint_sha256=_sha(directory / "best.pt"),
                             calibration_sha256=_sha(directory / "calibration.json")))

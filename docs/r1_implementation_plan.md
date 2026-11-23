@@ -166,28 +166,39 @@ matching R3's protocol; see Step 10.
 - **Acceptance**: all four checks pass (Section 5.3). If anything fails, stop and find out why before
   Step 2.
 
-### Step 2 · Headroom diagnostic: how much room does fusion have? (about 1 day, go/no-go gate)
+### Step 2 · Headroom diagnostic: how much room does fusion have? (about 1 day, go/no-go gate) — code done, waiting for the run on the data machine
 - **Goal**: before investing effort, find out how much "changing the fusion" can gain at most.
-- **What to do** (`evaluation/r1_headroom.py`, diagnostic only, may read labels). For every view
-  subset that starts with FRONT and has size k = 1..4 (31 subsets, see `view_ceilings.SUBSETS`),
-  compute:
+- **What was built**: `evaluation/r1_headroom.py` (diagnostic only, reads labels), `scripts/r1_headroom.py`
+  (command line), `tests/test_r1_headroom.py`. For every view subset that starts with FRONT and has
+  size k = 1..4 (26 subsets: 1 + 5 + 10 + 10, see `view_ceilings.SUBSETS`) it computes:
   - mean and geo accuracy;
-  - the **any-correct rate**: the fraction of subsets in which at least one view alone is correct,
-    an approximate upper bound for any weighted fusion;
-  - the **privileged oracle-weight** accuracy: weight only the correct views;
-  - the shares of conflict and uneven-quality subsets.
+  - the **any-correct rate**: at least one observed view is right on its own. The **privileged
+    oracle-weight** fusion (weight only the correct views) is right on exactly these scenes, so the two
+    are the same number;
+  - the **weighted-pool ceiling** (`grid_linear`, `grid_log`): some nonnegative weighting on a simplex
+    grid (step 0.1, plus equal weights) makes the linear / log pool right. This is a lower bound on the
+    best accuracy any weighted fusion can reach, and it can exceed any-correct, because wrong views can
+    pool into a right answer;
+  - the shares of conflict and uneven-quality subsets, and mean / any-correct accuracy on the conflict
+    subsets (where the headroom concentrates);
+  - an object-level bootstrap interval of the policy_val gap any-correct − mean over k = 2..4.
 
-  Data: Normal **policy_val** and the strict train bank only. **dev_test is not looked at.**
+  Data: Normal **policy_val** (production features) and the Normal strict OOF train bank only.
+  **dev_test is not looked at**: the script requests only the `val` and `train` splits (tested).
 - **A Track A limitation**: with Normal data only, the headroom under shift cannot be measured. For
   shift, refer only to v3 results that are **already public**: the dev_test clairvoyant ceiling and
   "recoverable failures are 70–94%". These numbers are already in `docs/methodology_v3_result.md`,
   so citing them is not a new peek.
-- **Decision**
-  - If the Normal any-correct vs mean gap is ≥ 3 points, or the public v3 shift results show clear
-    room, proceed as planned with accuracy as the lead metric.
-  - If the gap is < 1–2 points, shift R1's main conclusion to **probability reliability** (NLL, ECE,
-    error detection) and state honestly in the docs that "accuracy headroom is limited".
-- **Outputs**: `docs/results/r1/headroom.csv` and a conclusion paragraph in `docs/r1_fusion.md`.
+- **Decision** (computed by the script on the policy_val gap any-correct − mean, averaged over k = 2..4)
+  - Gap ≥ 3 points (`accuracy_lead`), or the public v3 shift results show clear room: proceed as
+    planned with accuracy as the lead metric.
+  - Gap < 2 points (`reliability_lead`): shift R1's main conclusion to **probability reliability**
+    (NLL, ECE, error detection) and state honestly in the docs that "accuracy headroom is limited".
+  - In between (`borderline`): decide with the public v3 shift results and record the reasoning.
+  The script's outcome is an input; the final call is written into `docs/r1_fusion.md` (Step 3).
+- **Outputs**: `docs/results/r1/headroom.csv` (by dataset and k), `headroom_subsets.csv` (by dataset
+  and subset, fixed-sequence prefixes flagged), `headroom.json` (inputs, bootstrap, decision), and a
+  conclusion paragraph in `docs/r1_fusion.md`.
 
 ### Step 3 · Design document and pre-registration (about 0.5 day)
 - **What to do**: write `docs/r1_fusion.md` (structured like `docs/r3_stopping.md`): problem, frozen
@@ -354,7 +365,7 @@ Notes:
   only the fusion changes. Every method sees exactly the same view sequence per scene (asserted).
   Sequence sources:
   1. **Fixed sequence** (FRONT → CLOSER → TOP → BACK), evaluated at every k = 1..4;
-  2. **All 31 FRONT-first subsets** (order-free, since every method is order-invariant), averaged by k;
+  2. **All 26 FRONT-first subsets** (order-free, since every method is order-invariant), averaged by k;
   3. **Replay of the view sequences methods actually took**: read the visited lists of Full BC,
      PPO-* and Random from v3's `episodes.jsonl` and re-fuse with each new method;
   4. (Diagnostic) all-view fusion at k = 5, 6.
@@ -444,13 +455,14 @@ When Track B starts:
 
 The v3 formal-run tree (`methodology_v3_formal_20261020`) exists only on the teammate machine with
 the full data. Like R2 and R4, R1 does not copy it: the teammate runs each R1 stage there and sends
-back the compact result. Step 1 (`scripts/r1_sanity.py`) is the first such stage; later stages
-(`scripts/run_r1.py`) will follow the same pattern and be added to this section.
+back the compact result. The first hand-off runs two read-only stages that never touch dev_test:
+Step 1 (`scripts/r1_sanity.py`) and Step 2 (`scripts/r1_headroom.py`). Later stages
+(`scripts/run_r1.py`) follow the same pattern and will be added to this section.
 
 ### 5.1 What the machine needs
 
 The completed v3 tree, unchanged. The Step 1 gate reads these six subdirectories (paths relative to
-the tree, as in `artifacts:` of `configs/r1_fusion.yaml`):
+the tree, as in `artifacts:` of `configs/r1_fusion.yaml`); Step 2 reads only `bank/` and `strict_bank/`:
 
 | Path | Content | Used for |
 |---|---|---|
@@ -466,7 +478,7 @@ script refuses to run if a bank or the episodes contain final-test groups.
 
 Python: the project's existing environment (numpy, PyYAML, torch). **No GPU is used** (checkpoints are
 loaded with `map_location="cpu"`) and nothing is trained; do not change the CUDA install for this.
-The gate takes well under a minute.
+Each stage takes well under a minute.
 
 ### 5.2 Run
 
@@ -475,28 +487,37 @@ The branch must be pushed before the teammate can fetch it.
 ```powershell
 git fetch origin
 git switch feature/r1-evidence-fusion
-python -m pytest -q tests/test_r1_sanity.py tests/test_feature_bank.py tests/test_methodology_v3.py
+python -m pytest -q tests/test_r1_sanity.py tests/test_r1_headroom.py tests/test_r1_reliability.py tests/test_r1_fusion.py tests/test_feature_bank.py tests/test_methodology_v3.py
 ```
 
-Then, with the real v3 tree path:
+Then, with the real v3 tree path, the two stages with the same arguments:
 
 ```powershell
 $v3Root = 'D:/robot_rl/YCB_Camera_Demo/outputs/methodology_v3_formal_20261020'
-python scripts/r1_sanity.py --config configs/r1_fusion.yaml --formal-run $v3Root --output-dir docs/results/r1
+$r1Args = @('--config', 'configs/r1_fusion.yaml', '--formal-run', $v3Root, '--output-dir', 'docs/results/r1')
+
+# Step 1: sanity gate (exit code 1 if any check fails; sanity.json is still written).
+python scripts/r1_sanity.py @r1Args
 if ($LASTEXITCODE -ne 0) { Write-Warning 'R1 sanity gate did not pass; send sanity.json and the console output anyway' }
+
+# Step 2: headroom diagnostic (Normal policy_val and strict train only).
+python scripts/r1_headroom.py @r1Args
+if ($LASTEXITCODE -ne 0) { throw 'R1 headroom failed' }
 ```
 
-The script writes only `docs/results/r1/sanity.json` in the repository and never modifies the v3
-tree. It exits 0 when every check passes and 1 when any check fails (the JSON is still written). If it
-stops before writing the JSON (an artifact is missing, or a fold checkpoint does not match its fold
-record), it prints the reason.
+Run Step 2 even if Step 1 reports a failure: it reads only the banks' stored probabilities, which do
+not depend on the frozen-backbone or logit-recovery checks. The scripts write only under
+`docs/results/r1/` in the repository and never modify the v3 tree. If a script stops before writing
+its JSON (an artifact is missing, or a fold checkpoint does not match its fold record), it prints the
+reason.
 
 ### 5.3 What to send back and how it is judged
 
-Send back:
-- `docs/results/r1/sanity.json` (a few tens of KB; summaries and hashes only, no images or arrays),
-  either as a file or committed to the branch;
-- the console output (the `PASS` / `FAIL` lines, or the error message if no JSON was written);
+Send back the whole `docs/results/r1/` folder (well under 1 MB; summaries and hashes only, no images or
+arrays), either as files or committed to the branch:
+- `sanity.json` (Step 1);
+- `headroom.csv`, `headroom_subsets.csv`, `headroom.json` (Step 2);
+- the console output (the `PASS` / `FAIL` lines and the headroom table, or any error message);
 - the commit that ran: `git rev-parse HEAD`.
 
 `sanity.json` records the sha256 of every input, so the R1 owner can confirm it came from the same run
@@ -510,7 +531,13 @@ episodes `ef2c567a…`, freeze `8c1eae23…`).
 | `fixed_sequence` | for `val` and `test`, `published.passed` (matches the v3 table within its rounding) and `benchmark.mismatches` = 0 | The offline replay differs from v3; stop and diagnose before any experiment |
 | `refusion` | `prediction_mismatches` = 0 and `max_abs_diff` ≤ 1e-6 | E4 level 1 cannot re-fuse the recorded episodes as is |
 
-`passed: true` at the top level means Step 1 is complete and Step 2 can start.
+`passed: true` at the top level means Step 1 is complete.
+
+For Step 2 there is no pass/fail: `headroom.json` → `decision.outcome` (`accuracy_lead`, `borderline` or
+`reliability_lead`) and the bootstrap interval of the policy_val gap are read by the R1 owner, who
+records the final call in `docs/r1_fusion.md` (Step 3). Both reports carry
+`inputs.matches_v3_record`, which must be `true` for both banks; otherwise the run used a different v3
+tree.
 
 ---
 

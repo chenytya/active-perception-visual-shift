@@ -42,6 +42,17 @@ sanity:
       low_light: {accuracy: 0.9333, views: 2.76, cost: 1.46, utility: 0.9042}
       partial_occlusion: {accuracy: 0.9583, views: 3.45, cost: 2.33, utility: 0.9117}
 
+# Fingerprints of the v3 banks (docs/results/methodology_v3/evidence.json), recorded in every R1 report.
+v3_record:
+  production_bank_fingerprint: f268201d95f69694ad5a7af13937e5834d4a71f5cfcf4e1fe0f0ea22baad0fe7
+  strict_bank_fingerprint: 8ae62e62a4b7d9abd7c8fa2a5cac150d2fcc06e4145f0fdd6d8b3ce5e8aece55
+
+# Step 2 headroom diagnostic (scripts/r1_headroom.py): Normal policy_val and strict train only.
+headroom:
+  grid_step: 0.1                 # simplex grid for the weighted-pool lower bound
+  bootstrap_resamples: 2000      # object-level bootstrap of the policy_val gap
+  bootstrap_seed: 0
+
 limitations:
 - dev_test (12 objects) is a repeated benchmark used by every earlier experiment.
 - policy_val (18 objects, Normal only) is reused for every R1 selection.

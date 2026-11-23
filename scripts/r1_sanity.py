@@ -49,7 +49,11 @@ def main(argv=None) -> int:
     strict = load_feature_bank(art["strict_bank"])
     s.assert_no_final_test(production, "production bank")
     s.assert_no_final_test(strict, "strict bank")
+    expected = cfg.get("v3_record", {})
     report["inputs"].update(production_bank_fingerprint=production.fingerprint, strict_bank_fingerprint=strict.fingerprint,
+                            matches_v3_record=dict(
+                                production=production.fingerprint == expected.get("production_bank_fingerprint"),
+                                strict=strict.fingerprint == expected.get("strict_bank_fingerprint")),
                             recognizer_checkpoint_sha256=file_sha(art["recognizer_checkpoint"]),
                             recognizer_calibration_sha256=file_sha(art["recognizer_calibration"]),
                             protocol_selection_sha256=file_sha(art["protocol_selection"]),

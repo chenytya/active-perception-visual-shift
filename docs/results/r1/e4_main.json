@@ -1,0 +1,29 @@
+{
+  "level1_rows": 432,
+  "level2_rows": 912,
+  "policies": [
+    "fixed_sequence:0",
+    "bc_full:11",
+    "bc_full:23",
+    "bc_full:37",
+    "ppo_bc:11",
+    "ppo_bc:23",
+    "ppo_bc:37",
+    "ppo_bc_nostop:11",
+    "ppo_bc_nostop:23",
+    "ppo_bc_nostop:37",
+    "ppo_scratch:11",
+    "ppo_scratch:23",
+    "ppo_scratch:37",
+    "ppo_scratch_nostop:11",
+    "ppo_scratch_nostop:23",
+    "ppo_scratch_nostop:37",
+    "random:11",
+    "random:23",
+    "random:37"
+  ],
+  "level3": "not run (optional retraining; docs/r1_fusion.md)",
+  "code_matches_freeze": true,
+  "freeze_sha256": "aa089a7b050b69f07ebcc07d6c6b5d45b9d364118a5de09af6cc6f304d0082b0",
+  "recipe_sha256": "985e101839f86aad3c310cc5ca3516860185f62ea53651f0254b13b68d240393"
+}

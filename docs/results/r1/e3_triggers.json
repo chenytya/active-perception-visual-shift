@@ -1,0 +1,21 @@
+{
+  "triggers": {
+    "T1": {
+      "evaluable": true,
+      "fires": false
+    },
+    "T2": {
+      "evaluable": true,
+      "fires": false,
+      "occluded_mean": 0.207137054594244,
+      "back": 0.35817473880278866
+    },
+    "T3": {
+      "evaluable": true,
+      "fires": false
+    }
+  },
+  "track_b": false,
+  "code_matches_freeze": true,
+  "freeze_sha256": "aa089a7b050b69f07ebcc07d6c6b5d45b9d364118a5de09af6cc6f304d0082b0"
+}

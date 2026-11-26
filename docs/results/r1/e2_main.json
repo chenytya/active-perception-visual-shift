@@ -1,0 +1,192 @@
+{
+  "main": {
+    "C1": {
+      "method": "quality_all",
+      "evaluable": true,
+      "spec": {
+        "method": "quality_all",
+        "gamma": 4.0,
+        "pool": "log",
+        "val_nll": 0.2989620240628403,
+        "val_accuracy": 0.912962962962963
+      },
+      "equals_mean_by_construction": false,
+      "conditions": {
+        "iid_normal": {
+          "accuracy": {
+            "estimate": 0.0,
+            "low": -0.008333333333333333,
+            "high": 0.008333333333333333,
+            "objects": 12,
+            "resamples": 10000,
+            "seed": 0
+          },
+          "nll": {
+            "estimate": -0.11014839276567641,
+            "low": -0.15917180630115352,
+            "high": -0.06324746575793488,
+            "objects": 12,
+            "resamples": 10000,
+            "seed": 0
+          }
+        },
+        "low_light": {
+          "accuracy": {
+            "estimate": 0.01944444444444444,
+            "low": 0.0,
+            "high": 0.047222222222222214,
+            "objects": 12,
+            "resamples": 10000,
+            "seed": 0
+          },
+          "nll": {
+            "estimate": -0.152145928566823,
+            "low": -0.23659387157629297,
+            "high": -0.0836933710087241,
+            "objects": 12,
+            "resamples": 10000,
+            "seed": 0
+          }
+        },
+        "partial_occlusion": {
+          "accuracy": {
+            "estimate": 0.005555555555555555,
+            "low": 0.0,
+            "high": 0.016666666666666666,
+            "objects": 12,
+            "resamples": 10000,
+            "seed": 0
+          },
+          "nll": {
+            "estimate": -0.1535544010869894,
+            "low": -0.19941912902402098,
+            "high": -0.10735739457756716,
+            "objects": 12,
+            "resamples": 10000,
+            "seed": 0
+          }
+        }
+      }
+    },
+    "C2": {
+      "method": "conf_lin",
+      "evaluable": true,
+      "spec": {
+        "method": "conf_lin",
+        "beta": 8.0,
+        "val_nll": 0.29190524149073793,
+        "val_accuracy": 0.912962962962963
+      },
+      "equals_mean_by_construction": false,
+      "conditions": {
+        "iid_normal": {
+          "accuracy": {
+            "estimate": 0.005555555555555555,
+            "low": 0.0,
+            "high": 0.016666666666666666,
+            "objects": 12,
+            "resamples": 10000,
+            "seed": 0
+          },
+          "nll": {
+            "estimate": -0.132925870965742,
+            "low": -0.1894507301143211,
+            "high": -0.07807632108968902,
+            "objects": 12,
+            "resamples": 10000,
+            "seed": 0
+          }
+        },
+        "low_light": {
+          "accuracy": {
+            "estimate": 0.01944444444444444,
+            "low": 0.0,
+            "high": 0.047222222222222214,
+            "objects": 12,
+            "resamples": 10000,
+            "seed": 0
+          },
+          "nll": {
+            "estimate": -0.1381432591615357,
+            "low": -0.21603778958266628,
+            "high": -0.07547986922201519,
+            "objects": 12,
+            "resamples": 10000,
+            "seed": 0
+          }
+        },
+        "partial_occlusion": {
+          "accuracy": {
+            "estimate": -0.008333333333333333,
+            "low": -0.030555555555555555,
+            "high": 0.008402777777776767,
+            "objects": 12,
+            "resamples": 10000,
+            "seed": 0
+          },
+          "nll": {
+            "estimate": -0.15363587079416527,
+            "low": -0.19679868580870774,
+            "high": -0.10860314216709885,
+            "objects": 12,
+            "resamples": 10000,
+            "seed": 0
+          }
+        }
+      }
+    }
+  },
+  "methods": {
+    "mean": {
+      "method": "mean",
+      "val_nll": 0.40608669297324135,
+      "val_accuracy": 0.9074074074074074
+    },
+    "geo": {
+      "method": "geo",
+      "val_nll": 0.33591208063480743,
+      "val_accuracy": 0.9055555555555556
+    },
+    "conf_lin": {
+      "method": "conf_lin",
+      "beta": 8.0,
+      "val_nll": 0.29190524149073793,
+      "val_accuracy": 0.912962962962963
+    },
+    "conf_log": {
+      "method": "conf_log",
+      "beta": 4.0,
+      "val_nll": 0.2847398267639987,
+      "val_accuracy": 0.912962962962963
+    },
+    "quality_prob": {
+      "method": "quality_prob",
+      "gamma": 4.0,
+      "pool": "log",
+      "val_nll": 0.29957688113153874,
+      "val_accuracy": 0.9111111111111111
+    },
+    "quality_img": {
+      "method": "quality_img",
+      "gamma": 4.0,
+      "pool": "log",
+      "val_nll": 0.3306072105030793,
+      "val_accuracy": 0.9055555555555556
+    },
+    "quality_all": {
+      "method": "quality_all",
+      "gamma": 4.0,
+      "pool": "log",
+      "val_nll": 0.2989620240628403,
+      "val_accuracy": 0.912962962962963
+    },
+    "evidential": {
+      "method": "evidential",
+      "anneal_epochs": 40,
+      "val_nll": 0.3145224220207887,
+      "val_accuracy": 0.9
+    }
+  },
+  "code_matches_freeze": true,
+  "freeze_sha256": "aa089a7b050b69f07ebcc07d6c6b5d45b9d364118a5de09af6cc6f304d0082b0"
+}

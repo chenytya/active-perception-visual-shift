@@ -1,0 +1,13 @@
+env_id,group,transitions,joint_path_delta_rad_mean,joint_path_delta_rad_max_abs,executed_time_delta_s_mean,executed_time_delta_s_max_abs
+T0,"same endpoints, same planner method",360,0.0,0.0,0.0,0.0
+T0,"same endpoints, planner method changed",0,,,,
+T0,IK configuration of an endpoint changed,0,,,,
+T1_A,"same endpoints, same planner method",332,-0.008166391286242398,1.7218198993917406,0.006877510040161466,1.2833333333333385
+T1_A,"same endpoints, planner method changed",28,0.05599079149120418,0.10889808900447306,0.2866071428571456,0.6500000000000057
+T1_A,IK configuration of an endpoint changed,0,,,,
+T1_B,"same endpoints, same planner method",330,-0.00491154074582965,1.7093787858386698,0.015606060606060457,1.6416666666666657
+T1_B,"same endpoints, planner method changed",30,0.1221009133311216,0.3557311834570376,0.31555555555555725,0.6666666666666714
+T1_B,IK configuration of an endpoint changed,0,,,,
+T2,"same endpoints, same planner method",302,0.10389760624978508,1.929462887403472,0.11763245033112589,1.2583333333333329
+T2,"same endpoints, planner method changed",48,0.11698968214484888,0.49062177216116787,0.3477430555555565,1.1499999999999915
+T2,IK configuration of an endpoint changed,0,,,,

@@ -1,0 +1,128 @@
+{
+ "created": "2026-11-25 22:53:46",
+ "asset_manifest": "data/manifests/methodology_v3/frozen_assets_methodology_v3.json",
+ "asset_manifest_sha256": "038ed857971c8ab8c6d4875e38174341e423c25354dc731bc1b4fb50b856771d",
+ "dataset_version": "methodology_v3",
+ "split_counts": {
+  "calibration": 12,
+  "dev_test": 12,
+  "final_test": 30,
+  "policy_val": 18,
+  "recognizer_val": 12,
+  "train": 72
+ },
+ "final_test": {
+  "objects": 30,
+  "expected_objects": 30,
+  "matches_expected": true,
+  "per_class": {
+   "mug": 5,
+   "bottle": 5,
+   "can": 5,
+   "bowl": 5,
+   "camera": 5,
+   "laptop": 5
+  },
+  "instance_ids": [
+   "objaverse_2b3e80b25a434b15b31cd5078b7f059a",
+   "objaverse_31b7048a2fbe4a038a9f216f1a966bb2",
+   "objaverse_3a87a55210db4fd9a27565671824f894",
+   "objaverse_44b45ae8126a4358ac49321c538e2c31",
+   "objaverse_6142a5564edb4a7ba1c948673460afe0",
+   "objaverse_13ef8c3671204fd3924b0db9a05b21aa",
+   "objaverse_87d061ccab964209953b1622dee66182",
+   "objaverse_a3a17b679da64cbf9f30e68336bc7af5",
+   "objaverse_a76ab0a3f26745a1812694187f4c059c",
+   "objaverse_edb077bdea8446b89b9af51cbae345e0",
+   "objaverse_0e1ae51d32784728bb61d3f24e78573e",
+   "objaverse_1362fdf6c7d341a48efc217b71b69e1e",
+   "objaverse_34822be490d847059f91481ab91bd2a2",
+   "objaverse_4e5d012176e5459d9b8cad929999072e",
+   "objaverse_b95b68673c824c8ebb15e16ffe5e1449",
+   "objaverse_0c5f7031737b4f14a3855930f02226a4",
+   "objaverse_40c81b7afcc344648c599488c587e4a4",
+   "objaverse_8ef413e5235e42e4982f81c0d07448a4",
+   "objaverse_a926d5a38d4842bda586c40ad3d482ac",
+   "objaverse_e5c6cae2c71b45fe8fee9657af246c2c",
+   "objaverse_46de6f5c28cf45d1bcfc2f634f921b5f",
+   "objaverse_62829a25b4634d63a2ba2b0220335b3e",
+   "objaverse_81b3eaf9958b444781323c733255db0e",
+   "objaverse_84a8514571034064862b36e61a026b61",
+   "objaverse_8d89bff741d1486398a3a1bab4626abe",
+   "objaverse_2df262e6815f4c2eb7572607ae5e0321",
+   "objaverse_8330c89e8431451db3aa9d15c5836ddf",
+   "objaverse_9e37ff6c22094e91a81e9e3be1e32b80",
+   "objaverse_b87137a7189a46679de99a0b09fc9e7e",
+   "objaverse_d62cdacba902477ea16ad2268627fdf4"
+  ],
+  "unique_instance_ids": true
+ },
+ "identity_overlap_with_other_splits": {
+  "uid": [],
+  "family_id": [],
+  "geometry_sha256": [],
+  "usd_sha256": [],
+  "source_sha256": [],
+  "source_url": [],
+  "asset_path": [],
+  "any": false
+ },
+ "shared_authors_with_other_splits": [],
+ "prior_use": [
+  {
+   "use": "diversity v3 free-camera benchmark",
+   "kind": "evaluation, synthetic free-camera renders",
+   "record": "docs/diversity_v3_result.md"
+  },
+  {
+   "use": "v4 reference evaluation",
+   "kind": "evaluation, synthetic free-camera renders",
+   "record": "scripts/eval_reference_on_final_test.py"
+  },
+  {
+   "use": "methodology v2",
+   "kind": "evaluation, synthetic free-camera renders",
+   "record": "docs/methodology_v2_result.md"
+  },
+  {
+   "use": "methodology v3 section E (fourth use)",
+   "kind": "evaluation of the frozen v3 models, 19,800 free-camera episodes, after the v3 freeze",
+   "record": "docs/methodology_v3_result.md"
+  },
+  {
+   "use": "R2 Phase 2 motion-cost analysis",
+   "kind": "the stored v3 final-test view sequences were re-costed with measured robot move times; no model or threshold was selected, but the observation that PPO uses the expensive CLOSER>LEFT move comes from it and motivated robot-time-aware selection",
+   "record": "docs/r2_phase2_motion_cost.md"
+  }
+ ],
+ "not_used_by": [
+  "R2 Phase 3 tabletop, recognition check, stage 2, 3A, 3B, 3C (each records final_test as not read)",
+  "Robot-Cost BC (PR #17: `final_test` is never read)",
+  "R1, R3, R4 code paths (stage-3A source audit)"
+ ],
+ "robot_protocol_history": "No final-test object was rendered or run in the Panda / T2-Table scenes before this stage.",
+ "models": {
+  "recognizer": "Methodology v3 ResNet18, trained on train, early stopping on recognizer_val, temperature on calibration; frozen before v3 section E",
+  "ppo_bc_nostop": {
+   "sha256": "7a410f9936cc83ed01ffa838ec0a5b7dc23c54b307c1025a7771e3d65434ede5",
+   "selection": "checkpoint and update selected on policy_val in methodology v3; frozen before v3 section E"
+  },
+  "risk_model": {
+   "sha256": "eb14ccd8d12fca17d1e54e30b6797f92d3555934aa68f785c5f21b405b858922",
+   "fit": "R3, strict out-of-fold states of the 72 training objects"
+  },
+  "risk_cost_rate": "0.10 per second, selected on policy_val in stage 3B",
+  "reranking_weight": "1.0 per second, selected on policy_val in stage 3C",
+  "cost_matrix": {
+   "sha256": "829f9cafef34389196752c5ebbfdeef6c147cda933783c49286440c72e8d4794",
+   "source": "planning only, 12 training objects (stage 3C)"
+  },
+  "matrix_decision": "policy_val (this stage)"
+ },
+ "verdict": {
+  "valid_for_final_evaluation": true,
+  "untouched": false,
+  "statement": "The final test is a held-out object set for every model and parameter used here: none was fitted, selected or tuned on it. It is not an untouched test set: the same objects were evaluated four times in the free-camera benchmarks, and their stored view sequences informed the motivation for robot-time-aware selection. Stage 3D is the first evaluation of these objects in the robot protocol; it measures object-level generalization of the frozen methods, not an independent replication."
+ },
+ "final_test_images_or_outcomes_read_by_this_audit": false
+}

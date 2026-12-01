@@ -1,0 +1,401 @@
+{
+  "output": "D:\\robot_rl\\active-perception-inspection\\outputs\\r2_phase2_baselines",
+  "published_commit": "7078cac",
+  "episodes": 245,
+  "episode_logs_sha256": "ee4ee25dd6aef33f501b53c8057944adb6c0c51e308eef696a40ba7a7ad7afb3",
+  "statistics": {
+    "episodes": 245,
+    "steps_replayed": 594,
+    "images_missing": 0,
+    "max_probability_diff": 0.0,
+    "max_entropy_diff": 0.0,
+    "action_mismatches": 0,
+    "prediction_mismatches": 0,
+    "termination_mismatches": 0,
+    "max_camera_position_error_m": 0.001711466621546934,
+    "max_camera_orientation_error_deg": 0.6728159847516529,
+    "moves": 349,
+    "moves_failed": 0,
+    "max_move_final_camera_error_m": 0.0002861872682390918,
+    "max_move_final_camera_orientation_error_deg": 0.059242449272996545,
+    "max_tracking_error_rad": 0.013502482442302566,
+    "min_planned_clearance_m": 0.02039889175372782,
+    "joint_limit_violations": 0,
+    "physx_contacts": 0
+  },
+  "recomputed": [
+    {
+      "scope": "smoke_mug",
+      "method": "front_only",
+      "episodes": 1,
+      "accuracy": 1.0,
+      "mean_views": 1.0,
+      "robot_sim_time_s": 0.0,
+      "joint_path_length_rad": 0.0,
+      "motion_success_rate": 1.0,
+      "terminations": {
+        "policy_stop": 1
+      }
+    },
+    {
+      "scope": "smoke_mug",
+      "method": "random",
+      "episodes": 1,
+      "accuracy": 1.0,
+      "mean_views": 4.0,
+      "robot_sim_time_s": 6.741666666666666,
+      "joint_path_length_rad": 8.305808731743674,
+      "motion_success_rate": 1.0,
+      "terminations": {
+        "budget_exhausted": 1
+      }
+    },
+    {
+      "scope": "smoke_mug",
+      "method": "fixed_sequence",
+      "episodes": 1,
+      "accuracy": 1.0,
+      "mean_views": 4.0,
+      "robot_sim_time_s": 5.1499999999999995,
+      "joint_path_length_rad": 6.258704253545898,
+      "motion_success_rate": 1.0,
+      "terminations": {
+        "budget_exhausted": 1
+      }
+    },
+    {
+      "scope": "smoke_mug",
+      "method": "bc_full",
+      "episodes": 1,
+      "accuracy": 1.0,
+      "mean_views": 1.0,
+      "robot_sim_time_s": 0.0,
+      "joint_path_length_rad": 0.0,
+      "motion_success_rate": 1.0,
+      "terminations": {
+        "policy_stop": 1
+      }
+    },
+    {
+      "scope": "smoke_mug",
+      "method": "ppo_bc_nostop",
+      "episodes": 1,
+      "accuracy": 1.0,
+      "mean_views": 4.0,
+      "robot_sim_time_s": 8.2,
+      "joint_path_length_rad": 10.855027632423955,
+      "motion_success_rate": 1.0,
+      "terminations": {
+        "budget_exhausted": 1
+      }
+    },
+    {
+      "scope": "pilot",
+      "method": "front_only",
+      "episodes": 12,
+      "accuracy": 0.9166666666666666,
+      "mean_views": 1.0,
+      "robot_sim_time_s": 0.0,
+      "joint_path_length_rad": 0.0,
+      "motion_success_rate": 1.0,
+      "terminations": {
+        "policy_stop": 12
+      }
+    },
+    {
+      "scope": "pilot",
+      "method": "random",
+      "episodes": 12,
+      "accuracy": 1.0,
+      "mean_views": 3.0,
+      "robot_sim_time_s": 5.117361111111111,
+      "joint_path_length_rad": 5.543644259309464,
+      "motion_success_rate": 1.0,
+      "terminations": {
+        "budget_exhausted": 6,
+        "confidence_threshold": 6
+      }
+    },
+    {
+      "scope": "pilot",
+      "method": "fixed_sequence",
+      "episodes": 12,
+      "accuracy": 1.0,
+      "mean_views": 2.6666666666666665,
+      "robot_sim_time_s": 2.443055555555556,
+      "joint_path_length_rad": 2.5759087245481442,
+      "motion_success_rate": 1.0,
+      "terminations": {
+        "budget_exhausted": 4,
+        "confidence_threshold": 8
+      }
+    },
+    {
+      "scope": "pilot",
+      "method": "bc_full",
+      "episodes": 12,
+      "accuracy": 0.9166666666666666,
+      "mean_views": 1.75,
+      "robot_sim_time_s": 1.965972222222222,
+      "joint_path_length_rad": 2.137914553698607,
+      "motion_success_rate": 1.0,
+      "terminations": {
+        "confidence_threshold": 1,
+        "policy_stop": 11
+      }
+    },
+    {
+      "scope": "pilot",
+      "method": "ppo_bc_nostop",
+      "episodes": 12,
+      "accuracy": 1.0,
+      "mean_views": 3.0,
+      "robot_sim_time_s": 5.715277777777779,
+      "joint_path_length_rad": 6.113094610840622,
+      "motion_success_rate": 1.0,
+      "terminations": {
+        "budget_exhausted": 6,
+        "confidence_threshold": 6
+      }
+    },
+    {
+      "scope": "extended",
+      "method": "front_only",
+      "episodes": 48,
+      "accuracy": 0.9166666666666666,
+      "mean_views": 1.0,
+      "robot_sim_time_s": 0.0,
+      "joint_path_length_rad": 0.0,
+      "motion_success_rate": 1.0,
+      "terminations": {
+        "policy_stop": 48
+      }
+    },
+    {
+      "scope": "extended",
+      "method": "random",
+      "episodes": 48,
+      "accuracy": 0.9375,
+      "mean_views": 3.2291666666666665,
+      "robot_sim_time_s": 5.800173611111112,
+      "joint_path_length_rad": 6.3002652785612305,
+      "motion_success_rate": 1.0,
+      "terminations": {
+        "budget_exhausted": 29,
+        "confidence_threshold": 19
+      }
+    },
+    {
+      "scope": "extended",
+      "method": "fixed_sequence",
+      "episodes": 48,
+      "accuracy": 1.0,
+      "mean_views": 2.8333333333333335,
+      "robot_sim_time_s": 2.785416666666666,
+      "joint_path_length_rad": 3.0322465061743213,
+      "motion_success_rate": 1.0,
+      "terminations": {
+        "budget_exhausted": 19,
+        "confidence_threshold": 29
+      }
+    },
+    {
+      "scope": "extended",
+      "method": "bc_full",
+      "episodes": 48,
+      "accuracy": 0.9375,
+      "mean_views": 1.7291666666666667,
+      "robot_sim_time_s": 1.980729166666667,
+      "joint_path_length_rad": 2.125823527981309,
+      "motion_success_rate": 1.0,
+      "terminations": {
+        "budget_exhausted": 2,
+        "confidence_threshold": 4,
+        "policy_stop": 42
+      }
+    },
+    {
+      "scope": "extended",
+      "method": "ppo_bc_nostop",
+      "episodes": 48,
+      "accuracy": 1.0,
+      "mean_views": 3.2916666666666665,
+      "robot_sim_time_s": 6.812326388888892,
+      "joint_path_length_rad": 7.509946394777603,
+      "motion_success_rate": 1.0,
+      "terminations": {
+        "budget_exhausted": 31,
+        "confidence_threshold": 17
+      }
+    }
+  ],
+  "published_table_comparison": [
+    {
+      "scope": "smoke_mug",
+      "method": "front_only",
+      "episodes_match": true,
+      "terminations_match": true,
+      "accuracy_match": true,
+      "mean_views_match": true,
+      "robot_sim_time_s_match": true,
+      "joint_path_length_rad_match": true,
+      "motion_success_rate_match": true
+    },
+    {
+      "scope": "smoke_mug",
+      "method": "random",
+      "episodes_match": true,
+      "terminations_match": true,
+      "accuracy_match": true,
+      "mean_views_match": true,
+      "robot_sim_time_s_match": true,
+      "joint_path_length_rad_match": true,
+      "motion_success_rate_match": true
+    },
+    {
+      "scope": "smoke_mug",
+      "method": "fixed_sequence",
+      "episodes_match": true,
+      "terminations_match": true,
+      "accuracy_match": true,
+      "mean_views_match": true,
+      "robot_sim_time_s_match": true,
+      "joint_path_length_rad_match": true,
+      "motion_success_rate_match": true
+    },
+    {
+      "scope": "smoke_mug",
+      "method": "bc_full",
+      "episodes_match": true,
+      "terminations_match": true,
+      "accuracy_match": true,
+      "mean_views_match": true,
+      "robot_sim_time_s_match": true,
+      "joint_path_length_rad_match": true,
+      "motion_success_rate_match": true
+    },
+    {
+      "scope": "smoke_mug",
+      "method": "ppo_bc_nostop",
+      "episodes_match": true,
+      "terminations_match": true,
+      "accuracy_match": true,
+      "mean_views_match": true,
+      "robot_sim_time_s_match": true,
+      "joint_path_length_rad_match": true,
+      "motion_success_rate_match": true
+    },
+    {
+      "scope": "pilot",
+      "method": "front_only",
+      "episodes_match": true,
+      "terminations_match": true,
+      "accuracy_match": true,
+      "mean_views_match": true,
+      "robot_sim_time_s_match": true,
+      "joint_path_length_rad_match": true,
+      "motion_success_rate_match": true
+    },
+    {
+      "scope": "pilot",
+      "method": "random",
+      "episodes_match": true,
+      "terminations_match": true,
+      "accuracy_match": true,
+      "mean_views_match": true,
+      "robot_sim_time_s_match": true,
+      "joint_path_length_rad_match": true,
+      "motion_success_rate_match": true
+    },
+    {
+      "scope": "pilot",
+      "method": "fixed_sequence",
+      "episodes_match": true,
+      "terminations_match": true,
+      "accuracy_match": true,
+      "mean_views_match": true,
+      "robot_sim_time_s_match": true,
+      "joint_path_length_rad_match": true,
+      "motion_success_rate_match": true
+    },
+    {
+      "scope": "pilot",
+      "method": "bc_full",
+      "episodes_match": true,
+      "terminations_match": true,
+      "accuracy_match": true,
+      "mean_views_match": true,
+      "robot_sim_time_s_match": true,
+      "joint_path_length_rad_match": true,
+      "motion_success_rate_match": true
+    },
+    {
+      "scope": "pilot",
+      "method": "ppo_bc_nostop",
+      "episodes_match": true,
+      "terminations_match": true,
+      "accuracy_match": true,
+      "mean_views_match": true,
+      "robot_sim_time_s_match": true,
+      "joint_path_length_rad_match": true,
+      "motion_success_rate_match": true
+    },
+    {
+      "scope": "extended",
+      "method": "front_only",
+      "episodes_match": true,
+      "terminations_match": true,
+      "accuracy_match": true,
+      "mean_views_match": true,
+      "robot_sim_time_s_match": true,
+      "joint_path_length_rad_match": true,
+      "motion_success_rate_match": true
+    },
+    {
+      "scope": "extended",
+      "method": "random",
+      "episodes_match": true,
+      "terminations_match": true,
+      "accuracy_match": true,
+      "mean_views_match": true,
+      "robot_sim_time_s_match": true,
+      "joint_path_length_rad_match": true,
+      "motion_success_rate_match": true
+    },
+    {
+      "scope": "extended",
+      "method": "fixed_sequence",
+      "episodes_match": true,
+      "terminations_match": true,
+      "accuracy_match": true,
+      "mean_views_match": true,
+      "robot_sim_time_s_match": true,
+      "joint_path_length_rad_match": true,
+      "motion_success_rate_match": true
+    },
+    {
+      "scope": "extended",
+      "method": "bc_full",
+      "episodes_match": true,
+      "terminations_match": true,
+      "accuracy_match": true,
+      "mean_views_match": true,
+      "robot_sim_time_s_match": true,
+      "joint_path_length_rad_match": true,
+      "motion_success_rate_match": true
+    },
+    {
+      "scope": "extended",
+      "method": "ppo_bc_nostop",
+      "episodes_match": true,
+      "terminations_match": true,
+      "accuracy_match": true,
+      "mean_views_match": true,
+      "robot_sim_time_s_match": true,
+      "joint_path_length_rad_match": true,
+      "motion_success_rate_match": true
+    }
+  ],
+  "problems": [],
+  "passed": true
+}

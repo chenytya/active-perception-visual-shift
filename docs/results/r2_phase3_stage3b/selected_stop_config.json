@@ -1,0 +1,1219 @@
+{
+ "created": "2026-11-24 21:01:11",
+ "frozen": true,
+ "config_sha256": "c5e5fd843e964751057e55021adad5bc2593fac016a014f1a2849bd95fbd3795",
+ "risk_model_sha256": "eb14ccd8d12fca17d1e54e30b6797f92d3555934aa68f785c5f21b405b858922",
+ "development": {
+  "split": "policy_val",
+  "objects": 18,
+  "starts": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "conditions": [
+   "normal",
+   "low_light",
+   "partial_occlusion"
+  ],
+  "scenes": 216,
+  "rollouts_per_selector": 216,
+  "provenance_fingerprint": "ecf31ce3f0f9411224a29c1e2516abf95805f23172418cac4a94067d04574952",
+  "method": "prefix replay of move-only rollouts (integration.adaptive_stop.replay_prefix)"
+ },
+ "selection_rule": "lowest_cost_meeting_reliability_reference",
+ "reliability_reference": {
+  "normal_task_success_min": 0.95,
+  "max_drop_below_normal": 0.05
+ },
+ "families": {
+  "e1_gate": {
+   "parameter": 0.55,
+   "targets_met_on_development": false,
+   "grid": [
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.45,
+    0.5,
+    0.55,
+    0.6,
+    0.65,
+    0.7,
+    0.75,
+    0.8,
+    0.85,
+    0.9
+   ],
+   "family": {
+    "mover": "bc_full",
+    "external_rule": "entropy",
+    "learned_stop": "gate",
+    "grid": "margin"
+   }
+  },
+  "e2_margin": {
+   "parameter": 0.65,
+   "targets_met_on_development": false,
+   "grid": [
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.45,
+    0.5,
+    0.55,
+    0.6,
+    0.65,
+    0.7,
+    0.75,
+    0.8,
+    0.85,
+    0.9
+   ],
+   "family": {
+    "mover": "ppo_bc_nostop",
+    "external_rule": "margin",
+    "grid": "margin"
+   }
+  },
+  "e3_risk_cost": {
+   "parameter": 0.1,
+   "targets_met_on_development": false,
+   "grid": [
+    0.005,
+    0.01,
+    0.015,
+    0.02,
+    0.03,
+    0.04,
+    0.05,
+    0.075,
+    0.1,
+    0.15,
+    0.2,
+    0.3
+   ],
+   "family": {
+    "mover": "ppo_bc_nostop",
+    "external_rule": "risk_cost",
+    "grid": "risk_cost_per_s"
+   }
+  },
+  "ablation_min_views_1": {
+   "parameter": 0.75,
+   "targets_met_on_development": false,
+   "grid": [
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.45,
+    0.5,
+    0.55,
+    0.6,
+    0.65,
+    0.7,
+    0.75,
+    0.8,
+    0.85,
+    0.9
+   ],
+   "family": {
+    "mover": "ppo_bc_nostop",
+    "external_rule": "margin",
+    "grid": "margin",
+    "min_views": 1
+   }
+  }
+ },
+ "shared_stop": {
+  "rule": "margin",
+  "parameter": 0.65,
+  "all_selectors_meet_reference_on_development": false,
+  "candidates": [
+   {
+    "rule": "entropy",
+    "parameter": 0.7000000000000001,
+    "all_meet_reference": false,
+    "mean_motion_time_s": 5.16698816872428,
+    "mean_task_success": 0.8688271604938271,
+    "selectors": {
+     "bc_full": {
+      "pooled": {
+       "scheduled": 216,
+       "task_successes": 174,
+       "task_success": 0.8055555555555556,
+       "mean_motion_time_s": 5.567901234567902,
+       "cost_per_successful_task_s": 6.911877394636016,
+       "completed": 216,
+       "accuracy_completed": 0.8055555555555556,
+       "mean_motion_time_successful_s": 5.239655172413792,
+       "mean_views": 3.2731481481481484,
+       "motion_failures": 0,
+       "unresolved_terminations": 0
+      },
+      "meets_reference": false
+     },
+     "ppo_bc_nostop": {
+      "pooled": {
+       "scheduled": 216,
+       "task_successes": 194,
+       "task_success": 0.8981481481481481,
+       "mean_motion_time_s": 6.111072530864197,
+       "cost_per_successful_task_s": 6.804080756013745,
+       "completed": 216,
+       "accuracy_completed": 0.8981481481481481,
+       "mean_motion_time_successful_s": 5.885910652920963,
+       "mean_views": 3.3472222222222223,
+       "motion_failures": 0,
+       "unresolved_terminations": 0
+      },
+      "meets_reference": false
+     },
+     "fixed_sequence": {
+      "pooled": {
+       "scheduled": 216,
+       "task_successes": 195,
+       "task_success": 0.9027777777777778,
+       "mean_motion_time_s": 3.8219907407407407,
+       "cost_per_successful_task_s": 4.233589743589743,
+       "completed": 216,
+       "accuracy_completed": 0.9027777777777778,
+       "mean_motion_time_successful_s": 3.6464529914529913,
+       "mean_views": 3.1944444444444446,
+       "motion_failures": 0,
+       "unresolved_terminations": 0
+      },
+      "meets_reference": false
+     }
+    }
+   },
+   {
+    "rule": "margin",
+    "parameter": 0.65,
+    "all_meet_reference": false,
+    "mean_motion_time_s": 4.948289609053498,
+    "mean_task_success": 0.8688271604938271,
+    "selectors": {
+     "bc_full": {
+      "pooled": {
+       "scheduled": 216,
+       "task_successes": 174,
+       "task_success": 0.8055555555555556,
+       "mean_motion_time_s": 5.328973765432099,
+       "cost_per_successful_task_s": 6.615277777777778,
+       "completed": 216,
+       "accuracy_completed": 0.8055555555555556,
+       "mean_motion_time_successful_s": 4.969013409961686,
+       "mean_views": 3.1712962962962963,
+       "motion_failures": 0,
+       "unresolved_terminations": 0
+      },
+      "meets_reference": false
+     },
+     "ppo_bc_nostop": {
+      "pooled": {
+       "scheduled": 216,
+       "task_successes": 194,
+       "task_success": 0.8981481481481481,
+       "mean_motion_time_s": 5.80636574074074,
+       "cost_per_successful_task_s": 6.464819587628866,
+       "completed": 216,
+       "accuracy_completed": 0.8981481481481481,
+       "mean_motion_time_successful_s": 5.576632302405499,
+       "mean_views": 3.25,
+       "motion_failures": 0,
+       "unresolved_terminations": 0
+      },
+      "meets_reference": false
+     },
+     "fixed_sequence": {
+      "pooled": {
+       "scheduled": 216,
+       "task_successes": 195,
+       "task_success": 0.9027777777777778,
+       "mean_motion_time_s": 3.709529320987654,
+       "cost_per_successful_task_s": 4.109017094017094,
+       "completed": 216,
+       "accuracy_completed": 0.9027777777777778,
+       "mean_motion_time_successful_s": 3.546538461538461,
+       "mean_views": 3.1435185185185186,
+       "motion_failures": 0,
+       "unresolved_terminations": 0
+      },
+      "meets_reference": false
+     }
+    }
+   },
+   {
+    "rule": "risk_cost",
+    "parameter": 0.1,
+    "all_meet_reference": false,
+    "mean_motion_time_s": 3.2596579218106996,
+    "mean_task_success": 0.867283950617284,
+    "selectors": {
+     "bc_full": {
+      "pooled": {
+       "scheduled": 216,
+       "task_successes": 174,
+       "task_success": 0.8055555555555556,
+       "mean_motion_time_s": 4.298958333333333,
+       "cost_per_successful_task_s": 5.336637931034482,
+       "completed": 216,
+       "accuracy_completed": 0.8055555555555556,
+       "mean_motion_time_successful_s": 3.8109195402298846,
+       "mean_views": 2.8287037037037037,
+       "motion_failures": 0,
+       "unresolved_terminations": 0
+      },
+      "meets_reference": false
+     },
+     "ppo_bc_nostop": {
+      "pooled": {
+       "scheduled": 216,
+       "task_successes": 195,
+       "task_success": 0.9027777777777778,
+       "mean_motion_time_s": 3.0588734567901237,
+       "cost_per_successful_task_s": 3.3882905982905984,
+       "completed": 216,
+       "accuracy_completed": 0.9027777777777778,
+       "mean_motion_time_successful_s": 2.676452991452991,
+       "mean_views": 2.5324074074074074,
+       "motion_failures": 0,
+       "unresolved_terminations": 0
+      },
+      "meets_reference": false
+     },
+     "fixed_sequence": {
+      "pooled": {
+       "scheduled": 216,
+       "task_successes": 193,
+       "task_success": 0.8935185185185185,
+       "mean_motion_time_s": 2.4211419753086423,
+       "cost_per_successful_task_s": 2.709671848013817,
+       "completed": 216,
+       "accuracy_completed": 0.8935185185185185,
+       "mean_motion_time_successful_s": 2.1603626943005185,
+       "mean_views": 2.6296296296296298,
+       "motion_failures": 0,
+       "unresolved_terminations": 0
+      },
+      "meets_reference": false
+     }
+    }
+   }
+  ],
+  "methods": {
+   "bc_moveonly": "shared_bc_moveonly_margin",
+   "ppo": "e2_ppo_margin_stop",
+   "fixed": "shared_fixed_margin"
+  },
+  "secondary_rule": "risk_cost",
+  "secondary_methods": {
+   "bc_moveonly": "shared_bc_moveonly_risk_cost",
+   "ppo": "e3_ppo_risk_cost",
+   "fixed": "e4_fixed_risk_cost"
+  }
+ },
+ "methods": {
+  "control_bc_full": {
+   "mover": "bc_full",
+   "external_rule": "entropy",
+   "threshold": 0.7000000000000001,
+   "min_views": 2,
+   "learned_stop": "accept",
+   "gate_margin": null,
+   "max_views": 4
+  },
+  "control_ppo_entropy": {
+   "mover": "ppo_bc_nostop",
+   "external_rule": "entropy",
+   "threshold": 0.7000000000000001,
+   "min_views": 2,
+   "learned_stop": "accept",
+   "gate_margin": null,
+   "max_views": 4
+  },
+  "control_fixed_entropy": {
+   "mover": "fixed_sequence",
+   "external_rule": "entropy",
+   "threshold": 0.7000000000000001,
+   "min_views": 2,
+   "learned_stop": "accept",
+   "gate_margin": null,
+   "max_views": 4
+  },
+  "e1_bc_margin_gate": {
+   "mover": "bc_full",
+   "external_rule": "entropy",
+   "threshold": 0.7000000000000001,
+   "min_views": 2,
+   "learned_stop": "gate",
+   "gate_margin": 0.55,
+   "max_views": 4
+  },
+  "e1_bc_margin_gate_r3ref": {
+   "mover": "bc_full",
+   "external_rule": "entropy",
+   "threshold": 0.7000000000000001,
+   "min_views": 2,
+   "learned_stop": "gate",
+   "gate_margin": 0.25,
+   "max_views": 4
+  },
+  "e2_ppo_margin_stop": {
+   "mover": "ppo_bc_nostop",
+   "external_rule": "margin",
+   "threshold": 0.65,
+   "min_views": 2,
+   "learned_stop": "accept",
+   "gate_margin": null,
+   "max_views": 4
+  },
+  "e3_ppo_risk_cost": {
+   "mover": "ppo_bc_nostop",
+   "external_rule": "risk_cost",
+   "threshold": 0.1,
+   "min_views": 2,
+   "learned_stop": "accept",
+   "gate_margin": null,
+   "max_views": 4
+  },
+  "e4_fixed_risk_cost": {
+   "mover": "fixed_sequence",
+   "external_rule": "risk_cost",
+   "threshold": 0.1,
+   "min_views": 2,
+   "learned_stop": "accept",
+   "gate_margin": null,
+   "max_views": 4
+  },
+  "ablation_ppo_margin_stop_min1": {
+   "mover": "ppo_bc_nostop",
+   "external_rule": "margin",
+   "threshold": 0.75,
+   "min_views": 1,
+   "learned_stop": "accept",
+   "gate_margin": null,
+   "max_views": 4
+  },
+  "shared_bc_moveonly_margin": {
+   "mover": "bc_full",
+   "external_rule": "margin",
+   "threshold": 0.65,
+   "min_views": 2,
+   "learned_stop": "mask",
+   "gate_margin": null,
+   "max_views": 4
+  },
+  "shared_fixed_margin": {
+   "mover": "fixed_sequence",
+   "external_rule": "margin",
+   "threshold": 0.65,
+   "min_views": 2,
+   "learned_stop": "accept",
+   "gate_margin": null,
+   "max_views": 4
+  },
+  "shared_bc_moveonly_risk_cost": {
+   "mover": "bc_full",
+   "external_rule": "risk_cost",
+   "threshold": 0.1,
+   "min_views": 2,
+   "learned_stop": "mask",
+   "gate_margin": null,
+   "max_views": 4
+  }
+ },
+ "development_replay": {
+  "control_bc_full": {
+   "pooled": {
+    "scheduled": 216,
+    "task_successes": 158,
+    "task_success": 0.7314814814814815,
+    "mean_motion_time_s": 1.1695987654320987,
+    "cost_per_successful_task_s": 1.5989451476793248,
+    "completed": 216,
+    "accuracy_completed": 0.7314814814814815,
+    "mean_motion_time_successful_s": 1.1737869198312236,
+    "mean_views": 1.5416666666666667,
+    "motion_failures": 0,
+    "unresolved_terminations": 0
+   },
+   "by_condition": {
+    "normal": {
+     "scheduled": 72,
+     "task_successes": 54,
+     "task_success": 0.75,
+     "mean_motion_time_s": 1.388425925925926,
+     "cost_per_successful_task_s": 1.8512345679012345,
+     "completed": 72,
+     "accuracy_completed": 0.75,
+     "mean_motion_time_successful_s": 1.3945987654320988,
+     "mean_views": 1.6666666666666667,
+     "motion_failures": 0,
+     "unresolved_terminations": 0
+    },
+    "low_light": {
+     "scheduled": 72,
+     "task_successes": 58,
+     "task_success": 0.8055555555555556,
+     "mean_motion_time_s": 0.33090277777777777,
+     "cost_per_successful_task_s": 0.4107758620689655,
+     "completed": 72,
+     "accuracy_completed": 0.8055555555555556,
+     "mean_motion_time_successful_s": 0.21163793103448275,
+     "mean_views": 1.1527777777777777,
+     "motion_failures": 0,
+     "unresolved_terminations": 0
+    },
+    "partial_occlusion": {
+     "scheduled": 72,
+     "task_successes": 46,
+     "task_success": 0.6388888888888888,
+     "mean_motion_time_s": 1.7894675925925927,
+     "cost_per_successful_task_s": 2.8009057971014495,
+     "completed": 72,
+     "accuracy_completed": 0.6388888888888888,
+     "mean_motion_time_successful_s": 2.1277173913043477,
+     "mean_views": 1.8055555555555556,
+     "motion_failures": 0,
+     "unresolved_terminations": 0
+    }
+   },
+   "meets_reference": false
+  },
+  "control_ppo_entropy": {
+   "pooled": {
+    "scheduled": 216,
+    "task_successes": 194,
+    "task_success": 0.8981481481481481,
+    "mean_motion_time_s": 6.111072530864197,
+    "cost_per_successful_task_s": 6.804080756013745,
+    "completed": 216,
+    "accuracy_completed": 0.8981481481481481,
+    "mean_motion_time_successful_s": 5.885910652920963,
+    "mean_views": 3.3472222222222223,
+    "motion_failures": 0,
+    "unresolved_terminations": 0
+   },
+   "by_condition": {
+    "normal": {
+     "scheduled": 72,
+     "task_successes": 67,
+     "task_success": 0.9305555555555556,
+     "mean_motion_time_s": 5.729976851851852,
+     "cost_per_successful_task_s": 6.157587064676617,
+     "completed": 72,
+     "accuracy_completed": 0.9305555555555556,
+     "mean_motion_time_successful_s": 5.7037313432835814,
+     "mean_views": 3.25,
+     "motion_failures": 0,
+     "unresolved_terminations": 0
+    },
+    "low_light": {
+     "scheduled": 72,
+     "task_successes": 68,
+     "task_success": 0.9444444444444444,
+     "mean_motion_time_s": 5.604166666666667,
+     "cost_per_successful_task_s": 5.9338235294117645,
+     "completed": 72,
+     "accuracy_completed": 0.9444444444444444,
+     "mean_motion_time_successful_s": 5.409803921568626,
+     "mean_views": 3.1944444444444446,
+     "motion_failures": 0,
+     "unresolved_terminations": 0
+    },
+    "partial_occlusion": {
+     "scheduled": 72,
+     "task_successes": 59,
+     "task_success": 0.8194444444444444,
+     "mean_motion_time_s": 6.999074074074074,
+     "cost_per_successful_task_s": 8.541242937853108,
+     "completed": 72,
+     "accuracy_completed": 0.8194444444444444,
+     "mean_motion_time_successful_s": 6.641525423728814,
+     "mean_views": 3.5972222222222223,
+     "motion_failures": 0,
+     "unresolved_terminations": 0
+    }
+   },
+   "meets_reference": false
+  },
+  "control_fixed_entropy": {
+   "pooled": {
+    "scheduled": 216,
+    "task_successes": 195,
+    "task_success": 0.9027777777777778,
+    "mean_motion_time_s": 3.8219907407407407,
+    "cost_per_successful_task_s": 4.233589743589743,
+    "completed": 216,
+    "accuracy_completed": 0.9027777777777778,
+    "mean_motion_time_successful_s": 3.6464529914529913,
+    "mean_views": 3.1944444444444446,
+    "motion_failures": 0,
+    "unresolved_terminations": 0
+   },
+   "by_condition": {
+    "normal": {
+     "scheduled": 72,
+     "task_successes": 68,
+     "task_success": 0.9444444444444444,
+     "mean_motion_time_s": 3.4674768518518517,
+     "cost_per_successful_task_s": 3.6714460784313725,
+     "completed": 72,
+     "accuracy_completed": 0.9444444444444444,
+     "mean_motion_time_successful_s": 3.4156862745098038,
+     "mean_views": 3.0416666666666665,
+     "motion_failures": 0,
+     "unresolved_terminations": 0
+    },
+    "low_light": {
+     "scheduled": 72,
+     "task_successes": 65,
+     "task_success": 0.9027777777777778,
+     "mean_motion_time_s": 3.479976851851852,
+     "cost_per_successful_task_s": 3.85474358974359,
+     "completed": 72,
+     "accuracy_completed": 0.9027777777777778,
+     "mean_motion_time_successful_s": 3.2575641025641033,
+     "mean_views": 3.0555555555555554,
+     "motion_failures": 0,
+     "unresolved_terminations": 0
+    },
+    "partial_occlusion": {
+     "scheduled": 72,
+     "task_successes": 62,
+     "task_success": 0.8611111111111112,
+     "mean_motion_time_s": 4.518518518518518,
+     "cost_per_successful_task_s": 5.247311827956989,
+     "completed": 72,
+     "accuracy_completed": 0.8611111111111112,
+     "mean_motion_time_successful_s": 4.3072580645161285,
+     "mean_views": 3.486111111111111,
+     "motion_failures": 0,
+     "unresolved_terminations": 0
+    }
+   },
+   "meets_reference": false
+  },
+  "e1_bc_margin_gate": {
+   "pooled": {
+    "scheduled": 216,
+    "task_successes": 174,
+    "task_success": 0.8055555555555556,
+    "mean_motion_time_s": 3.83136574074074,
+    "cost_per_successful_task_s": 4.75617816091954,
+    "completed": 216,
+    "accuracy_completed": 0.8055555555555556,
+    "mean_motion_time_successful_s": 3.338409961685824,
+    "mean_views": 2.5694444444444446,
+    "motion_failures": 0,
+    "unresolved_terminations": 0
+   },
+   "by_condition": {
+    "normal": {
+     "scheduled": 72,
+     "task_successes": 58,
+     "task_success": 0.8055555555555556,
+     "mean_motion_time_s": 3.968865740740741,
+     "cost_per_successful_task_s": 4.926867816091954,
+     "completed": 72,
+     "accuracy_completed": 0.8055555555555556,
+     "mean_motion_time_successful_s": 3.673706896551724,
+     "mean_views": 2.6527777777777777,
+     "motion_failures": 0,
+     "unresolved_terminations": 0
+    },
+    "low_light": {
+     "scheduled": 72,
+     "task_successes": 62,
+     "task_success": 0.8611111111111112,
+     "mean_motion_time_s": 2.917013888888889,
+     "cost_per_successful_task_s": 3.3875,
+     "completed": 72,
+     "accuracy_completed": 0.8611111111111112,
+     "mean_motion_time_successful_s": 2.270967741935484,
+     "mean_views": 2.1527777777777777,
+     "motion_failures": 0,
+     "unresolved_terminations": 0
+    },
+    "partial_occlusion": {
+     "scheduled": 72,
+     "task_successes": 54,
+     "task_success": 0.75,
+     "mean_motion_time_s": 4.608217592592593,
+     "cost_per_successful_task_s": 6.14429012345679,
+     "completed": 72,
+     "accuracy_completed": 0.75,
+     "mean_motion_time_successful_s": 4.203858024691358,
+     "mean_views": 2.9027777777777777,
+     "motion_failures": 0,
+     "unresolved_terminations": 0
+    }
+   },
+   "meets_reference": false
+  },
+  "e1_bc_margin_gate_r3ref": {
+   "pooled": {
+    "scheduled": 216,
+    "task_successes": 168,
+    "task_success": 0.7777777777777778,
+    "mean_motion_time_s": 2.242746913580247,
+    "cost_per_successful_task_s": 2.8835317460317462,
+    "completed": 216,
+    "accuracy_completed": 0.7777777777777778,
+    "mean_motion_time_successful_s": 1.9657738095238095,
+    "mean_views": 1.9398148148148149,
+    "motion_failures": 0,
+    "unresolved_terminations": 0
+   },
+   "by_condition": {
+    "normal": {
+     "scheduled": 72,
+     "task_successes": 57,
+     "task_success": 0.7916666666666666,
+     "mean_motion_time_s": 2.4679398148148146,
+     "cost_per_successful_task_s": 3.1173976608187135,
+     "completed": 72,
+     "accuracy_completed": 0.7916666666666666,
+     "mean_motion_time_successful_s": 2.376461988304093,
+     "mean_views": 2.0694444444444446,
+     "motion_failures": 0,
+     "unresolved_terminations": 0
+    },
+    "low_light": {
+     "scheduled": 72,
+     "task_successes": 60,
+     "task_success": 0.8333333333333334,
+     "mean_motion_time_s": 1.1640046296296296,
+     "cost_per_successful_task_s": 1.3968055555555556,
+     "completed": 72,
+     "accuracy_completed": 0.8333333333333334,
+     "mean_motion_time_successful_s": 0.7706944444444445,
+     "mean_views": 1.4861111111111112,
+     "motion_failures": 0,
+     "unresolved_terminations": 0
+    },
+    "partial_occlusion": {
+     "scheduled": 72,
+     "task_successes": 51,
+     "task_success": 0.7083333333333334,
+     "mean_motion_time_s": 3.0962962962962965,
+     "cost_per_successful_task_s": 4.37124183006536,
+     "completed": 72,
+     "accuracy_completed": 0.7083333333333334,
+     "mean_motion_time_successful_s": 2.912745098039216,
+     "mean_views": 2.263888888888889,
+     "motion_failures": 0,
+     "unresolved_terminations": 0
+    }
+   },
+   "meets_reference": false
+  },
+  "e2_ppo_margin_stop": {
+   "pooled": {
+    "scheduled": 216,
+    "task_successes": 194,
+    "task_success": 0.8981481481481481,
+    "mean_motion_time_s": 5.80636574074074,
+    "cost_per_successful_task_s": 6.464819587628866,
+    "completed": 216,
+    "accuracy_completed": 0.8981481481481481,
+    "mean_motion_time_successful_s": 5.576632302405499,
+    "mean_views": 3.25,
+    "motion_failures": 0,
+    "unresolved_terminations": 0
+   },
+   "by_condition": {
+    "normal": {
+     "scheduled": 72,
+     "task_successes": 67,
+     "task_success": 0.9305555555555556,
+     "mean_motion_time_s": 5.755902777777778,
+     "cost_per_successful_task_s": 6.18544776119403,
+     "completed": 72,
+     "accuracy_completed": 0.9305555555555556,
+     "mean_motion_time_successful_s": 5.818407960199004,
+     "mean_views": 3.263888888888889,
+     "motion_failures": 0,
+     "unresolved_terminations": 0
+    },
+    "low_light": {
+     "scheduled": 72,
+     "task_successes": 68,
+     "task_success": 0.9444444444444444,
+     "mean_motion_time_s": 4.930555555555555,
+     "cost_per_successful_task_s": 5.220588235294118,
+     "completed": 72,
+     "accuracy_completed": 0.9444444444444444,
+     "mean_motion_time_successful_s": 4.696568627450979,
+     "mean_views": 2.986111111111111,
+     "motion_failures": 0,
+     "unresolved_terminations": 0
+    },
+    "partial_occlusion": {
+     "scheduled": 72,
+     "task_successes": 59,
+     "task_success": 0.8194444444444444,
+     "mean_motion_time_s": 6.732638888888889,
+     "cost_per_successful_task_s": 8.216101694915254,
+     "completed": 72,
+     "accuracy_completed": 0.8194444444444444,
+     "mean_motion_time_successful_s": 6.316384180790961,
+     "mean_views": 3.5,
+     "motion_failures": 0,
+     "unresolved_terminations": 0
+    }
+   },
+   "meets_reference": false
+  },
+  "e3_ppo_risk_cost": {
+   "pooled": {
+    "scheduled": 216,
+    "task_successes": 195,
+    "task_success": 0.9027777777777778,
+    "mean_motion_time_s": 3.0588734567901237,
+    "cost_per_successful_task_s": 3.3882905982905984,
+    "completed": 216,
+    "accuracy_completed": 0.9027777777777778,
+    "mean_motion_time_successful_s": 2.676452991452991,
+    "mean_views": 2.5324074074074074,
+    "motion_failures": 0,
+    "unresolved_terminations": 0
+   },
+   "by_condition": {
+    "normal": {
+     "scheduled": 72,
+     "task_successes": 67,
+     "task_success": 0.9305555555555556,
+     "mean_motion_time_s": 2.687615740740741,
+     "cost_per_successful_task_s": 2.8881840796019898,
+     "completed": 72,
+     "accuracy_completed": 0.9305555555555556,
+     "mean_motion_time_successful_s": 2.6217661691542284,
+     "mean_views": 2.4305555555555554,
+     "motion_failures": 0,
+     "unresolved_terminations": 0
+    },
+    "low_light": {
+     "scheduled": 72,
+     "task_successes": 69,
+     "task_success": 0.9583333333333334,
+     "mean_motion_time_s": 2.8968749999999996,
+     "cost_per_successful_task_s": 3.0228260869565218,
+     "completed": 72,
+     "accuracy_completed": 0.9583333333333334,
+     "mean_motion_time_successful_s": 2.6419082125603865,
+     "mean_views": 2.4583333333333335,
+     "motion_failures": 0,
+     "unresolved_terminations": 0
+    },
+    "partial_occlusion": {
+     "scheduled": 72,
+     "task_successes": 59,
+     "task_success": 0.8194444444444444,
+     "mean_motion_time_s": 3.5921296296296297,
+     "cost_per_successful_task_s": 4.383615819209039,
+     "completed": 72,
+     "accuracy_completed": 0.8194444444444444,
+     "mean_motion_time_successful_s": 2.7789548022598867,
+     "mean_views": 2.7083333333333335,
+     "motion_failures": 0,
+     "unresolved_terminations": 0
+    }
+   },
+   "meets_reference": false
+  },
+  "e4_fixed_risk_cost": {
+   "pooled": {
+    "scheduled": 216,
+    "task_successes": 193,
+    "task_success": 0.8935185185185185,
+    "mean_motion_time_s": 2.4211419753086423,
+    "cost_per_successful_task_s": 2.709671848013817,
+    "completed": 216,
+    "accuracy_completed": 0.8935185185185185,
+    "mean_motion_time_successful_s": 2.1603626943005185,
+    "mean_views": 2.6296296296296298,
+    "motion_failures": 0,
+    "unresolved_terminations": 0
+   },
+   "by_condition": {
+    "normal": {
+     "scheduled": 72,
+     "task_successes": 66,
+     "task_success": 0.9166666666666666,
+     "mean_motion_time_s": 2.0461805555555554,
+     "cost_per_successful_task_s": 2.2321969696969695,
+     "completed": 72,
+     "accuracy_completed": 0.9166666666666666,
+     "mean_motion_time_successful_s": 1.9816919191919191,
+     "mean_views": 2.4722222222222223,
+     "motion_failures": 0,
+     "unresolved_terminations": 0
+    },
+    "low_light": {
+     "scheduled": 72,
+     "task_successes": 65,
+     "task_success": 0.9027777777777778,
+     "mean_motion_time_s": 2.309375,
+     "cost_per_successful_task_s": 2.558076923076923,
+     "completed": 72,
+     "accuracy_completed": 0.9027777777777778,
+     "mean_motion_time_successful_s": 2.0041025641025643,
+     "mean_views": 2.5694444444444446,
+     "motion_failures": 0,
+     "unresolved_terminations": 0
+    },
+    "partial_occlusion": {
+     "scheduled": 72,
+     "task_successes": 62,
+     "task_success": 0.8611111111111112,
+     "mean_motion_time_s": 2.9078703703703703,
+     "cost_per_successful_task_s": 3.3768817204301076,
+     "completed": 72,
+     "accuracy_completed": 0.8611111111111112,
+     "mean_motion_time_successful_s": 2.514381720430107,
+     "mean_views": 2.8472222222222223,
+     "motion_failures": 0,
+     "unresolved_terminations": 0
+    }
+   },
+   "meets_reference": false
+  },
+  "ablation_ppo_margin_stop_min1": {
+   "pooled": {
+    "scheduled": 216,
+    "task_successes": 194,
+    "task_success": 0.8981481481481481,
+    "mean_motion_time_s": 4.920910493827161,
+    "cost_per_successful_task_s": 5.478951890034365,
+    "completed": 216,
+    "accuracy_completed": 0.8981481481481481,
+    "mean_motion_time_successful_s": 4.633805841924398,
+    "mean_views": 2.740740740740741,
+    "motion_failures": 0,
+    "unresolved_terminations": 0
+   },
+   "by_condition": {
+    "normal": {
+     "scheduled": 72,
+     "task_successes": 67,
+     "task_success": 0.9305555555555556,
+     "mean_motion_time_s": 4.4341435185185185,
+     "cost_per_successful_task_s": 4.765049751243781,
+     "completed": 72,
+     "accuracy_completed": 0.9305555555555556,
+     "mean_motion_time_successful_s": 4.42363184079602,
+     "mean_views": 2.5972222222222223,
+     "motion_failures": 0,
+     "unresolved_terminations": 0
+    },
+    "low_light": {
+     "scheduled": 72,
+     "task_successes": 68,
+     "task_success": 0.9444444444444444,
+     "mean_motion_time_s": 4.3835648148148145,
+     "cost_per_successful_task_s": 4.641421568627451,
+     "completed": 72,
+     "accuracy_completed": 0.9444444444444444,
+     "mean_motion_time_successful_s": 4.1174019607843135,
+     "mean_views": 2.5277777777777777,
+     "motion_failures": 0,
+     "unresolved_terminations": 0
+    },
+    "partial_occlusion": {
+     "scheduled": 72,
+     "task_successes": 59,
+     "task_success": 0.8194444444444444,
+     "mean_motion_time_s": 5.945023148148149,
+     "cost_per_successful_task_s": 7.254943502824859,
+     "completed": 72,
+     "accuracy_completed": 0.8194444444444444,
+     "mean_motion_time_successful_s": 5.467655367231638,
+     "mean_views": 3.0972222222222223,
+     "motion_failures": 0,
+     "unresolved_terminations": 0
+    }
+   },
+   "meets_reference": false
+  },
+  "shared_bc_moveonly_margin": {
+   "pooled": {
+    "scheduled": 216,
+    "task_successes": 174,
+    "task_success": 0.8055555555555556,
+    "mean_motion_time_s": 5.328973765432099,
+    "cost_per_successful_task_s": 6.615277777777778,
+    "completed": 216,
+    "accuracy_completed": 0.8055555555555556,
+    "mean_motion_time_successful_s": 4.969013409961686,
+    "mean_views": 3.1712962962962963,
+    "motion_failures": 0,
+    "unresolved_terminations": 0
+   },
+   "by_condition": {
+    "normal": {
+     "scheduled": 72,
+     "task_successes": 58,
+     "task_success": 0.8055555555555556,
+     "mean_motion_time_s": 4.960416666666666,
+     "cost_per_successful_task_s": 6.157758620689655,
+     "completed": 72,
+     "accuracy_completed": 0.8055555555555556,
+     "mean_motion_time_successful_s": 4.613505747126436,
+     "mean_views": 3.0555555555555554,
+     "motion_failures": 0,
+     "unresolved_terminations": 0
+    },
+    "low_light": {
+     "scheduled": 72,
+     "task_successes": 62,
+     "task_success": 0.8611111111111112,
+     "mean_motion_time_s": 5.324652777777778,
+     "cost_per_successful_task_s": 6.183467741935484,
+     "completed": 72,
+     "accuracy_completed": 0.8611111111111112,
+     "mean_motion_time_successful_s": 5.066935483870967,
+     "mean_views": 3.0972222222222223,
+     "motion_failures": 0,
+     "unresolved_terminations": 0
+    },
+    "partial_occlusion": {
+     "scheduled": 72,
+     "task_successes": 54,
+     "task_success": 0.75,
+     "mean_motion_time_s": 5.701851851851852,
+     "cost_per_successful_task_s": 7.602469135802469,
+     "completed": 72,
+     "accuracy_completed": 0.75,
+     "mean_motion_time_successful_s": 5.238425925925926,
+     "mean_views": 3.361111111111111,
+     "motion_failures": 0,
+     "unresolved_terminations": 0
+    }
+   },
+   "meets_reference": false
+  },
+  "shared_fixed_margin": {
+   "pooled": {
+    "scheduled": 216,
+    "task_successes": 195,
+    "task_success": 0.9027777777777778,
+    "mean_motion_time_s": 3.709529320987654,
+    "cost_per_successful_task_s": 4.109017094017094,
+    "completed": 216,
+    "accuracy_completed": 0.9027777777777778,
+    "mean_motion_time_successful_s": 3.546538461538461,
+    "mean_views": 3.1435185185185186,
+    "motion_failures": 0,
+    "unresolved_terminations": 0
+   },
+   "by_condition": {
+    "normal": {
+     "scheduled": 72,
+     "task_successes": 68,
+     "task_success": 0.9444444444444444,
+     "mean_motion_time_s": 3.461689814814815,
+     "cost_per_successful_task_s": 3.6653186274509806,
+     "completed": 72,
+     "accuracy_completed": 0.9444444444444444,
+     "mean_motion_time_successful_s": 3.4802696078431374,
+     "mean_views": 3.0416666666666665,
+     "motion_failures": 0,
+     "unresolved_terminations": 0
+    },
+    "low_light": {
+     "scheduled": 72,
+     "task_successes": 65,
+     "task_success": 0.9027777777777778,
+     "mean_motion_time_s": 3.3299768518518515,
+     "cost_per_successful_task_s": 3.6885897435897435,
+     "completed": 72,
+     "accuracy_completed": 0.9027777777777778,
+     "mean_motion_time_successful_s": 3.0914102564102564,
+     "mean_views": 2.986111111111111,
+     "motion_failures": 0,
+     "unresolved_terminations": 0
+    },
+    "partial_occlusion": {
+     "scheduled": 72,
+     "task_successes": 62,
+     "task_success": 0.8611111111111112,
+     "mean_motion_time_s": 4.336921296296296,
+     "cost_per_successful_task_s": 5.036424731182795,
+     "completed": 72,
+     "accuracy_completed": 0.8611111111111112,
+     "mean_motion_time_successful_s": 4.096370967741936,
+     "mean_views": 3.4027777777777777,
+     "motion_failures": 0,
+     "unresolved_terminations": 0
+    }
+   },
+   "meets_reference": false
+  },
+  "shared_bc_moveonly_risk_cost": {
+   "pooled": {
+    "scheduled": 216,
+    "task_successes": 174,
+    "task_success": 0.8055555555555556,
+    "mean_motion_time_s": 4.298958333333333,
+    "cost_per_successful_task_s": 5.336637931034482,
+    "completed": 216,
+    "accuracy_completed": 0.8055555555555556,
+    "mean_motion_time_successful_s": 3.8109195402298846,
+    "mean_views": 2.8287037037037037,
+    "motion_failures": 0,
+    "unresolved_terminations": 0
+   },
+   "by_condition": {
+    "normal": {
+     "scheduled": 72,
+     "task_successes": 58,
+     "task_success": 0.8055555555555556,
+     "mean_motion_time_s": 4.2258101851851855,
+     "cost_per_successful_task_s": 5.245833333333334,
+     "completed": 72,
+     "accuracy_completed": 0.8055555555555556,
+     "mean_motion_time_successful_s": 3.885488505747126,
+     "mean_views": 2.8472222222222223,
+     "motion_failures": 0,
+     "unresolved_terminations": 0
+    },
+    "low_light": {
+     "scheduled": 72,
+     "task_successes": 62,
+     "task_success": 0.8611111111111112,
+     "mean_motion_time_s": 4.062037037037037,
+     "cost_per_successful_task_s": 4.7172043010752684,
+     "completed": 72,
+     "accuracy_completed": 0.8611111111111112,
+     "mean_motion_time_successful_s": 3.600672043010753,
+     "mean_views": 2.6944444444444446,
+     "motion_failures": 0,
+     "unresolved_terminations": 0
+    },
+    "partial_occlusion": {
+     "scheduled": 72,
+     "task_successes": 54,
+     "task_success": 0.75,
+     "mean_motion_time_s": 4.609027777777778,
+     "cost_per_successful_task_s": 6.145370370370371,
+     "completed": 72,
+     "accuracy_completed": 0.75,
+     "mean_motion_time_successful_s": 3.972222222222222,
+     "mean_views": 2.9444444444444446,
+     "motion_failures": 0,
+     "unresolved_terminations": 0
+    }
+   },
+   "meets_reference": false
+  }
+ },
+ "screening": {
+  "shared_bc_moveonly_risk_cost": {
+   "control": "control_bc_full",
+   "advance": true,
+   "reason": "secondary shared-stop comparison (risk-cost), added after the development replay and before the evaluation"
+  },
+  "control_bc_full": {
+   "control": null,
+   "advance": true,
+   "reason": "control"
+  },
+  "control_ppo_entropy": {
+   "control": null,
+   "advance": true,
+   "reason": "control"
+  },
+  "control_fixed_entropy": {
+   "control": null,
+   "advance": true,
+   "reason": "control"
+  },
+  "e1_bc_margin_gate": {
+   "control": "control_bc_full",
+   "advance": true,
+   "task_success": 0.8055555555555556,
+   "control_task_success": 0.7314814814814815,
+   "mean_motion_time_s": 3.83136574074074,
+   "control_mean_motion_time_s": 1.1695987654320987,
+   "reason": "not dominated by its control on development"
+  },
+  "e1_bc_margin_gate_r3ref": {
+   "control": "control_bc_full",
+   "advance": true,
+   "reason": "fixed R3 reference gate, declared in advance"
+  },
+  "e2_ppo_margin_stop": {
+   "control": "control_ppo_entropy",
+   "advance": true,
+   "reason": "shared-stop comparison"
+  },
+  "e3_ppo_risk_cost": {
+   "control": "control_ppo_entropy",
+   "advance": true,
+   "task_success": 0.9027777777777778,
+   "control_task_success": 0.8981481481481481,
+   "mean_motion_time_s": 3.0588734567901237,
+   "control_mean_motion_time_s": 6.111072530864197,
+   "reason": "not dominated by its control on development"
+  },
+  "e4_fixed_risk_cost": {
+   "control": "control_fixed_entropy",
+   "advance": true,
+   "task_success": 0.8935185185185185,
+   "control_task_success": 0.9027777777777778,
+   "mean_motion_time_s": 2.4211419753086423,
+   "control_mean_motion_time_s": 3.8219907407407407,
+   "reason": "not dominated by its control on development"
+  },
+  "ablation_ppo_margin_stop_min1": {
+   "control": "control_ppo_entropy",
+   "advance": true,
+   "task_success": 0.8981481481481481,
+   "control_task_success": 0.8981481481481481,
+   "mean_motion_time_s": 4.920910493827161,
+   "control_mean_motion_time_s": 6.111072530864197,
+   "reason": "not dominated by its control on development"
+  },
+  "shared_bc_moveonly_margin": {
+   "control": "control_bc_full",
+   "advance": true,
+   "reason": "shared-stop comparison"
+  },
+  "shared_fixed_margin": {
+   "control": "control_fixed_entropy",
+   "advance": true,
+   "reason": "shared-stop comparison"
+  }
+ },
+ "run_methods": [
+  "control_bc_full",
+  "control_ppo_entropy",
+  "control_fixed_entropy",
+  "e1_bc_margin_gate",
+  "e1_bc_margin_gate_r3ref",
+  "e2_ppo_margin_stop",
+  "e3_ppo_risk_cost",
+  "e4_fixed_risk_cost",
+  "ablation_ppo_margin_stop_min1",
+  "shared_bc_moveonly_margin",
+  "shared_fixed_margin",
+  "shared_bc_moveonly_risk_cost"
+ ],
+ "evaluation_scenes_read": false
+}

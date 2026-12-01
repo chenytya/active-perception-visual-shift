@@ -1,0 +1,66 @@
+{
+ "fingerprint": "1ed7369ac62418748eb52158e6f62c204f8bda9f275e4c6eec4eb861c2dadc3a",
+ "details": {
+  "phase": "r2_phase3_tabletop",
+  "mode": "isaac_sim",
+  "files_sha256": {
+   "scripts/r2_phase3_tabletop_feasibility.py": "d64b3d1e3e1e1837a65941665027771c5dd0d5b02c2390bb28610392f5be91eb",
+   "simulation/robot_arm/tabletop.py": "e5a662604a27c832018c897499846c492bebeaa361d1162cb4773ebf89ddd674",
+   "simulation/robot_arm/tabletop_env.py": "337a5e5743e4179d033f890ddfcd11df894b5d8348eea71a346752436d05b96e",
+   "simulation/robot_arm/camera_pose.py": "1e7e579e1d21cae8a1f193f61f9e7a3906be35901b31931ccc8cdc968477c410",
+   "simulation/robot_arm/kinematics.py": "e8bed069410addc13072e01189cf5a2fa053285bd0d9a6cf2c332bc7e6d30729",
+   "simulation/robot_arm/motion_planner.py": "e90bcc357206d506e66587f9e0cb0681ad71f6638427ee20cf0b174d35b1adfa",
+   "simulation/robot_arm/panda_env.py": "1dbf051b128cd7619efdb369d7b4eefdfb98185e76d6e90393caddcff7bee5af",
+   "simulation/camera_views.py": "461e2a45f937bc668eb664fae38a11bef43aa1cf2afa7cdcc27dd9e60ff4cb9f",
+   "policy/actions.py": "2e0e4e8a6248f5d0ea79a9389fd9abaa2c1476636e22af8ff4463076f4d5332b",
+   "configs/r2_phase3_tabletop.yaml": "dae407f1496c8f6004121e38604c60d16d2b8d9cdd2b12e473a20e4c44b1468b",
+   "configs/r2_robot_arm.yaml": "069b8ff8421d192e93f1b687310e76d2e1e0c39bd58cedf841af848002507c5c",
+   "configs/r2_panda_collision_spheres.yaml": "89b14cb0c9f63272588e4a36137455ea712b7dcc716f59727f364098040a87e7"
+  },
+  "asset_manifest_sha256": "038ed857971c8ab8c6d4875e38174341e423c25354dc731bc1b4fb50b856771d",
+  "objects_usd_sha256": {
+   "objaverse_6702d5d92c9c416eac5cc99ee383ff46": "e2a8be701f29e59b00cba023c228bf5371afc9a4a6303f4a4c655cbc13986a70",
+   "objaverse_6734e6f2fc6e4f80a887e6cfc9c92cc4": "1490b78147404ea040d2effc64e0ea2ad86804e35b8f8f9be27f247ff2cb4744",
+   "objaverse_328a3c9a6be7472eb217d755466c42c9": "2a854993ccf7901135753b73576aa4b928f9833f543e4173d59656b9571cc3ba",
+   "objaverse_4049954e376d4fae9e9fac0b6397ab26": "84b579d87584e5970e4155c23663c926857baaf4f2a73f6498950a46269489ed",
+   "objaverse_1df6f3e239ad46d191b6d51e04fde3b8": "331eef0ccd69311fadf32a53a59ae92f35d31cd251a933c9265e32af699011fb",
+   "objaverse_b521c9a1162d45d2b4f138206e114fd2": "31744173dd7ae51696832dc0b9bf5d23f63294e7cd5164c5e626beca57cb7c2e",
+   "objaverse_4f6e6b0d481a48fab1cecd0700d9846c": "4480c20cabdd6c4173f5c29c07ed58553746f9e9fc816766c8aba5f3d7422e3f",
+   "objaverse_da0ddb490f214ed9a5c4afddad1aea27": "c5b2f3dc85991c8bd9ae66a9a7d92b731c69ca3401e69624329fc4feaf454b5b",
+   "objaverse_03b0ac7d99c44197a09640179f360f3c": "e43bac996a0454e665d327d98b8a8828d28d001a3f829cf05c65c236341d2572",
+   "objaverse_31564ba77f5a468c911c1573869b5f69": "71f776ab55db0662636ceda3db9758147e2643e8485eead86a458a2bef97252a",
+   "objaverse_2cda50e73f69438598eabf8259e27cb7": "ed1bbf9a81bf83c2eeac01528810fde7e6e7db7ecdb0e77d7bd2957113e4ef52",
+   "objaverse_4dea8c988c6141acad8c2217ad739a02": "424df5e6180be2a7b678c66bcb19d49637449d91b953ad94a908de3e6baa3abc"
+  },
+  "environments": {
+   "T0": [
+    0.13,
+    0.13
+   ],
+   "T1_A": [
+    0.2,
+    0.2
+   ],
+   "T1_B": [
+    0.26,
+    0.26
+   ],
+   "T2": [
+    0.4,
+    0.3
+   ]
+  },
+  "seeds": {
+   "ik_rng_seed": 0,
+   "planner_rng_seed": 0,
+   "contact_control_rng_seed": 0
+  },
+  "transition_selection": "all_30"
+ },
+ "git": {
+  "commit": "67a4123b671bbcbebe95b7b0a86e8853ab60f47b",
+  "working_tree_clean": true,
+  "status": []
+ },
+ "created": "2026-11-23 16:55:54"
+}

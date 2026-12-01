@@ -1,0 +1,100 @@
+# R2 Phase 3, stage 2: visual distribution shift robot evaluation (docs/r2_phase3_stage2_visual_shift.md).
+# Closed-loop Panda episodes with the frozen Methodology v3 models under Low Light and Partial Occlusion.
+# One visual factor changes per condition. Everything not listed is the Phase 2 robot scene
+# (configs/r2_robot_arm.yaml) on the T2 tabletop and the Phase 2 evaluation protocol (scripts/r2_robot_baselines.py).
+phase: r2_phase3_stage2_visual_shift
+isaac_sim_version: 6.1.0
+tabletop_config: configs/r2_phase3_tabletop.yaml      # T2 dimensions (read only)
+
+lighting:
+  # Phase 2 / dataset Normal intensities (simulation/robot_arm/panda_env.py, configs/collection_v2.yaml).
+  normal_dome_intensity: 1000.0
+  normal_key_intensity: 1500.0
+  # Low Light = the scale the v3 dev_test low_light groups were rendered with
+  # (simulation/dataset_protocol.make_capture_setup: 0.1; recorded in every group's scene_parameters).
+  # configs/methodology_v3.yaml `low_light_scale: 0.35` is the pixel scale of the synthetic-shift bank,
+  # which v3 switched off (synthetic_shifts: false); it never set a simulator light.
+  low_light_scale: 0.1
+  auto_exposure: false          # /rtx/post/histogram/enabled, as in the dataset and Phase 2
+  anti_aliasing: 0
+
+occluder:
+  # Fractions of simulation/isaac_ycb_environment.IsaacYcbEnvironment.configure_capture (= configs/collection_v2.yaml).
+  width_fraction: 0.35            # of the object's width as seen from the start FRONT camera
+  depth_fraction: 0.05            # of the object's largest dimension
+  height_fraction: 0.7            # of the object's height
+  forward_offset_fraction: 0.75   # of the largest dimension, from the object center toward the start FRONT camera
+  lateral_offset_fraction: 0.22   # of the projected width, to the camera's right
+  color_rgb: [0.12, 0.14, 0.16]
+  # The v3 blocker is visual only: it floats (its bottom is 0.15 x object height above the ground) and has no
+  # collider. Placement used by the robot conditions (validation records archived outside this public release):
+  #   on_table           the v3 panel, same size and horizontal placement, lowered by 0.15 x object height so
+  #                      that it stands on the tabletop. Nothing is added to the scene. Selected for stage 2.
+  # Alternatives kept for comparison: v3_pose_with_post (the panel at its v3 pose on a thin post) and
+  # v3_floating (the original, physically unsupported; rendered as a reference only, never used with the robot).
+  vertical_placement: on_table
+  post_size_fraction: 0.05        # post cross-section = this fraction of the object's largest dimension (= panel depth)
+  support_tolerance_m: 1.0e-4
+
+# All stage-2 conditions use T2-Table: the T2 tabletop (0.40 x 0.30 m, top at 0.30 m) as a four-legged table
+# instead of the solid block of stage 1. Tabletop geometry, object placement, robot configuration, camera and
+# the six views are identical across the three conditions; T2-Table Normal is the control for both shifts.
+# T0, the solid T2 block and the Phase 2 episodes are not used as a reference.
+tabletop: T2_Table
+tables:
+  T2_Table:
+    name: Four-legged worktable
+    base_tabletop: T2             # width, depth and top height come from configs/r2_phase3_tabletop.yaml (unchanged)
+    slab_thickness_m: 0.02
+    leg_size_xy_m: [0.03, 0.03]
+    leg_inset_m: 0.02             # distance from the slab edge to the outer face of each leg
+    slab_color_rgb: [0.55, 0.42, 0.30]   # the stage-1 table color
+    leg_color_rgb: [0.42, 0.32, 0.23]
+conditions:
+  normal:
+    title: Normal
+    tabletop: T2_Table
+    light_scale: 1.0
+    occluder: false
+    normal_reference: null
+    starts: [0, 1, 2, 3]
+    role: matched_normal_control
+  low_light:
+    title: Low Light
+    tabletop: T2_Table
+    light_scale: 0.1
+    occluder: false
+    normal_reference: normal
+    starts: [0, 1, 2, 3]
+  partial_occlusion:
+    title: Partial Occlusion
+    tabletop: T2_Table
+    light_scale: 1.0
+    occluder: true
+    normal_reference: normal
+    starts: [0, 1, 2, 3]
+
+shifted_conditions: [low_light, partial_occlusion]
+
+validation:
+  occlusion:
+    front_meaningful_occlusion_min: 0.05     # FRONT counts as obstructed when at least this share of the object is hidden
+    alternative_view_gain_min: 0.05          # a view "adds information" when it shows this much more of the object than FRONT
+    executed_transition_starts: [0]          # all 30 transitions are planned for every start and executed for these
+    reference_variant: v3_floating           # rendered only, to measure the original visual occlusion in the robot scene
+    physical_variants: [v3_pose_with_post, on_table]
+    unreliable_measure_disagreement: 0.05    # image-only excess above this marks a measurement as shadow sensitive
+  table:
+    overview_eye_m: [0.85, -0.80, 0.50]      # low third-person view that shows the legs
+    overview_look_at_m: [-0.08, -0.06, 0.22]
+    overview_focal_length_mm: 18.0
+    overview_resolution_hw: [540, 720]
+  image:
+    saturated_value: 250
+    dark_value: 5
+    max_saturated_fraction: 0.5
+    max_dark_fraction: 0.98
+  image_difference_threshold: 8
+
+seeds: {bootstrap: 0}
+bootstrap_samples: 10000

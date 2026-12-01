@@ -1,0 +1,26 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+.env
+build/
+dist/
+/outputs/
+
+# macOS
+.DS_Store
+.AppleDouble
+
+# Model checkpoints
+*.pt
+*.pth
+*.ckpt
+
+# Local experiment logs
+*.log
+
+# Editor settings
+.vscode/
+.idea/

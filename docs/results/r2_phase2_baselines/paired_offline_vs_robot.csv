@@ -1,0 +1,6 @@
+method,pairs,offline_accuracy,robot_accuracy,offline_views,robot_views,offline_final_entropy,robot_final_entropy,same_view_sequence_share,both_correct,offline_only_correct,robot_only_correct
+front_only,48,0.91667,0.91667,1,1,0.45423,0.67435,1,40,4,4
+random,48,0.95833,0.9375,2.6042,3.2292,0.53308,0.86658,0.54167,43,3,2
+fixed_sequence,48,1,1,2.3125,2.8333,0.40176,0.75163,0.70833,48,0,0
+bc_full,48,0.9375,0.9375,2.0417,1.7292,0.41698,0.78744,0.14583,42,3,3
+ppo_bc_nostop,48,0.95833,1,2.3125,3.2917,0.41053,0.88407,0.25,46,0,2

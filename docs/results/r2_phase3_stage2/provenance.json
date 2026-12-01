@@ -1,0 +1,144 @@
+{
+ "fingerprint": "b2cb8b7f3e30c9171e51f258cfe0baca4984fd0dc05bcfb72021baa53a590beb",
+ "details": {
+  "phase": "r2_phase3_stage2_visual_shift",
+  "phase2": {
+   "models_sha256": {
+    "recognizer": "a5c10115c2270f0e5e4cfe2c164d3c45d543e467ad8c3dbc6db53a9c78368a68",
+    "calibration": "e1fc0d1beef51e4e0ba466d459ba5d8f758861a36d1527e21021ed2e5b68a4c2",
+    "bc_full": "0bc9fd5ccc03a5f0c353585819fc6d43afe896a4ba6b92ac329b29d92e8bdd5a",
+    "ppo_bc_nostop": "7a410f9936cc83ed01ffa838ec0a5b7dc23c54b307c1025a7771e3d65434ede5"
+   },
+   "protocol": {
+    "methods": [
+     "front_only",
+     "random",
+     "fixed_sequence",
+     "bc_full",
+     "ppo_bc_nostop"
+    ],
+    "policy_seed": 11,
+    "base_seed": 20261007,
+    "start_count": 10,
+    "object_max_dimension_m": 0.11699,
+    "entropy_threshold": 0.7000000000000001,
+    "max_views": 4,
+    "min_views_before_confidence_stop": 2,
+    "fusion": "mean",
+    "render": {
+     "resolution": [
+      512,
+      512
+     ],
+     "anti_aliasing": 0,
+     "auto_exposure": false
+    }
+   },
+   "asset_manifest_sha256": "038ed857971c8ab8c6d4875e38174341e423c25354dc731bc1b4fb50b856771d",
+   "files_sha256": {
+    "scripts/r2_robot_baselines.py": "aac89ab4501f4d66911cd63f138b013a575fbb26a7943eae6f0b89b2e0c38e46",
+    "simulation/robot_arm/camera_pose.py": "1e7e579e1d21cae8a1f193f61f9e7a3906be35901b31931ccc8cdc968477c410",
+    "simulation/robot_arm/kinematics.py": "e8bed069410addc13072e01189cf5a2fa053285bd0d9a6cf2c332bc7e6d30729",
+    "simulation/robot_arm/motion_planner.py": "e90bcc357206d506e66587f9e0cb0681ad71f6638427ee20cf0b174d35b1adfa",
+    "simulation/robot_arm/panda_env.py": "1dbf051b128cd7619efdb369d7b4eefdfb98185e76d6e90393caddcff7bee5af",
+    "simulation/robot_arm/robot_views.py": "3200bca69b898a989c4f260007e9f41bc953d60dd2f297acb054df595c306cf3",
+    "simulation/camera_views.py": "461e2a45f937bc668eb664fae38a11bef43aa1cf2afa7cdcc27dd9e60ff4cb9f",
+    "simulation/dataset_protocol.py": "7beaf5950e665eda5d3ae71f83527a98ff40cebdd5a725e56bd7ca8b66b1595d",
+    "integration/live_policy.py": "648dbf723854121f81c131c89bd93f052c67dd6a3c1d36fbfa9bf967b98a2cbb",
+    "policy/actions.py": "2e0e4e8a6248f5d0ea79a9389fd9abaa2c1476636e22af8ff4463076f4d5332b",
+    "policy/inference.py": "f0a025ee1c734f5b31d5163a5098319c1e6f7479a04962b39c60250489ccb185",
+    "policy/offline.py": "68195e2165c63461a162ab5943b859e863430dfd5ec6da23e5404f4ee04541bb",
+    "policy/train_bc.py": "37147ebce431161edc70607ecbe192b4d346914a9db743d1f4d880a799f55924",
+    "policy/train_ppo.py": "08b5e2505e06367a3dc7f88448e2c38a1ecaa09a95b7997b354bcccd4e80cacc",
+    "policy/ppo.py": "6fe5229de8b1091820594cb21faa371297a57777ab4e334e50c4640d9ad21e49",
+    "policy/behavioral_cloning.py": "9b8e62405756ca9905e8cacaca66562fd49b03a94e677b5a651ec6534acb77cd",
+    "evaluation/stop_diagnostics.py": "0acfe4698c8bd6fa48c20a2921d11ff4f52bdac9f3832934438c82da15512093",
+    "vision/inference.py": "5a18a25386a2ad4a0a911a9d263dfa32b6381797e577973c71d4c07d2905a007",
+    "vision/preprocessing.py": "4f8b513f13b451dc7e85a2dbf747dc8b79d2e95295a2fa787b09383fa848c5cf",
+    "vision/model.py": "2dacc1ad80d2e293d6c25ea2ea511cb2345ddb8946225f05c156c53a1c8e2852",
+    "vision/uncertainty.py": "6672d533381425388c009c6bd9678bee2cdb5e9da15085ce4fe70a0453e7a62a",
+    "configs/r2_robot_arm.yaml": "069b8ff8421d192e93f1b687310e76d2e1e0c39bd58cedf841af848002507c5c",
+    "configs/r2_panda_collision_spheres.yaml": "89b14cb0c9f63272588e4a36137455ea712b7dcc716f59727f364098040a87e7"
+   }
+  },
+  "stage2_files_sha256": {
+   "scripts/r2_phase3_stage2_visual_shift.py": "aa6713f169e59ee245eae4a0b950bd33153e452f86eafc71bdc28a525065958d",
+   "simulation/robot_arm/visual_shift.py": "27ce5afac97354a3d177f82c7197cf67f21a36e8e9e0d744ed2b3e12b0d5e3e3",
+   "simulation/robot_arm/visual_shift_env.py": "67336b5eeb7c8383f2caa5bce7b33506117ceed70ab918c045a7f325dc42e942",
+   "simulation/robot_arm/tabletop.py": "e5a662604a27c832018c897499846c492bebeaa361d1162cb4773ebf89ddd674",
+   "simulation/robot_arm/tabletop_env.py": "337a5e5743e4179d033f890ddfcd11df894b5d8348eea71a346752436d05b96e",
+   "configs/r2_phase3_stage2_visual_shift.yaml": "5fc117a6b3c1f068beb85d2f426ccadab7b1aba3b2bbc8471e20e2ef85b0f055",
+   "configs/r2_phase3_tabletop.yaml": "dae407f1496c8f6004121e38604c60d16d2b8d9cdd2b12e473a20e4c44b1468b"
+  },
+  "conditions": {
+   "normal": {
+    "title": "Normal",
+    "tabletop": "T2_Table",
+    "light_scale": 1.0,
+    "occluder": false,
+    "normal_reference": null,
+    "starts": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "role": "matched_normal_control"
+   },
+   "low_light": {
+    "title": "Low Light",
+    "tabletop": "T2_Table",
+    "light_scale": 0.1,
+    "occluder": false,
+    "normal_reference": "normal",
+    "starts": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   "partial_occlusion": {
+    "title": "Partial Occlusion",
+    "tabletop": "T2_Table",
+    "light_scale": 1.0,
+    "occluder": true,
+    "normal_reference": "normal",
+    "starts": [
+     0,
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  "lighting": {
+   "normal_dome_intensity": 1000.0,
+   "normal_key_intensity": 1500.0,
+   "low_light_scale": 0.1,
+   "auto_exposure": false,
+   "anti_aliasing": 0
+  },
+  "occluder": {
+   "width_fraction": 0.35,
+   "depth_fraction": 0.05,
+   "height_fraction": 0.7,
+   "forward_offset_fraction": 0.75,
+   "lateral_offset_fraction": 0.22,
+   "color_rgb": [
+    0.12,
+    0.14,
+    0.16
+   ],
+   "vertical_placement": "on_table",
+   "post_size_fraction": 0.05,
+   "support_tolerance_m": 0.0001
+  }
+ },
+ "git": {
+  "commit": "6a9eeea1591cbeede3649eb9fee5bec4adc24352",
+  "tracked_files_modified": false,
+  "modified": []
+ },
+ "created": "2026-11-23 22:11:09"
+}

@@ -1,0 +1,336 @@
+{
+  "recognizer": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\methodology_v3_formal_20261020\\recognizer\\best.pt",
+  "temperature": 1.3302531720159052,
+  "instance": "ycb_025_mug",
+  "starts": 10,
+  "reference_groups": 50,
+  "per_view": [
+    {
+      "set": "protocol",
+      "view_id": "FRONT",
+      "images": 10,
+      "accuracy_mug": 0.6,
+      "mean_p_mug": 0.45178383588790894,
+      "mean_entropy_nats": 1.2384886553474828,
+      "share_entropy_le_0.7": 0.0,
+      "mean_nearest_train_cosine": 0.9310514330863953,
+      "top_wrong_class": "camera"
+    },
+    {
+      "set": "protocol",
+      "view_id": "LEFT",
+      "images": 10,
+      "accuracy_mug": 0.8,
+      "mean_p_mug": 0.48775362968444824,
+      "mean_entropy_nats": 1.2434193252928778,
+      "share_entropy_le_0.7": 0.0,
+      "mean_nearest_train_cosine": 0.9192169308662415,
+      "top_wrong_class": "camera"
+    },
+    {
+      "set": "protocol",
+      "view_id": "RIGHT",
+      "images": 10,
+      "accuracy_mug": 0.8,
+      "mean_p_mug": 0.4961980879306793,
+      "mean_entropy_nats": 1.1847193305634176,
+      "share_entropy_le_0.7": 0.0,
+      "mean_nearest_train_cosine": 0.9270222783088684,
+      "top_wrong_class": "camera"
+    },
+    {
+      "set": "protocol",
+      "view_id": "TOP",
+      "images": 10,
+      "accuracy_mug": 1.0,
+      "mean_p_mug": 0.6319243311882019,
+      "mean_entropy_nats": 1.0250531212635363,
+      "share_entropy_le_0.7": 0.0,
+      "mean_nearest_train_cosine": 0.9080303311347961,
+      "top_wrong_class": ""
+    },
+    {
+      "set": "protocol",
+      "view_id": "BACK",
+      "images": 10,
+      "accuracy_mug": 0.6,
+      "mean_p_mug": 0.3825345039367676,
+      "mean_entropy_nats": 1.3535986325048932,
+      "share_entropy_le_0.7": 0.0,
+      "mean_nearest_train_cosine": 0.9248064756393433,
+      "top_wrong_class": "can"
+    },
+    {
+      "set": "protocol",
+      "view_id": "CLOSER",
+      "images": 10,
+      "accuracy_mug": 1.0,
+      "mean_p_mug": 0.8628435134887695,
+      "mean_entropy_nats": 0.5120589509786792,
+      "share_entropy_le_0.7": 0.6,
+      "mean_nearest_train_cosine": 0.8357294201850891,
+      "top_wrong_class": ""
+    },
+    {
+      "set": "protocol",
+      "view_id": "ALL",
+      "images": 60,
+      "accuracy_mug": 0.8,
+      "mean_p_mug": 0.5521729588508606,
+      "mean_entropy_nats": 1.0928896693251475,
+      "share_entropy_le_0.7": 0.1,
+      "mean_nearest_train_cosine": 0.9076427221298218,
+      "top_wrong_class": "camera"
+    },
+    {
+      "set": "robot",
+      "view_id": "FRONT",
+      "images": 10,
+      "accuracy_mug": 1.0,
+      "mean_p_mug": 0.7473152875900269,
+      "mean_entropy_nats": 0.8680831133371291,
+      "share_entropy_le_0.7": 0.3,
+      "mean_nearest_train_cosine": 0.808142364025116,
+      "top_wrong_class": ""
+    },
+    {
+      "set": "robot",
+      "view_id": "LEFT",
+      "images": 10,
+      "accuracy_mug": 1.0,
+      "mean_p_mug": 0.7627498507499695,
+      "mean_entropy_nats": 0.8237071111786044,
+      "share_entropy_le_0.7": 0.2,
+      "mean_nearest_train_cosine": 0.8213230967521667,
+      "top_wrong_class": ""
+    },
+    {
+      "set": "robot",
+      "view_id": "RIGHT",
+      "images": 10,
+      "accuracy_mug": 1.0,
+      "mean_p_mug": 0.6505923271179199,
+      "mean_entropy_nats": 0.9509011915856785,
+      "share_entropy_le_0.7": 0.3,
+      "mean_nearest_train_cosine": 0.814212441444397,
+      "top_wrong_class": ""
+    },
+    {
+      "set": "robot",
+      "view_id": "TOP",
+      "images": 10,
+      "accuracy_mug": 1.0,
+      "mean_p_mug": 0.7767676115036011,
+      "mean_entropy_nats": 0.6988258303250716,
+      "share_entropy_le_0.7": 0.5,
+      "mean_nearest_train_cosine": 0.8126753568649292,
+      "top_wrong_class": ""
+    },
+    {
+      "set": "robot",
+      "view_id": "BACK",
+      "images": 10,
+      "accuracy_mug": 1.0,
+      "mean_p_mug": 0.5700857043266296,
+      "mean_entropy_nats": 1.1368110663659623,
+      "share_entropy_le_0.7": 0.1,
+      "mean_nearest_train_cosine": 0.7803317308425903,
+      "top_wrong_class": ""
+    },
+    {
+      "set": "robot",
+      "view_id": "CLOSER",
+      "images": 10,
+      "accuracy_mug": 1.0,
+      "mean_p_mug": 0.82367342710495,
+      "mean_entropy_nats": 0.5739870671468608,
+      "share_entropy_le_0.7": 0.6,
+      "mean_nearest_train_cosine": 0.7943741083145142,
+      "top_wrong_class": ""
+    },
+    {
+      "set": "robot",
+      "view_id": "ALL",
+      "images": 60,
+      "accuracy_mug": 1.0,
+      "mean_p_mug": 0.7218639850616455,
+      "mean_entropy_nats": 0.8420525633232178,
+      "share_entropy_le_0.7": 0.3333333333333333,
+      "mean_nearest_train_cosine": 0.8051764965057373,
+      "top_wrong_class": ""
+    },
+    {
+      "set": "bank_unseen_mugs",
+      "view_id": "FRONT",
+      "images": 50,
+      "accuracy_mug": 0.6,
+      "mean_p_mug": 0.4982335567474365,
+      "mean_entropy_nats": 1.0371357187831034,
+      "share_entropy_le_0.7": 0.22,
+      "mean_nearest_train_cosine": 0.9163674712181091,
+      "top_wrong_class": "can"
+    },
+    {
+      "set": "bank_unseen_mugs",
+      "view_id": "LEFT",
+      "images": 50,
+      "accuracy_mug": 0.66,
+      "mean_p_mug": 0.48971885442733765,
+      "mean_entropy_nats": 1.0539228599075963,
+      "share_entropy_le_0.7": 0.18,
+      "mean_nearest_train_cosine": 0.9124206304550171,
+      "top_wrong_class": "can"
+    },
+    {
+      "set": "bank_unseen_mugs",
+      "view_id": "RIGHT",
+      "images": 50,
+      "accuracy_mug": 0.68,
+      "mean_p_mug": 0.4949885606765747,
+      "mean_entropy_nats": 1.0411610479941913,
+      "share_entropy_le_0.7": 0.2,
+      "mean_nearest_train_cosine": 0.9152836799621582,
+      "top_wrong_class": "camera"
+    },
+    {
+      "set": "bank_unseen_mugs",
+      "view_id": "TOP",
+      "images": 50,
+      "accuracy_mug": 0.66,
+      "mean_p_mug": 0.5042712688446045,
+      "mean_entropy_nats": 1.054574701027234,
+      "share_entropy_le_0.7": 0.22,
+      "mean_nearest_train_cosine": 0.9149660468101501,
+      "top_wrong_class": "bowl"
+    },
+    {
+      "set": "bank_unseen_mugs",
+      "view_id": "BACK",
+      "images": 50,
+      "accuracy_mug": 0.64,
+      "mean_p_mug": 0.4961546063423157,
+      "mean_entropy_nats": 1.0150448314643865,
+      "share_entropy_le_0.7": 0.22,
+      "mean_nearest_train_cosine": 0.9174807071685791,
+      "top_wrong_class": "can"
+    },
+    {
+      "set": "bank_unseen_mugs",
+      "view_id": "CLOSER",
+      "images": 50,
+      "accuracy_mug": 0.8,
+      "mean_p_mug": 0.6532811522483826,
+      "mean_entropy_nats": 0.8038471472749652,
+      "share_entropy_le_0.7": 0.4,
+      "mean_nearest_train_cosine": 0.8560253977775574,
+      "top_wrong_class": "can"
+    },
+    {
+      "set": "bank_unseen_mugs",
+      "view_id": "ALL",
+      "images": 300,
+      "accuracy_mug": 0.6733333333333333,
+      "mean_p_mug": 0.5227746367454529,
+      "mean_entropy_nats": 1.0009477177419128,
+      "share_entropy_le_0.7": 0.24,
+      "mean_nearest_train_cosine": 0.9054239988327026,
+      "top_wrong_class": "can"
+    }
+  ],
+  "fused": [
+    {
+      "set": "protocol",
+      "views": "FRONT",
+      "starts": 10,
+      "accuracy_mug": 0.6,
+      "mean_entropy_nats": 1.2384886553474828
+    },
+    {
+      "set": "protocol",
+      "views": "FRONT+CLOSER",
+      "starts": 10,
+      "accuracy_mug": 1.0,
+      "mean_entropy_nats": 1.0129771098519416
+    },
+    {
+      "set": "protocol",
+      "views": "FRONT+LEFT+TOP+BACK",
+      "starts": 10,
+      "accuracy_mug": 1.0,
+      "mean_entropy_nats": 1.3579173127894417
+    },
+    {
+      "set": "protocol",
+      "views": "all_six",
+      "starts": 10,
+      "accuracy_mug": 1.0,
+      "mean_entropy_nats": 1.2680187020042806
+    },
+    {
+      "set": "robot",
+      "views": "FRONT",
+      "starts": 10,
+      "accuracy_mug": 1.0,
+      "mean_entropy_nats": 0.8680831133371291
+    },
+    {
+      "set": "robot",
+      "views": "FRONT+CLOSER",
+      "starts": 10,
+      "accuracy_mug": 1.0,
+      "mean_entropy_nats": 0.7734357325657901
+    },
+    {
+      "set": "robot",
+      "views": "FRONT+LEFT+TOP+BACK",
+      "starts": 10,
+      "accuracy_mug": 1.0,
+      "mean_entropy_nats": 0.9630479158243249
+    },
+    {
+      "set": "robot",
+      "views": "all_six",
+      "starts": 10,
+      "accuracy_mug": 1.0,
+      "mean_entropy_nats": 0.9568842911113018
+    },
+    {
+      "set": "bank_unseen_mugs",
+      "views": "FRONT",
+      "starts": 50,
+      "accuracy_mug": 0.6,
+      "mean_entropy_nats": 1.0371357187831034
+    },
+    {
+      "set": "bank_unseen_mugs",
+      "views": "FRONT+CLOSER",
+      "starts": 50,
+      "accuracy_mug": 0.82,
+      "mean_entropy_nats": 1.0101374403726937
+    },
+    {
+      "set": "bank_unseen_mugs",
+      "views": "FRONT+LEFT+TOP+BACK",
+      "starts": 50,
+      "accuracy_mug": 0.86,
+      "mean_entropy_nats": 1.2459252990351115
+    },
+    {
+      "set": "bank_unseen_mugs",
+      "views": "all_six",
+      "starts": 50,
+      "accuracy_mug": 0.86,
+      "mean_entropy_nats": 1.21377261153227
+    }
+  ],
+  "paired_robot_protocol_embedding_cosine": {
+    "mean": 0.7945925484100977,
+    "min": 0.6678057909011841,
+    "max": 0.8935987949371338
+  },
+  "robot_render_checks": {
+    "failed_moves": 0,
+    "max_camera_position_error_m": 0.000641164665141685,
+    "physx_contacts": 0
+  }
+}

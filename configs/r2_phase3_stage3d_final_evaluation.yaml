@@ -1,0 +1,99 @@
+# R2 Phase 3, stage 3D: matrix-based reranking check and the final closed-loop evaluation
+# (docs/r2_phase3_stage3d_final_evaluation.md).
+#
+# No model is trained and no parameter is searched. The recognizer, mean fusion, the six views, the four-view
+# budget, the endpoint feasibility mask, the R3 risk model, both STOP rules, the scenes, the planner, the
+# collision margins and the execution checks are the stage-3B/3C ones, unchanged
+# (configs/r2_phase3_stage3c_cost_aware_selection.yaml and the files it names).
+#
+# Everything in this file was fixed BEFORE the development check was run: the development scenes, the methods,
+# the acceptance rule for matrix reranking, the fallback, the final methods and scenes, and the episode caps.
+# The SHA-256 of this file is stored in the provenance of every run and in the frozen manifest.
+phase: r2_phase3_stage3d_final_evaluation
+stage3c_config: configs/r2_phase3_stage3c_cost_aware_selection.yaml
+conditions: [normal, low_light, partial_occlusion]
+
+protocol:                            # unchanged; repeated here so that the manifest is self-contained
+  max_views: 4
+  min_views: 2
+  stop_rate_per_s: 0.10              # risk-cost STOP, frozen in stage 3B
+  entropy_threshold: 0.7000000000000001   # entropy STOP, the frozen stage-2 rule
+  fusion: mean
+
+reranking:
+  selector: ppo_bc_nostop            # frozen v3 PPO-BC-NoSTOP, seed 11
+  move_weight: 1.0                   # per second; selected in stage 3C on 216 policy_val scenes, not searched here
+  matrix:
+    # Mean planned duration per directed view pair, planning only, 12 training objects x 3 conditions
+    # (stage 3C). Reused as it is; no new matrix is measured.
+    path: docs/results/r2_phase3_stage3c/cost_matrix_training_objects.csv
+    sha256: 829f9cafef34389196752c5ebbfdeef6c147cda933783c49286440c72e8d4794    # LF line endings
+    column: training_objects_mean_planned_s
+    unit: seconds
+    # A candidate without a valid entry: the decision falls back to the frozen selector's choice and is
+    # counted (the stage-3C fallback). The table must contain all 30 directed pairs or it is rejected.
+    missing_entry: fall_back_to_original_selector
+    require_complete: true
+
+methods:
+  fixed_risk_cost:    {selector: fixed_sequence, stop_rule: risk_cost}
+  ppo_entropy:        {selector: ppo_bc_nostop,  stop_rule: entropy}
+  ppo_risk_cost:      {selector: ppo_bc_nostop,  stop_rule: risk_cost}
+  ppo_online_rerank:  {selector: ppo_bc_nostop,  stop_rule: risk_cost, move_weight: 1.0, rank_cost: online_plan}
+  ppo_matrix_rerank:  {selector: ppo_bc_nostop,  stop_rule: risk_cost, move_weight: 1.0, rank_cost: matrix}
+
+roles:
+  cost_matrix: train                 # stage 3C, planning only
+  development: policy_val            # the matrix decision
+  final_evaluation: final_test       # read only by `run --stage eval`, after the manifest is frozen and committed
+
+smoke:                               # technical check of the five code paths; not a result
+  split: policy_val
+  class_name: mug
+  object_index: 1                    # the second policy_val mug by id: not one of the development scenes below
+  starts: [0]
+  conditions: [normal]
+  methods: [fixed_risk_cost, ppo_entropy, ppo_risk_cost, ppo_online_rerank, ppo_matrix_rerank]
+
+development:
+  split: policy_val
+  objects_per_class: 1               # the first policy_val object of each class by id: 6 objects
+  starts: [0]                        # one orientation
+  methods: [ppo_risk_cost, ppo_online_rerank, ppo_matrix_rerank]   # 3 x 6 x 3 conditions = 54 episodes, one session per condition
+  max_episodes: 54
+  # Offline check on stored stage-3C logs before the robot runs: every logged PPO reranking decision on
+  # policy_val has the logits and the planned seconds of all candidates, so the matrix choice on the same state
+  # is computed, not replayed. dev_test logs are reported next to it and are not part of the decision.
+  logged_decisions: {stages: [pilot, extend], method_prefix: c5_ppo_w, reported_only: [eval, repeat]}
+  acceptance:
+    # Matrix reranking replaces online reranking as F3 only if ALL hold. A screening check on 18 matched
+    # scenes, not an equivalence test: one changed episode is 5.6 points of success and about 10% of the mean
+    # motion time, which is why the tolerances are one episode and 10%.
+    logged_choice_agreement_min: 0.95        # same chosen view as the online ranking on the logged policy_val states
+    success_shortfall_max_episodes: 1        # task successes >= online reranking - 1
+    motion_time_ratio_max: 1.10              # mean simulated motion time <= 1.10 x online reranking
+    overhead: lower_candidate_plans_and_cost_estimation_wall_time
+    safety: no_more_motion_failures_or_contacts_than_online_and_no_matrix_fallback
+  # If the matrix is rejected, F3 is the stage-3C online reranking (selected on 216 policy_val scenes there),
+  # unless it has a motion failure or a contact in this check; then F3 is omitted.
+  if_rejected: online_reranking_unless_unsafe_here
+
+final:
+  split: final_test
+  starts: [0]                        # one predeclared orientation per object: the first start of the established protocol
+  # F3 is ppo_matrix_rerank or ppo_online_rerank as decided on development, or absent.
+  methods: {F0: fixed_risk_cost, F1: ppo_entropy, F2: ppo_risk_cost, F3: decided_on_development}
+  comparisons:
+    adaptive_stopping: [F2, F1]
+    cost_aware_selection: [F3, F2]
+    learned_cost_aware_vs_fixed: [F3, F0]
+    combined: [F3, F1]
+    ppo_vs_fixed_same_stop: [F2, F0]
+  max_episodes: 360                  # 30 objects x 1 start x 3 conditions x 4 methods
+  repeats: none
+
+reliability_reference:               # stage 3B's, unchanged; reported, not optimized
+  normal_task_success_min: 0.95
+  max_drop_below_normal: 0.05
+
+bootstrap: {samples: 2000, seed: 20261126, cluster: object}

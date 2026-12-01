@@ -1,0 +1,1004 @@
+{
+ "created": "2026-11-25 16:12:21",
+ "frozen": true,
+ "config_sha256": "e480a7bc67cd0afe3fa28ee41701ac8c2c129b4724c9e2e218e07e37e9c6d756",
+ "pilot_screening_sha256": "97ad273ec8d103313bdfe298a1d3a291a4eefb042564787fd375746faaa4738a",
+ "protocol": {
+  "max_views": 4,
+  "min_views": 2,
+  "stop_rate_per_s": 0.1,
+  "fusion": "mean"
+ },
+ "roles": {
+  "cost_matrix": "train",
+  "ppo_training": "train",
+  "selection": "policy_val",
+  "exploratory_evaluation": "dev_test",
+  "final_test": "never_read"
+ },
+ "development": {
+  "split": "policy_val",
+  "starts": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "conditions": [
+   "normal",
+   "low_light",
+   "partial_occlusion"
+  ],
+  "scenes_per_method": 216,
+  "provenance_fingerprints": {
+   "pilot": "c15af81652759dc673930cad98b07dd55293a6f0841c97997d1e102f1104a164",
+   "extend": "3ec2f040fcffd913f3f8c385b0669716f2935030d16b0f115381c6f34d567919",
+   "c6dev": "ea894b580f36eeef453cfac90a0bc110d26877196f98683ff87567fce9cd3f56"
+  }
+ },
+ "selected_weights": {
+  "bc_move_only": {
+   "method": "c2_bc_w0.05",
+   "move_weight": 0.05,
+   "nonzero_weight_selected": true,
+   "targets_met_on_development": false,
+   "control": "c1_bc",
+   "candidates_extended": [
+    "c2_bc_w0.05",
+    "c2_bc_w1.00"
+   ]
+  },
+  "ppo_bc_nostop": {
+   "method": "c5_ppo_w1.00",
+   "move_weight": 1.0,
+   "nonzero_weight_selected": true,
+   "targets_met_on_development": false,
+   "control": "c4_ppo",
+   "candidates_extended": [
+    "c5_ppo_w0.50",
+    "c5_ppo_w1.00"
+   ]
+  }
+ },
+ "relative_screening": {
+  "c2_bc_w0.05": {
+   "control": "c1_bc",
+   "passes": true,
+   "not_worse": true,
+   "cheaper": false,
+   "better": true,
+   "task_success": 0.8287037037037037,
+   "control_task_success": 0.7824074074074074,
+   "mean_motion_time_s": 4.252893518518518,
+   "control_mean_motion_time_s": 4.297839506172839
+  },
+  "c2_bc_w1.00": {
+   "control": "c1_bc",
+   "passes": true,
+   "not_worse": true,
+   "cheaper": true,
+   "better": true,
+   "task_success": 0.8240740740740741,
+   "control_task_success": 0.7824074074074074,
+   "mean_motion_time_s": 3.5789737654320986,
+   "control_mean_motion_time_s": 4.297839506172839
+  },
+  "c5_ppo_w0.50": {
+   "control": "c4_ppo",
+   "passes": false,
+   "not_worse": true,
+   "cheaper": false,
+   "better": false,
+   "task_success": 0.8796296296296297,
+   "control_task_success": 0.8842592592592593,
+   "mean_motion_time_s": 2.82295524691358,
+   "control_mean_motion_time_s": 2.9285879629629625
+  },
+  "c5_ppo_w1.00": {
+   "control": "c4_ppo",
+   "passes": true,
+   "not_worse": true,
+   "cheaper": true,
+   "better": false,
+   "task_success": 0.8935185185185185,
+   "control_task_success": 0.8842592592592593,
+   "mean_motion_time_s": 2.740779320987654,
+   "control_mean_motion_time_s": 2.9285879629629625
+  },
+  "c3_robot_cost_bc": {
+   "control": "c1_bc",
+   "passes": true,
+   "not_worse": true,
+   "cheaper": true,
+   "better": true,
+   "task_success": 0.8333333333333334,
+   "control_task_success": 0.7824074074074074,
+   "mean_motion_time_s": 3.9027777777777777,
+   "control_mean_motion_time_s": 4.297839506172839
+  },
+  "c6_ppo_robot_cost": {
+   "control": "c4_ppo",
+   "passes": true,
+   "not_worse": true,
+   "cheaper": true,
+   "better": true,
+   "task_success": 0.9074074074074074,
+   "control_task_success": 0.8842592592592593,
+   "mean_motion_time_s": 2.6837577160493824,
+   "control_mean_motion_time_s": 2.9285879629629625
+  }
+ },
+ "reliability_reference": {
+  "normal_task_success_min": 0.95,
+  "max_drop_below_normal": 0.05
+ },
+ "cost_matrix": {
+  "source": "planning only, training objects, T2-Table scenes",
+  "scenes": 36,
+  "directed_pairs": 30,
+  "validation_on_development_moves": {
+   "moves": 4481,
+   "spearman": 0.9677032954051876,
+   "mean_abs_error_s": 0.06255238672985697,
+   "p95_abs_error_s": 0.25573976904925244,
+   "directed_pairs_in_matrix": 30
+  },
+  "pairs": {
+   "BACK>CLOSER": {
+    "mean_s": 2.7734752728410847,
+    "sd_s": 0.2388371271045033,
+    "n": 36
+   },
+   "BACK>FRONT": {
+    "mean_s": 2.7741880524463003,
+    "sd_s": 0.16503690362804696,
+    "n": 36
+   },
+   "BACK>LEFT": {
+    "mean_s": 2.1733381984053874,
+    "sd_s": 0.045649559529538114,
+    "n": 36
+   },
+   "BACK>RIGHT": {
+    "mean_s": 1.064953922177121,
+    "sd_s": 0.003653046295964717,
+    "n": 36
+   },
+   "BACK>TOP": {
+    "mean_s": 2.5526747483693866,
+    "sd_s": 0.019307955566044244,
+    "n": 36
+   },
+   "CLOSER>BACK": {
+    "mean_s": 2.3421063715568304,
+    "sd_s": 0.10999827962594041,
+    "n": 36
+   },
+   "CLOSER>FRONT": {
+    "mean_s": 0.7288458532656361,
+    "sd_s": 0.025841973657781528,
+    "n": 36
+   },
+   "CLOSER>LEFT": {
+    "mean_s": 4.602072311225014,
+    "sd_s": 0.2768970392368835,
+    "n": 36
+   },
+   "CLOSER>RIGHT": {
+    "mean_s": 2.661710932794378,
+    "sd_s": 0.21354335916757822,
+    "n": 36
+   },
+   "CLOSER>TOP": {
+    "mean_s": 1.6354118361975918,
+    "sd_s": 0.054169172589438534,
+    "n": 36
+   },
+   "FRONT>BACK": {
+    "mean_s": 2.3610269610986214,
+    "sd_s": 0.0975668059127548,
+    "n": 36
+   },
+   "FRONT>CLOSER": {
+    "mean_s": 0.7288458532656361,
+    "sd_s": 0.025841973657781528,
+    "n": 36
+   },
+   "FRONT>LEFT": {
+    "mean_s": 4.235087680053525,
+    "sd_s": 0.11420383394313481,
+    "n": 36
+   },
+   "FRONT>RIGHT": {
+    "mean_s": 2.344265480486243,
+    "sd_s": 0.010461904677485047,
+    "n": 36
+   },
+   "FRONT>TOP": {
+    "mean_s": 1.7214888323678983,
+    "sd_s": 0.03238991402255008,
+    "n": 36
+   },
+   "LEFT>BACK": {
+    "mean_s": 2.1733381984053874,
+    "sd_s": 0.045649559529538114,
+    "n": 36
+   },
+   "LEFT>CLOSER": {
+    "mean_s": 4.082056169567624,
+    "sd_s": 0.23965396419710305,
+    "n": 36
+   },
+   "LEFT>FRONT": {
+    "mean_s": 4.639104059925778,
+    "sd_s": 0.2476712628925471,
+    "n": 36
+   },
+   "LEFT>RIGHT": {
+    "mean_s": 3.371407698398514,
+    "sd_s": 0.0870792346012083,
+    "n": 36
+   },
+   "LEFT>TOP": {
+    "mean_s": 4.039972139580245,
+    "sd_s": 0.24554731815901845,
+    "n": 36
+   },
+   "RIGHT>BACK": {
+    "mean_s": 1.064953922177121,
+    "sd_s": 0.003653046295964717,
+    "n": 36
+   },
+   "RIGHT>CLOSER": {
+    "mean_s": 3.023039856988398,
+    "sd_s": 0.25194949747546835,
+    "n": 36
+   },
+   "RIGHT>FRONT": {
+    "mean_s": 2.344265480486243,
+    "sd_s": 0.010461904677485047,
+    "n": 36
+   },
+   "RIGHT>LEFT": {
+    "mean_s": 3.18097551083964,
+    "sd_s": 0.3330399177696709,
+    "n": 36
+   },
+   "RIGHT>TOP": {
+    "mean_s": 1.6828604048272828,
+    "sd_s": 0.02546245102326915,
+    "n": 36
+   },
+   "TOP>BACK": {
+    "mean_s": 2.5471900143162727,
+    "sd_s": 0.011175262912382845,
+    "n": 36
+   },
+   "TOP>CLOSER": {
+    "mean_s": 1.6354118361975918,
+    "sd_s": 0.054169172589438534,
+    "n": 36
+   },
+   "TOP>FRONT": {
+    "mean_s": 1.7214888323678983,
+    "sd_s": 0.03238991402255008,
+    "n": 36
+   },
+   "TOP>LEFT": {
+    "mean_s": 3.961749809073198,
+    "sd_s": 0.14532417134427703,
+    "n": 36
+   },
+   "TOP>RIGHT": {
+    "mean_s": 1.6828604048272828,
+    "sd_s": 0.02546245102326915,
+    "n": 36
+   }
+  }
+ },
+ "ppo_training_gate": {
+  "decision": "train",
+  "reason": "PPO reranking is not competitive with Fixed Sequence, development shows a plausible benefit of cost-awareness, and a clean cost matrix exists",
+  "decided": "2026-11-25 15:32:55",
+  "ppo_reranking_passes_relative_screening": true,
+  "competitive_with_fixed": false,
+  "selected_ppo": {
+   "method": "c5_ppo_w1.00",
+   "task_success": 0.8935185185185185,
+   "mean_motion_time_s": 2.740779320987654
+  },
+  "fixed": {
+   "task_success": 0.8981481481481481,
+   "mean_motion_time_s": 2.552932098765432
+  },
+  "original_ppo": {
+   "task_success": 0.8842592592592593,
+   "mean_motion_time_s": 2.9285879629629625
+  },
+  "ppo_weights_with_qualifying_cost_reduction": [
+   "c5_ppo_w1.00"
+  ],
+  "robot_cost_bc_passes_screening": true,
+  "plausible_benefit": true,
+  "matrix_ok": true,
+  "dev_test_runs_of_this_stage_before_decision": 0
+ },
+ "robot_cost_bc_usable": true,
+ "checkpoints_sha256": {
+  "bc_move_only": "0bc9fd5ccc03a5f0c353585819fc6d43afe896a4ba6b92ac329b29d92e8bdd5a",
+  "ppo_bc_nostop": "7a410f9936cc83ed01ffa838ec0a5b7dc23c54b307c1025a7771e3d65434ede5",
+  "robot_cost_bc": "44801dcd69e5e8b00ffc40b5803988507e2b9e45a526697b9f58bf7bfda62024",
+  "ppo_robot_cost": "cf69af216b3c4557ab6e01d532273844b755d7ee9c01f4ba47572fdf104b91b3"
+ },
+ "c7_cheapest_promoted": true,
+ "methods": {
+  "c0_fixed": {
+   "selector": "fixed_sequence",
+   "move_weight": 0.0,
+   "stop_rate": 0.1,
+   "min_views": 2,
+   "max_views": 4
+  },
+  "c1_bc": {
+   "selector": "bc_move_only",
+   "move_weight": 0.0,
+   "stop_rate": 0.1,
+   "min_views": 2,
+   "max_views": 4
+  },
+  "c4_ppo": {
+   "selector": "ppo_bc_nostop",
+   "move_weight": 0.0,
+   "stop_rate": 0.1,
+   "min_views": 2,
+   "max_views": 4
+  },
+  "c2_bc_w0.05": {
+   "selector": "bc_move_only",
+   "move_weight": 0.05,
+   "stop_rate": 0.1,
+   "min_views": 2,
+   "max_views": 4
+  },
+  "c5_ppo_w1.00": {
+   "selector": "ppo_bc_nostop",
+   "move_weight": 1.0,
+   "stop_rate": 0.1,
+   "min_views": 2,
+   "max_views": 4
+  },
+  "c3_robot_cost_bc": {
+   "selector": "robot_cost_bc",
+   "move_weight": 0.0,
+   "stop_rate": 0.1,
+   "min_views": 2,
+   "max_views": 4
+  },
+  "c6_ppo_robot_cost": {
+   "selector": "ppo_robot_cost",
+   "move_weight": 0.0,
+   "stop_rate": 0.1,
+   "min_views": 2,
+   "max_views": 4
+  },
+  "c7_cheapest": {
+   "selector": "cheapest_feasible",
+   "move_weight": 0.0,
+   "stop_rate": 0.1,
+   "min_views": 2,
+   "max_views": 4
+  }
+ },
+ "run_methods": [
+  "c0_fixed",
+  "c1_bc",
+  "c4_ppo",
+  "c2_bc_w0.05",
+  "c5_ppo_w1.00",
+  "c3_robot_cost_bc",
+  "c6_ppo_robot_cost",
+  "c7_cheapest"
+ ],
+ "development_216": {
+  "c0_fixed": {
+   "pooled": {
+    "scheduled": 216,
+    "task_successes": 194,
+    "task_success": 0.8981481481481481,
+    "mean_motion_time_s": 2.552932098765432,
+    "cost_per_successful_task_s": 2.842439862542955,
+    "completed": 216,
+    "accuracy_completed": 0.8981481481481481,
+    "mean_motion_time_successful_s": 2.303479381443299,
+    "mean_views": 2.6805555555555554,
+    "motion_failures": 0,
+    "unresolved_terminations": 0
+   },
+   "by_condition": {
+    "normal": {
+     "scheduled": 72,
+     "task_successes": 65,
+     "task_success": 0.9027777777777778,
+     "mean_motion_time_s": 2.249537037037037,
+     "cost_per_successful_task_s": 2.491794871794872,
+     "completed": 72,
+     "accuracy_completed": 0.9027777777777778,
+     "mean_motion_time_successful_s": 2.1506410256410255,
+     "mean_views": 2.5555555555555554,
+     "motion_failures": 0,
+     "unresolved_terminations": 0
+    },
+    "low_light": {
+     "scheduled": 72,
+     "task_successes": 66,
+     "task_success": 0.9166666666666666,
+     "mean_motion_time_s": 2.388888888888889,
+     "cost_per_successful_task_s": 2.606060606060606,
+     "completed": 72,
+     "accuracy_completed": 0.9166666666666666,
+     "mean_motion_time_successful_s": 2.1482323232323233,
+     "mean_views": 2.5972222222222223,
+     "motion_failures": 0,
+     "unresolved_terminations": 0
+    },
+    "partial_occlusion": {
+     "scheduled": 72,
+     "task_successes": 63,
+     "task_success": 0.875,
+     "mean_motion_time_s": 3.0203703703703706,
+     "cost_per_successful_task_s": 3.4518518518518517,
+     "completed": 72,
+     "accuracy_completed": 0.875,
+     "mean_motion_time_successful_s": 2.6238095238095234,
+     "mean_views": 2.888888888888889,
+     "motion_failures": 0,
+     "unresolved_terminations": 0
+    }
+   },
+   "meets_reference": false
+  },
+  "c1_bc": {
+   "pooled": {
+    "scheduled": 216,
+    "task_successes": 169,
+    "task_success": 0.7824074074074074,
+    "mean_motion_time_s": 4.297839506172839,
+    "cost_per_successful_task_s": 5.493096646942801,
+    "completed": 216,
+    "accuracy_completed": 0.7824074074074074,
+    "mean_motion_time_successful_s": 3.7371794871794872,
+    "mean_views": 2.8564814814814814,
+    "motion_failures": 0,
+    "unresolved_terminations": 0
+   },
+   "by_condition": {
+    "normal": {
+     "scheduled": 72,
+     "task_successes": 58,
+     "task_success": 0.8055555555555556,
+     "mean_motion_time_s": 4.297916666666667,
+     "cost_per_successful_task_s": 5.335344827586207,
+     "completed": 72,
+     "accuracy_completed": 0.8055555555555556,
+     "mean_motion_time_successful_s": 3.9909482758620682,
+     "mean_views": 2.9166666666666665,
+     "motion_failures": 0,
+     "unresolved_terminations": 0
+    },
+    "low_light": {
+     "scheduled": 72,
+     "task_successes": 61,
+     "task_success": 0.8472222222222222,
+     "mean_motion_time_s": 3.9381944444444446,
+     "cost_per_successful_task_s": 4.648360655737705,
+     "completed": 72,
+     "accuracy_completed": 0.8472222222222222,
+     "mean_motion_time_successful_s": 3.419808743169399,
+     "mean_views": 2.6527777777777777,
+     "motion_failures": 0,
+     "unresolved_terminations": 0
+    },
+    "partial_occlusion": {
+     "scheduled": 72,
+     "task_successes": 50,
+     "task_success": 0.6944444444444444,
+     "mean_motion_time_s": 4.657407407407407,
+     "cost_per_successful_task_s": 6.706666666666666,
+     "completed": 72,
+     "accuracy_completed": 0.6944444444444444,
+     "mean_motion_time_successful_s": 3.8299999999999996,
+     "mean_views": 3.0,
+     "motion_failures": 0,
+     "unresolved_terminations": 0
+    }
+   },
+   "meets_reference": false
+  },
+  "c2_bc_w0.05": {
+   "pooled": {
+    "scheduled": 216,
+    "task_successes": 179,
+    "task_success": 0.8287037037037037,
+    "mean_motion_time_s": 4.252893518518518,
+    "cost_per_successful_task_s": 5.131983240223463,
+    "completed": 216,
+    "accuracy_completed": 0.8287037037037037,
+    "mean_motion_time_successful_s": 3.9253724394785845,
+    "mean_views": 2.8425925925925926,
+    "motion_failures": 0,
+    "unresolved_terminations": 0
+   },
+   "by_condition": {
+    "normal": {
+     "scheduled": 72,
+     "task_successes": 61,
+     "task_success": 0.8472222222222222,
+     "mean_motion_time_s": 4.184722222222223,
+     "cost_per_successful_task_s": 4.939344262295082,
+     "completed": 72,
+     "accuracy_completed": 0.8472222222222222,
+     "mean_motion_time_successful_s": 3.9639344262295078,
+     "mean_views": 2.861111111111111,
+     "motion_failures": 0,
+     "unresolved_terminations": 0
+    },
+    "low_light": {
+     "scheduled": 72,
+     "task_successes": 63,
+     "task_success": 0.875,
+     "mean_motion_time_s": 4.139351851851853,
+     "cost_per_successful_task_s": 4.730687830687831,
+     "completed": 72,
+     "accuracy_completed": 0.875,
+     "mean_motion_time_successful_s": 3.8437830687830687,
+     "mean_views": 2.7916666666666665,
+     "motion_failures": 0,
+     "unresolved_terminations": 0
+    },
+    "partial_occlusion": {
+     "scheduled": 72,
+     "task_successes": 55,
+     "task_success": 0.7638888888888888,
+     "mean_motion_time_s": 4.434606481481482,
+     "cost_per_successful_task_s": 5.805303030303031,
+     "completed": 72,
+     "accuracy_completed": 0.7638888888888888,
+     "mean_motion_time_successful_s": 3.9760606060606056,
+     "mean_views": 2.875,
+     "motion_failures": 0,
+     "unresolved_terminations": 0
+    }
+   },
+   "meets_reference": false
+  },
+  "c2_bc_w1.00": {
+   "pooled": {
+    "scheduled": 216,
+    "task_successes": 178,
+    "task_success": 0.8240740740740741,
+    "mean_motion_time_s": 3.5789737654320986,
+    "cost_per_successful_task_s": 4.343024344569288,
+    "completed": 216,
+    "accuracy_completed": 0.8240740740740741,
+    "mean_motion_time_successful_s": 3.281694756554307,
+    "mean_views": 2.888888888888889,
+    "motion_failures": 0,
+    "unresolved_terminations": 0
+   },
+   "by_condition": {
+    "normal": {
+     "scheduled": 72,
+     "task_successes": 59,
+     "task_success": 0.8194444444444444,
+     "mean_motion_time_s": 3.417939814814815,
+     "cost_per_successful_task_s": 4.171045197740113,
+     "completed": 72,
+     "accuracy_completed": 0.8194444444444444,
+     "mean_motion_time_successful_s": 3.320621468926553,
+     "mean_views": 2.8055555555555554,
+     "motion_failures": 0,
+     "unresolved_terminations": 0
+    },
+    "low_light": {
+     "scheduled": 72,
+     "task_successes": 63,
+     "task_success": 0.875,
+     "mean_motion_time_s": 3.3483796296296298,
+     "cost_per_successful_task_s": 3.8267195767195767,
+     "completed": 72,
+     "accuracy_completed": 0.875,
+     "mean_motion_time_successful_s": 2.9712962962962965,
+     "mean_views": 2.8333333333333335,
+     "motion_failures": 0,
+     "unresolved_terminations": 0
+    },
+    "partial_occlusion": {
+     "scheduled": 72,
+     "task_successes": 56,
+     "task_success": 0.7777777777777778,
+     "mean_motion_time_s": 3.9706018518518515,
+     "cost_per_successful_task_s": 5.1050595238095235,
+     "completed": 72,
+     "accuracy_completed": 0.7777777777777778,
+     "mean_motion_time_successful_s": 3.5898809523809523,
+     "mean_views": 3.0277777777777777,
+     "motion_failures": 0,
+     "unresolved_terminations": 0
+    }
+   },
+   "meets_reference": false
+  },
+  "c3_robot_cost_bc": {
+   "pooled": {
+    "scheduled": 216,
+    "task_successes": 180,
+    "task_success": 0.8333333333333334,
+    "mean_motion_time_s": 3.9027777777777777,
+    "cost_per_successful_task_s": 4.683333333333334,
+    "completed": 216,
+    "accuracy_completed": 0.8333333333333334,
+    "mean_motion_time_successful_s": 3.695694444444444,
+    "mean_views": 2.8703703703703702,
+    "motion_failures": 0,
+    "unresolved_terminations": 0
+   },
+   "by_condition": {
+    "normal": {
+     "scheduled": 72,
+     "task_successes": 60,
+     "task_success": 0.8333333333333334,
+     "mean_motion_time_s": 3.7561342592592593,
+     "cost_per_successful_task_s": 4.507361111111111,
+     "completed": 72,
+     "accuracy_completed": 0.8333333333333334,
+     "mean_motion_time_successful_s": 3.7944444444444443,
+     "mean_views": 2.7777777777777777,
+     "motion_failures": 0,
+     "unresolved_terminations": 0
+    },
+    "low_light": {
+     "scheduled": 72,
+     "task_successes": 61,
+     "task_success": 0.8472222222222222,
+     "mean_motion_time_s": 3.643287037037037,
+     "cost_per_successful_task_s": 4.300273224043716,
+     "completed": 72,
+     "accuracy_completed": 0.8472222222222222,
+     "mean_motion_time_successful_s": 3.230327868852459,
+     "mean_views": 2.8055555555555554,
+     "motion_failures": 0,
+     "unresolved_terminations": 0
+    },
+    "partial_occlusion": {
+     "scheduled": 72,
+     "task_successes": 59,
+     "task_success": 0.8194444444444444,
+     "mean_motion_time_s": 4.308912037037037,
+     "cost_per_successful_task_s": 5.258333333333334,
+     "completed": 72,
+     "accuracy_completed": 0.8194444444444444,
+     "mean_motion_time_successful_s": 4.07641242937853,
+     "mean_views": 3.0277777777777777,
+     "motion_failures": 0,
+     "unresolved_terminations": 0
+    }
+   },
+   "meets_reference": false
+  },
+  "c4_ppo": {
+   "pooled": {
+    "scheduled": 216,
+    "task_successes": 191,
+    "task_success": 0.8842592592592593,
+    "mean_motion_time_s": 2.9285879629629625,
+    "cost_per_successful_task_s": 3.3119109947643977,
+    "completed": 216,
+    "accuracy_completed": 0.8842592592592593,
+    "mean_motion_time_successful_s": 2.5150087260034897,
+    "mean_views": 2.490740740740741,
+    "motion_failures": 0,
+    "unresolved_terminations": 0
+   },
+   "by_condition": {
+    "normal": {
+     "scheduled": 72,
+     "task_successes": 65,
+     "task_success": 0.9027777777777778,
+     "mean_motion_time_s": 2.640162037037037,
+     "cost_per_successful_task_s": 2.9244871794871794,
+     "completed": 72,
+     "accuracy_completed": 0.9027777777777778,
+     "mean_motion_time_successful_s": 2.4553846153846153,
+     "mean_views": 2.4027777777777777,
+     "motion_failures": 0,
+     "unresolved_terminations": 0
+    },
+    "low_light": {
+     "scheduled": 72,
+     "task_successes": 67,
+     "task_success": 0.9305555555555556,
+     "mean_motion_time_s": 2.7930555555555556,
+     "cost_per_successful_task_s": 3.0014925373134327,
+     "completed": 72,
+     "accuracy_completed": 0.9305555555555556,
+     "mean_motion_time_successful_s": 2.388805970149254,
+     "mean_views": 2.4166666666666665,
+     "motion_failures": 0,
+     "unresolved_terminations": 0
+    },
+    "partial_occlusion": {
+     "scheduled": 72,
+     "task_successes": 59,
+     "task_success": 0.8194444444444444,
+     "mean_motion_time_s": 3.352546296296296,
+     "cost_per_successful_task_s": 4.091242937853107,
+     "completed": 72,
+     "accuracy_completed": 0.8194444444444444,
+     "mean_motion_time_successful_s": 2.7240112994350283,
+     "mean_views": 2.6527777777777777,
+     "motion_failures": 0,
+     "unresolved_terminations": 0
+    }
+   },
+   "meets_reference": false
+  },
+  "c5_ppo_w0.50": {
+   "pooled": {
+    "scheduled": 216,
+    "task_successes": 190,
+    "task_success": 0.8796296296296297,
+    "mean_motion_time_s": 2.82295524691358,
+    "cost_per_successful_task_s": 3.209254385964912,
+    "completed": 216,
+    "accuracy_completed": 0.8796296296296297,
+    "mean_motion_time_successful_s": 2.3963596491228065,
+    "mean_views": 2.5324074074074074,
+    "motion_failures": 0,
+    "unresolved_terminations": 0
+   },
+   "by_condition": {
+    "normal": {
+     "scheduled": 72,
+     "task_successes": 65,
+     "task_success": 0.9027777777777778,
+     "mean_motion_time_s": 2.6038194444444445,
+     "cost_per_successful_task_s": 2.884230769230769,
+     "completed": 72,
+     "accuracy_completed": 0.9027777777777778,
+     "mean_motion_time_successful_s": 2.454487179487179,
+     "mean_views": 2.4722222222222223,
+     "motion_failures": 0,
+     "unresolved_terminations": 0
+    },
+    "low_light": {
+     "scheduled": 72,
+     "task_successes": 66,
+     "task_success": 0.9166666666666666,
+     "mean_motion_time_s": 2.4390046296296295,
+     "cost_per_successful_task_s": 2.660732323232323,
+     "completed": 72,
+     "accuracy_completed": 0.9166666666666666,
+     "mean_motion_time_successful_s": 2.052020202020202,
+     "mean_views": 2.4027777777777777,
+     "motion_failures": 0,
+     "unresolved_terminations": 0
+    },
+    "partial_occlusion": {
+     "scheduled": 72,
+     "task_successes": 59,
+     "task_success": 0.8194444444444444,
+     "mean_motion_time_s": 3.426041666666667,
+     "cost_per_successful_task_s": 4.180932203389831,
+     "completed": 72,
+     "accuracy_completed": 0.8194444444444444,
+     "mean_motion_time_successful_s": 2.717514124293785,
+     "mean_views": 2.7222222222222223,
+     "motion_failures": 0,
+     "unresolved_terminations": 0
+    }
+   },
+   "meets_reference": false
+  },
+  "c5_ppo_w1.00": {
+   "pooled": {
+    "scheduled": 216,
+    "task_successes": 193,
+    "task_success": 0.8935185185185185,
+    "mean_motion_time_s": 2.740779320987654,
+    "cost_per_successful_task_s": 3.0674006908462865,
+    "completed": 216,
+    "accuracy_completed": 0.8935185185185185,
+    "mean_motion_time_successful_s": 2.315716753022452,
+    "mean_views": 2.5694444444444446,
+    "motion_failures": 0,
+    "unresolved_terminations": 0
+   },
+   "by_condition": {
+    "normal": {
+     "scheduled": 72,
+     "task_successes": 66,
+     "task_success": 0.9166666666666666,
+     "mean_motion_time_s": 2.3875,
+     "cost_per_successful_task_s": 2.6045454545454545,
+     "completed": 72,
+     "accuracy_completed": 0.9166666666666666,
+     "mean_motion_time_successful_s": 2.227020202020202,
+     "mean_views": 2.4444444444444446,
+     "motion_failures": 0,
+     "unresolved_terminations": 0
+    },
+    "low_light": {
+     "scheduled": 72,
+     "task_successes": 69,
+     "task_success": 0.9583333333333334,
+     "mean_motion_time_s": 2.343634259259259,
+     "cost_per_successful_task_s": 2.4455314009661837,
+     "completed": 72,
+     "accuracy_completed": 0.9583333333333334,
+     "mean_motion_time_successful_s": 2.0845410628019323,
+     "mean_views": 2.4444444444444446,
+     "motion_failures": 0,
+     "unresolved_terminations": 0
+    },
+    "partial_occlusion": {
+     "scheduled": 72,
+     "task_successes": 58,
+     "task_success": 0.8055555555555556,
+     "mean_motion_time_s": 3.491203703703704,
+     "cost_per_successful_task_s": 4.333908045977012,
+     "completed": 72,
+     "accuracy_completed": 0.8055555555555556,
+     "mean_motion_time_successful_s": 2.691666666666666,
+     "mean_views": 2.8194444444444446,
+     "motion_failures": 0,
+     "unresolved_terminations": 0
+    }
+   },
+   "meets_reference": false
+  },
+  "c6_ppo_robot_cost": {
+   "pooled": {
+    "scheduled": 216,
+    "task_successes": 196,
+    "task_success": 0.9074074074074074,
+    "mean_motion_time_s": 2.6837577160493824,
+    "cost_per_successful_task_s": 2.9576105442176868,
+    "completed": 216,
+    "accuracy_completed": 0.9074074074074074,
+    "mean_motion_time_successful_s": 2.4855867346938774,
+    "mean_views": 2.689814814814815,
+    "motion_failures": 0,
+    "unresolved_terminations": 0
+   },
+   "by_condition": {
+    "normal": {
+     "scheduled": 72,
+     "task_successes": 67,
+     "task_success": 0.9305555555555556,
+     "mean_motion_time_s": 2.4300925925925925,
+     "cost_per_successful_task_s": 2.611442786069652,
+     "completed": 72,
+     "accuracy_completed": 0.9305555555555556,
+     "mean_motion_time_successful_s": 2.427363184079602,
+     "mean_views": 2.5694444444444446,
+     "motion_failures": 0,
+     "unresolved_terminations": 0
+    },
+    "low_light": {
+     "scheduled": 72,
+     "task_successes": 68,
+     "task_success": 0.9444444444444444,
+     "mean_motion_time_s": 2.5298611111111113,
+     "cost_per_successful_task_s": 2.6786764705882353,
+     "completed": 72,
+     "accuracy_completed": 0.9444444444444444,
+     "mean_motion_time_successful_s": 2.3340686274509808,
+     "mean_views": 2.638888888888889,
+     "motion_failures": 0,
+     "unresolved_terminations": 0
+    },
+    "partial_occlusion": {
+     "scheduled": 72,
+     "task_successes": 61,
+     "task_success": 0.8472222222222222,
+     "mean_motion_time_s": 3.0913194444444443,
+     "cost_per_successful_task_s": 3.6487704918032784,
+     "completed": 72,
+     "accuracy_completed": 0.8472222222222222,
+     "mean_motion_time_successful_s": 2.7184426229508194,
+     "mean_views": 2.861111111111111,
+     "motion_failures": 0,
+     "unresolved_terminations": 0
+    }
+   },
+   "meets_reference": false
+  },
+  "c7_cheapest": {
+   "pooled": {
+    "scheduled": 216,
+    "task_successes": 196,
+    "task_success": 0.9074074074074074,
+    "mean_motion_time_s": 2.5872685185185187,
+    "cost_per_successful_task_s": 2.851275510204082,
+    "completed": 216,
+    "accuracy_completed": 0.9074074074074074,
+    "mean_motion_time_successful_s": 2.4205357142857142,
+    "mean_views": 2.8055555555555554,
+    "motion_failures": 0,
+    "unresolved_terminations": 0
+   },
+   "by_condition": {
+    "normal": {
+     "scheduled": 72,
+     "task_successes": 66,
+     "task_success": 0.9166666666666666,
+     "mean_motion_time_s": 2.1832175925925927,
+     "cost_per_successful_task_s": 2.381691919191919,
+     "completed": 72,
+     "accuracy_completed": 0.9166666666666666,
+     "mean_motion_time_successful_s": 2.1210858585858587,
+     "mean_views": 2.5972222222222223,
+     "motion_failures": 0,
+     "unresolved_terminations": 0
+    },
+    "low_light": {
+     "scheduled": 72,
+     "task_successes": 70,
+     "task_success": 0.9722222222222222,
+     "mean_motion_time_s": 2.358796296296296,
+     "cost_per_successful_task_s": 2.426190476190476,
+     "completed": 72,
+     "accuracy_completed": 0.9722222222222222,
+     "mean_motion_time_successful_s": 2.3076190476190486,
+     "mean_views": 2.6944444444444446,
+     "motion_failures": 0,
+     "unresolved_terminations": 0
+    },
+    "partial_occlusion": {
+     "scheduled": 72,
+     "task_successes": 60,
+     "task_success": 0.8333333333333334,
+     "mean_motion_time_s": 3.2197916666666666,
+     "cost_per_successful_task_s": 3.86375,
+     "completed": 72,
+     "accuracy_completed": 0.8333333333333334,
+     "mean_motion_time_successful_s": 2.8816666666666664,
+     "mean_views": 3.125,
+     "motion_failures": 0,
+     "unresolved_terminations": 0
+    }
+   },
+   "meets_reference": false
+  }
+ },
+ "evaluation": {
+  "split": "dev_test",
+  "starts": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "required": [
+   "fixed_sequence",
+   "bc_move_only",
+   "ppo_bc_nostop"
+  ],
+  "repeat_starts": [
+   0,
+   1
+  ]
+ },
+ "budget": {
+  "pilot": 1620,
+  "extension": 972,
+  "ppo_robot_cost_development": 216,
+  "evaluation": 1152,
+  "repeat": 576
+ },
+ "bootstrap": {
+  "samples": 2000,
+  "seed": 20261126,
+  "cluster": "object"
+ }
+}

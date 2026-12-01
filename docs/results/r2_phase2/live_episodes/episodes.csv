@@ -1,0 +1,71 @@
+num_views,total_cost_m,total_cost_normalized,prediction,unresolved,termination_reason,policy,start_index,start_yaw_deg,mug_yaw_deg,views,correct,robot_time_s,robot_joint_rad,robot_camera_path_m,robot_moves,robot_moves_success,physx_contacts,max_final_camera_error_m
+4,1.0641,3.0319,0,True,budget_exhausted,fixed_sequence,0,305.09,-305.09,"[""FRONT"", ""CLOSER"", ""TOP"", ""BACK""]",True,5.1333,6.2588,1.3055,3,True,0,0.00020602
+4,1.9,5.4134,0,True,budget_exhausted,coverage,0,305.09,-305.09,"[""FRONT"", ""BACK"", ""LEFT"", ""RIGHT""]",True,7.475,8.7078,2.0782,3,True,0,0.00030082
+1,0,0,0,True,policy_stop,bc_full:11,0,305.09,-305.09,"[""FRONT""]",True,0,0,0,0,True,0,0.00017337
+2,0.49622,1.4139,0,True,policy_stop,ppo_bc:11,0,305.09,-305.09,"[""FRONT"", ""TOP""]",True,1.9583,2.7474,0.55543,1,True,0,0.00021767
+4,1.3849,3.946,0,True,budget_exhausted,ppo_bc_nostop:11,0,305.09,-305.09,"[""FRONT"", ""TOP"", ""LEFT"", ""CLOSER""]",True,10.392,13.073,2.8587,3,True,0,0.00021166
+4,1.4895,4.2439,0,True,budget_exhausted,ppo_scratch:11,0,305.09,-305.09,"[""FRONT"", ""TOP"", ""RIGHT"", ""BACK""]",True,4.9583,6.7557,1.5914,3,True,0,0.00026166
+4,1.6952,4.8299,0,True,budget_exhausted,ppo_scratch_nostop:11,0,305.09,-305.09,"[""FRONT"", ""TOP"", ""RIGHT"", ""LEFT""]",True,6.4667,9.0321,1.8529,3,True,0,0.00026135
+2,0.17544,0.49986,0,False,confidence_threshold,fixed_sequence,1,204.32,-204.32,"[""FRONT"", ""CLOSER""]",True,0.85833,0.72589,0.17706,1,True,0,0.00012219
+2,0.70188,1.9998,0,False,confidence_threshold,coverage,1,204.32,-204.32,"[""FRONT"", ""BACK""]",True,2.2583,2.4826,0.80125,1,True,0,0.000281
+1,0,0,0,False,policy_stop,bc_full:11,1,204.32,-204.32,"[""FRONT""]",True,0,0,0,0,True,0,0.00018172
+2,0.49622,1.4139,0,False,confidence_threshold,ppo_bc:11,1,204.32,-204.32,"[""FRONT"", ""TOP""]",True,1.9583,2.7474,0.55543,1,True,0,0.00021437
+2,0.49621,1.4138,0,False,confidence_threshold,ppo_bc_nostop:11,1,204.32,-204.32,"[""FRONT"", ""TOP""]",True,1.95,2.7471,0.55541,1,True,0,0.00021159
+2,0.49621,1.4138,0,False,confidence_threshold,ppo_scratch:11,1,204.32,-204.32,"[""FRONT"", ""TOP""]",True,1.95,2.7471,0.55541,1,True,0,0.00021163
+4,1.5906,4.5319,0,True,budget_exhausted,ppo_scratch_nostop:11,1,204.32,-204.32,"[""FRONT"", ""RIGHT"", ""LEFT"", ""CLOSER""]",True,10.592,11.704,2.7071,3,True,0,0.00021415
+2,0.17542,0.4998,0,False,confidence_threshold,fixed_sequence,2,24.232,-24.232,"[""FRONT"", ""CLOSER""]",True,0.85,0.72577,0.17704,1,True,0,0.00012079
+4,1.9,5.4135,0,True,budget_exhausted,coverage,2,24.232,-24.232,"[""FRONT"", ""BACK"", ""LEFT"", ""RIGHT""]",True,7.475,8.7082,2.0782,3,True,0,0.00028101
+1,0,0,0,True,policy_stop,bc_full:11,2,24.232,-24.232,"[""FRONT""]",True,0,0,0,0,True,0,0.00017337
+2,0.49622,1.4139,0,True,policy_stop,ppo_bc:11,2,24.232,-24.232,"[""FRONT"", ""TOP""]",True,1.9583,2.7474,0.55543,1,True,0,0.00021767
+4,1.6944,4.8278,0,True,budget_exhausted,ppo_bc_nostop:11,2,24.232,-24.232,"[""FRONT"", ""TOP"", ""LEFT"", ""RIGHT""]",True,8.1917,10.855,2.2146,3,True,0,0.00021166
+2,0.49622,1.4139,0,True,policy_stop,ppo_scratch:11,2,24.232,-24.232,"[""FRONT"", ""TOP""]",True,1.9583,2.7473,0.55541,1,True,0,0.00021333
+4,1.6939,4.8263,0,True,budget_exhausted,ppo_scratch_nostop:11,2,24.232,-24.232,"[""FRONT"", ""RIGHT"", ""LEFT"", ""TOP""]",True,9.3917,10.393,2.2854,3,True,0,0.00021415
+4,1.0641,3.0319,0,True,budget_exhausted,fixed_sequence,3,67.371,-67.371,"[""FRONT"", ""CLOSER"", ""TOP"", ""BACK""]",True,5.1417,6.2587,1.3055,3,True,0,0.00020606
+4,1.9,5.4134,0,True,budget_exhausted,coverage,3,67.371,-67.371,"[""FRONT"", ""BACK"", ""LEFT"", ""RIGHT""]",True,7.475,8.7078,2.0782,3,True,0,0.00030082
+1,0,0,0,True,policy_stop,bc_full:11,3,67.371,-67.371,"[""FRONT""]",True,0,0,0,0,True,0,0.00017337
+2,0.49622,1.4139,0,True,policy_stop,ppo_bc:11,3,67.371,-67.371,"[""FRONT"", ""TOP""]",True,1.9583,2.7474,0.55543,1,True,0,0.00021766
+4,1.6944,4.8278,0,True,budget_exhausted,ppo_bc_nostop:11,3,67.371,-67.371,"[""FRONT"", ""TOP"", ""LEFT"", ""RIGHT""]",True,8.1917,10.855,2.2146,3,True,0,0.00021166
+2,0.49622,1.4139,0,False,confidence_threshold,ppo_scratch:11,3,67.371,-67.371,"[""FRONT"", ""TOP""]",True,1.9583,2.7473,0.55541,1,True,0,0.00021333
+4,1.281,3.6498,0,True,budget_exhausted,ppo_scratch_nostop:11,3,67.371,-67.371,"[""FRONT"", ""RIGHT"", ""CLOSER"", ""LEFT""]",True,9.6833,9.1929,2.0048,3,True,0,0.00015147
+2,0.17544,0.49986,0,False,confidence_threshold,fixed_sequence,4,21.319,-21.319,"[""FRONT"", ""CLOSER""]",True,0.85833,0.72589,0.17706,1,True,0,0.0001219
+4,1.9,5.4135,0,True,budget_exhausted,coverage,4,21.319,-21.319,"[""FRONT"", ""BACK"", ""LEFT"", ""RIGHT""]",True,7.475,8.7082,2.0782,3,True,0,0.00028101
+1,0,0,0,True,policy_stop,bc_full:11,4,21.319,-21.319,"[""FRONT""]",True,0,0,0,0,True,0,0.00017337
+2,0.49622,1.4139,0,True,policy_stop,ppo_bc:11,4,21.319,-21.319,"[""FRONT"", ""TOP""]",True,1.9583,2.7474,0.55543,1,True,0,0.00021766
+4,1.6944,4.8278,0,True,budget_exhausted,ppo_bc_nostop:11,4,21.319,-21.319,"[""FRONT"", ""TOP"", ""LEFT"", ""RIGHT""]",True,8.1917,10.855,2.2146,3,True,0,0.00021166
+2,0.49622,1.4139,0,True,policy_stop,ppo_scratch:11,4,21.319,-21.319,"[""FRONT"", ""TOP""]",True,1.9583,2.7473,0.55541,1,True,0,0.00021333
+4,1.6939,4.8263,0,True,budget_exhausted,ppo_scratch_nostop:11,4,21.319,-21.319,"[""FRONT"", ""RIGHT"", ""LEFT"", ""TOP""]",True,9.3917,10.393,2.2854,3,True,0,0.00021415
+4,1.0641,3.0319,0,True,budget_exhausted,fixed_sequence,5,124.88,-124.88,"[""FRONT"", ""CLOSER"", ""TOP"", ""BACK""]",True,5.1417,6.2587,1.3055,3,True,0,0.00020606
+4,1.9,5.4134,0,True,budget_exhausted,coverage,5,124.88,-124.88,"[""FRONT"", ""BACK"", ""LEFT"", ""RIGHT""]",True,7.475,8.7078,2.0782,3,True,0,0.00030081
+1,0,0,0,True,policy_stop,bc_full:11,5,124.88,-124.88,"[""FRONT""]",True,0,0,0,0,True,0,0.00017337
+2,0.49622,1.4139,0,True,policy_stop,ppo_bc:11,5,124.88,-124.88,"[""FRONT"", ""TOP""]",True,1.9583,2.7474,0.55543,1,True,0,0.00021766
+4,1.6944,4.8278,0,True,budget_exhausted,ppo_bc_nostop:11,5,124.88,-124.88,"[""FRONT"", ""TOP"", ""LEFT"", ""RIGHT""]",True,8.1917,10.855,2.2146,3,True,0,0.00021166
+2,0.49622,1.4139,0,True,policy_stop,ppo_scratch:11,5,124.88,-124.88,"[""FRONT"", ""TOP""]",True,1.9583,2.7473,0.55541,1,True,0,0.00021333
+4,1.281,3.6498,0,True,budget_exhausted,ppo_scratch_nostop:11,5,124.88,-124.88,"[""FRONT"", ""RIGHT"", ""CLOSER"", ""LEFT""]",True,9.6833,9.1929,2.0048,3,True,0,0.00015146
+2,0.17544,0.49986,0,False,confidence_threshold,fixed_sequence,6,48.974,-48.974,"[""FRONT"", ""CLOSER""]",True,0.85833,0.72589,0.17706,1,True,0,0.0001219
+4,1.9,5.4135,0,True,budget_exhausted,coverage,6,48.974,-48.974,"[""FRONT"", ""BACK"", ""LEFT"", ""RIGHT""]",True,7.475,8.7082,2.0782,3,True,0,0.000281
+1,0,0,0,True,policy_stop,bc_full:11,6,48.974,-48.974,"[""FRONT""]",True,0,0,0,0,True,0,0.00017337
+2,0.49622,1.4139,0,False,confidence_threshold,ppo_bc:11,6,48.974,-48.974,"[""FRONT"", ""TOP""]",True,1.9583,2.7474,0.55543,1,True,0,0.00021766
+2,0.49621,1.4138,0,False,confidence_threshold,ppo_bc_nostop:11,6,48.974,-48.974,"[""FRONT"", ""TOP""]",True,1.95,2.7471,0.55541,1,True,0,0.00021162
+2,0.49621,1.4138,0,False,confidence_threshold,ppo_scratch:11,6,48.974,-48.974,"[""FRONT"", ""TOP""]",True,1.95,2.7471,0.55541,1,True,0,0.00021159
+4,1.5906,4.5319,0,False,budget_exhausted,ppo_scratch_nostop:11,6,48.974,-48.974,"[""FRONT"", ""LEFT"", ""RIGHT"", ""CLOSER""]",True,10.075,11.344,2.2873,3,True,0,0.00015103
+4,1.0641,3.0318,0,True,budget_exhausted,fixed_sequence,7,274.36,-274.36,"[""FRONT"", ""CLOSER"", ""TOP"", ""BACK""]",True,5.1167,6.2586,1.3055,3,True,0,0.00020606
+4,1.9,5.4134,0,True,budget_exhausted,coverage,7,274.36,-274.36,"[""FRONT"", ""BACK"", ""LEFT"", ""RIGHT""]",True,7.475,8.7078,2.0782,3,True,0,0.00030081
+1,0,0,0,True,policy_stop,bc_full:11,7,274.36,-274.36,"[""FRONT""]",True,0,0,0,0,True,0,0.00017337
+2,0.49622,1.4139,0,True,policy_stop,ppo_bc:11,7,274.36,-274.36,"[""FRONT"", ""TOP""]",True,1.9583,2.7474,0.55543,1,True,0,0.00021766
+4,1.6944,4.8278,0,True,budget_exhausted,ppo_bc_nostop:11,7,274.36,-274.36,"[""FRONT"", ""TOP"", ""LEFT"", ""RIGHT""]",True,8.1917,10.855,2.2146,3,True,0,0.00021166
+4,1.5192,4.3285,0,True,budget_exhausted,ppo_scratch:11,7,274.36,-274.36,"[""FRONT"", ""TOP"", ""BACK"", ""CLOSER""]",True,7.2,8.8086,1.9509,3,True,0,0.00021333
+4,1.6939,4.8263,0,True,budget_exhausted,ppo_scratch_nostop:11,7,274.36,-274.36,"[""FRONT"", ""RIGHT"", ""LEFT"", ""TOP""]",True,9.4,10.393,2.2854,3,True,0,0.00021391
+4,1.0641,3.0319,0,True,budget_exhausted,fixed_sequence,8,101.95,-101.95,"[""FRONT"", ""CLOSER"", ""TOP"", ""BACK""]",True,5.1417,6.2587,1.3055,3,True,0,0.00020606
+4,1.9,5.4134,0,True,budget_exhausted,coverage,8,101.95,-101.95,"[""FRONT"", ""BACK"", ""LEFT"", ""RIGHT""]",True,7.475,8.7078,2.0782,3,True,0,0.00030082
+2,0.49622,1.4139,0,True,policy_stop,bc_full:11,8,101.95,-101.95,"[""FRONT"", ""RIGHT""]",True,2.525,2.242,0.53349,1,True,0,0.00017337
+1,0,0,0,True,policy_stop,ppo_bc:11,8,101.95,-101.95,"[""FRONT""]",True,0,0,0,0,True,0,0.00017418
+4,1.6944,4.8278,0,True,budget_exhausted,ppo_bc_nostop:11,8,101.95,-101.95,"[""FRONT"", ""TOP"", ""LEFT"", ""RIGHT""]",True,8.2,10.855,2.2146,3,True,0,0.00021766
+4,1.5192,4.3285,0,True,budget_exhausted,ppo_scratch:11,8,101.95,-101.95,"[""FRONT"", ""TOP"", ""BACK"", ""CLOSER""]",True,7.2,8.8086,1.9509,3,True,0,0.00021333
+4,1.281,3.6498,0,True,budget_exhausted,ppo_scratch_nostop:11,8,101.95,-101.95,"[""FRONT"", ""RIGHT"", ""CLOSER"", ""LEFT""]",True,9.6917,9.1932,2.0048,3,True,0,0.00015113
+2,0.17544,0.49986,0,False,confidence_threshold,fixed_sequence,9,131.48,-131.48,"[""FRONT"", ""CLOSER""]",True,0.85833,0.72589,0.17706,1,True,0,0.0001219
+4,1.9,5.4135,0,True,budget_exhausted,coverage,9,131.48,-131.48,"[""FRONT"", ""BACK"", ""LEFT"", ""RIGHT""]",True,7.475,8.7082,2.0782,3,True,0,0.00028101
+1,0,0,0,True,policy_stop,bc_full:11,9,131.48,-131.48,"[""FRONT""]",True,0,0,0,0,True,0,0.00017337
+1,0,0,0,True,policy_stop,ppo_bc:11,9,131.48,-131.48,"[""FRONT""]",True,0,0,0,0,True,0,7.7559e-05
+4,1.6944,4.8278,0,True,budget_exhausted,ppo_bc_nostop:11,9,131.48,-131.48,"[""FRONT"", ""TOP"", ""LEFT"", ""RIGHT""]",True,8.2,10.855,2.2146,3,True,0,0.00021767
+4,1.5192,4.3285,0,True,budget_exhausted,ppo_scratch:11,9,131.48,-131.48,"[""FRONT"", ""TOP"", ""BACK"", ""CLOSER""]",True,7.2,8.8086,1.9509,3,True,0,0.00021333
+4,1.6939,4.8263,0,True,budget_exhausted,ppo_scratch_nostop:11,9,131.48,-131.48,"[""FRONT"", ""RIGHT"", ""LEFT"", ""TOP""]",True,9.4,10.393,2.2854,3,True,0,0.00021391

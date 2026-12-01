@@ -1,0 +1,16 @@
+condition,method,single_view_recognition_error,infeasible_viewpoint,premature_learned_stop,poor_viewpoint_choice,planning_failure
+normal,front_only,3,,,,
+normal,random,,2,,,
+normal,fixed_sequence,,4,,,
+normal,bc_full,,,3,,
+normal,ppo_bc_nostop,,4,,1,
+low_light,front_only,1,,,,
+low_light,random,,2,,,
+low_light,fixed_sequence,,4,,,
+low_light,bc_full,,,,,
+low_light,ppo_bc_nostop,,3,,,
+partial_occlusion,front_only,14,,,,
+partial_occlusion,random,,2,,2,1
+partial_occlusion,fixed_sequence,,4,,,
+partial_occlusion,bc_full,,,5,,
+partial_occlusion,ppo_bc_nostop,,4,,,

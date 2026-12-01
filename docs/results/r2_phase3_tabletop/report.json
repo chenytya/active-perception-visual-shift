@@ -1,0 +1,806 @@
+{
+ "created": "2026-11-23 17:51:01",
+ "output": "D:\\robot_rl\\active-perception-inspection\\outputs\\r2_phase3_tabletop",
+ "environments": {
+  "T0": {
+   "objects": 12,
+   "categories": {
+    "fully_feasible": 12,
+    "partially_feasible": 0,
+    "execution_failure": 0,
+    "not_verified": 0,
+    "object_support_failure": 0
+   },
+   "object_support": {
+    "count": 12,
+    "of": 12,
+    "rate": 1.0
+   },
+   "view_ik": {
+    "count": 72,
+    "of": 72,
+    "rate": 1.0
+   },
+   "view_feasible": {
+    "count": 72,
+    "of": 72,
+    "rate": 1.0
+   },
+   "full_six_view": {
+    "count": 12,
+    "of": 12,
+    "rate": 1.0
+   },
+   "transition_planning": {
+    "count": 360,
+    "of": 360,
+    "rate": 1.0
+   },
+   "transition_execution_of_attempted": {
+    "count": 360,
+    "of": 360,
+    "rate": 1.0
+   },
+   "transition_execution_of_all": {
+    "count": 360,
+    "of": 360,
+    "rate": 1.0
+   },
+   "transitions_not_executed_but_planned": 0,
+   "physx_contacts": 0,
+   "executed_sphere_model_collisions": 0,
+   "planned_min_world_clearance_m": {
+    "n": 360,
+    "mean": 0.05457399144339064,
+    "median": 0.04741548169225643,
+    "min": 0.020103210291632565,
+    "max": 0.10299999999999992
+   },
+   "planned_min_self_clearance_m": {
+    "n": 360,
+    "mean": 0.05151727684917508,
+    "median": 0.05723346985279071,
+    "min": 0.024943358878273002,
+    "max": 0.05826164860602766
+   },
+   "executed_min_world_clearance_m": {
+    "n": 360,
+    "mean": 0.05455659519754139,
+    "median": 0.04740435632429212,
+    "min": 0.01999433489991308,
+    "max": 0.10299999999999992
+   },
+   "executed_min_self_clearance_m": {
+    "n": 360,
+    "mean": 0.051533747310837784,
+    "median": 0.05723339346183881,
+    "min": 0.024967638489361628,
+    "max": 0.058261971803653015
+   },
+   "joint_path_length_rad": {
+    "n": 360,
+    "mean": 2.9515414920583587,
+    "median": 2.6726990409501408,
+    "min": 0.6851762389891353,
+    "max": 5.8392621641800435
+   },
+   "planned_duration_s": {
+    "n": 360,
+    "mean": 2.376538388623457,
+    "median": 2.2666613242582736,
+    "min": 0.6742764295088807,
+    "max": 5.2460930565878545
+   },
+   "executed_duration_s": {
+    "n": 360,
+    "mean": 2.6299074074074067,
+    "median": 2.5166666666666657,
+    "min": 0.716666666666665,
+    "max": 5.616666666666667
+   },
+   "executed_joint_path_length_rad": {
+    "n": 360,
+    "mean": 2.950100760430855,
+    "median": 2.6719368073783145,
+    "min": 0.6845324699064225,
+    "max": 5.835506002883484
+   },
+   "max_tracking_error_rad": {
+    "n": 360,
+    "mean": 0.003425723294997052,
+    "median": 0.003249900758419133,
+    "min": 0.001998191813138206,
+    "max": 0.013734329757344954
+   },
+   "plan_methods": {
+    "direct": 216,
+    "rrt_connect": 144
+   },
+   "visibility": {
+    "count": 72,
+    "of": 72,
+    "rate": 1.0
+   },
+   "visibility_not_verified": 0,
+   "capture_position_error_m": {
+    "n": 432,
+    "mean": 8.941169418327917e-05,
+    "median": 7.371103163021909e-05,
+    "min": 6.911192209942888e-07,
+    "max": 0.001683697012105925
+   },
+   "capture_orientation_error_deg": {
+    "n": 432,
+    "mean": 0.016672217164545037,
+    "median": 0.012398360003813256,
+    "min": 2.742899671747733e-05,
+    "max": 0.2612660840180523
+   },
+   "failures_by_type": {},
+   "run_errors": []
+  },
+  "T1_A": {
+   "objects": 12,
+   "categories": {
+    "fully_feasible": 12,
+    "partially_feasible": 0,
+    "execution_failure": 0,
+    "not_verified": 0,
+    "object_support_failure": 0
+   },
+   "object_support": {
+    "count": 12,
+    "of": 12,
+    "rate": 1.0
+   },
+   "view_ik": {
+    "count": 72,
+    "of": 72,
+    "rate": 1.0
+   },
+   "view_feasible": {
+    "count": 72,
+    "of": 72,
+    "rate": 1.0
+   },
+   "full_six_view": {
+    "count": 12,
+    "of": 12,
+    "rate": 1.0
+   },
+   "transition_planning": {
+    "count": 360,
+    "of": 360,
+    "rate": 1.0
+   },
+   "transition_execution_of_attempted": {
+    "count": 360,
+    "of": 360,
+    "rate": 1.0
+   },
+   "transition_execution_of_all": {
+    "count": 360,
+    "of": 360,
+    "rate": 1.0
+   },
+   "transitions_not_executed_but_planned": 0,
+   "physx_contacts": 0,
+   "executed_sphere_model_collisions": 0,
+   "planned_min_world_clearance_m": {
+    "n": 360,
+    "mean": 0.05215673309066616,
+    "median": 0.043561595619475924,
+    "min": 0.020024229489430653,
+    "max": 0.10299999999999992
+   },
+   "planned_min_self_clearance_m": {
+    "n": 360,
+    "mean": 0.051517278936277576,
+    "median": 0.057233486768808406,
+    "min": 0.024943358878273002,
+    "max": 0.05826164860602766
+   },
+   "executed_min_world_clearance_m": {
+    "n": 360,
+    "mean": 0.05212639595003053,
+    "median": 0.04356050254291468,
+    "min": 0.01975555118990974,
+    "max": 0.10299999999999992
+   },
+   "executed_min_self_clearance_m": {
+    "n": 360,
+    "mean": 0.05153367070996558,
+    "median": 0.05723339195029012,
+    "min": 0.024967638489361628,
+    "max": 0.058261971803653015
+   },
+   "joint_path_length_rad": {
+    "n": 360,
+    "mean": 2.948365103877029,
+    "median": 2.6726990409501408,
+    "min": 0.6851762389891353,
+    "max": 6.560030227238389
+   },
+   "planned_duration_s": {
+    "n": 360,
+    "mean": 2.411101097019899,
+    "median": 2.349380206734529,
+    "min": 0.6742764295088807,
+    "max": 5.2460930565878545
+   },
+   "executed_duration_s": {
+    "n": 360,
+    "mean": 2.6585416666666672,
+    "median": 2.5250000000000057,
+    "min": 0.7166666666666686,
+    "max": 5.616666666666667
+   },
+   "executed_joint_path_length_rad": {
+    "n": 360,
+    "mean": 2.946855597554693,
+    "median": 2.6719368073783145,
+    "min": 0.6845324699064225,
+    "max": 6.558734280202751
+   },
+   "max_tracking_error_rad": {
+    "n": 360,
+    "mean": 0.003401888424209158,
+    "median": 0.003255746658350227,
+    "min": 0.0016487123115367375,
+    "max": 0.018525326000732083
+   },
+   "plan_methods": {
+    "direct": 188,
+    "rrt_connect": 172
+   },
+   "visibility": {
+    "count": 72,
+    "of": 72,
+    "rate": 1.0
+   },
+   "visibility_not_verified": 0,
+   "capture_position_error_m": {
+    "n": 432,
+    "mean": 9.699053413112811e-05,
+    "median": 7.104846854502885e-05,
+    "min": 6.911192209942888e-07,
+    "max": 0.001683697012105925
+   },
+   "capture_orientation_error_deg": {
+    "n": 432,
+    "mean": 0.017825425216336673,
+    "median": 0.012619577996769792,
+    "min": 2.742899671747733e-05,
+    "max": 0.3176464253688977
+   },
+   "failures_by_type": {},
+   "run_errors": []
+  },
+  "T1_B": {
+   "objects": 12,
+   "categories": {
+    "fully_feasible": 12,
+    "partially_feasible": 0,
+    "execution_failure": 0,
+    "not_verified": 0,
+    "object_support_failure": 0
+   },
+   "object_support": {
+    "count": 12,
+    "of": 12,
+    "rate": 1.0
+   },
+   "view_ik": {
+    "count": 72,
+    "of": 72,
+    "rate": 1.0
+   },
+   "view_feasible": {
+    "count": 72,
+    "of": 72,
+    "rate": 1.0
+   },
+   "full_six_view": {
+    "count": 12,
+    "of": 12,
+    "rate": 1.0
+   },
+   "transition_planning": {
+    "count": 360,
+    "of": 360,
+    "rate": 1.0
+   },
+   "transition_execution_of_attempted": {
+    "count": 360,
+    "of": 360,
+    "rate": 1.0
+   },
+   "transition_execution_of_all": {
+    "count": 360,
+    "of": 360,
+    "rate": 1.0
+   },
+   "transitions_not_executed_but_planned": 0,
+   "physx_contacts": 0,
+   "executed_sphere_model_collisions": 0,
+   "planned_min_world_clearance_m": {
+    "n": 360,
+    "mean": 0.0517146645257159,
+    "median": 0.04339335727534594,
+    "min": 0.020452702506931212,
+    "max": 0.10299999999999992
+   },
+   "planned_min_self_clearance_m": {
+    "n": 360,
+    "mean": 0.05151727777369904,
+    "median": 0.05723346985275499,
+    "min": 0.024943358878273002,
+    "max": 0.05826164860602766
+   },
+   "executed_min_world_clearance_m": {
+    "n": 360,
+    "mean": 0.05167658872363104,
+    "median": 0.04337856258985582,
+    "min": 0.02028732786597223,
+    "max": 0.10299999999999992
+   },
+   "executed_min_self_clearance_m": {
+    "n": 360,
+    "mean": 0.05153158097874969,
+    "median": 0.0572333941103967,
+    "min": 0.024972213755816576,
+    "max": 0.058261971803653015
+   },
+   "joint_path_length_rad": {
+    "n": 360,
+    "mean": 2.957214322485609,
+    "median": 2.7081429385958433,
+    "min": 0.6851762389891353,
+    "max": 5.678496664165021
+   },
+   "planned_duration_s": {
+    "n": 360,
+    "mean": 2.435427793751372,
+    "median": 2.382662731870061,
+    "min": 0.6742764295088807,
+    "max": 5.0349751313267
+   },
+   "executed_duration_s": {
+    "n": 360,
+    "mean": 2.670509259259259,
+    "median": 2.6041666666666714,
+    "min": 0.7166666666666686,
+    "max": 5.350000000000001
+   },
+   "executed_joint_path_length_rad": {
+    "n": 360,
+    "mean": 2.9559168785207173,
+    "median": 2.707291640851231,
+    "min": 0.6845324699064225,
+    "max": 5.668936832535522
+   },
+   "max_tracking_error_rad": {
+    "n": 360,
+    "mean": 0.003953127043185694,
+    "median": 0.003249836104839754,
+    "min": 0.0016487123115367375,
+    "max": 0.036130628561168554
+   },
+   "plan_methods": {
+    "direct": 186,
+    "rrt_connect": 174
+   },
+   "visibility": {
+    "count": 72,
+    "of": 72,
+    "rate": 1.0
+   },
+   "visibility_not_verified": 0,
+   "capture_position_error_m": {
+    "n": 432,
+    "mean": 0.00012291298957195788,
+    "median": 7.186148291549035e-05,
+    "min": 6.911192209942888e-07,
+    "max": 0.0021674588745614135
+   },
+   "capture_orientation_error_deg": {
+    "n": 432,
+    "mean": 0.025076891181415633,
+    "median": 0.01186804518640864,
+    "min": 2.742899671747733e-05,
+    "max": 0.36259957898410594
+   },
+   "failures_by_type": {},
+   "run_errors": []
+  },
+  "T2": {
+   "objects": 12,
+   "categories": {
+    "fully_feasible": 11,
+    "partially_feasible": 1,
+    "execution_failure": 0,
+    "not_verified": 0,
+    "object_support_failure": 0
+   },
+   "object_support": {
+    "count": 12,
+    "of": 12,
+    "rate": 1.0
+   },
+   "view_ik": {
+    "count": 71,
+    "of": 72,
+    "rate": 0.9861111111111112
+   },
+   "view_feasible": {
+    "count": 71,
+    "of": 72,
+    "rate": 0.9861111111111112
+   },
+   "full_six_view": {
+    "count": 11,
+    "of": 12,
+    "rate": 0.9166666666666666
+   },
+   "transition_planning": {
+    "count": 350,
+    "of": 360,
+    "rate": 0.9722222222222222
+   },
+   "transition_execution_of_attempted": {
+    "count": 350,
+    "of": 350,
+    "rate": 1.0
+   },
+   "transition_execution_of_all": {
+    "count": 350,
+    "of": 360,
+    "rate": 0.9722222222222222
+   },
+   "transitions_not_executed_but_planned": 0,
+   "physx_contacts": 0,
+   "executed_sphere_model_collisions": 0,
+   "planned_min_world_clearance_m": {
+    "n": 350,
+    "mean": 0.043232513303650175,
+    "median": 0.03394086973286296,
+    "min": 0.02002502635550145,
+    "max": 0.10299999999999992
+   },
+   "planned_min_self_clearance_m": {
+    "n": 350,
+    "mean": 0.051349087909798724,
+    "median": 0.057233447057789114,
+    "min": 0.024943358878273002,
+    "max": 0.05826164860602766
+   },
+   "executed_min_world_clearance_m": {
+    "n": 350,
+    "mean": 0.0431884074771361,
+    "median": 0.033868734630586435,
+    "min": 0.019915428278542514,
+    "max": 0.10299999999999992
+   },
+   "executed_min_self_clearance_m": {
+    "n": 350,
+    "mean": 0.051363990159059285,
+    "median": 0.05723340099708067,
+    "min": 0.02498752662856591,
+    "max": 0.058261971803653015
+   },
+   "joint_path_length_rad": {
+    "n": 350,
+    "mean": 3.0635018234564515,
+    "median": 2.7491225690149745,
+    "min": 0.6871760189847239,
+    "max": 6.1466827846973375
+   },
+   "planned_duration_s": {
+    "n": 350,
+    "mean": 2.5397978739227756,
+    "median": 2.368291169496863,
+    "min": 0.6765458099138141,
+    "max": 4.828046107591094
+   },
+   "executed_duration_s": {
+    "n": 350,
+    "mean": 2.7790952380952376,
+    "median": 2.6500000000000057,
+    "min": 0.7166666666666686,
+    "max": 5.208333333333343
+   },
+   "executed_joint_path_length_rad": {
+    "n": 350,
+    "mean": 3.0636923497804522,
+    "median": 2.7483628635341306,
+    "min": 0.6865903594248525,
+    "max": 6.186144869248103
+   },
+   "max_tracking_error_rad": {
+    "n": 350,
+    "mean": 0.006904054257867391,
+    "median": 0.0034603811672428014,
+    "min": 0.001964278397839303,
+    "max": 0.08202526682490308
+   },
+   "plan_methods": {
+    "direct": 162,
+    "rrt_connect": 188
+   },
+   "visibility": {
+    "count": 71,
+    "of": 71,
+    "rate": 1.0
+   },
+   "visibility_not_verified": 1,
+   "capture_position_error_m": {
+    "n": 421,
+    "mean": 0.00011566608810278078,
+    "median": 7.470504044636228e-05,
+    "min": 6.911192209942888e-07,
+    "max": 0.002019674576746727
+   },
+   "capture_orientation_error_deg": {
+    "n": 421,
+    "mean": 0.02234505778222748,
+    "median": 0.011943155859176827,
+    "min": 2.742899671747733e-05,
+    "max": 0.37954928369372765
+   },
+   "failures_by_type": {
+    "collision_failure": 11
+   },
+   "run_errors": []
+  }
+ },
+ "pairs": 48,
+ "run_errors": [],
+ "geometry_vs_ik_effects": [
+  {
+   "env_id": "T0",
+   "group": "same endpoints, same planner method",
+   "transitions": 360,
+   "joint_path_delta_rad_mean": 0.0,
+   "joint_path_delta_rad_max_abs": 0.0,
+   "executed_time_delta_s_mean": 0.0,
+   "executed_time_delta_s_max_abs": 0.0
+  },
+  {
+   "env_id": "T0",
+   "group": "same endpoints, planner method changed",
+   "transitions": 0,
+   "joint_path_delta_rad_mean": null,
+   "joint_path_delta_rad_max_abs": null,
+   "executed_time_delta_s_mean": null,
+   "executed_time_delta_s_max_abs": null
+  },
+  {
+   "env_id": "T0",
+   "group": "IK configuration of an endpoint changed",
+   "transitions": 0,
+   "joint_path_delta_rad_mean": null,
+   "joint_path_delta_rad_max_abs": null,
+   "executed_time_delta_s_mean": null,
+   "executed_time_delta_s_max_abs": null
+  },
+  {
+   "env_id": "T1_A",
+   "group": "same endpoints, same planner method",
+   "transitions": 332,
+   "joint_path_delta_rad_mean": -0.008166391286242398,
+   "joint_path_delta_rad_max_abs": 1.7218198993917406,
+   "executed_time_delta_s_mean": 0.006877510040161466,
+   "executed_time_delta_s_max_abs": 1.2833333333333385
+  },
+  {
+   "env_id": "T1_A",
+   "group": "same endpoints, planner method changed",
+   "transitions": 28,
+   "joint_path_delta_rad_mean": 0.05599079149120418,
+   "joint_path_delta_rad_max_abs": 0.10889808900447306,
+   "executed_time_delta_s_mean": 0.2866071428571456,
+   "executed_time_delta_s_max_abs": 0.6500000000000057
+  },
+  {
+   "env_id": "T1_A",
+   "group": "IK configuration of an endpoint changed",
+   "transitions": 0,
+   "joint_path_delta_rad_mean": null,
+   "joint_path_delta_rad_max_abs": null,
+   "executed_time_delta_s_mean": null,
+   "executed_time_delta_s_max_abs": null
+  },
+  {
+   "env_id": "T1_B",
+   "group": "same endpoints, same planner method",
+   "transitions": 330,
+   "joint_path_delta_rad_mean": -0.00491154074582965,
+   "joint_path_delta_rad_max_abs": 1.7093787858386698,
+   "executed_time_delta_s_mean": 0.015606060606060457,
+   "executed_time_delta_s_max_abs": 1.6416666666666657
+  },
+  {
+   "env_id": "T1_B",
+   "group": "same endpoints, planner method changed",
+   "transitions": 30,
+   "joint_path_delta_rad_mean": 0.1221009133311216,
+   "joint_path_delta_rad_max_abs": 0.3557311834570376,
+   "executed_time_delta_s_mean": 0.31555555555555725,
+   "executed_time_delta_s_max_abs": 0.6666666666666714
+  },
+  {
+   "env_id": "T1_B",
+   "group": "IK configuration of an endpoint changed",
+   "transitions": 0,
+   "joint_path_delta_rad_mean": null,
+   "joint_path_delta_rad_max_abs": null,
+   "executed_time_delta_s_mean": null,
+   "executed_time_delta_s_max_abs": null
+  },
+  {
+   "env_id": "T2",
+   "group": "same endpoints, same planner method",
+   "transitions": 302,
+   "joint_path_delta_rad_mean": 0.10389760624978508,
+   "joint_path_delta_rad_max_abs": 1.929462887403472,
+   "executed_time_delta_s_mean": 0.11763245033112589,
+   "executed_time_delta_s_max_abs": 1.2583333333333329
+  },
+  {
+   "env_id": "T2",
+   "group": "same endpoints, planner method changed",
+   "transitions": 48,
+   "joint_path_delta_rad_mean": 0.11698968214484888,
+   "joint_path_delta_rad_max_abs": 0.49062177216116787,
+   "executed_time_delta_s_mean": 0.3477430555555565,
+   "executed_time_delta_s_max_abs": 1.1499999999999915
+  },
+  {
+   "env_id": "T2",
+   "group": "IK configuration of an endpoint changed",
+   "transitions": 0,
+   "joint_path_delta_rad_mean": null,
+   "joint_path_delta_rad_max_abs": null,
+   "executed_time_delta_s_mean": null,
+   "executed_time_delta_s_max_abs": null
+  }
+ ],
+ "categories_by_environment": {
+  "T0": {
+   "fully_feasible": 12,
+   "partially_feasible": 0,
+   "execution_failure": 0,
+   "not_verified": 0,
+   "object_support_failure": 0
+  },
+  "T1_A": {
+   "fully_feasible": 12,
+   "partially_feasible": 0,
+   "execution_failure": 0,
+   "not_verified": 0,
+   "object_support_failure": 0
+  },
+  "T1_B": {
+   "fully_feasible": 12,
+   "partially_feasible": 0,
+   "execution_failure": 0,
+   "not_verified": 0,
+   "object_support_failure": 0
+  },
+  "T2": {
+   "fully_feasible": 11,
+   "partially_feasible": 1,
+   "execution_failure": 0,
+   "not_verified": 0,
+   "object_support_failure": 0
+  }
+ },
+ "contact_positive_controls": {
+  "T0": {
+   "instance_id": "objaverse_6702d5d92c9c416eac5cc99ee383ff46",
+   "status": "run",
+   "goal_q": [
+    1.193258498993393,
+    1.7127999999999999,
+    -0.6640392490755854,
+    -2.0933375602091875,
+    0.546980554039215,
+    2.5512608770145424,
+    -2.8473
+   ],
+   "sphere_model_table_penetration_m": -0.08774383454248547,
+   "deepest_sphere_position_m": [
+    -0.03725616545751453,
+    -0.01451475950715337,
+    0.15085313945620493
+   ],
+   "goal_outside_phase2_pedestal_footprint": false,
+   "physx_touching_contacts": 86,
+   "physx_scene_colliders": [
+    "/World/Mug/Asset/root/GLTF_SceneRootNode/cup_0/Object_4/Object_0"
+   ],
+   "detected": false
+  },
+  "T1_A": {
+   "instance_id": "objaverse_6702d5d92c9c416eac5cc99ee383ff46",
+   "status": "run",
+   "goal_q": [
+    0.35461518464693803,
+    1.2570044361349815,
+    -0.8688929436801334,
+    -1.886662510740897,
+    1.468081733483747,
+    1.3423529765219446,
+    -2.6906613546628106
+   ],
+   "sphere_model_table_penetration_m": -0.03374236465483378,
+   "deepest_sphere_position_m": [
+    0.07705763534516623,
+    -0.05589925109782933,
+    0.17506975998584054
+   ],
+   "goal_outside_phase2_pedestal_footprint": true,
+   "physx_touching_contacts": 152,
+   "physx_scene_colliders": [
+    "/World/Table"
+   ],
+   "detected": true
+  },
+  "T1_B": {
+   "instance_id": "objaverse_6702d5d92c9c416eac5cc99ee383ff46",
+   "status": "run",
+   "goal_q": [
+    0.91429567630664,
+    0.9403213807385419,
+    -1.1731480695344692,
+    -2.486235327927133,
+    1.8172015260621885,
+    2.0938708991130985,
+    -2.257194188040771
+   ],
+   "sphere_model_table_penetration_m": -0.03524815788023544,
+   "deepest_sphere_position_m": [
+    0.10203801842677823,
+    -0.10555184211976457,
+    0.2731756899321908
+   ],
+   "goal_outside_phase2_pedestal_footprint": true,
+   "physx_touching_contacts": 126,
+   "physx_scene_colliders": [
+    "/World/Table"
+   ],
+   "detected": true
+  },
+  "T2": {
+   "instance_id": "objaverse_6702d5d92c9c416eac5cc99ee383ff46",
+   "status": "run",
+   "goal_q": [
+    0.3107475176213811,
+    0.44439118862485505,
+    -0.6826380115719318,
+    -2.814720523247024,
+    1.5302934088076987,
+    2.030357575557631,
+    -2.3562942625620984
+   ],
+   "sphere_model_table_penetration_m": -0.03728424848538545,
+   "deepest_sphere_position_m": [
+    -0.017934456720281343,
+    -0.12657226203141209,
+    0.28671575151461454
+   ],
+   "goal_outside_phase2_pedestal_footprint": true,
+   "physx_touching_contacts": 150,
+   "physx_scene_colliders": [
+    "/World/Table"
+   ],
+   "detected": true
+  }
+ },
+ "log_integrity": {
+  "transitions": 1440,
+  "executed": 1430,
+  "executed_logs_verified": 1430,
+  "problems": []
+ }
+}

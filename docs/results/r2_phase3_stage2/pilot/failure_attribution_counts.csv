@@ -1,0 +1,16 @@
+condition,method,infeasible_viewpoint,single_view_recognition_error
+normal,front_only,,
+normal,random,1,
+normal,fixed_sequence,1,
+normal,bc_full,,
+normal,ppo_bc_nostop,1,
+low_light,front_only,,
+low_light,random,1,
+low_light,fixed_sequence,1,
+low_light,bc_full,,
+low_light,ppo_bc_nostop,,
+partial_occlusion,front_only,,3
+partial_occlusion,random,1,
+partial_occlusion,fixed_sequence,1,
+partial_occlusion,bc_full,,
+partial_occlusion,ppo_bc_nostop,1,

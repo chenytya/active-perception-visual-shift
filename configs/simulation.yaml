@@ -1,0 +1,16 @@
+simulator: isaac_sim
+camera: single_movable_rgb
+actions: [LEFT, RIGHT, TOP, BACK, CLOSER, STOP]
+# Movement actions select absolute named poses in the scene's original camera
+# frame (simulation/camera_views.py), not turns relative to the latest pose.
+view_ids: [FRONT, LEFT, RIGHT, TOP, BACK, CLOSER]
+current_view_representation: one_hot_over_view_ids
+history_representation: visited_mask_over_view_ids
+movement_cost:
+  definition: euclidean_distance_between_recorded_camera_positions
+  unit: meters
+  normalization: scene_camera_radius
+legacy_test_fixture:
+  view_ids: [0, 1, 2]
+  image_size: [64, 64]
+  synthetic_defect_present: true

@@ -1,0 +1,13 @@
+set,views,starts,accuracy_mug,mean_entropy_nats
+protocol,FRONT,10,0.6000,1.2385
+protocol,FRONT+CLOSER,10,1.0000,1.0130
+protocol,FRONT+LEFT+TOP+BACK,10,1.0000,1.3579
+protocol,all_six,10,1.0000,1.2680
+robot,FRONT,10,1.0000,0.8681
+robot,FRONT+CLOSER,10,1.0000,0.7734
+robot,FRONT+LEFT+TOP+BACK,10,1.0000,0.9630
+robot,all_six,10,1.0000,0.9569
+bank_unseen_mugs,FRONT,50,0.6000,1.0371
+bank_unseen_mugs,FRONT+CLOSER,50,0.8200,1.0101
+bank_unseen_mugs,FRONT+LEFT+TOP+BACK,50,0.8600,1.2459
+bank_unseen_mugs,all_six,50,0.8600,1.2138

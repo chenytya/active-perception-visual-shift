@@ -1,0 +1,8 @@
+stage,role,method,label,scenes_per_condition,normal_task_success,low_light_task_success,partial_occlusion_task_success,normal_at_least_0.95,low_light_drop_below_normal,partial_occlusion_drop_below_normal,reference_met
+development_check,,ppo_risk_cost,PPO-BC-NoSTOP + Risk-Cost STOP,6,1,1,0.833333,True,0,0.166667,False
+development_check,,ppo_online_rerank,PPO + Online Reranking + Risk-Cost STOP,6,1,0.833333,1,True,0.166667,0,False
+development_check,,ppo_matrix_rerank,PPO + Matrix Reranking + Risk-Cost STOP,6,1,1,1,True,0,0,True
+final_evaluation,F0,fixed_risk_cost,Fixed Sequence + Risk-Cost STOP,30,0.933333,0.9,0.866667,False,0.0333333,0.0666667,False
+final_evaluation,F1,ppo_entropy,PPO-BC-NoSTOP + Entropy STOP,30,0.9,0.9,0.733333,False,0,0.166667,False
+final_evaluation,F2,ppo_risk_cost,PPO-BC-NoSTOP + Risk-Cost STOP,30,0.9,0.9,0.766667,False,0,0.133333,False
+final_evaluation,F3,ppo_online_rerank,PPO + Online Reranking + Risk-Cost STOP,30,0.933333,0.9,0.766667,False,0.0333333,0.166667,False

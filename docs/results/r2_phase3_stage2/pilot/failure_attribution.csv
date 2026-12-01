@@ -1,0 +1,12 @@
+condition,method,class_name,instance_id,start_index,views,termination_reason,motion_failure,predicted_class,final_entropy,first_view_correct,attribution,another_method_succeeded_on_this_scene
+normal,fixed_sequence,bowl,objaverse_da0ddb490f214ed9a5c4afddad1aea27,0,"[""FRONT""]",motion_failure,infeasible_viewpoint,bowl,0.4191155379890363,True,infeasible_viewpoint,True
+normal,ppo_bc_nostop,bowl,objaverse_da0ddb490f214ed9a5c4afddad1aea27,0,"[""FRONT""]",motion_failure,infeasible_viewpoint,bowl,0.3725809546132772,True,infeasible_viewpoint,True
+normal,random,bowl,objaverse_da0ddb490f214ed9a5c4afddad1aea27,0,"[""FRONT""]",motion_failure,infeasible_viewpoint,bowl,0.3544792162603667,True,infeasible_viewpoint,True
+low_light,fixed_sequence,bowl,objaverse_da0ddb490f214ed9a5c4afddad1aea27,0,"[""FRONT""]",motion_failure,infeasible_viewpoint,bowl,0.3099461159679925,True,infeasible_viewpoint,True
+low_light,random,bowl,objaverse_da0ddb490f214ed9a5c4afddad1aea27,0,"[""FRONT""]",motion_failure,infeasible_viewpoint,bowl,0.3162881450349806,True,infeasible_viewpoint,True
+partial_occlusion,front_only,bottle,objaverse_328a3c9a6be7472eb217d755466c42c9,0,"[""FRONT""]",policy_stop,,can,1.0010054576400589,False,single_view_recognition_error,True
+partial_occlusion,front_only,bowl,objaverse_4f6e6b0d481a48fab1cecd0700d9846c,0,"[""FRONT""]",policy_stop,,camera,1.4278385787590056,False,single_view_recognition_error,True
+partial_occlusion,fixed_sequence,bowl,objaverse_da0ddb490f214ed9a5c4afddad1aea27,0,"[""FRONT""]",motion_failure,infeasible_viewpoint,camera,1.363524169824821,False,infeasible_viewpoint,True
+partial_occlusion,front_only,bowl,objaverse_da0ddb490f214ed9a5c4afddad1aea27,0,"[""FRONT""]",policy_stop,,camera,1.4249710046108133,False,single_view_recognition_error,True
+partial_occlusion,ppo_bc_nostop,bowl,objaverse_da0ddb490f214ed9a5c4afddad1aea27,0,"[""FRONT""]",motion_failure,infeasible_viewpoint,camera,1.39848576251378,False,infeasible_viewpoint,True
+partial_occlusion,random,bowl,objaverse_da0ddb490f214ed9a5c4afddad1aea27,0,"[""FRONT""]",motion_failure,infeasible_viewpoint,camera,1.4505301178230754,False,infeasible_viewpoint,True

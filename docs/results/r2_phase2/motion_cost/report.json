@@ -1,0 +1,288 @@
+{
+  "episodes": 31680,
+  "episode_files": [
+    "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\methodology_v3_formal_20261020\\benchmark\\episodes.jsonl",
+    "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\methodology_v3_formal_20261020\\final_test\\episodes.jsonl"
+  ],
+  "robot_transitions": "D:\\robot_rl\\active-perception-inspection\\docs\\results\\r2\\transitions_isaac.csv",
+  "robot_view_radius_m": 0.3509702604047149,
+  "cost_weight_v3": 0.02,
+  "calibrated_robot_cost_weights": {
+    "time_s": 0.010761554690532303,
+    "joint_rad": 0.009407980738486508,
+    "camera_path_m": 0.04173720540000857
+  },
+  "max_abs_difference_v3_cost_vs_robot_straight_line_norm": 0.0005265575678574663,
+  "transition_level_spearman_euclid_vs_robot": {
+    "time_s": 0.2592303805295989,
+    "joint_rad": 0.2632166549665022,
+    "camera_path_m": 0.5005577743600262
+  },
+  "episode_level_spearman_euclid_vs_robot": {
+    "time_s": 0.9284425413119609,
+    "joint_rad": 0.9335928176059219,
+    "camera_path_m": 0.9381816490293281
+  },
+  "ranking": {
+    "final_test_all": {
+      "methods": [
+        "front_only",
+        "fixed_sequence",
+        "coverage",
+        "random",
+        "oracle",
+        "bc_full",
+        "ppo_bc",
+        "ppo_bc_nostop",
+        "ppo_scratch",
+        "ppo_scratch_nostop"
+      ],
+      "spearman_utility_v3_vs_robot_time": 0.9515151515151514,
+      "spearman_utility_v3_vs_robot_joint": 0.9757575757575757,
+      "spearman_cost_v3_vs_robot_time": 0.9878787878787878,
+      "order_by_utility_v3": [
+        "fixed_sequence",
+        "ppo_scratch_nostop",
+        "ppo_bc_nostop",
+        "bc_full",
+        "oracle",
+        "random",
+        "ppo_bc",
+        "ppo_scratch",
+        "coverage",
+        "front_only"
+      ],
+      "order_by_utility_robot_time": [
+        "fixed_sequence",
+        "ppo_bc_nostop",
+        "ppo_scratch_nostop",
+        "bc_full",
+        "oracle",
+        "random",
+        "coverage",
+        "ppo_bc",
+        "ppo_scratch",
+        "front_only"
+      ],
+      "order_by_cost_v3": [
+        "front_only",
+        "ppo_scratch",
+        "ppo_bc",
+        "oracle",
+        "bc_full",
+        "fixed_sequence",
+        "ppo_bc_nostop",
+        "ppo_scratch_nostop",
+        "random",
+        "coverage"
+      ],
+      "order_by_robot_time": [
+        "front_only",
+        "ppo_scratch",
+        "ppo_bc",
+        "oracle",
+        "bc_full",
+        "fixed_sequence",
+        "ppo_bc_nostop",
+        "ppo_scratch_nostop",
+        "coverage",
+        "random"
+      ]
+    },
+    "final_test_normal": {
+      "methods": [
+        "front_only",
+        "fixed_sequence",
+        "coverage",
+        "random",
+        "oracle",
+        "bc_full",
+        "ppo_bc",
+        "ppo_bc_nostop",
+        "ppo_scratch",
+        "ppo_scratch_nostop"
+      ],
+      "spearman_utility_v3_vs_robot_time": 0.9757575757575757,
+      "spearman_utility_v3_vs_robot_joint": 0.9757575757575757,
+      "spearman_cost_v3_vs_robot_time": 0.9878787878787878,
+      "order_by_utility_v3": [
+        "bc_full",
+        "oracle",
+        "ppo_scratch_nostop",
+        "fixed_sequence",
+        "ppo_bc_nostop",
+        "ppo_bc",
+        "ppo_scratch",
+        "front_only",
+        "random",
+        "coverage"
+      ],
+      "order_by_utility_robot_time": [
+        "bc_full",
+        "oracle",
+        "fixed_sequence",
+        "ppo_scratch_nostop",
+        "ppo_bc_nostop",
+        "ppo_bc",
+        "ppo_scratch",
+        "front_only",
+        "coverage",
+        "random"
+      ],
+      "order_by_cost_v3": [
+        "front_only",
+        "ppo_scratch",
+        "ppo_bc",
+        "oracle",
+        "bc_full",
+        "fixed_sequence",
+        "ppo_bc_nostop",
+        "ppo_scratch_nostop",
+        "random",
+        "coverage"
+      ],
+      "order_by_robot_time": [
+        "front_only",
+        "ppo_scratch",
+        "ppo_bc",
+        "oracle",
+        "bc_full",
+        "fixed_sequence",
+        "ppo_bc_nostop",
+        "ppo_scratch_nostop",
+        "coverage",
+        "random"
+      ]
+    },
+    "dev_test_all": {
+      "methods": [
+        "front_only",
+        "fixed_sequence",
+        "coverage",
+        "random",
+        "oracle",
+        "bc_full",
+        "ppo_bc",
+        "ppo_bc_nostop",
+        "ppo_scratch",
+        "ppo_scratch_nostop"
+      ],
+      "spearman_utility_v3_vs_robot_time": 0.9757575757575757,
+      "spearman_utility_v3_vs_robot_joint": 0.9878787878787878,
+      "spearman_cost_v3_vs_robot_time": 0.9878787878787878,
+      "order_by_utility_v3": [
+        "fixed_sequence",
+        "ppo_scratch_nostop",
+        "oracle",
+        "ppo_bc_nostop",
+        "bc_full",
+        "ppo_scratch",
+        "random",
+        "ppo_bc",
+        "front_only",
+        "coverage"
+      ],
+      "order_by_utility_robot_time": [
+        "fixed_sequence",
+        "oracle",
+        "ppo_scratch_nostop",
+        "bc_full",
+        "ppo_bc_nostop",
+        "ppo_scratch",
+        "random",
+        "ppo_bc",
+        "front_only",
+        "coverage"
+      ],
+      "order_by_cost_v3": [
+        "front_only",
+        "ppo_scratch",
+        "ppo_bc",
+        "bc_full",
+        "oracle",
+        "fixed_sequence",
+        "ppo_bc_nostop",
+        "ppo_scratch_nostop",
+        "random",
+        "coverage"
+      ],
+      "order_by_robot_time": [
+        "front_only",
+        "ppo_scratch",
+        "ppo_bc",
+        "bc_full",
+        "oracle",
+        "fixed_sequence",
+        "ppo_bc_nostop",
+        "ppo_scratch_nostop",
+        "coverage",
+        "random"
+      ]
+    },
+    "policy_val_normal": {
+      "methods": [
+        "front_only",
+        "fixed_sequence",
+        "coverage",
+        "random",
+        "oracle",
+        "bc_full",
+        "ppo_bc",
+        "ppo_bc_nostop",
+        "ppo_scratch",
+        "ppo_scratch_nostop"
+      ],
+      "spearman_utility_v3_vs_robot_time": 0.9393939393939393,
+      "spearman_utility_v3_vs_robot_joint": 0.9636363636363635,
+      "spearman_cost_v3_vs_robot_time": 0.9757575757575757,
+      "order_by_utility_v3": [
+        "ppo_bc",
+        "ppo_scratch",
+        "ppo_bc_nostop",
+        "ppo_scratch_nostop",
+        "fixed_sequence",
+        "oracle",
+        "bc_full",
+        "random",
+        "front_only",
+        "coverage"
+      ],
+      "order_by_utility_robot_time": [
+        "ppo_bc",
+        "ppo_scratch",
+        "fixed_sequence",
+        "ppo_bc_nostop",
+        "oracle",
+        "ppo_scratch_nostop",
+        "bc_full",
+        "random",
+        "front_only",
+        "coverage"
+      ],
+      "order_by_cost_v3": [
+        "front_only",
+        "ppo_bc",
+        "ppo_scratch",
+        "bc_full",
+        "oracle",
+        "fixed_sequence",
+        "ppo_bc_nostop",
+        "ppo_scratch_nostop",
+        "random",
+        "coverage"
+      ],
+      "order_by_robot_time": [
+        "front_only",
+        "ppo_bc",
+        "ppo_scratch",
+        "oracle",
+        "bc_full",
+        "fixed_sequence",
+        "ppo_bc_nostop",
+        "ppo_scratch_nostop",
+        "coverage",
+        "random"
+      ]
+    }
+  }
+}

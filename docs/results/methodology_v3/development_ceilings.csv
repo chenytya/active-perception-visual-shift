@@ -1,0 +1,4 @@
+condition,objects,objects_wrong_from_all_views,objects_correct_from_some_view,six_view_ceiling,single_view_accuracy,wrong_objects
+iid_normal,12,0,12,1.0,0.9083333333333333,[]
+low_light,12,0,12,1.0,0.8875,[]
+partial_occlusion,12,0,12,1.0,0.8819444444444444,[]

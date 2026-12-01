@@ -1,0 +1,14 @@
+# Executable Phase 1 policy experiment; paths are supplied by the launcher.
+training_seeds: [11, 23, 37]
+random_seeds: [20261007, 20261008, 20261009, 20261010, 20261011, 20261012, 20261013, 20261014, 20261015, 20261016]
+cost_weight: 0.05
+max_views: 4
+training:
+  hidden_dim: 128
+  lr: 0.001
+  weight_decay: 0.0001
+  batch_size: 256
+  epochs: 60
+  patience: 10
+  cpu_threads: 4
+  embedding_std_floor: 0.0001

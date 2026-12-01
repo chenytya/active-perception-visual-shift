@@ -1,0 +1,59 @@
+{
+ "created": "2026-11-23 18:55:46",
+ "git": {
+  "commit": "67a5dd9306b83b4fdeb6d05bb4d5aa8dad39d5c5",
+  "working_tree_clean": false,
+  "status": [
+   "?? docs/results/r2_phase3_recognition_check/"
+  ]
+ },
+ "recognizer": {
+  "checkpoint": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\methodology_v3_formal_20261020\\recognizer\\best.pt",
+  "calibration": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\methodology_v3_formal_20261020\\recognizer\\calibration.json",
+  "checkpoint_sha256": "a5c10115c2270f0e5e4cfe2c164d3c45d543e467ad8c3dbc6db53a9c78368a68",
+  "calibration_sha256": "e1fc0d1beef51e4e0ba466d459ba5d8f758861a36d1527e21021ed2e5b68a4c2",
+  "matches_v3_freeze": true,
+  "temperature": 1.3302531720159052,
+  "image_size": 224,
+  "device": "cpu",
+  "class_names": [
+   "mug",
+   "bottle",
+   "can",
+   "bowl",
+   "camera",
+   "laptop"
+  ]
+ },
+ "code_sha256": {
+  "scripts/r2_phase3_recognition_check.py": "fd238acd5c877ec68cc6283d475047ab7fb276718df36139b45c8d0403e35d7f",
+  "vision/inference.py": "5a18a25386a2ad4a0a911a9d263dfa32b6381797e577973c71d4c07d2905a007",
+  "vision/preprocessing.py": "4f8b513f13b451dc7e85a2dbf747dc8b79d2e95295a2fa787b09383fa848c5cf",
+  "vision/model.py": "2dacc1ad80d2e293d6c25ea2ea511cb2345ddb8946225f05c156c53a1c8e2852",
+  "vision/uncertainty.py": "6672d533381425388c009c6bd9678bee2cdb5e9da15085ce4fe70a0453e7a62a"
+ },
+ "stage1": {
+  "folder": "D:\\robot_rl\\active-perception-inspection\\outputs\\r2_phase3_tabletop",
+  "fingerprint": "1ed7369ac62418748eb52158e6f62c204f8bda9f275e4c6eec4eb861c2dadc3a",
+  "all_pairs_have_this_fingerprint": true,
+  "published_checksums": "docs/results/r2_phase3_tabletop/raw_log_checksums.json"
+ },
+ "images": {
+  "candidates": 215,
+  "matched": 213,
+  "matched_keys": 71,
+  "not_matched_images": 2,
+  "all_image_means_match_run_records": true,
+  "all_pair_summaries_match_published_checksums": true,
+  "image_shapes": [
+   [
+    512,
+    512,
+    3
+   ]
+  ],
+  "context_used": "view_verification only (images captured after executed transitions are not read)",
+  "note": "the stage-1 run recorded each image's mean RGB but no image checksum; the SHA-256 values in predictions.csv were computed by this script"
+ },
+ "final_test_accessed": false
+}

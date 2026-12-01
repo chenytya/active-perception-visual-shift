@@ -1,0 +1,298 @@
+{
+ "created": "2026-11-25 23:39:52",
+ "config_sha256": "9d14c967c85647afe95ee11d5efb87c562ddf75433eb6d25c030bd5b64aae3aa",
+ "final_manifest_sha256": "44c356b932dabb059b461e5d1e8deb35ff008843a3146212f669f6af30d01704",
+ "stages": {
+  "dev": {
+   "fingerprint": "444608249ad552f92f74e84574d58238884791975aa2bbb6e07faaf22264420f",
+   "git": {
+    "commit": "e73789a445f949268d48ac621bb1bf6227f94449",
+    "tracked_files_modified": false,
+    "modified": []
+   },
+   "details": {
+    "phase": "r2_phase3_stage3d_final_evaluation",
+    "stage": "dev",
+    "stage2_fingerprint": "b2cb8b7f3e30c9171e51f258cfe0baca4984fd0dc05bcfb72021baa53a590beb",
+    "stage3d_files_sha256": {
+     "scripts/r2_phase3_stage3d_final_evaluation.py": "4b0e479dbffed7472997a165377d87cd1e4a1cf66dd68832ea0a6492ff02ce0e",
+     "integration/matrix_reranking.py": "8ef1011d2d2be92d7691564f37337836803f4d6585cd514cb9128961649a628a",
+     "configs/r2_phase3_stage3d_final_evaluation.yaml": "9d14c967c85647afe95ee11d5efb87c562ddf75433eb6d25c030bd5b64aae3aa"
+    },
+    "stage3c_files_sha256": {
+     "scripts/r2_phase3_stage3c_cost_aware_selection.py": "b7a6611a13cc52b2024b3d625431836472d154dd033609c4ff34df1790538bd5",
+     "integration/cost_aware_selection.py": "22395e17248c534c3bdee456dda12ee60f851fce791e748c830a5b4763d3f0f9",
+     "integration/adaptive_stop.py": "76635b56eb3780d99fd623d90f26efb2195e7b3ea5468d043cc162a86a46a91e",
+     "policy/stop_rules.py": "6e486f0c59210826e98cb4702e76788061efea55d061b7d6bf853f4e4aae9922",
+     "scripts/r2_phase3_stage3b_adaptive_stop.py": "2247c1cf9ff127a5c198c45d2a86d9d1924f338cbbd879e7ea42e87f4d30eaaa",
+     "configs/r2_phase3_stage3c_cost_aware_selection.yaml": "e480a7bc67cd0afe3fa28ee41701ac8c2c129b4724c9e2e218e07e37e9c6d756",
+     "configs/r2_phase3_stage3b_adaptive_stop.yaml": "c5e5fd843e964751057e55021adad5bc2593fac016a014f1a2849bd95fbd3795",
+     "configs/r2_phase3_stage3b_r3_risk_model.json": "eb14ccd8d12fca17d1e54e30b6797f92d3555934aa68f785c5f21b405b858922"
+    },
+    "checkpoints_sha256": {
+     "ppo_bc_nostop": "7a410f9936cc83ed01ffa838ec0a5b7dc23c54b307c1025a7771e3d65434ede5"
+    },
+    "cost_matrix_sha256": "829f9cafef34389196752c5ebbfdeef6c147cda933783c49286440c72e8d4794",
+    "frozen_record_sha256": null,
+    "split": "policy_val",
+    "starts": [
+     0
+    ],
+    "objects": [
+     "objaverse_1b36172e3e254b46a973f0132c4b2e08",
+     "objaverse_1c2a9a7e360b4d2892654f3f8998ef85",
+     "objaverse_2ecc060e9a3c4615971a07aa4ead359a",
+     "objaverse_68655c9cf95642efa50c98f895c7a449",
+     "objaverse_6869e7b449cf4196a03a22ef84d87bed",
+     "objaverse_a5483e74a73143cdb3a453ebd167ce06"
+    ],
+    "methods": {
+     "ppo_risk_cost": {
+      "selector": "ppo_bc_nostop",
+      "move_weight": 0.0,
+      "rank_cost": "online_plan",
+      "stop_rule": "risk_cost",
+      "stop_rate": 0.1,
+      "entropy_threshold": 0.7000000000000001,
+      "min_views": 2,
+      "max_views": 4
+     },
+     "ppo_online_rerank": {
+      "selector": "ppo_bc_nostop",
+      "move_weight": 1.0,
+      "rank_cost": "online_plan",
+      "stop_rule": "risk_cost",
+      "stop_rate": 0.1,
+      "entropy_threshold": 0.7000000000000001,
+      "min_views": 2,
+      "max_views": 4
+     },
+     "ppo_matrix_rerank": {
+      "selector": "ppo_bc_nostop",
+      "move_weight": 1.0,
+      "rank_cost": "matrix",
+      "stop_rule": "risk_cost",
+      "stop_rate": 0.1,
+      "entropy_threshold": 0.7000000000000001,
+      "min_views": 2,
+      "max_views": 4
+     }
+    }
+   },
+   "episodes": 54,
+   "run_errors": 0,
+   "invocations": [
+    {
+     "started": "2026-11-25 22:58:26",
+     "finished": "2026-11-25 23:00:08",
+     "conditions": [
+      "low_light"
+     ],
+     "episodes_run": 18,
+     "episodes_reused": 0,
+     "git": {
+      "commit": "e73789a445f949268d48ac621bb1bf6227f94449",
+      "tracked_files_modified": false,
+      "modified": []
+     }
+    },
+    {
+     "started": "2026-11-25 22:56:33",
+     "finished": "2026-11-25 22:58:12",
+     "conditions": [
+      "normal"
+     ],
+     "episodes_run": 18,
+     "episodes_reused": 0,
+     "git": {
+      "commit": "e73789a445f949268d48ac621bb1bf6227f94449",
+      "tracked_files_modified": false,
+      "modified": []
+     }
+    },
+    {
+     "started": "2026-11-25 23:00:21",
+     "finished": "2026-11-25 23:01:59",
+     "conditions": [
+      "partial_occlusion"
+     ],
+     "episodes_run": 18,
+     "episodes_reused": 0,
+     "git": {
+      "commit": "e73789a445f949268d48ac621bb1bf6227f94449",
+      "tracked_files_modified": false,
+      "modified": []
+     }
+    }
+   ]
+  },
+  "eval": {
+   "fingerprint": "e0a0d39a91704f295019c8a411f35d9e2305342baa87f30e39699356fac58b8f",
+   "git": {
+    "commit": "dab6fb96f9f969fed0b842ded0af419bc6e49ac3",
+    "tracked_files_modified": false,
+    "modified": []
+   },
+   "details": {
+    "phase": "r2_phase3_stage3d_final_evaluation",
+    "stage": "eval",
+    "stage2_fingerprint": "b2cb8b7f3e30c9171e51f258cfe0baca4984fd0dc05bcfb72021baa53a590beb",
+    "stage3d_files_sha256": {
+     "scripts/r2_phase3_stage3d_final_evaluation.py": "4b0e479dbffed7472997a165377d87cd1e4a1cf66dd68832ea0a6492ff02ce0e",
+     "integration/matrix_reranking.py": "8ef1011d2d2be92d7691564f37337836803f4d6585cd514cb9128961649a628a",
+     "configs/r2_phase3_stage3d_final_evaluation.yaml": "9d14c967c85647afe95ee11d5efb87c562ddf75433eb6d25c030bd5b64aae3aa"
+    },
+    "stage3c_files_sha256": {
+     "scripts/r2_phase3_stage3c_cost_aware_selection.py": "b7a6611a13cc52b2024b3d625431836472d154dd033609c4ff34df1790538bd5",
+     "integration/cost_aware_selection.py": "22395e17248c534c3bdee456dda12ee60f851fce791e748c830a5b4763d3f0f9",
+     "integration/adaptive_stop.py": "76635b56eb3780d99fd623d90f26efb2195e7b3ea5468d043cc162a86a46a91e",
+     "policy/stop_rules.py": "6e486f0c59210826e98cb4702e76788061efea55d061b7d6bf853f4e4aae9922",
+     "scripts/r2_phase3_stage3b_adaptive_stop.py": "2247c1cf9ff127a5c198c45d2a86d9d1924f338cbbd879e7ea42e87f4d30eaaa",
+     "configs/r2_phase3_stage3c_cost_aware_selection.yaml": "e480a7bc67cd0afe3fa28ee41701ac8c2c129b4724c9e2e218e07e37e9c6d756",
+     "configs/r2_phase3_stage3b_adaptive_stop.yaml": "c5e5fd843e964751057e55021adad5bc2593fac016a014f1a2849bd95fbd3795",
+     "configs/r2_phase3_stage3b_r3_risk_model.json": "eb14ccd8d12fca17d1e54e30b6797f92d3555934aa68f785c5f21b405b858922"
+    },
+    "checkpoints_sha256": {
+     "ppo_bc_nostop": "7a410f9936cc83ed01ffa838ec0a5b7dc23c54b307c1025a7771e3d65434ede5"
+    },
+    "cost_matrix_sha256": "829f9cafef34389196752c5ebbfdeef6c147cda933783c49286440c72e8d4794",
+    "frozen_record_sha256": "44c356b932dabb059b461e5d1e8deb35ff008843a3146212f669f6af30d01704",
+    "split": "final_test",
+    "starts": [
+     0
+    ],
+    "objects": [
+     "objaverse_2b3e80b25a434b15b31cd5078b7f059a",
+     "objaverse_31b7048a2fbe4a038a9f216f1a966bb2",
+     "objaverse_3a87a55210db4fd9a27565671824f894",
+     "objaverse_44b45ae8126a4358ac49321c538e2c31",
+     "objaverse_6142a5564edb4a7ba1c948673460afe0",
+     "objaverse_13ef8c3671204fd3924b0db9a05b21aa",
+     "objaverse_87d061ccab964209953b1622dee66182",
+     "objaverse_a3a17b679da64cbf9f30e68336bc7af5",
+     "objaverse_a76ab0a3f26745a1812694187f4c059c",
+     "objaverse_edb077bdea8446b89b9af51cbae345e0",
+     "objaverse_0e1ae51d32784728bb61d3f24e78573e",
+     "objaverse_1362fdf6c7d341a48efc217b71b69e1e",
+     "objaverse_34822be490d847059f91481ab91bd2a2",
+     "objaverse_4e5d012176e5459d9b8cad929999072e",
+     "objaverse_b95b68673c824c8ebb15e16ffe5e1449",
+     "objaverse_0c5f7031737b4f14a3855930f02226a4",
+     "objaverse_40c81b7afcc344648c599488c587e4a4",
+     "objaverse_8ef413e5235e42e4982f81c0d07448a4",
+     "objaverse_a926d5a38d4842bda586c40ad3d482ac",
+     "objaverse_e5c6cae2c71b45fe8fee9657af246c2c",
+     "objaverse_46de6f5c28cf45d1bcfc2f634f921b5f",
+     "objaverse_62829a25b4634d63a2ba2b0220335b3e",
+     "objaverse_81b3eaf9958b444781323c733255db0e",
+     "objaverse_84a8514571034064862b36e61a026b61",
+     "objaverse_8d89bff741d1486398a3a1bab4626abe",
+     "objaverse_2df262e6815f4c2eb7572607ae5e0321",
+     "objaverse_8330c89e8431451db3aa9d15c5836ddf",
+     "objaverse_9e37ff6c22094e91a81e9e3be1e32b80",
+     "objaverse_b87137a7189a46679de99a0b09fc9e7e",
+     "objaverse_d62cdacba902477ea16ad2268627fdf4"
+    ],
+    "methods": {
+     "fixed_risk_cost": {
+      "selector": "fixed_sequence",
+      "move_weight": 0.0,
+      "rank_cost": "online_plan",
+      "stop_rule": "risk_cost",
+      "stop_rate": 0.1,
+      "entropy_threshold": 0.7000000000000001,
+      "min_views": 2,
+      "max_views": 4
+     },
+     "ppo_entropy": {
+      "selector": "ppo_bc_nostop",
+      "move_weight": 0.0,
+      "rank_cost": "online_plan",
+      "stop_rule": "entropy",
+      "stop_rate": 0.1,
+      "entropy_threshold": 0.7000000000000001,
+      "min_views": 2,
+      "max_views": 4
+     },
+     "ppo_risk_cost": {
+      "selector": "ppo_bc_nostop",
+      "move_weight": 0.0,
+      "rank_cost": "online_plan",
+      "stop_rule": "risk_cost",
+      "stop_rate": 0.1,
+      "entropy_threshold": 0.7000000000000001,
+      "min_views": 2,
+      "max_views": 4
+     },
+     "ppo_online_rerank": {
+      "selector": "ppo_bc_nostop",
+      "move_weight": 1.0,
+      "rank_cost": "online_plan",
+      "stop_rule": "risk_cost",
+      "stop_rate": 0.1,
+      "entropy_threshold": 0.7000000000000001,
+      "min_views": 2,
+      "max_views": 4
+     }
+    }
+   },
+   "episodes": 360,
+   "run_errors": 0,
+   "invocations": [
+    {
+     "started": "2026-11-25 23:12:11",
+     "finished": "2026-11-25 23:24:28",
+     "conditions": [
+      "low_light"
+     ],
+     "episodes_run": 120,
+     "episodes_reused": 0,
+     "git": {
+      "commit": "dab6fb96f9f969fed0b842ded0af419bc6e49ac3",
+      "tracked_files_modified": false,
+      "modified": []
+     }
+    },
+    {
+     "started": "2026-11-25 23:02:47",
+     "finished": "2026-11-25 23:11:57",
+     "conditions": [
+      "normal"
+     ],
+     "episodes_run": 120,
+     "episodes_reused": 0,
+     "git": {
+      "commit": "dab6fb96f9f969fed0b842ded0af419bc6e49ac3",
+      "tracked_files_modified": false,
+      "modified": []
+     }
+    },
+    {
+     "started": "2026-11-25 23:24:41",
+     "finished": "2026-11-25 23:39:37",
+     "conditions": [
+      "partial_occlusion"
+     ],
+     "episodes_run": 120,
+     "episodes_reused": 0,
+     "git": {
+      "commit": "dab6fb96f9f969fed0b842ded0af419bc6e49ac3",
+      "tracked_files_modified": false,
+      "modified": []
+     }
+    }
+   ]
+  }
+ },
+ "final_evaluation": {
+  "scheduled": 360,
+  "episodes": 360,
+  "complete": true
+ },
+ "bootstrap": {
+  "samples": 2000,
+  "seed": 20261126,
+  "cluster": "object"
+ },
+ "final_test_read": true
+}

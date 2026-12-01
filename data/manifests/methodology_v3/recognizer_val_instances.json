@@ -1,0 +1,98 @@
+[
+ {
+  "instance_id": "objaverse_047462f5fdc244339511f87f4df49446",
+  "class_name": "mug",
+  "uid": "047462f5fdc244339511f87f4df49446",
+  "name": "Wooden Mug",
+  "family_id": "family_047462f5fdc2",
+  "origin": "methodology_v3"
+ },
+ {
+  "instance_id": "objaverse_82e943e3cfac4da5a20d189ddbd6abdf",
+  "class_name": "mug",
+  "uid": "82e943e3cfac4da5a20d189ddbd6abdf",
+  "name": "Mug with Snake Decal",
+  "family_id": "family_82e943e3cfac",
+  "origin": "methodology_v3"
+ },
+ {
+  "instance_id": "objaverse_13f29fef23f5432f8e179118ae3c14c7",
+  "class_name": "bottle",
+  "uid": "13f29fef23f5432f8e179118ae3c14c7",
+  "name": "GARRAFA",
+  "family_id": "family_13f29fef23f5",
+  "origin": "methodology_v3"
+ },
+ {
+  "instance_id": "objaverse_40f7bac9be754b928f24c52d9f6b340e",
+  "class_name": "bottle",
+  "uid": "40f7bac9be754b928f24c52d9f6b340e",
+  "name": "Bagnoschiuma Felce Azzurra del 1979",
+  "family_id": "family_40f7bac9be75",
+  "origin": "methodology_v3"
+ },
+ {
+  "instance_id": "objaverse_10ac5e64861a4cb4868a244d08496b97",
+  "class_name": "can",
+  "uid": "10ac5e64861a4cb4868a244d08496b97",
+  "name": "Spray Can - Textures",
+  "family_id": "family_10ac5e64861a",
+  "origin": "methodology_v3"
+ },
+ {
+  "instance_id": "objaverse_476b23ffca3f43b2a8cad354a35072eb",
+  "class_name": "can",
+  "uid": "476b23ffca3f43b2a8cad354a35072eb",
+  "name": "A Realistic Textured Can",
+  "family_id": "family_476b23ffca3f",
+  "origin": "methodology_v3"
+ },
+ {
+  "instance_id": "objaverse_15b103f822ef4d92a386e95746a9aebe",
+  "class_name": "bowl",
+  "uid": "15b103f822ef4d92a386e95746a9aebe",
+  "name": "4-cleaned",
+  "family_id": "family_15b103f822ef",
+  "origin": "methodology_v3"
+ },
+ {
+  "instance_id": "objaverse_610e117860ed43d4bb0dbca1099eecdb",
+  "class_name": "bowl",
+  "uid": "610e117860ed43d4bb0dbca1099eecdb",
+  "name": "Vasija Precolombina MEMAB",
+  "family_id": "family_610e117860ed",
+  "origin": "methodology_v3"
+ },
+ {
+  "instance_id": "objaverse_072a06f2900a4807865dc9aa90f28ad2",
+  "class_name": "camera",
+  "uid": "072a06f2900a4807865dc9aa90f28ad2",
+  "name": "Camera_Leica_low_poly",
+  "family_id": "family_072a06f2900a",
+  "origin": "methodology_v3"
+ },
+ {
+  "instance_id": "objaverse_384ae2f1edf44f76849cfbc0321aace4",
+  "class_name": "camera",
+  "uid": "384ae2f1edf44f76849cfbc0321aace4",
+  "name": "курсовая работа \"Фотоапапрат\".",
+  "family_id": "family_384ae2f1edf4",
+  "origin": "methodology_v3"
+ },
+ {
+  "instance_id": "objaverse_6f4a0b64512f412aa46403796201ac1c",
+  "class_name": "laptop",
+  "uid": "6f4a0b64512f412aa46403796201ac1c",
+  "name": "Laptop",
+  "family_id": "family_6f4a0b64512f",
+  "origin": "methodology_v3"
+ },
+ {
+  "instance_id": "objaverse_933b943b67664ab692052bdceaf11f4e",
+  "class_name": "laptop",
+  "uid": "933b943b67664ab692052bdceaf11f4e",
+  "name": "Baked 3d Shortcut",
+  "family_id": "family_933b943b6766",
+  "origin": "methodology_v3"
+ }
+]

@@ -1,0 +1,140 @@
+# R2 Phase 3, stage 3C: cost-aware next-best-view selection (docs/r2_phase3_stage3c_cost_aware_selection.md).
+# The recognizer, mean fusion, the six views, the four-view budget, the stage-3B endpoint feasibility mask, the
+# R3 risk model, the risk-cost STOP, the scenes, the planner, the collision margins and the execution checks are
+# the stage-3B ones (configs/r2_phase3_stage3b_adaptive_stop.yaml), unchanged.
+#
+# Everything in this file was fixed BEFORE the development pilot: grids, scene subsets, trial budget, screening
+# and selection rules, tie-breaks, the PPO training gate and its training budget, the evaluation schedule and
+# the repeat check. The SHA-256 of this file is stored in the provenance of every run.
+phase: r2_phase3_stage3c_cost_aware_selection
+stage3b_config: configs/r2_phase3_stage3b_adaptive_stop.yaml
+conditions: [normal, low_light, partial_occlusion]
+
+protocol:
+  max_views: 4
+  min_views: 2                # views required before the external STOP may fire
+  stop_rate_per_s: 0.10       # lambda_stop, frozen in stage 3B; not tuned here
+  fusion: mean
+
+# ------------------------------------------------------------------ view selectors (all move-only, shared STOP)
+selectors:
+  fixed_sequence:   {kind: fixed}
+  bc_move_only:     {kind: bc,  checkpoint: v3:bc_full:11}          # learned STOP masked
+  ppo_bc_nostop:    {kind: ppo, checkpoint: v3:ppo_bc_nostop:11}
+  robot_cost_bc:                                                    # PR #17, round 1 "robot_time" teacher, seed 11
+    kind: bc
+    checkpoint: outputs/r2_cost_rsi/candidates/round1_cost_model__robot_time/models/seed_11/best.pt
+    sha256: 44801dcd69e5e8b00ffc40b5803988507e2b9e45a526697b9f58bf7bfda62024
+  ppo_robot_cost:                                                   # only exists if the training gate opens
+    kind: ppo
+    checkpoint: outputs/r2_phase3_stage3c/ppo_robot_cost/seed_11/best.pt
+  cheapest_feasible: {kind: cheapest}
+
+# ------------------------------------------------------------------ cost quantities
+cost:
+  # T_rank: planned duration (s) of the move to each feasible unvisited view, planned online from the measured
+  # joint state with the unchanged planner and time parameterization. No fitted estimator, so no fit data.
+  # T_planned (STOP rule): the same plan of the selected view.
+  rank_estimate: online_plan
+  # A candidate without a valid plan has no comparable estimate. Positive-weight reranking and the cheapest-view
+  # selector then fall back to the original selector's choice for that decision (cheapest view: to the fixed
+  # order), the fallback is counted, and no duration is invented. Zero weight never plans the other candidates.
+  missing_estimate: fall_back_to_original_selector
+  # Diagnostic only (and the reward of the conditional PPO experiment): mean planned duration per directed view
+  # pair, measured by planning alone (no image) on training objects in the T2-Table scenes.
+  matrix:
+    split: train
+    objects_per_class: 2          # the first two training instances of each class by id
+    starts: [0]
+
+grids:
+  # Per second. Set from the stage-3B development logs before the pilot: the gap between the best and the second
+  # logit has median 0.5 for BC and 1.6 to 3.4 for PPO; planned durations differ by about 1 to 3.5 s between
+  # candidates. BC therefore uses the suggested grid; PPO drops 0.05 and adds 2.0.
+  bc_move_only:  [0.05, 0.10, 0.25, 0.50, 1.00]
+  ppo_bc_nostop: [0.10, 0.25, 0.50, 1.00, 2.00]
+
+# ------------------------------------------------------------------ data roles (separated by object)
+roles:
+  cost_matrix: train                 # planning only, no image, no label
+  ppo_training: train                # only if the gate opens; checkpoint selection on policy_val
+  selection: policy_val              # 18 objects: every weight, screening decision and the training gate
+  exploratory_evaluation: dev_test   # 12 objects, reused since stage 2; never used to fit, tune or decide
+  final_test: never_read
+
+development:
+  split: policy_val
+  pilot_starts: [0, 1]               # 108 scenes: every grid value, the controls, C3 and C7
+  extension_starts: [2, 3]           # 108 scenes: survivors and controls only
+  # After the pilot, per selector: nonzero weights that pass the relative screening against the zero-weight
+  # control on the pilot scenes, ranked by the selection rule below; at most this many go on.
+  max_survivors_per_selector: 2
+  # C7 (cheapest feasible view) is a pilot diagnostic. It is extended, and later evaluated, only if on the pilot
+  # its pooled task success is within `relative_screening.success_tolerance` of Fixed Sequence.
+  cheapest_promotion: within_success_tolerance_of_fixed
+
+reliability_reference:               # stage 3B's, unchanged
+  normal_task_success_min: 0.95
+  max_drop_below_normal: 0.05
+
+relative_screening:
+  # Against the matched control (same selector, zero weight; C3 against C1), pooled over the conditions.
+  success_tolerance: 0.02            # candidate success >= control - 0.02
+  cost_ratio_max: 0.95               # and (cost <= 0.95 x control
+  success_gain: 0.02                 #      or success >= control + 0.02)
+
+selection:
+  # Per selector, on all 216 development scenes, among the surviving nonzero weights that pass the relative
+  # screening there:
+  # 1. admissible = meets the reliability reference; among admissible, lowest mean motion time;
+  # 2. if none is admissible: highest pooled task success, then lower mean motion time, then smaller weight;
+  #    the selector is marked `targets_not_met_on_development`.
+  # If no nonzero weight passes the relative screening, the weight stays 0 and the reranked variant is not run
+  # on dev_test (it would be the control).
+  rule: lowest_cost_meeting_reference_else_highest_success
+
+ppo_training_gate:
+  # Decided on development data only, recorded before any dev_test run of this stage.
+  # DEFER if the selected PPO reranking passes the relative screening against original PPO and is competitive
+  # with Fixed Sequence (pooled success >= Fixed - 0.02 and mean motion time <= 1.05 x Fixed).
+  # Otherwise TRAIN one bounded experiment only if both hold:
+  #   (a) development shows a plausible benefit of cost-awareness: some nonzero PPO weight reduces mean motion
+  #       time by at least 5% on the 216 scenes with pooled success >= original PPO - 0.02, OR Robot-Cost BC
+  #       passes the relative screening against original BC;
+  #   (b) a clean offline cost representation exists: the training-object matrix above covers all 30 directed
+  #       pairs and predicts the planned durations logged on development with Spearman >= 0.8.
+  # Otherwise DEFER and explain. The unmet absolute reference alone never triggers training.
+  competitive_with_fixed: {success_tolerance: 0.02, cost_ratio_max: 1.05}
+  plausible_benefit_cost_reduction: 0.05
+  matrix_min_spearman: 0.8
+  training_budget:
+    runs: [robot_cost_reward, original_reward_reproduction]   # at most these two runs, seed 11, no rerun
+    seed: 11
+    # v3 PPO-BC-NoSTOP settings unchanged (configs/methodology_v3.yaml: 200 updates x 256 episodes, BC init =
+    # frozen bc_full:11, movement-only, training termination = the v3 entropy stop). Only the movement term of
+    # the reward changes: beta_robot x matrix seconds instead of 0.02 x normalized Euclidean travel.
+    # beta_robot gives the average training move the same penalty as the original term:
+    # 0.02 x mean normalized Euclidean travel / mean matrix seconds over the 30 directed pairs of the
+    # training bank. Checkpoint selection on policy_val with the v3 key, utility = accuracy - beta_robot x seconds.
+    beta_calibration: equal_mean_move_penalty
+
+evaluation:
+  split: dev_test
+  starts: [0, 1, 2, 3]               # 144 scenes per method
+  required: [fixed_sequence, bc_move_only, ppo_bc_nostop]     # C0, C1, C4, zero weight
+  repeat_starts: [0, 1]              # 72 scenes per method, second session: bounded stability check
+
+budget:
+  # Maximum closed-loop episodes (smoke excluded). Actual counts are reported.
+  pilot: 1620                        # 15 methods x 108
+  extension: 972                     # at most 9 methods x 108
+  ppo_robot_cost_development: 216
+  evaluation: 1152                   # at most 8 methods x 144
+  repeat: 576
+
+comparison_tolerances:               # stage 3B's
+  task_success_equivalence: 0.02
+  cost_claim: interval_excludes_zero
+  winner: none_if_intervals_overlap
+
+bootstrap: {samples: 2000, seed: 20261126, cluster: object}

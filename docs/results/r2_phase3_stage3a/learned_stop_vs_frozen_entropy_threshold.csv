@@ -1,0 +1,17 @@
+condition,num_views,learned_stops,wrong,entropy_below_0.70,wrong_with_entropy_below_0.70,entropy_at_or_above_0.70,wrong_with_entropy_at_or_above_0.70,correct_with_entropy_at_or_above_0.70
+normal,1,22,0,17,0,5,0,5
+normal,2,6,1,0,0,6,1,5
+normal,3,6,2,0,0,6,2,4
+normal,any,34,3,17,0,17,3,14
+low_light,1,41,0,31,0,10,0,10
+low_light,2,5,0,0,0,5,0,5
+low_light,3,2,0,0,0,2,0,2
+low_light,any,48,0,31,0,17,0,17
+partial_occlusion,1,19,3,9,0,10,3,7
+partial_occlusion,2,18,0,0,0,18,0,18
+partial_occlusion,3,7,2,0,0,7,2,5
+partial_occlusion,any,44,5,9,0,35,5,30
+all,1,82,3,57,0,25,3,22
+all,2,29,1,0,0,29,1,28
+all,3,15,4,0,0,15,4,11
+all,any,126,8,57,0,69,8,61

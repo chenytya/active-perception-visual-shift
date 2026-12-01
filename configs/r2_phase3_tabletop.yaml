@@ -1,0 +1,66 @@
+# R2 Phase 3, stage 1: tabletop environment generalization and motion validation
+# . Feasibility only: no recognizer or policy inference.
+#
+# Everything not listed here is inherited unchanged from the Phase 1/2 scene
+# (base_scene_config): Panda base pose, eye-in-hand mount, camera intrinsics, the six view
+# definitions, IK tolerances, planner settings, collision margins and controller.
+# The base file is read, never written.
+phase: r2_phase3_tabletop
+isaac_sim_version: 6.1.0
+base_scene_config: configs/r2_robot_arm.yaml
+sphere_config: configs/r2_panda_collision_spheres.yaml
+
+table:
+  top_height_m: 0.30            # must equal the base scene (checked at load time)
+
+# Candidate tabletops. Sizes are full extents along world X and Y; the table is a solid box
+# from the floor to the top height, centered under the object, exactly like the Phase 1/2
+# pedestal. None of them is assumed feasible. T0 must reproduce the Phase 2 geometry.
+environments:
+  T0:   {name: Reference Pedestal, tabletop_size_xy_m: [0.13, 0.13], object_placement: center}
+  T1_A: {name: Enlarged Pedestal,  tabletop_size_xy_m: [0.20, 0.20], object_placement: center}
+  T1_B: {name: Enlarged Pedestal,  tabletop_size_xy_m: [0.26, 0.26], object_placement: center}
+  T2:   {name: Standard Worktable, tabletop_size_xy_m: [0.40, 0.30], object_placement: center}
+
+objects:
+  # The 12 dev_test objects of Phase 2 (2 per class). The locked final test is never read.
+  manifest: data/manifests/methodology_v3/frozen_assets_methodology_v3.json
+  split: dev_test
+  asset_root: D:/robot_rl/YCB_Camera_Demo
+  max_dimension_m: 0.11699      # Phase 2 object scale: largest visible-mesh dimension
+  yaw_deg: 0.0                  # asset pose as loaded; the planner's object cylinder covers every yaw
+
+camera:
+  resolution_hw: [512, 512]     # resolution of the Phase 2 validation runs
+  horizontal_aperture_mm: 20.955
+
+support:
+  contact_band_m: 0.002         # mesh points this close to the lowest point form the support region
+  height_tolerance_m: 1.0e-4    # |object bottom - table top|
+  min_edge_margin_m: 0.0        # support region must lie this far inside the tabletop edge
+
+ik:
+  global_random_seeds: 96       # Phase 2 fallback (robot_views.RobotViewEnvironment.refresh_geometry)
+  rng_seed: 0
+  max_optical_axis_error_deg: 1.0   # optical axis vs direction to the object center
+
+execution:
+  teleport_settle_steps: 90     # Phase 1 transition test: start each transition at its source configuration
+  settle_tolerance_rad: 0.002   # Phase 2 move criterion
+
+visibility:
+  # Pass criteria (fixed before the full run). The geometric and the image-based checks are separate.
+  sample_points: 4000               # mesh points used for the geometric ray tests
+  min_silhouette_fraction_in_image: 0.5   # geometric: projected silhouette area inside the image
+  # image-based: of the pixels that show the object when it is rendered alone (table, mount and robot
+  # hidden), the share that also show it in the full scene
+  min_image_visible_fraction: 0.9
+  image_difference_threshold: 8     # 0..255, largest channel difference that counts as changed
+
+overview_camera:                # third-person screenshots only; never used for validation
+  eye_m: [0.70, -0.69, 0.785]
+  look_at_m: [-0.12, -0.08, 0.40]
+  focal_length_mm: 18.0
+  resolution_hw: [540, 720]
+
+seeds: {ik_rng_seed: 0, planner_rng_seed: 0, contact_control_rng_seed: 0}

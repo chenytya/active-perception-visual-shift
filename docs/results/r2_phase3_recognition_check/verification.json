@@ -1,0 +1,14 @@
+{
+ "created": "2026-11-23 18:55:48",
+ "predictions": 213,
+ "per_environment": {
+  "T0": 71,
+  "T1_B": 71,
+  "T2": 71
+ },
+ "statistics_recomputed_match": true,
+ "images_checked": 213,
+ "images_unchanged": 213,
+ "problems": [],
+ "passed": true
+}

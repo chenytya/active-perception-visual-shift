@@ -1,0 +1,6 @@
+method,second_views_requested,with_measured_occlusion,more_visible_than_front,unoccluded_view,requested_closer,mean_front_occlusion,mean_requested_view_occlusion
+front_only,0,0,0,0,0,,
+random,12,11,10,10,2,0.2803635449604304,0.027660951895429112
+fixed_sequence,12,11,0,0,12,0.2803635449604304,0.3287460040267849
+bc_full,9,9,9,9,0,0.2548320544642651,0.0
+ppo_bc_nostop,12,11,5,5,7,0.2803635449604304,0.19734652687758303

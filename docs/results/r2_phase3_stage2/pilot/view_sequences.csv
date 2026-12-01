@@ -1,0 +1,76 @@
+condition,method,sequence,episodes
+normal,front_only,FRONT,12
+normal,random,FRONT-RIGHT,4
+normal,random,FRONT-LEFT,2
+normal,random,FRONT-RIGHT-CLOSER-TOP,1
+normal,random,FRONT-CLOSER,1
+normal,random,FRONT-TOP,1
+normal,random,FRONT-LEFT-BACK-TOP,1
+normal,random,FRONT-RIGHT-TOP-BACK,1
+normal,random,FRONT (failed),1
+normal,fixed_sequence,FRONT-CLOSER,8
+normal,fixed_sequence,FRONT-CLOSER-TOP-BACK,3
+normal,fixed_sequence,FRONT (failed),1
+normal,bc_full,FRONT,6
+normal,bc_full,FRONT-BACK,3
+normal,bc_full,FRONT-TOP-CLOSER,1
+normal,bc_full,FRONT-RIGHT,1
+normal,bc_full,FRONT-BACK-RIGHT,1
+normal,ppo_bc_nostop,FRONT-CLOSER,5
+normal,ppo_bc_nostop,FRONT-RIGHT,2
+normal,ppo_bc_nostop,FRONT-CLOSER-LEFT-RIGHT,1
+normal,ppo_bc_nostop,FRONT-RIGHT-LEFT-TOP,1
+normal,ppo_bc_nostop,FRONT-RIGHT-LEFT-CLOSER,1
+normal,ppo_bc_nostop,FRONT-TOP-CLOSER-RIGHT,1
+normal,ppo_bc_nostop,FRONT (failed),1
+low_light,front_only,FRONT,12
+low_light,random,FRONT-RIGHT,3
+low_light,random,FRONT-RIGHT-TOP-CLOSER,1
+low_light,random,FRONT-RIGHT-CLOSER-TOP,1
+low_light,random,FRONT-LEFT,1
+low_light,random,FRONT-CLOSER,1
+low_light,random,FRONT-TOP-RIGHT-LEFT,1
+low_light,random,FRONT-LEFT-BACK-TOP,1
+low_light,random,FRONT-RIGHT-TOP-BACK,1
+low_light,random,FRONT-LEFT-RIGHT-CLOSER,1
+low_light,random,FRONT (failed),1
+low_light,fixed_sequence,FRONT-CLOSER,8
+low_light,fixed_sequence,FRONT-CLOSER-TOP-BACK,3
+low_light,fixed_sequence,FRONT (failed),1
+low_light,bc_full,FRONT,10
+low_light,bc_full,FRONT-TOP,1
+low_light,bc_full,FRONT-BACK-RIGHT,1
+low_light,ppo_bc_nostop,FRONT-CLOSER,4
+low_light,ppo_bc_nostop,FRONT-RIGHT,4
+low_light,ppo_bc_nostop,FRONT-CLOSER-TOP-LEFT,1
+low_light,ppo_bc_nostop,FRONT-CLOSER-LEFT-RIGHT,1
+low_light,ppo_bc_nostop,FRONT-RIGHT-LEFT-CLOSER,1
+low_light,ppo_bc_nostop,FRONT-TOP-LEFT-CLOSER,1
+partial_occlusion,front_only,FRONT,12
+partial_occlusion,random,FRONT-RIGHT,2
+partial_occlusion,random,FRONT-RIGHT-TOP-BACK,2
+partial_occlusion,random,FRONT-RIGHT-CLOSER-TOP,1
+partial_occlusion,random,FRONT-LEFT-RIGHT-TOP,1
+partial_occlusion,random,FRONT-CLOSER-RIGHT-BACK,1
+partial_occlusion,random,FRONT-TOP-RIGHT-LEFT,1
+partial_occlusion,random,FRONT-RIGHT-BACK-CLOSER,1
+partial_occlusion,random,FRONT-LEFT-BACK-TOP,1
+partial_occlusion,random,FRONT-LEFT,1
+partial_occlusion,random,FRONT (failed),1
+partial_occlusion,fixed_sequence,FRONT-CLOSER,6
+partial_occlusion,fixed_sequence,FRONT-CLOSER-TOP-BACK,5
+partial_occlusion,fixed_sequence,FRONT (failed),1
+partial_occlusion,bc_full,FRONT-BACK,4
+partial_occlusion,bc_full,FRONT,3
+partial_occlusion,bc_full,FRONT-TOP,2
+partial_occlusion,bc_full,FRONT-BACK-RIGHT,2
+partial_occlusion,bc_full,FRONT-RIGHT,1
+partial_occlusion,ppo_bc_nostop,FRONT-CLOSER,2
+partial_occlusion,ppo_bc_nostop,FRONT-CLOSER-LEFT-RIGHT,2
+partial_occlusion,ppo_bc_nostop,FRONT-RIGHT-LEFT-CLOSER,2
+partial_occlusion,ppo_bc_nostop,FRONT-CLOSER-LEFT,1
+partial_occlusion,ppo_bc_nostop,FRONT-RIGHT,1
+partial_occlusion,ppo_bc_nostop,FRONT-CLOSER-TOP-LEFT,1
+partial_occlusion,ppo_bc_nostop,FRONT-RIGHT-LEFT-TOP,1
+partial_occlusion,ppo_bc_nostop,FRONT-TOP-CLOSER-RIGHT,1
+partial_occlusion,ppo_bc_nostop,FRONT (failed),1

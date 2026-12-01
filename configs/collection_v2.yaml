@@ -1,0 +1,29 @@
+schema_version: 2
+class_names: [mug, bottle, can, bowl, camera, laptop]
+models_per_class: {train: 6, val: 2, test: 2}
+starts_per_split: {train: 20, val: 10, test: 10}
+conditions_by_split:
+  train: [iid_normal]
+  val: [iid_normal]
+  test: [iid_normal, low_light, partial_occlusion]
+base_seed: 20261007
+resolution_hw: [512, 512]
+offline_views: [FRONT, LEFT, RIGHT, TOP, BACK, CLOSER]
+recognition_max_views: 4
+radius_scale_range: [4.0, 5.4]
+stratified_bearings_and_distances: true
+top_camera_roll_follows_start_bearing: true
+tight_visible_mesh_bounds: true
+normalization_max_dimension_m: 0.25
+normal_dome_intensity: 1000
+normal_key_intensity: 1500
+low_light_scale: 0.1
+automatic_exposure: false
+anti_aliasing: 0
+occluder:
+  width_fraction: 0.35
+  depth_fraction: 0.05
+  height_fraction: 0.7
+  forward_offset_fraction: 0.75
+  lateral_offset_fraction: 0.22
+  fixed_in_world_for_group: true

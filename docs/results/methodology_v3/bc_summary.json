@@ -1,0 +1,86 @@
+{
+ "teacher": {
+  "stop_threshold": 0.7000000000000001,
+  "cost_weight": 0.02,
+  "max_views": 4,
+  "fusion": "mean",
+  "min_views": 2
+ },
+ "train_states": 21483,
+ "val_states": 2429,
+ "train_action_counts": [
+  1909,
+  2149,
+  1413,
+  1853,
+  8873,
+  5286
+ ],
+ "action_names": [
+  "LEFT",
+  "RIGHT",
+  "TOP",
+  "BACK",
+  "CLOSER",
+  "STOP"
+ ],
+ "runs": [
+  {
+   "variant": "full",
+   "seed": 11,
+   "best_epoch": 1,
+   "completed_epochs": 11,
+   "early_stopped": true,
+   "val_loss": 1.2146466271579879,
+   "val_agreement": 0.5269658295594895,
+   "val_oracle_regret": 0.0406798957090631,
+   "val_action_counts": [
+    201,
+    239,
+    117,
+    324,
+    1019,
+    529
+   ],
+   "best_checkpoint_sha256": "0bc9fd5ccc03a5f0c353585819fc6d43afe896a4ba6b92ac329b29d92e8bdd5a"
+  },
+  {
+   "variant": "full",
+   "seed": 23,
+   "best_epoch": 1,
+   "completed_epochs": 11,
+   "early_stopped": true,
+   "val_loss": 1.2461934780672088,
+   "val_agreement": 0.46397694524495675,
+   "val_oracle_regret": 0.048578123536925796,
+   "val_action_counts": [
+    201,
+    239,
+    117,
+    324,
+    1019,
+    529
+   ],
+   "best_checkpoint_sha256": "7b92f7b68087c5b5500aa012bd880bc55a0d42a7841232bfd25cc92928fb6f0f"
+  },
+  {
+   "variant": "full",
+   "seed": 37,
+   "best_epoch": 1,
+   "completed_epochs": 11,
+   "early_stopped": true,
+   "val_loss": 1.1992817053631923,
+   "val_agreement": 0.5129682997118156,
+   "val_oracle_regret": 0.04326715154673972,
+   "val_action_counts": [
+    201,
+    239,
+    117,
+    324,
+    1019,
+    529
+   ],
+   "best_checkpoint_sha256": "86a7a75614966d8a0807cc4a973b8d013845bd06afa7d7986a13995316405c8d"
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+condition,objects,objects_wrong_from_all_views,objects_correct_from_some_view,six_view_ceiling,single_view_accuracy,wrong_objects
+iid_normal,30,0,30,0.97,0.855,[]
+low_light,30,1,29,0.9666666666666667,0.8083333333333333,"[""can:4e78573e""]"
+partial_occlusion,30,0,30,0.9733333333333334,0.7294444444444445,[]

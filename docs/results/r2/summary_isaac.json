@@ -1,0 +1,2644 @@
+{
+  "view_ids": [
+    "FRONT",
+    "LEFT",
+    "RIGHT",
+    "TOP",
+    "BACK",
+    "CLOSER"
+  ],
+  "records": [
+    {
+      "source": "FRONT",
+      "target": "LEFT",
+      "success": true,
+      "failure_reason": "",
+      "plan_success": true,
+      "plan_method": "rrt_connect",
+      "planning_time_s": 0.36895220004953444,
+      "rrt_iterations": 38,
+      "n_waypoints": 4,
+      "planned_collision_free": true,
+      "planned_min_world_clearance_m": 0.029203285588711592,
+      "planned_min_self_clearance_m": 0.0572334552121984,
+      "joint_path_length_rad": 5.214993945807103,
+      "joint_abs_travel_rad": 10.934250322651941,
+      "max_joint_displacement_rad": 2.838732,
+      "hand_path_length_m": 1.3986447011027123,
+      "camera_path_length_m": 1.1260414850163059,
+      "camera_rotation_deg": 293.40949923562806,
+      "camera_straight_line_m": 0.4963595749074545,
+      "planned_duration_s": 4.321625864940636,
+      "sim_executed": true,
+      "sim_execution_time_s": 4.65,
+      "sim_wall_time_s": 3.1114109000191092,
+      "sim_settle_steps": 39,
+      "sim_max_tracking_error_rad": 0.003826783514858101,
+      "sim_final_joint_error_rad": 0.0004935112915038786,
+      "sim_within_joint_limits": true,
+      "sim_executed_collision_free": true,
+      "sim_executed_min_world_clearance_m": 0.029183057075484884,
+      "sim_physx_robot_scene_contacts": 0,
+      "sim_physx_min_separation_m": NaN,
+      "sim_final_camera_position_error_m": 0.0001329968955557107,
+      "sim_final_camera_orientation_error_deg": 0.04575616581358921,
+      "sim_usd_camera_position_error_m": 0.00012721244169948718,
+      "sim_usd_camera_orientation_error_deg": 0.041733633509885536,
+      "sim_executed_joint_path_length_rad": 5.214567483912866,
+      "sim_executed_camera_path_length_m": 1.1265452341824638,
+      "image": "transitions/front_to_left.png",
+      "physx_contacts": []
+    },
+    {
+      "source": "FRONT",
+      "target": "RIGHT",
+      "success": true,
+      "failure_reason": "",
+      "plan_success": true,
+      "plan_method": "direct",
+      "planning_time_s": 0.024838700075633824,
+      "rrt_iterations": 0,
+      "n_waypoints": 2,
+      "planned_collision_free": true,
+      "planned_min_world_clearance_m": 0.09176580201899151,
+      "planned_min_self_clearance_m": 0.05730965875483714,
+      "joint_path_length_rad": 2.2422920173831056,
+      "joint_abs_travel_rad": 4.449166,
+      "max_joint_displacement_rad": 1.9130289999999999,
+      "hand_path_length_m": 0.6486967501864468,
+      "camera_path_length_m": 0.5335774359397885,
+      "camera_rotation_deg": 90.42309443995639,
+      "camera_straight_line_m": 0.4963127212674341,
+      "planned_duration_s": 2.3454761685823757,
+      "sim_executed": true,
+      "sim_execution_time_s": 2.533333333333333,
+      "sim_wall_time_s": 1.687700100010261,
+      "sim_settle_steps": 22,
+      "sim_max_tracking_error_rad": 0.002571490289488665,
+      "sim_final_joint_error_rad": 0.0004944593620299642,
+      "sim_within_joint_limits": true,
+      "sim_executed_collision_free": true,
+      "sim_executed_min_world_clearance_m": 0.09181137317005961,
+      "sim_physx_robot_scene_contacts": 0,
+      "sim_physx_min_separation_m": NaN,
+      "sim_final_camera_position_error_m": 8.477434065298677e-05,
+      "sim_final_camera_orientation_error_deg": 0.012653739962613363,
+      "sim_usd_camera_position_error_m": 8.167143981699494e-05,
+      "sim_usd_camera_orientation_error_deg": 0.011507112554536895,
+      "sim_executed_joint_path_length_rad": 2.241556400716586,
+      "sim_executed_camera_path_length_m": 0.533522968163324,
+      "image": "transitions/front_to_right.png",
+      "physx_contacts": []
+    },
+    {
+      "source": "FRONT",
+      "target": "TOP",
+      "success": true,
+      "failure_reason": "",
+      "plan_success": true,
+      "plan_method": "direct",
+      "planning_time_s": 0.02186999993864447,
+      "rrt_iterations": 0,
+      "n_waypoints": 2,
+      "planned_collision_free": true,
+      "planned_min_world_clearance_m": 0.10299999999999992,
+      "planned_min_self_clearance_m": 0.05730965875483714,
+      "joint_path_length_rad": 2.747458554748916,
+      "joint_abs_travel_rad": 6.932255000000001,
+      "max_joint_displacement_rad": 1.698572,
+      "hand_path_length_m": 0.6816608344544496,
+      "camera_path_length_m": 0.555452594583056,
+      "camera_rotation_deg": 114.55965895373009,
+      "camera_straight_line_m": 0.49629873145562875,
+      "planned_duration_s": 1.735450319284802,
+      "sim_executed": true,
+      "sim_execution_time_s": 1.9583333333333333,
+      "sim_wall_time_s": 1.3078666001092643,
+      "sim_settle_steps": 26,
+      "sim_max_tracking_error_rad": 0.0031415748915122332,
+      "sim_final_joint_error_rad": 0.0004985590639114967,
+      "sim_within_joint_limits": true,
+      "sim_executed_collision_free": true,
+      "sim_executed_min_world_clearance_m": 0.10299999999999992,
+      "sim_physx_robot_scene_contacts": 0,
+      "sim_physx_min_separation_m": NaN,
+      "sim_final_camera_position_error_m": 0.00022083846206885462,
+      "sim_final_camera_orientation_error_deg": 0.04779576364071425,
+      "sim_usd_camera_position_error_m": 0.00020576434278924213,
+      "sim_usd_camera_orientation_error_deg": 0.04410092019024101,
+      "sim_executed_joint_path_length_rad": 2.746393577761565,
+      "sim_executed_camera_path_length_m": 0.5552397104223459,
+      "image": "transitions/front_to_top.png",
+      "physx_contacts": []
+    },
+    {
+      "source": "FRONT",
+      "target": "BACK",
+      "success": true,
+      "failure_reason": "",
+      "plan_success": true,
+      "plan_method": "rrt_connect",
+      "planning_time_s": 0.07216350000817329,
+      "rrt_iterations": 1,
+      "n_waypoints": 3,
+      "planned_collision_free": true,
+      "planned_min_world_clearance_m": 0.05912457162905216,
+      "planned_min_self_clearance_m": 0.0572334013310742,
+      "joint_path_length_rad": 2.4825153027073448,
+      "joint_abs_travel_rad": 5.27055,
+      "max_joint_displacement_rad": 1.5638379999999998,
+      "hand_path_length_m": 1.013529927908208,
+      "camera_path_length_m": 0.8013079752626256,
+      "camera_rotation_deg": 180.92399781204404,
+      "camera_straight_line_m": 0.701895568099254,
+      "planned_duration_s": 2.1090841321221374,
+      "sim_executed": true,
+      "sim_execution_time_s": 2.2583333333333333,
+      "sim_wall_time_s": 1.5057041998952627,
+      "sim_settle_steps": 17,
+      "sim_max_tracking_error_rad": 0.003191430293965958,
+      "sim_final_joint_error_rad": 0.0004849146652221581,
+      "sim_within_joint_limits": true,
+      "sim_executed_collision_free": true,
+      "sim_executed_min_world_clearance_m": 0.059167119481088326,
+      "sim_physx_robot_scene_contacts": 0,
+      "sim_physx_min_separation_m": NaN,
+      "sim_final_camera_position_error_m": 0.00028618798312170755,
+      "sim_final_camera_orientation_error_deg": 0.00676053098738235,
+      "sim_usd_camera_position_error_m": 0.00026394837039139026,
+      "sim_usd_camera_orientation_error_deg": 0.0062192567506014745,
+      "sim_executed_joint_path_length_rad": 2.4817735597034147,
+      "sim_executed_camera_path_length_m": 0.8017908625218252,
+      "image": "transitions/front_to_back.png",
+      "physx_contacts": []
+    },
+    {
+      "source": "FRONT",
+      "target": "CLOSER",
+      "success": true,
+      "failure_reason": "",
+      "plan_success": true,
+      "plan_method": "direct",
+      "planning_time_s": 0.00776509998831898,
+      "rrt_iterations": 0,
+      "n_waypoints": 2,
+      "planned_collision_free": true,
+      "planned_min_world_clearance_m": 0.05002203979978691,
+      "planned_min_self_clearance_m": 0.05730965875483714,
+      "joint_path_length_rad": 0.7259928524531077,
+      "joint_abs_travel_rad": 1.5766870000000002,
+      "max_joint_displacement_rad": 0.5080420000000001,
+      "hand_path_length_m": 0.17704220965235362,
+      "camera_path_length_m": 0.1770706100914057,
+      "camera_rotation_deg": 0.8960439200026895,
+      "camera_straight_line_m": 0.17546747203120025,
+      "planned_duration_s": 0.7176141540368849,
+      "sim_executed": true,
+      "sim_execution_time_s": 0.8666666666666667,
+      "sim_wall_time_s": 0.5796588000375777,
+      "sim_settle_steps": 17,
+      "sim_max_tracking_error_rad": 0.003565451831362587,
+      "sim_final_joint_error_rad": 0.00048197138977057463,
+      "sim_within_joint_limits": true,
+      "sim_executed_collision_free": true,
+      "sim_executed_min_world_clearance_m": 0.050070100966601194,
+      "sim_physx_robot_scene_contacts": 0,
+      "sim_physx_min_separation_m": NaN,
+      "sim_final_camera_position_error_m": 0.00012166461775328985,
+      "sim_final_camera_orientation_error_deg": 0.013042112472800809,
+      "sim_usd_camera_position_error_m": 0.0001132025911481035,
+      "sim_usd_camera_orientation_error_deg": 0.01257342896398269,
+      "sim_executed_joint_path_length_rad": 0.7249354889869517,
+      "sim_executed_camera_path_length_m": 0.1768731947306827,
+      "image": "transitions/front_to_closer.png",
+      "physx_contacts": []
+    },
+    {
+      "source": "LEFT",
+      "target": "FRONT",
+      "success": true,
+      "failure_reason": "",
+      "plan_success": true,
+      "plan_method": "rrt_connect",
+      "planning_time_s": 0.22838169999886304,
+      "rrt_iterations": 20,
+      "n_waypoints": 4,
+      "planned_collision_free": true,
+      "planned_min_world_clearance_m": 0.04002131085806668,
+      "planned_min_self_clearance_m": 0.05723340601836939,
+      "joint_path_length_rad": 4.0597483900028575,
+      "joint_abs_travel_rad": 8.552376165080275,
+      "max_joint_displacement_rad": 2.838732,
+      "hand_path_length_m": 1.3321188150339105,
+      "camera_path_length_m": 1.0023129195932141,
+      "camera_rotation_deg": 279.32631125246314,
+      "camera_straight_line_m": 0.4963595749074545,
+      "planned_duration_s": 3.6007067252799985,
+      "sim_executed": true,
+      "sim_execution_time_s": 3.7333333333333334,
+      "sim_wall_time_s": 2.4944877000525594,
+      "sim_settle_steps": 15,
+      "sim_max_tracking_error_rad": 0.005285484227608217,
+      "sim_final_joint_error_rad": 0.0004878134994505956,
+      "sim_within_joint_limits": true,
+      "sim_executed_collision_free": true,
+      "sim_executed_min_world_clearance_m": 0.03992383076419852,
+      "sim_physx_robot_scene_contacts": 0,
+      "sim_physx_min_separation_m": NaN,
+      "sim_final_camera_position_error_m": 6.174082666663714e-05,
+      "sim_final_camera_orientation_error_deg": 0.024535872445246323,
+      "sim_usd_camera_position_error_m": 5.476700961652791e-05,
+      "sim_usd_camera_orientation_error_deg": 0.02262450597419922,
+      "sim_executed_joint_path_length_rad": 4.056393988892185,
+      "sim_executed_camera_path_length_m": 1.0017356409039286,
+      "image": "transitions/left_to_front.png",
+      "physx_contacts": []
+    },
+    {
+      "source": "LEFT",
+      "target": "RIGHT",
+      "success": true,
+      "failure_reason": "",
+      "plan_success": true,
+      "plan_method": "rrt_connect",
+      "planning_time_s": 0.0899395999731496,
+      "rrt_iterations": 1,
+      "n_waypoints": 3,
+      "planned_collision_free": true,
+      "planned_min_world_clearance_m": 0.026254185365283667,
+      "planned_min_self_clearance_m": 0.05723337786435155,
+      "joint_path_length_rad": 3.6197350600236056,
+      "joint_abs_travel_rad": 8.486199,
+      "max_joint_displacement_rad": 2.107639,
+      "hand_path_length_m": 0.9626925257982824,
+      "camera_path_length_m": 0.7644555651912461,
+      "camera_rotation_deg": 185.77415655932776,
+      "camera_straight_line_m": 0.701903783388614,
+      "planned_duration_s": 2.5805425287356325,
+      "sim_executed": true,
+      "sim_execution_time_s": 2.933333333333333,
+      "sim_wall_time_s": 1.9565592999570072,
+      "sim_settle_steps": 42,
+      "sim_max_tracking_error_rad": 0.004446357949485336,
+      "sim_final_joint_error_rad": 0.000480392665862972,
+      "sim_within_joint_limits": true,
+      "sim_executed_collision_free": true,
+      "sim_executed_min_world_clearance_m": 0.02640421781926618,
+      "sim_physx_robot_scene_contacts": 0,
+      "sim_physx_min_separation_m": NaN,
+      "sim_final_camera_position_error_m": 8.527698015676295e-05,
+      "sim_final_camera_orientation_error_deg": 0.013625573591909846,
+      "sim_usd_camera_position_error_m": 8.209890145743947e-05,
+      "sim_usd_camera_orientation_error_deg": 0.012616767128873111,
+      "sim_executed_joint_path_length_rad": 3.6185723866397326,
+      "sim_executed_camera_path_length_m": 0.7648962770874366,
+      "image": "transitions/left_to_right.png",
+      "physx_contacts": []
+    },
+    {
+      "source": "LEFT",
+      "target": "TOP",
+      "success": true,
+      "failure_reason": "",
+      "plan_success": true,
+      "plan_method": "rrt_connect",
+      "planning_time_s": 0.4231300000101328,
+      "rrt_iterations": 18,
+      "n_waypoints": 5,
+      "planned_collision_free": true,
+      "planned_min_world_clearance_m": 0.02739504779034747,
+      "planned_min_self_clearance_m": 0.05723348614507269,
+      "joint_path_length_rad": 4.52668644780685,
+      "joint_abs_travel_rad": 10.150613614550718,
+      "max_joint_displacement_rad": 2.298274,
+      "hand_path_length_m": 1.2036210928964772,
+      "camera_path_length_m": 0.9869115468853382,
+      "camera_rotation_deg": 299.15675516592205,
+      "camera_straight_line_m": 0.4962694951684885,
+      "planned_duration_s": 3.908294072655551,
+      "sim_executed": true,
+      "sim_execution_time_s": 3.9166666666666665,
+      "sim_wall_time_s": 2.6141641999129206,
+      "sim_settle_steps": 1,
+      "sim_max_tracking_error_rad": 0.004713202623627177,
+      "sim_final_joint_error_rad": 0.000494320207595822,
+      "sim_within_joint_limits": true,
+      "sim_executed_collision_free": true,
+      "sim_executed_min_world_clearance_m": 0.027330048146375522,
+      "sim_physx_robot_scene_contacts": 0,
+      "sim_physx_min_separation_m": NaN,
+      "sim_final_camera_position_error_m": 6.97004674108096e-05,
+      "sim_final_camera_orientation_error_deg": 0.05141576734202792,
+      "sim_usd_camera_position_error_m": 6.640090665399959e-05,
+      "sim_usd_camera_orientation_error_deg": 0.04732619892526152,
+      "sim_executed_joint_path_length_rad": 4.5198909380223125,
+      "sim_executed_camera_path_length_m": 0.9846807185079812,
+      "image": "transitions/left_to_top.png",
+      "physx_contacts": []
+    },
+    {
+      "source": "LEFT",
+      "target": "BACK",
+      "success": true,
+      "failure_reason": "",
+      "plan_success": true,
+      "plan_method": "direct",
+      "planning_time_s": 0.023105100030079484,
+      "rrt_iterations": 0,
+      "n_waypoints": 2,
+      "planned_collision_free": true,
+      "planned_min_world_clearance_m": 0.10299999999999992,
+      "planned_min_self_clearance_m": 0.057273475630690227,
+      "joint_path_length_rad": 2.6061773933642733,
+      "joint_abs_travel_rad": 5.6069569999999995,
+      "max_joint_displacement_rad": 1.755564,
+      "hand_path_length_m": 0.6240937701267751,
+      "camera_path_length_m": 0.5125802653909632,
+      "camera_rotation_deg": 94.24387879772803,
+      "camera_straight_line_m": 0.4962882273949605,
+      "planned_duration_s": 2.1524156321839083,
+      "sim_executed": true,
+      "sim_execution_time_s": 2.3166666666666664,
+      "sim_wall_time_s": 1.544133499963209,
+      "sim_settle_steps": 19,
+      "sim_max_tracking_error_rad": 0.0021993188489997095,
+      "sim_final_joint_error_rad": 0.0004942309417723667,
+      "sim_within_joint_limits": true,
+      "sim_executed_collision_free": true,
+      "sim_executed_min_world_clearance_m": 0.10299999999999992,
+      "sim_physx_robot_scene_contacts": 0,
+      "sim_physx_min_separation_m": NaN,
+      "sim_final_camera_position_error_m": 0.0001054310802768104,
+      "sim_final_camera_orientation_error_deg": 0.014009280668542694,
+      "sim_usd_camera_position_error_m": 0.00010174238948133972,
+      "sim_usd_camera_orientation_error_deg": 0.01272374534411257,
+      "sim_executed_joint_path_length_rad": 2.6052386949071384,
+      "sim_executed_camera_path_length_m": 0.5126591189395819,
+      "image": "transitions/left_to_back.png",
+      "physx_contacts": []
+    },
+    {
+      "source": "LEFT",
+      "target": "CLOSER",
+      "success": true,
+      "failure_reason": "",
+      "plan_success": true,
+      "plan_method": "rrt_connect",
+      "planning_time_s": 0.3352504000067711,
+      "rrt_iterations": 59,
+      "n_waypoints": 5,
+      "planned_collision_free": true,
+      "planned_min_world_clearance_m": 0.028524502090913905,
+      "planned_min_self_clearance_m": 0.05723347014245696,
+      "joint_path_length_rad": 5.8383380134641065,
+      "joint_abs_travel_rad": 12.448637411068926,
+      "max_joint_displacement_rad": 2.765272,
+      "hand_path_length_m": 1.4044731198558624,
+      "camera_path_length_m": 1.4085865184645403,
+      "camera_rotation_deg": 427.0337553194422,
+      "camera_straight_line_m": 0.3923975703430824,
+      "planned_duration_s": 4.7068007849771085,
+      "sim_executed": true,
+      "sim_execution_time_s": 5.116666666666666,
+      "sim_wall_time_s": 3.4128689999924973,
+      "sim_settle_steps": 49,
+      "sim_max_tracking_error_rad": 0.014053085995476444,
+      "sim_final_joint_error_rad": 0.0004868425064086246,
+      "sim_within_joint_limits": true,
+      "sim_executed_collision_free": true,
+      "sim_executed_min_world_clearance_m": 0.029102905757915142,
+      "sim_physx_robot_scene_contacts": 0,
+      "sim_physx_min_separation_m": NaN,
+      "sim_final_camera_position_error_m": 0.00011270837051729835,
+      "sim_final_camera_orientation_error_deg": 0.03489667712177991,
+      "sim_usd_camera_position_error_m": 0.00010579260217625254,
+      "sim_usd_camera_orientation_error_deg": 0.03189932326559501,
+      "sim_executed_joint_path_length_rad": 5.833320789028864,
+      "sim_executed_camera_path_length_m": 1.405727195157666,
+      "image": "transitions/left_to_closer.png",
+      "physx_contacts": []
+    },
+    {
+      "source": "RIGHT",
+      "target": "FRONT",
+      "success": true,
+      "failure_reason": "",
+      "plan_success": true,
+      "plan_method": "direct",
+      "planning_time_s": 0.025063199922442436,
+      "rrt_iterations": 0,
+      "n_waypoints": 2,
+      "planned_collision_free": true,
+      "planned_min_world_clearance_m": 0.09176580201899151,
+      "planned_min_self_clearance_m": 0.05730965875483714,
+      "joint_path_length_rad": 2.242292017383106,
+      "joint_abs_travel_rad": 4.449166,
+      "max_joint_displacement_rad": 1.9130289999999999,
+      "hand_path_length_m": 0.6486967501864468,
+      "camera_path_length_m": 0.5335774359397885,
+      "camera_rotation_deg": 90.42309443995639,
+      "camera_straight_line_m": 0.4963127212674341,
+      "planned_duration_s": 2.3454761685823757,
+      "sim_executed": true,
+      "sim_execution_time_s": 2.533333333333333,
+      "sim_wall_time_s": 1.689975699991919,
+      "sim_settle_steps": 22,
+      "sim_max_tracking_error_rad": 0.0025951268556507756,
+      "sim_final_joint_error_rad": 0.0004816112365721992,
+      "sim_within_joint_limits": true,
+      "sim_executed_collision_free": true,
+      "sim_executed_min_world_clearance_m": 0.0917779745420445,
+      "sim_physx_robot_scene_contacts": 0,
+      "sim_physx_min_separation_m": NaN,
+      "sim_final_camera_position_error_m": 0.00017238889713353181,
+      "sim_final_camera_orientation_error_deg": 0.023111416448610023,
+      "sim_usd_camera_position_error_m": 0.00015760744220755333,
+      "sim_usd_camera_orientation_error_deg": 0.021228518608915597,
+      "sim_executed_joint_path_length_rad": 2.2415628433005894,
+      "sim_executed_camera_path_length_m": 0.5333810902235161,
+      "image": "transitions/right_to_front.png",
+      "physx_contacts": []
+    },
+    {
+      "source": "RIGHT",
+      "target": "LEFT",
+      "success": true,
+      "failure_reason": "",
+      "plan_success": true,
+      "plan_method": "rrt_connect",
+      "planning_time_s": 0.09588780009653419,
+      "rrt_iterations": 1,
+      "n_waypoints": 3,
+      "planned_collision_free": true,
+      "planned_min_world_clearance_m": 0.025339142371080484,
+      "planned_min_self_clearance_m": 0.057233378943712124,
+      "joint_path_length_rad": 3.6241640678552134,
+      "joint_abs_travel_rad": 8.486199,
+      "max_joint_displacement_rad": 2.107639,
+      "hand_path_length_m": 0.9623240671497326,
+      "camera_path_length_m": 0.7650367613110838,
+      "camera_rotation_deg": 185.89201478725124,
+      "camera_straight_line_m": 0.7019037833886141,
+      "planned_duration_s": 2.5805425287356325,
+      "sim_executed": true,
+      "sim_execution_time_s": 2.9583333333333335,
+      "sim_wall_time_s": 1.9747929000295699,
+      "sim_settle_steps": 45,
+      "sim_max_tracking_error_rad": 0.003594111727919014,
+      "sim_final_joint_error_rad": 0.0004947052993773404,
+      "sim_within_joint_limits": true,
+      "sim_executed_collision_free": true,
+      "sim_executed_min_world_clearance_m": 0.025150631440799463,
+      "sim_physx_robot_scene_contacts": 0,
+      "sim_physx_min_separation_m": NaN,
+      "sim_final_camera_position_error_m": 0.0002160005329110753,
+      "sim_final_camera_orientation_error_deg": 0.04611435761595717,
+      "sim_usd_camera_position_error_m": 0.00020425889267791078,
+      "sim_usd_camera_orientation_error_deg": 0.04236359589385857,
+      "sim_executed_joint_path_length_rad": 3.6232526495864654,
+      "sim_executed_camera_path_length_m": 0.7651811606797467,
+      "image": "transitions/right_to_left.png",
+      "physx_contacts": []
+    },
+    {
+      "source": "RIGHT",
+      "target": "TOP",
+      "success": true,
+      "failure_reason": "",
+      "plan_success": true,
+      "plan_method": "direct",
+      "planning_time_s": 0.018301399890333414,
+      "rrt_iterations": 0,
+      "n_waypoints": 2,
+      "planned_collision_free": true,
+      "planned_min_world_clearance_m": 0.06662024591993204,
+      "planned_min_self_clearance_m": 0.057313339080387674,
+      "joint_path_length_rad": 2.6594462518477404,
+      "joint_abs_travel_rad": 6.4661490000000015,
+      "max_joint_displacement_rad": 1.380098,
+      "hand_path_length_m": 0.6049989193296592,
+      "camera_path_length_m": 0.5318348850288471,
+      "camera_rotation_deg": 137.81055564175983,
+      "camera_straight_line_m": 0.49632437986445155,
+      "planned_duration_s": 1.692074176245211,
+      "sim_executed": true,
+      "sim_execution_time_s": 1.7,
+      "sim_wall_time_s": 1.1351811999920756,
+      "sim_settle_steps": 0,
+      "sim_max_tracking_error_rad": 0.002820242612513929,
+      "sim_final_joint_error_rad": 0.00026166709136976607,
+      "sim_within_joint_limits": true,
+      "sim_executed_collision_free": true,
+      "sim_executed_min_world_clearance_m": 0.06646113169306415,
+      "sim_physx_robot_scene_contacts": 0,
+      "sim_physx_min_separation_m": NaN,
+      "sim_final_camera_position_error_m": 6.234295296997998e-05,
+      "sim_final_camera_orientation_error_deg": 0.030552775402632622,
+      "sim_usd_camera_position_error_m": 0.00013928040591519266,
+      "sim_usd_camera_orientation_error_deg": 0.01654918738321649,
+      "sim_executed_joint_path_length_rad": 2.6587148891428796,
+      "sim_executed_camera_path_length_m": 0.5316946528214327,
+      "image": "transitions/right_to_top.png",
+      "physx_contacts": []
+    },
+    {
+      "source": "RIGHT",
+      "target": "BACK",
+      "success": true,
+      "failure_reason": "",
+      "plan_success": true,
+      "plan_method": "direct",
+      "planning_time_s": 0.00991319993045181,
+      "rrt_iterations": 0,
+      "n_waypoints": 2,
+      "planned_collision_free": true,
+      "planned_min_world_clearance_m": 0.09176580201899151,
+      "planned_min_self_clearance_m": 0.057233404956262515,
+      "joint_path_length_rad": 1.348693401357032,
+      "joint_abs_travel_rad": 3.3744920000000005,
+      "max_joint_displacement_rad": 0.682743,
+      "hand_path_length_m": 0.6123143350948433,
+      "camera_path_length_m": 0.5036313385497163,
+      "camera_rotation_deg": 90.06192832507683,
+      "camera_straight_line_m": 0.4963115613100111,
+      "planned_duration_s": 1.0634651955857428,
+      "sim_executed": true,
+      "sim_execution_time_s": 1.3666666666666667,
+      "sim_wall_time_s": 0.9115797999547794,
+      "sim_settle_steps": 36,
+      "sim_max_tracking_error_rad": 0.0035839454698447515,
+      "sim_final_joint_error_rad": 0.0004943718390464369,
+      "sim_within_joint_limits": true,
+      "sim_executed_collision_free": true,
+      "sim_executed_min_world_clearance_m": 0.09179525857218254,
+      "sim_physx_robot_scene_contacts": 0,
+      "sim_physx_min_separation_m": NaN,
+      "sim_final_camera_position_error_m": 0.000181059966760098,
+      "sim_final_camera_orientation_error_deg": 0.05191509121089917,
+      "sim_usd_camera_position_error_m": 0.00017022440019929893,
+      "sim_usd_camera_orientation_error_deg": 0.048042777312929656,
+      "sim_executed_joint_path_length_rad": 1.3477429827781076,
+      "sim_executed_camera_path_length_m": 0.5033999447909165,
+      "image": "transitions/right_to_back.png",
+      "physx_contacts": []
+    },
+    {
+      "source": "RIGHT",
+      "target": "CLOSER",
+      "success": true,
+      "failure_reason": "",
+      "plan_success": true,
+      "plan_method": "direct",
+      "planning_time_s": 0.026248999987728894,
+      "rrt_iterations": 0,
+      "n_waypoints": 2,
+      "planned_collision_free": true,
+      "planned_min_world_clearance_m": 0.049919589392136976,
+      "planned_min_self_clearance_m": 0.057313339080387674,
+      "joint_path_length_rad": 2.509996243792608,
+      "joint_abs_travel_rad": 5.636523,
+      "max_joint_displacement_rad": 1.9664350000000002,
+      "hand_path_length_m": 0.4846404811204183,
+      "camera_path_length_m": 0.39682420890539294,
+      "camera_rotation_deg": 91.65555887216263,
+      "camera_straight_line_m": 0.39238158271067664,
+      "planned_duration_s": 2.410954789272031,
+      "sim_executed": true,
+      "sim_execution_time_s": 2.5166666666666666,
+      "sim_wall_time_s": 1.6875300999963656,
+      "sim_settle_steps": 12,
+      "sim_max_tracking_error_rad": 0.00248636590441631,
+      "sim_final_joint_error_rad": 0.0004890020751955326,
+      "sim_within_joint_limits": true,
+      "sim_executed_collision_free": true,
+      "sim_executed_min_world_clearance_m": 0.04990547096877153,
+      "sim_physx_robot_scene_contacts": 0,
+      "sim_physx_min_separation_m": NaN,
+      "sim_final_camera_position_error_m": 0.00015520055441037856,
+      "sim_final_camera_orientation_error_deg": 0.025330833380091653,
+      "sim_usd_camera_position_error_m": 0.00014145136344003272,
+      "sim_usd_camera_orientation_error_deg": 0.023544413509906874,
+      "sim_executed_joint_path_length_rad": 2.5091819300291247,
+      "sim_executed_camera_path_length_m": 0.39665581149371926,
+      "image": "transitions/right_to_closer.png",
+      "physx_contacts": []
+    },
+    {
+      "source": "TOP",
+      "target": "FRONT",
+      "success": true,
+      "failure_reason": "",
+      "plan_success": true,
+      "plan_method": "direct",
+      "planning_time_s": 0.022129699937067926,
+      "rrt_iterations": 0,
+      "n_waypoints": 2,
+      "planned_collision_free": true,
+      "planned_min_world_clearance_m": 0.10299999999999992,
+      "planned_min_self_clearance_m": 0.05730965875483714,
+      "joint_path_length_rad": 2.747458554748916,
+      "joint_abs_travel_rad": 6.9322550000000005,
+      "max_joint_displacement_rad": 1.698572,
+      "hand_path_length_m": 0.6816608344544494,
+      "camera_path_length_m": 0.555452594583056,
+      "camera_rotation_deg": 114.55965895373009,
+      "camera_straight_line_m": 0.4962987314556287,
+      "planned_duration_s": 1.735450319284802,
+      "sim_executed": true,
+      "sim_execution_time_s": 1.9583333333333333,
+      "sim_wall_time_s": 1.3080933999735862,
+      "sim_settle_steps": 26,
+      "sim_max_tracking_error_rad": 0.003144562538926702,
+      "sim_final_joint_error_rad": 0.0004962773590087011,
+      "sim_within_joint_limits": true,
+      "sim_executed_collision_free": true,
+      "sim_executed_min_world_clearance_m": 0.10299999999999992,
+      "sim_physx_robot_scene_contacts": 0,
+      "sim_physx_min_separation_m": NaN,
+      "sim_final_camera_position_error_m": 9.208863057075519e-05,
+      "sim_final_camera_orientation_error_deg": 0.020681549656405066,
+      "sim_usd_camera_position_error_m": 8.399486520116315e-05,
+      "sim_usd_camera_orientation_error_deg": 0.019263095240503767,
+      "sim_executed_joint_path_length_rad": 2.746352231959813,
+      "sim_executed_camera_path_length_m": 0.5552862401547699,
+      "image": "transitions/top_to_front.png",
+      "physx_contacts": []
+    },
+    {
+      "source": "TOP",
+      "target": "LEFT",
+      "success": true,
+      "failure_reason": "",
+      "plan_success": true,
+      "plan_method": "rrt_connect",
+      "planning_time_s": 0.22140140004921705,
+      "rrt_iterations": 27,
+      "n_waypoints": 3,
+      "planned_collision_free": true,
+      "planned_min_world_clearance_m": 0.022660821033972874,
+      "planned_min_self_clearance_m": 0.057233464479746574,
+      "joint_path_length_rad": 4.4882774924122035,
+      "joint_abs_travel_rad": 10.302297928516431,
+      "max_joint_displacement_rad": 2.298274,
+      "hand_path_length_m": 1.1138885922470592,
+      "camera_path_length_m": 0.8947418973856459,
+      "camera_rotation_deg": 303.1814496179505,
+      "camera_straight_line_m": 0.4962694951684885,
+      "planned_duration_s": 3.1099105466413173,
+      "sim_executed": true,
+      "sim_execution_time_s": 3.3166666666666664,
+      "sim_wall_time_s": 2.2112262999871746,
+      "sim_settle_steps": 24,
+      "sim_max_tracking_error_rad": 0.002765185046716523,
+      "sim_final_joint_error_rad": 0.0004974959983825578,
+      "sim_within_joint_limits": true,
+      "sim_executed_collision_free": true,
+      "sim_executed_min_world_clearance_m": 0.022580955327375692,
+      "sim_physx_robot_scene_contacts": 0,
+      "sim_physx_min_separation_m": NaN,
+      "sim_final_camera_position_error_m": 9.414480375542875e-05,
+      "sim_final_camera_orientation_error_deg": 0.032510326672139975,
+      "sim_usd_camera_position_error_m": 9.210593386928396e-05,
+      "sim_usd_camera_orientation_error_deg": 0.029944628443925855,
+      "sim_executed_joint_path_length_rad": 4.485600322874221,
+      "sim_executed_camera_path_length_m": 0.8937742908851376,
+      "image": "transitions/top_to_left.png",
+      "physx_contacts": []
+    },
+    {
+      "source": "TOP",
+      "target": "RIGHT",
+      "success": true,
+      "failure_reason": "",
+      "plan_success": true,
+      "plan_method": "direct",
+      "planning_time_s": 0.01849520008545369,
+      "rrt_iterations": 0,
+      "n_waypoints": 2,
+      "planned_collision_free": true,
+      "planned_min_world_clearance_m": 0.06662024591993204,
+      "planned_min_self_clearance_m": 0.05731333908038762,
+      "joint_path_length_rad": 2.6594462518477417,
+      "joint_abs_travel_rad": 6.4661490000000015,
+      "max_joint_displacement_rad": 1.380098,
+      "hand_path_length_m": 0.6049989193296592,
+      "camera_path_length_m": 0.5318348850288472,
+      "camera_rotation_deg": 137.81055564175986,
+      "camera_straight_line_m": 0.4963243798644516,
+      "planned_duration_s": 1.692074176245211,
+      "sim_executed": true,
+      "sim_execution_time_s": 1.7,
+      "sim_wall_time_s": 1.1341179000446573,
+      "sim_settle_steps": 0,
+      "sim_max_tracking_error_rad": 0.0029075428978531104,
+      "sim_final_joint_error_rad": 0.00030072677993775443,
+      "sim_within_joint_limits": true,
+      "sim_executed_collision_free": true,
+      "sim_executed_min_world_clearance_m": 0.06649949319307043,
+      "sim_physx_robot_scene_contacts": 0,
+      "sim_physx_min_separation_m": NaN,
+      "sim_final_camera_position_error_m": 0.00025500386301859925,
+      "sim_final_camera_orientation_error_deg": 0.03513943629080073,
+      "sim_usd_camera_position_error_m": 0.0002973878197249326,
+      "sim_usd_camera_orientation_error_deg": 0.02723332830819753,
+      "sim_executed_joint_path_length_rad": 2.6587525171687534,
+      "sim_executed_camera_path_length_m": 0.5322062403546648,
+      "image": "transitions/top_to_right.png",
+      "physx_contacts": []
+    },
+    {
+      "source": "TOP",
+      "target": "BACK",
+      "success": true,
+      "failure_reason": "",
+      "plan_success": true,
+      "plan_method": "direct",
+      "planning_time_s": 0.023638300015591085,
+      "rrt_iterations": 0,
+      "n_waypoints": 2,
+      "planned_collision_free": true,
+      "planned_min_world_clearance_m": 0.03662291375306072,
+      "planned_min_self_clearance_m": 0.05723349449910893,
+      "joint_path_length_rad": 2.886119083810472,
+      "joint_abs_travel_rad": 6.678869000000001,
+      "max_joint_displacement_rad": 1.824062,
+      "hand_path_length_m": 0.8447360914394539,
+      "camera_path_length_m": 0.6741793021863456,
+      "camera_rotation_deg": 196.70892681350244,
+      "camera_straight_line_m": 0.4963272606987059,
+      "planned_duration_s": 2.2363978544061305,
+      "sim_executed": true,
+      "sim_execution_time_s": 2.433333333333333,
+      "sim_wall_time_s": 1.6242358000017703,
+      "sim_settle_steps": 23,
+      "sim_max_tracking_error_rad": 0.0021349318605379253,
+      "sim_final_joint_error_rad": 0.0004859833459853746,
+      "sim_within_joint_limits": true,
+      "sim_executed_collision_free": true,
+      "sim_executed_min_world_clearance_m": 0.036558757988341586,
+      "sim_physx_robot_scene_contacts": 0,
+      "sim_physx_min_separation_m": NaN,
+      "sim_final_camera_position_error_m": 0.00018672857030735312,
+      "sim_final_camera_orientation_error_deg": 0.04083057703795354,
+      "sim_usd_camera_position_error_m": 0.00017462562016183625,
+      "sim_usd_camera_orientation_error_deg": 0.03749861606591233,
+      "sim_executed_joint_path_length_rad": 2.885155623210566,
+      "sim_executed_camera_path_length_m": 0.674314735290429,
+      "image": "transitions/top_to_back.png",
+      "physx_contacts": []
+    },
+    {
+      "source": "TOP",
+      "target": "CLOSER",
+      "success": true,
+      "failure_reason": "",
+      "plan_success": true,
+      "plan_method": "direct",
+      "planning_time_s": 0.021199599956162274,
+      "rrt_iterations": 0,
+      "n_waypoints": 2,
+      "planned_collision_free": true,
+      "planned_min_world_clearance_m": 0.04978871544760888,
+      "planned_min_self_clearance_m": 0.058092581075695884,
+      "joint_path_length_rad": 2.6468843319302797,
+      "joint_abs_travel_rad": 6.564534000000001,
+      "max_joint_displacement_rad": 1.6251120000000001,
+      "hand_path_length_m": 0.5615137732445015,
+      "camera_path_length_m": 0.454342384716884,
+      "camera_rotation_deg": 109.2320520160166,
+      "camera_straight_line_m": 0.3924181067359459,
+      "planned_duration_s": 1.6603954022988505,
+      "sim_executed": true,
+      "sim_execution_time_s": 1.8333333333333333,
+      "sim_wall_time_s": 1.2213415000587702,
+      "sim_settle_steps": 20,
+      "sim_max_tracking_error_rad": 0.003947876325531022,
+      "sim_final_joint_error_rad": 0.0004914918594360884,
+      "sim_within_joint_limits": true,
+      "sim_executed_collision_free": true,
+      "sim_executed_min_world_clearance_m": 0.04977426544030733,
+      "sim_physx_robot_scene_contacts": 0,
+      "sim_physx_min_separation_m": NaN,
+      "sim_final_camera_position_error_m": 6.431988116078178e-05,
+      "sim_final_camera_orientation_error_deg": 0.020771695927458037,
+      "sim_usd_camera_position_error_m": 6.169104358364264e-05,
+      "sim_usd_camera_orientation_error_deg": 0.019379652686229078,
+      "sim_executed_joint_path_length_rad": 2.6457457205002575,
+      "sim_executed_camera_path_length_m": 0.45417908347561864,
+      "image": "transitions/top_to_closer.png",
+      "physx_contacts": []
+    },
+    {
+      "source": "BACK",
+      "target": "FRONT",
+      "success": true,
+      "failure_reason": "",
+      "plan_success": true,
+      "plan_method": "rrt_connect",
+      "planning_time_s": 0.08171509997919202,
+      "rrt_iterations": 1,
+      "n_waypoints": 3,
+      "planned_collision_free": true,
+      "planned_min_world_clearance_m": 0.05783332367914522,
+      "planned_min_self_clearance_m": 0.05723337986922132,
+      "joint_path_length_rad": 2.556190386721779,
+      "joint_abs_travel_rad": 5.27055,
+      "max_joint_displacement_rad": 1.5638379999999998,
+      "hand_path_length_m": 1.0850893747997143,
+      "camera_path_length_m": 0.8701232831531183,
+      "camera_rotation_deg": 182.89516068880798,
+      "camera_straight_line_m": 0.701895568099254,
+      "planned_duration_s": 2.42056150225932,
+      "sim_executed": true,
+      "sim_execution_time_s": 2.6916666666666664,
+      "sim_wall_time_s": 1.7970027000410482,
+      "sim_settle_steps": 32,
+      "sim_max_tracking_error_rad": 0.0022693184528113086,
+      "sim_final_joint_error_rad": 0.0004954395141600898,
+      "sim_within_joint_limits": true,
+      "sim_executed_collision_free": true,
+      "sim_executed_min_world_clearance_m": 0.05779295515500629,
+      "sim_physx_robot_scene_contacts": 0,
+      "sim_physx_min_separation_m": NaN,
+      "sim_final_camera_position_error_m": 0.00018578082457669265,
+      "sim_final_camera_orientation_error_deg": 0.05391303269631286,
+      "sim_usd_camera_position_error_m": 0.00016889189667676822,
+      "sim_usd_camera_orientation_error_deg": 0.04927864008548933,
+      "sim_executed_joint_path_length_rad": 2.55482921537181,
+      "sim_executed_camera_path_length_m": 0.8696173634675275,
+      "image": "transitions/back_to_front.png",
+      "physx_contacts": []
+    },
+    {
+      "source": "BACK",
+      "target": "LEFT",
+      "success": true,
+      "failure_reason": "",
+      "plan_success": true,
+      "plan_method": "direct",
+      "planning_time_s": 0.022872500005178154,
+      "rrt_iterations": 0,
+      "n_waypoints": 2,
+      "planned_collision_free": true,
+      "planned_min_world_clearance_m": 0.10299999999999992,
+      "planned_min_self_clearance_m": 0.057273475630690227,
+      "joint_path_length_rad": 2.6061773933642733,
+      "joint_abs_travel_rad": 5.6069569999999995,
+      "max_joint_displacement_rad": 1.755564,
+      "hand_path_length_m": 0.6240937701267751,
+      "camera_path_length_m": 0.5125802653909634,
+      "camera_rotation_deg": 94.24387879772802,
+      "camera_straight_line_m": 0.4962882273949605,
+      "planned_duration_s": 2.1524156321839083,
+      "sim_executed": true,
+      "sim_execution_time_s": 2.308333333333333,
+      "sim_wall_time_s": 1.5408711000345647,
+      "sim_settle_steps": 18,
+      "sim_max_tracking_error_rad": 0.002250572220390268,
+      "sim_final_joint_error_rad": 0.0004873639678955044,
+      "sim_within_joint_limits": true,
+      "sim_executed_collision_free": true,
+      "sim_executed_min_world_clearance_m": 0.10299999999999992,
+      "sim_physx_robot_scene_contacts": 0,
+      "sim_physx_min_separation_m": NaN,
+      "sim_final_camera_position_error_m": 0.00021641309185191232,
+      "sim_final_camera_orientation_error_deg": 0.019146260869426973,
+      "sim_usd_camera_position_error_m": 0.00020097820684680437,
+      "sim_usd_camera_orientation_error_deg": 0.017385905993677706,
+      "sim_executed_joint_path_length_rad": 2.605263521799901,
+      "sim_executed_camera_path_length_m": 0.5124822819604612,
+      "image": "transitions/back_to_left.png",
+      "physx_contacts": []
+    },
+    {
+      "source": "BACK",
+      "target": "RIGHT",
+      "success": true,
+      "failure_reason": "",
+      "plan_success": true,
+      "plan_method": "direct",
+      "planning_time_s": 0.009689499973319471,
+      "rrt_iterations": 0,
+      "n_waypoints": 2,
+      "planned_collision_free": true,
+      "planned_min_world_clearance_m": 0.09176580201899151,
+      "planned_min_self_clearance_m": 0.057233404956262515,
+      "joint_path_length_rad": 1.348693401357032,
+      "joint_abs_travel_rad": 3.3744920000000005,
+      "max_joint_displacement_rad": 0.682743,
+      "hand_path_length_m": 0.6123143350948435,
+      "camera_path_length_m": 0.5036313385497163,
+      "camera_rotation_deg": 90.06192832507683,
+      "camera_straight_line_m": 0.4963115613100111,
+      "planned_duration_s": 1.0634651955857428,
+      "sim_executed": true,
+      "sim_execution_time_s": 1.3666666666666667,
+      "sim_wall_time_s": 0.9134919999632984,
+      "sim_settle_steps": 36,
+      "sim_max_tracking_error_rad": 0.0036186850099448054,
+      "sim_final_joint_error_rad": 0.0004855975723266903,
+      "sim_within_joint_limits": true,
+      "sim_executed_collision_free": true,
+      "sim_executed_min_world_clearance_m": 0.09184639322307725,
+      "sim_physx_robot_scene_contacts": 0,
+      "sim_physx_min_separation_m": NaN,
+      "sim_final_camera_position_error_m": 9.812109328408631e-05,
+      "sim_final_camera_orientation_error_deg": 0.037226079399216475,
+      "sim_usd_camera_position_error_m": 9.193367185656938e-05,
+      "sim_usd_camera_orientation_error_deg": 0.03453247666313825,
+      "sim_executed_joint_path_length_rad": 1.3476106984821394,
+      "sim_executed_camera_path_length_m": 0.5034542979643141,
+      "image": "transitions/back_to_right.png",
+      "physx_contacts": []
+    },
+    {
+      "source": "BACK",
+      "target": "TOP",
+      "success": true,
+      "failure_reason": "",
+      "plan_success": true,
+      "plan_method": "direct",
+      "planning_time_s": 0.024211799958720803,
+      "rrt_iterations": 0,
+      "n_waypoints": 2,
+      "planned_collision_free": true,
+      "planned_min_world_clearance_m": 0.03662291375306072,
+      "planned_min_self_clearance_m": 0.05723349449910893,
+      "joint_path_length_rad": 2.8861190838104727,
+      "joint_abs_travel_rad": 6.678869000000001,
+      "max_joint_displacement_rad": 1.824062,
+      "hand_path_length_m": 0.8447360914394539,
+      "camera_path_length_m": 0.6741793021863456,
+      "camera_rotation_deg": 196.70892681350244,
+      "camera_straight_line_m": 0.4963272606987059,
+      "planned_duration_s": 2.2363978544061305,
+      "sim_executed": true,
+      "sim_execution_time_s": 2.4166666666666665,
+      "sim_wall_time_s": 1.6143255999777466,
+      "sim_settle_steps": 21,
+      "sim_max_tracking_error_rad": 0.0022207460828737036,
+      "sim_final_joint_error_rad": 0.0004903658523560672,
+      "sim_within_joint_limits": true,
+      "sim_executed_collision_free": true,
+      "sim_executed_min_world_clearance_m": 0.036520299140481105,
+      "sim_physx_robot_scene_contacts": 0,
+      "sim_physx_min_separation_m": NaN,
+      "sim_final_camera_position_error_m": 0.0001930708725465343,
+      "sim_final_camera_orientation_error_deg": 0.05857072572386522,
+      "sim_usd_camera_position_error_m": 0.00017917093085735973,
+      "sim_usd_camera_orientation_error_deg": 0.05402122487311613,
+      "sim_executed_joint_path_length_rad": 2.8850956127769534,
+      "sim_executed_camera_path_length_m": 0.6740954992368642,
+      "image": "transitions/back_to_top.png",
+      "physx_contacts": []
+    },
+    {
+      "source": "BACK",
+      "target": "CLOSER",
+      "success": true,
+      "failure_reason": "",
+      "plan_success": true,
+      "plan_method": "rrt_connect",
+      "planning_time_s": 0.10965780005790293,
+      "rrt_iterations": 6,
+      "n_waypoints": 4,
+      "planned_collision_free": true,
+      "planned_min_world_clearance_m": 0.021882859609192316,
+      "planned_min_self_clearance_m": 0.057233482399602895,
+      "joint_path_length_rad": 3.1753273163931635,
+      "joint_abs_travel_rad": 6.793782760800769,
+      "max_joint_displacement_rad": 1.6172440000000001,
+      "hand_path_length_m": 0.9271087637366715,
+      "camera_path_length_m": 0.7213159582986001,
+      "camera_rotation_deg": 232.83897551707517,
+      "camera_straight_line_m": 0.5264281111625538,
+      "planned_duration_s": 2.8092402760627304,
+      "sim_executed": true,
+      "sim_execution_time_s": 2.8166666666666664,
+      "sim_wall_time_s": 1.878715300001204,
+      "sim_settle_steps": 0,
+      "sim_max_tracking_error_rad": 0.004725771179908467,
+      "sim_final_joint_error_rad": 0.00019634593200690276,
+      "sim_within_joint_limits": true,
+      "sim_executed_collision_free": true,
+      "sim_executed_min_world_clearance_m": 0.02190696810877234,
+      "sim_physx_robot_scene_contacts": 0,
+      "sim_physx_min_separation_m": NaN,
+      "sim_final_camera_position_error_m": 0.00010781201936458397,
+      "sim_final_camera_orientation_error_deg": 0.038944714809494116,
+      "sim_usd_camera_position_error_m": 0.00025234664434232936,
+      "sim_usd_camera_orientation_error_deg": 0.1272533266664097,
+      "sim_executed_joint_path_length_rad": 3.1714081118306305,
+      "sim_executed_camera_path_length_m": 0.7203440461928821,
+      "image": "transitions/back_to_closer.png",
+      "physx_contacts": []
+    },
+    {
+      "source": "CLOSER",
+      "target": "FRONT",
+      "success": true,
+      "failure_reason": "",
+      "plan_success": true,
+      "plan_method": "direct",
+      "planning_time_s": 0.007462000008672476,
+      "rrt_iterations": 0,
+      "n_waypoints": 2,
+      "planned_collision_free": true,
+      "planned_min_world_clearance_m": 0.05002203979978691,
+      "planned_min_self_clearance_m": 0.05730965875483714,
+      "joint_path_length_rad": 0.7259928524531079,
+      "joint_abs_travel_rad": 1.5766870000000002,
+      "max_joint_displacement_rad": 0.5080420000000001,
+      "hand_path_length_m": 0.17704220965235365,
+      "camera_path_length_m": 0.17707061009140568,
+      "camera_rotation_deg": 0.8960439200026906,
+      "camera_straight_line_m": 0.17546747203120025,
+      "planned_duration_s": 0.7176141540368849,
+      "sim_executed": true,
+      "sim_execution_time_s": 0.8666666666666667,
+      "sim_wall_time_s": 0.5761506999842823,
+      "sim_settle_steps": 17,
+      "sim_max_tracking_error_rad": 0.003567234317324308,
+      "sim_final_joint_error_rad": 0.0004818578338623425,
+      "sim_within_joint_limits": true,
+      "sim_executed_collision_free": true,
+      "sim_executed_min_world_clearance_m": 0.05008260716437744,
+      "sim_physx_robot_scene_contacts": 0,
+      "sim_physx_min_separation_m": NaN,
+      "sim_final_camera_position_error_m": 0.00011339867543404089,
+      "sim_final_camera_orientation_error_deg": 0.009815581323604584,
+      "sim_usd_camera_position_error_m": 0.0001029718091765752,
+      "sim_usd_camera_orientation_error_deg": 0.009430253964969222,
+      "sim_executed_joint_path_length_rad": 0.7248844143067067,
+      "sim_executed_camera_path_length_m": 0.17685017371988826,
+      "image": "transitions/closer_to_front.png",
+      "physx_contacts": []
+    },
+    {
+      "source": "CLOSER",
+      "target": "LEFT",
+      "success": true,
+      "failure_reason": "",
+      "plan_success": true,
+      "plan_method": "rrt_connect",
+      "planning_time_s": 0.37447949999477714,
+      "rrt_iterations": 25,
+      "n_waypoints": 5,
+      "planned_collision_free": true,
+      "planned_min_world_clearance_m": 0.03236410025955079,
+      "planned_min_self_clearance_m": 0.057233396386742866,
+      "joint_path_length_rad": 4.44107641017543,
+      "joint_abs_travel_rad": 8.935660617860147,
+      "max_joint_displacement_rad": 2.765272,
+      "hand_path_length_m": 1.1910285802892522,
+      "camera_path_length_m": 1.0744049996653273,
+      "camera_rotation_deg": 344.4085330372566,
+      "camera_straight_line_m": 0.39239757034308254,
+      "planned_duration_s": 4.395126274980237,
+      "sim_executed": true,
+      "sim_execution_time_s": 4.65,
+      "sim_wall_time_s": 3.1022374000167474,
+      "sim_settle_steps": 30,
+      "sim_max_tracking_error_rad": 0.0032497792820362914,
+      "sim_final_joint_error_rad": 0.0004926787414549771,
+      "sim_within_joint_limits": true,
+      "sim_executed_collision_free": true,
+      "sim_executed_min_world_clearance_m": 0.03239273202156206,
+      "sim_physx_robot_scene_contacts": 0,
+      "sim_physx_min_separation_m": NaN,
+      "sim_final_camera_position_error_m": 0.00010392979286964025,
+      "sim_final_camera_orientation_error_deg": 0.042748668356066104,
+      "sim_usd_camera_position_error_m": 9.890764162464927e-05,
+      "sim_usd_camera_orientation_error_deg": 0.03982478036753075,
+      "sim_executed_joint_path_length_rad": 4.438867185350587,
+      "sim_executed_camera_path_length_m": 1.0741533933746383,
+      "image": "transitions/closer_to_left.png",
+      "physx_contacts": []
+    },
+    {
+      "source": "CLOSER",
+      "target": "RIGHT",
+      "success": true,
+      "failure_reason": "",
+      "plan_success": true,
+      "plan_method": "direct",
+      "planning_time_s": 0.025419700075872242,
+      "rrt_iterations": 0,
+      "n_waypoints": 2,
+      "planned_collision_free": true,
+      "planned_min_world_clearance_m": 0.049919589392136976,
+      "planned_min_self_clearance_m": 0.057313339080387674,
+      "joint_path_length_rad": 2.5099962437926084,
+      "joint_abs_travel_rad": 5.636523,
+      "max_joint_displacement_rad": 1.9664350000000002,
+      "hand_path_length_m": 0.48464048112041824,
+      "camera_path_length_m": 0.39682420890539294,
+      "camera_rotation_deg": 91.65555887216264,
+      "camera_straight_line_m": 0.39238158271067664,
+      "planned_duration_s": 2.410954789272031,
+      "sim_executed": true,
+      "sim_execution_time_s": 2.533333333333333,
+      "sim_wall_time_s": 1.6909993999870494,
+      "sim_settle_steps": 14,
+      "sim_max_tracking_error_rad": 0.0024425284095430655,
+      "sim_final_joint_error_rad": 0.00048468420028680015,
+      "sim_within_joint_limits": true,
+      "sim_executed_collision_free": true,
+      "sim_executed_min_world_clearance_m": 0.049912848271240165,
+      "sim_physx_robot_scene_contacts": 0,
+      "sim_physx_min_separation_m": NaN,
+      "sim_final_camera_position_error_m": 6.859543958637476e-05,
+      "sim_final_camera_orientation_error_deg": 0.0191079893419877,
+      "sim_usd_camera_position_error_m": 6.70152918488518e-05,
+      "sim_usd_camera_orientation_error_deg": 0.017308109563694062,
+      "sim_executed_joint_path_length_rad": 2.509226842459869,
+      "sim_executed_camera_path_length_m": 0.3967747909627192,
+      "image": "transitions/closer_to_right.png",
+      "physx_contacts": []
+    },
+    {
+      "source": "CLOSER",
+      "target": "TOP",
+      "success": true,
+      "failure_reason": "",
+      "plan_success": true,
+      "plan_method": "direct",
+      "planning_time_s": 0.021685600047931075,
+      "rrt_iterations": 0,
+      "n_waypoints": 2,
+      "planned_collision_free": true,
+      "planned_min_world_clearance_m": 0.04978871544760888,
+      "planned_min_self_clearance_m": 0.058092581075695884,
+      "joint_path_length_rad": 2.6468843319302793,
+      "joint_abs_travel_rad": 6.564534000000001,
+      "max_joint_displacement_rad": 1.6251120000000001,
+      "hand_path_length_m": 0.5615137732445015,
+      "camera_path_length_m": 0.4543423847168839,
+      "camera_rotation_deg": 109.2320520160166,
+      "camera_straight_line_m": 0.3924181067359459,
+      "planned_duration_s": 1.6603954022988505,
+      "sim_executed": true,
+      "sim_execution_time_s": 1.8333333333333333,
+      "sim_wall_time_s": 1.231093099922873,
+      "sim_settle_steps": 20,
+      "sim_max_tracking_error_rad": 0.0039393935107421285,
+      "sim_final_joint_error_rad": 0.0004948784770966164,
+      "sim_within_joint_limits": true,
+      "sim_executed_collision_free": true,
+      "sim_executed_min_world_clearance_m": 0.04977064614299272,
+      "sim_physx_robot_scene_contacts": 0,
+      "sim_physx_min_separation_m": NaN,
+      "sim_final_camera_position_error_m": 0.00020911580810363653,
+      "sim_final_camera_orientation_error_deg": 0.04786626765257218,
+      "sim_usd_camera_position_error_m": 0.00019368852366266612,
+      "sim_usd_camera_orientation_error_deg": 0.04389667774523535,
+      "sim_executed_joint_path_length_rad": 2.645790967248405,
+      "sim_executed_camera_path_length_m": 0.4541563365527921,
+      "image": "transitions/closer_to_top.png",
+      "physx_contacts": []
+    },
+    {
+      "source": "CLOSER",
+      "target": "BACK",
+      "success": true,
+      "failure_reason": "",
+      "plan_success": true,
+      "plan_method": "rrt_connect",
+      "planning_time_s": 0.07932369993068278,
+      "rrt_iterations": 1,
+      "n_waypoints": 3,
+      "planned_collision_free": true,
+      "planned_min_world_clearance_m": 0.03645872114576881,
+      "planned_min_self_clearance_m": 0.05723347249279105,
+      "joint_path_length_rad": 3.0954608398233017,
+      "joint_abs_travel_rad": 7.201934822808422,
+      "max_joint_displacement_rad": 1.6172440000000001,
+      "hand_path_length_m": 0.8884225156678286,
+      "camera_path_length_m": 0.7122501012713395,
+      "camera_rotation_deg": 235.82435375927716,
+      "camera_straight_line_m": 0.5264281111625538,
+      "planned_duration_s": 2.4070078326825577,
+      "sim_executed": true,
+      "sim_execution_time_s": 2.7333333333333334,
+      "sim_wall_time_s": 1.8251761000137776,
+      "sim_settle_steps": 39,
+      "sim_max_tracking_error_rad": 0.002719401398987742,
+      "sim_final_joint_error_rad": 0.00048767443084707374,
+      "sim_within_joint_limits": true,
+      "sim_executed_collision_free": true,
+      "sim_executed_min_world_clearance_m": 0.03652951318234626,
+      "sim_physx_robot_scene_contacts": 0,
+      "sim_physx_min_separation_m": NaN,
+      "sim_final_camera_position_error_m": 0.0001684663934225574,
+      "sim_final_camera_orientation_error_deg": 0.044438117275861846,
+      "sim_usd_camera_position_error_m": 0.00015965212021727183,
+      "sim_usd_camera_orientation_error_deg": 0.04109929335857598,
+      "sim_executed_joint_path_length_rad": 3.089981800666073,
+      "sim_executed_camera_path_length_m": 0.7107447096508783,
+      "image": "transitions/closer_to_back.png",
+      "physx_contacts": []
+    }
+  ],
+  "mode": "isaac_sim",
+  "created": "20261119_222450",
+  "git_commit": "a64da691144f30deec2fba07d0a4e4b78e5fd43b",
+  "python": "3.12.13",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "config_file": "D:\\robot_rl\\active-perception-inspection\\configs\\r2_robot_arm.yaml",
+  "config": {
+    "isaac_sim_version": "6.1.0",
+    "assets": {
+      "robot_usd": "Isaac/Robots_Multiphysics/FrankaRobotics/FrankaPanda/franka/franka.usda",
+      "mug_usd": "Isaac/Props/YCB/Axis_Aligned/025_mug.usd"
+    },
+    "mug": {
+      "rotation_xyz_deg": [
+        -90.0,
+        0.0,
+        0.0
+      ],
+      "position_xy_m": [
+        0.0,
+        0.0
+      ],
+      "nominal_size_m": [
+        0.11699,
+        0.09308,
+        0.0813
+      ],
+      "collision_cylinder": {
+        "radius_m": 0.065,
+        "height_m": 0.085
+      }
+    },
+    "table": {
+      "top_height_m": 0.3,
+      "half_extents_xy_m": [
+        0.065,
+        0.065
+      ]
+    },
+    "robot": {
+      "base_position_m": [
+        -0.29698,
+        -0.29698,
+        0.24065
+      ],
+      "base_yaw_deg": 45.0,
+      "mount_half_extents_xy_m": [
+        0.12,
+        0.12
+      ],
+      "finger_opening_m": 0.0,
+      "gravity_compensation": true
+    },
+    "camera": {
+      "mount": {
+        "tilt_deg": 90.0,
+        "position_in_hand_m": [
+          0.07,
+          -0.035,
+          0.03
+        ]
+      },
+      "resolution_hw": [
+        256,
+        256
+      ],
+      "focal_length_mm": 20.0
+    },
+    "views": {
+      "radius_scale": 3.0,
+      "start_yaw_deg": 0.0,
+      "start_configurations": {
+        "FRONT": [
+          0.33055,
+          0.824977,
+          -1.129662,
+          -2.671309,
+          1.528803,
+          2.414365,
+          -2.146935
+        ],
+        "LEFT": [
+          0.537061,
+          0.270273,
+          0.37121,
+          -2.863035,
+          -1.309929,
+          3.041195,
+          -2.507771
+        ],
+        "RIGHT": [
+          -0.047832,
+          1.396987,
+          -0.739166,
+          -0.75828,
+          0.79771,
+          1.955218,
+          -2.141926
+        ],
+        "TOP": [
+          1.332266,
+          1.587622,
+          -1.927064,
+          -1.980932,
+          -0.169769,
+          1.459598,
+          -1.120159
+        ],
+        "BACK": [
+          0.50112,
+          1.108412,
+          -0.103002,
+          -1.107471,
+          0.114967,
+          2.210615,
+          -2.755396
+        ],
+        "CLOSER": [
+          0.721252,
+          0.607724,
+          -1.013466,
+          -2.724715,
+          1.455343,
+          2.631993,
+          -1.638893
+        ]
+      }
+    },
+    "ik": {
+      "random_seeds": 96,
+      "rng_seed": 0,
+      "position_tolerance_m": 0.0001,
+      "orientation_tolerance_deg": 0.05,
+      "min_clearance_m": 0.03,
+      "min_joint_limit_margin_rad": 0.1
+    },
+    "planning": {
+      "world_margin_m": 0.02,
+      "self_margin_m": 0.005,
+      "resolution_rad": 0.02,
+      "rrt_step_rad": 0.35,
+      "rrt_max_iterations": 6000,
+      "shortcut_iterations": 150,
+      "max_planning_time_s": 60.0,
+      "rng_seed": 0,
+      "velocity_scale": 0.5,
+      "acceleration_scale": 0.3
+    },
+    "validation": {
+      "final_position_tolerance_m": 0.005,
+      "final_orientation_tolerance_deg": 1.0,
+      "physx_contact_separation_m": 0.0
+    }
+  },
+  "mug_center_m": [
+    0.0,
+    0.0,
+    0.34065149931643535
+  ],
+  "view_radius_m": 0.3509702604047149,
+  "obstacles": [
+    {
+      "type": "FloorObstacle",
+      "name": "floor",
+      "height": 0.0
+    },
+    {
+      "type": "BoxObstacle",
+      "name": "table",
+      "center": [
+        0.0,
+        0.0,
+        0.15
+      ],
+      "half_extents": [
+        0.065,
+        0.065,
+        0.15
+      ],
+      "yaw_rad": 0.0
+    },
+    {
+      "type": "CylinderObstacle",
+      "name": "mug",
+      "base_center": [
+        0.0,
+        0.0,
+        0.30000000000000004
+      ],
+      "radius": 0.07475313163810912,
+      "height": 0.085
+    },
+    {
+      "type": "BoxObstacle",
+      "name": "robot_mount",
+      "center": [
+        -0.29698,
+        -0.29698,
+        0.120325
+      ],
+      "half_extents": [
+        0.12,
+        0.12,
+        0.120325
+      ],
+      "yaw_rad": 0.7853981633974483
+    }
+  ],
+  "camera_mount_hand_to_optical": [
+    [
+      0.0,
+      -6.123233995736766e-17,
+      1.0,
+      0.07
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      -0.035
+    ],
+    [
+      0.0,
+      1.0,
+      6.123233995736766e-17,
+      0.03
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "views": {
+    "FRONT": {
+      "ik": {
+        "success": true,
+        "q": [
+          0.33055,
+          0.824977,
+          -1.129662,
+          -2.671309,
+          1.528803,
+          2.414365,
+          -2.146935
+        ],
+        "position_error_m": 7.066726091469142e-06,
+        "orientation_error_deg": 0.00039800710305608144,
+        "iterations": 1,
+        "within_limits": true,
+        "seed_index": 0,
+        "message": "converged; max change from documented 0.00e+00 rad",
+        "collision": {
+          "collision_free": true,
+          "within_limits": true,
+          "min_world_clearance_m": 0.10299999999999992,
+          "min_self_clearance_m": 0.05730965875483714,
+          "closest_obstacle": "robot_mount",
+          "closest_robot_frame": "panda_link1",
+          "world_collisions": [],
+          "valid": true
+        },
+        "validation": {
+          "within_joint_limits": true,
+          "joint_limit_margin_rad": 0.40049100000000015,
+          "position_error_m": 7.066726091469142e-06,
+          "orientation_error_deg": 0.00039800710305608144,
+          "pose_ok": true,
+          "valid": true
+        },
+        "manipulability": 0.0327366590965368,
+        "joint_limit_margin_rad": 0.40049100000000015,
+        "ik_and_collision_ok": true,
+        "target": {
+          "view_id": "FRONT",
+          "camera_position_world_m": [
+            0.0,
+            -0.3509702604047149,
+            0.34065149931643535
+          ],
+          "camera_orientation_usd_wxyz": [
+            0.7071067811865476,
+            0.7071067811865475,
+            -0.0,
+            0.0
+          ],
+          "camera_pose_optical_world": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              -0.3509702604047149
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0,
+              0.34065149931643535
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "hand_pose_world": [
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.035
+            ],
+            [
+              1.0,
+              0.0,
+              6.123233995736766e-17,
+              -0.4209702604047149
+            ],
+            [
+              6.123233995736766e-17,
+              0.0,
+              -1.0,
+              0.3706514993164353
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "hand_pose_base": [
+            [
+              0.7071067811865476,
+              0.7071067811865476,
+              4.329780281177467e-17,
+              0.14707095528505032
+            ],
+            [
+              0.7071067811865476,
+              -0.7071067811865476,
+              4.329780281177467e-17,
+              -0.3224196631515699
+            ],
+            [
+              6.123233995736766e-17,
+              0.0,
+              -1.0,
+              0.13000149931643531
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      },
+      "sim": {
+        "view_id": "FRONT",
+        "ik_and_collision_ok": true,
+        "sim_q": [
+          0.3305499851703644,
+          0.8249769806861877,
+          -1.129662036895752,
+          -2.671308994293213,
+          1.5288029909133911,
+          2.41436505317688,
+          -2.146934986114502
+        ],
+        "sim_joint_error_rad": 5.3176879788452425e-08,
+        "sim_fk_camera_error": [
+          7.059491321014236e-06,
+          0.0003980276773920949
+        ],
+        "sim_usd_camera_error": [
+          7.4372049752920956e-06,
+          0.00037019830730197794
+        ],
+        "image": "images/view_front.png",
+        "image_mean_rgb": [
+          213.11720275878906,
+          205.6708984375,
+          202.80325317382812
+        ]
+      }
+    },
+    "LEFT": {
+      "ik": {
+        "success": true,
+        "q": [
+          0.537061,
+          0.270273,
+          0.37121,
+          -2.863035,
+          -1.309929,
+          3.041195,
+          -2.507771
+        ],
+        "position_error_m": 6.008670476753328e-05,
+        "orientation_error_deg": 0.004760500684060646,
+        "iterations": 1,
+        "within_limits": true,
+        "seed_index": 0,
+        "message": "converged; max change from documented 0.00e+00 rad",
+        "collision": {
+          "collision_free": true,
+          "within_limits": true,
+          "min_world_clearance_m": 0.10299999999999992,
+          "min_self_clearance_m": 0.057273475630690227,
+          "closest_obstacle": "robot_mount",
+          "closest_robot_frame": "panda_link1",
+          "world_collisions": [],
+          "valid": true
+        },
+        "validation": {
+          "within_joint_limits": true,
+          "joint_limit_margin_rad": 0.2087650000000001,
+          "position_error_m": 6.008670476753328e-05,
+          "orientation_error_deg": 0.004760500684060646,
+          "pose_ok": true,
+          "valid": true
+        },
+        "manipulability": 0.008129973490133875,
+        "joint_limit_margin_rad": 0.2087650000000001,
+        "ik_and_collision_ok": true,
+        "target": {
+          "view_id": "LEFT",
+          "camera_position_world_m": [
+            -0.3509702604047149,
+            0.0,
+            0.34065149931643535
+          ],
+          "camera_orientation_usd_wxyz": [
+            0.5,
+            0.5,
+            -0.5,
+            -0.5
+          ],
+          "camera_pose_optical_world": [
+            [
+              0.0,
+              0.0,
+              1.0,
+              -0.3509702604047149
+            ],
+            [
+              -1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0,
+              0.34065149931643535
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "hand_pose_world": [
+            [
+              1.0,
+              0.0,
+              6.123233995736766e-17,
+              -0.4209702604047149
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0,
+              -0.035
+            ],
+            [
+              6.123233995736766e-17,
+              0.0,
+              -1.0,
+              0.3706514993164353
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "hand_pose_base": [
+            [
+              0.7071067811865476,
+              -0.7071067811865476,
+              4.329780281177467e-17,
+              0.097573480601992
+            ],
+            [
+              -0.7071067811865476,
+              -0.7071067811865476,
+              -4.329780281177467e-17,
+              0.2729221884685115
+            ],
+            [
+              6.123233995736766e-17,
+              0.0,
+              -1.0,
+              0.13000149931643531
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      },
+      "sim": {
+        "view_id": "LEFT",
+        "ik_and_collision_ok": true,
+        "sim_q": [
+          0.5370609760284424,
+          0.27027300000190735,
+          0.3712100088596344,
+          -2.863034963607788,
+          -1.3099290132522583,
+          3.0411949157714844,
+          -2.5077710151672363
+        ],
+        "sim_joint_error_rad": 8.422851571765477e-08,
+        "sim_fk_camera_error": [
+          6.009677277579227e-05,
+          0.004758877604606369
+        ],
+        "sim_usd_camera_error": [
+          5.980675044238224e-05,
+          0.00477660297065479
+        ],
+        "image": "images/view_left.png",
+        "image_mean_rgb": [
+          213.31179809570312,
+          205.81439208984375,
+          203.12501525878906
+        ]
+      }
+    },
+    "RIGHT": {
+      "ik": {
+        "success": true,
+        "q": [
+          -0.047832,
+          1.396987,
+          -0.739166,
+          -0.75828,
+          0.79771,
+          1.955218,
+          -2.141926
+        ],
+        "position_error_m": 4.243792601716909e-05,
+        "orientation_error_deg": 0.001469747790789924,
+        "iterations": 1,
+        "within_limits": true,
+        "seed_index": 0,
+        "message": "converged; max change from documented 0.00e+00 rad",
+        "collision": {
+          "collision_free": true,
+          "within_limits": true,
+          "min_world_clearance_m": 0.09176580201899151,
+          "min_self_clearance_m": 0.057313339080387674,
+          "closest_obstacle": "mug",
+          "closest_robot_frame": "panda_link3",
+          "world_collisions": [],
+          "valid": true
+        },
+        "validation": {
+          "within_joint_limits": true,
+          "joint_limit_margin_rad": 0.36581299999999994,
+          "position_error_m": 4.243792601716909e-05,
+          "orientation_error_deg": 0.001469747790789924,
+          "pose_ok": true,
+          "valid": true
+        },
+        "manipulability": 0.04569674368730867,
+        "joint_limit_margin_rad": 0.36581299999999994,
+        "ik_and_collision_ok": true,
+        "target": {
+          "view_id": "RIGHT",
+          "camera_position_world_m": [
+            0.3509702604047149,
+            0.0,
+            0.34065149931643535
+          ],
+          "camera_orientation_usd_wxyz": [
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "camera_pose_optical_world": [
+            [
+              0.0,
+              0.0,
+              -1.0,
+              0.3509702604047149
+            ],
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0,
+              0.34065149931643535
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "hand_pose_world": [
+            [
+              -1.0,
+              0.0,
+              -6.123233995736766e-17,
+              0.4209702604047149
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.035
+            ],
+            [
+              6.123233995736766e-17,
+              0.0,
+              -1.0,
+              0.3706514993164353
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "hand_pose_base": [
+            [
+              -0.7071067811865476,
+              0.7071067811865476,
+              -4.329780281177467e-17,
+              0.7424128069051317
+            ],
+            [
+              0.7071067811865476,
+              0.7071067811865476,
+              4.329780281177467e-17,
+              -0.2729221884685115
+            ],
+            [
+              6.123233995736766e-17,
+              0.0,
+              -1.0,
+              0.13000149931643531
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      },
+      "sim": {
+        "view_id": "RIGHT",
+        "ik_and_collision_ok": true,
+        "sim_q": [
+          -0.047832001000642776,
+          1.396986961364746,
+          -0.7391660213470459,
+          -0.7582799792289734,
+          0.7977100014686584,
+          1.955217957496643,
+          -2.1419260501861572
+        ],
+        "sim_joint_error_rad": 5.018615700791429e-08,
+        "sim_fk_camera_error": [
+          4.243318122310269e-05,
+          0.0014711043257067923
+        ],
+        "sim_usd_camera_error": [
+          4.276622815725888e-05,
+          0.0014603911919156582
+        ],
+        "image": "images/view_right.png",
+        "image_mean_rgb": [
+          197.73228454589844,
+          191.10202026367188,
+          188.6458282470703
+        ]
+      }
+    },
+    "TOP": {
+      "ik": {
+        "success": true,
+        "q": [
+          1.332266,
+          1.587622,
+          -1.927064,
+          -1.980932,
+          -0.169769,
+          1.459598,
+          -1.120159
+        ],
+        "position_error_m": 6.061948005199603e-05,
+        "orientation_error_deg": 0.0021600332104990145,
+        "iterations": 1,
+        "within_limits": true,
+        "seed_index": 0,
+        "message": "converged; max change from documented 0.00e+00 rad",
+        "collision": {
+          "collision_free": true,
+          "within_limits": true,
+          "min_world_clearance_m": 0.10299999999999992,
+          "min_self_clearance_m": 0.05956216693498513,
+          "closest_obstacle": "robot_mount",
+          "closest_robot_frame": "panda_link1",
+          "world_collisions": [],
+          "valid": true
+        },
+        "validation": {
+          "within_joint_limits": true,
+          "joint_limit_margin_rad": 0.17517799999999983,
+          "position_error_m": 6.061948005199603e-05,
+          "orientation_error_deg": 0.0021600332104990145,
+          "pose_ok": true,
+          "valid": true
+        },
+        "manipulability": 0.10312230166098767,
+        "joint_limit_margin_rad": 0.17517799999999983,
+        "ik_and_collision_ok": true,
+        "target": {
+          "view_id": "TOP",
+          "camera_position_world_m": [
+            0.0,
+            0.0,
+            0.6916217597211503
+          ],
+          "camera_orientation_usd_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "camera_pose_optical_world": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              -1.0,
+              0.6916217597211503
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "hand_pose_world": [
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.035
+            ],
+            [
+              6.123233995736766e-17,
+              0.0,
+              -1.0,
+              0.029999999999999995
+            ],
+            [
+              -1.0,
+              0.0,
+              -6.123233995736766e-17,
+              0.7616217597211503
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "hand_pose_base": [
+            [
+              4.329780281177467e-17,
+              0.7071067811865476,
+              -0.7071067811865476,
+              0.46595508453068746
+            ],
+            [
+              4.329780281177467e-17,
+              -0.7071067811865476,
+              -0.7071067811865476,
+              -0.003535533905932742
+            ],
+            [
+              -1.0,
+              0.0,
+              -6.123233995736766e-17,
+              0.5209717597211503
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      },
+      "sim": {
+        "view_id": "TOP",
+        "ik_and_collision_ok": true,
+        "sim_q": [
+          1.3322659730911255,
+          1.587622046470642,
+          -1.9270639419555664,
+          -1.9809319972991943,
+          -0.16976900398731232,
+          1.4595979452133179,
+          -1.1201590299606323
+        ],
+        "sim_joint_error_rad": 5.804443370394097e-08,
+        "sim_fk_camera_error": [
+          6.0629754065119365e-05,
+          0.0021576842568715652
+        ],
+        "sim_usd_camera_error": [
+          6.0977652993980213e-05,
+          0.002168409073409844
+        ],
+        "image": "images/view_top.png",
+        "image_mean_rgb": [
+          198.37255859375,
+          195.7894744873047,
+          197.10305786132812
+        ]
+      }
+    },
+    "BACK": {
+      "ik": {
+        "success": true,
+        "q": [
+          0.50112,
+          1.108412,
+          -0.103002,
+          -1.107471,
+          0.114967,
+          2.210615,
+          -2.755396
+        ],
+        "position_error_m": 4.870419359228335e-05,
+        "orientation_error_deg": 0.0019693767434972157,
+        "iterations": 1,
+        "within_limits": true,
+        "seed_index": 0,
+        "message": "converged; max change from documented 0.00e+00 rad",
+        "collision": {
+          "collision_free": true,
+          "within_limits": true,
+          "min_world_clearance_m": 0.10299999999999992,
+          "min_self_clearance_m": 0.05750812055589259,
+          "closest_obstacle": "robot_mount",
+          "closest_robot_frame": "panda_link1",
+          "world_collisions": [],
+          "valid": true
+        },
+        "validation": {
+          "within_joint_limits": true,
+          "joint_limit_margin_rad": 0.1419039999999998,
+          "position_error_m": 4.870419359228335e-05,
+          "orientation_error_deg": 0.0019693767434972157,
+          "pose_ok": true,
+          "valid": true
+        },
+        "manipulability": 0.07978323510288071,
+        "joint_limit_margin_rad": 0.1419039999999998,
+        "ik_and_collision_ok": true,
+        "target": {
+          "view_id": "BACK",
+          "camera_position_world_m": [
+            0.0,
+            0.3509702604047149,
+            0.34065149931643535
+          ],
+          "camera_orientation_usd_wxyz": [
+            0.0,
+            0.0,
+            0.7071067811865475,
+            0.7071067811865476
+          ],
+          "camera_pose_optical_world": [
+            [
+              -1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              -1.0,
+              0.3509702604047149
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0,
+              0.34065149931643535
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "hand_pose_world": [
+            [
+              0.0,
+              -1.0,
+              0.0,
+              -0.035
+            ],
+            [
+              -1.0,
+              0.0,
+              -6.123233995736766e-17,
+              0.4209702604047149
+            ],
+            [
+              6.123233995736766e-17,
+              0.0,
+              -1.0,
+              0.3706514993164353
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "hand_pose_base": [
+            [
+              -0.7071067811865476,
+              -0.7071067811865476,
+              -4.329780281177467e-17,
+              0.6929153322220734
+            ],
+            [
+              -0.7071067811865476,
+              0.7071067811865476,
+              -4.329780281177467e-17,
+              0.3224196631515699
+            ],
+            [
+              6.123233995736766e-17,
+              0.0,
+              -1.0,
+              0.13000149931643531
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      },
+      "sim": {
+        "view_id": "BACK",
+        "ik_and_collision_ok": true,
+        "sim_q": [
+          0.5011199712753296,
+          1.1084120273590088,
+          -0.10300199687480927,
+          -1.107470989227295,
+          0.11496700346469879,
+          2.2106149196624756,
+          -2.7553958892822266
+        ],
+        "sim_joint_error_rad": 1.1071777361593149e-07,
+        "sim_fk_camera_error": [
+          4.872401697616054e-05,
+          0.001961402346432149
+        ],
+        "sim_usd_camera_error": [
+          4.906255487731158e-05,
+          0.001984455563364207
+        ],
+        "image": "images/view_back.png",
+        "image_mean_rgb": [
+          202.94708251953125,
+          195.05235290527344,
+          192.73623657226562
+        ]
+      }
+    },
+    "CLOSER": {
+      "ik": {
+        "success": true,
+        "q": [
+          0.721252,
+          0.607724,
+          -1.013466,
+          -2.724715,
+          1.455343,
+          2.631993,
+          -1.638893
+        ],
+        "position_error_m": 6.60206587120226e-05,
+        "orientation_error_deg": 0.003700414415920078,
+        "iterations": 1,
+        "within_limits": true,
+        "seed_index": 0,
+        "message": "converged; max change from documented 0.00e+00 rad",
+        "collision": {
+          "collision_free": true,
+          "within_limits": true,
+          "min_world_clearance_m": 0.05002203979978691,
+          "min_self_clearance_m": 0.058092581075695884,
+          "closest_obstacle": "mug",
+          "closest_robot_frame": "panda_link5",
+          "world_collisions": [],
+          "valid": true
+        },
+        "validation": {
+          "within_joint_limits": true,
+          "joint_limit_margin_rad": 0.34708499999999987,
+          "position_error_m": 6.60206587120226e-05,
+          "orientation_error_deg": 0.003700414415920078,
+          "pose_ok": true,
+          "valid": true
+        },
+        "manipulability": 0.021366395637753388,
+        "joint_limit_margin_rad": 0.34708499999999987,
+        "ik_and_collision_ok": true,
+        "target": {
+          "view_id": "CLOSER",
+          "camera_position_world_m": [
+            0.0,
+            -0.17548513020235745,
+            0.34065149931643535
+          ],
+          "camera_orientation_usd_wxyz": [
+            0.7071067811865476,
+            0.7071067811865475,
+            -0.0,
+            0.0
+          ],
+          "camera_pose_optical_world": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              -0.17548513020235745
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0,
+              0.34065149931643535
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "hand_pose_world": [
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.035
+            ],
+            [
+              1.0,
+              0.0,
+              6.123233995736766e-17,
+              -0.24548513020235746
+            ],
+            [
+              6.123233995736766e-17,
+              0.0,
+              -1.0,
+              0.3706514993164353
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "hand_pose_base": [
+            [
+              0.7071067811865476,
+              0.7071067811865476,
+              4.329780281177467e-17,
+              0.2711576808485415
+            ],
+            [
+              0.7071067811865476,
+              -0.7071067811865476,
+              4.329780281177467e-17,
+              -0.19833293758807868
+            ],
+            [
+              6.123233995736766e-17,
+              0.0,
+              -1.0,
+              0.13000149931643531
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      },
+      "sim": {
+        "view_id": "CLOSER",
+        "ik_and_collision_ok": true,
+        "sim_q": [
+          0.7212520241737366,
+          0.6077240109443665,
+          -1.0134660005569458,
+          -2.724714994430542,
+          1.4553430080413818,
+          2.631993055343628,
+          -1.6388930082321167
+        ],
+        "sim_joint_error_rad": 5.53436279027153e-08,
+        "sim_fk_camera_error": [
+          6.601928956583375e-05,
+          0.0037017591961303474
+        ],
+        "sim_usd_camera_error": [
+          6.629046562695667e-05,
+          0.003687655302352905
+        ],
+        "image": "images/view_closer.png",
+        "image_mean_rgb": [
+          186.4405975341797,
+          162.4825439453125,
+          158.36325073242188
+        ]
+      }
+    }
+  },
+  "documented_start_configurations": {
+    "FRONT": [
+      0.33055,
+      0.824977,
+      -1.129662,
+      -2.671309,
+      1.528803,
+      2.414365,
+      -2.146935
+    ],
+    "LEFT": [
+      0.537061,
+      0.270273,
+      0.37121,
+      -2.863035,
+      -1.309929,
+      3.041195,
+      -2.507771
+    ],
+    "RIGHT": [
+      -0.047832,
+      1.396987,
+      -0.739166,
+      -0.75828,
+      0.79771,
+      1.955218,
+      -2.141926
+    ],
+    "TOP": [
+      1.332266,
+      1.587622,
+      -1.927064,
+      -1.980932,
+      -0.169769,
+      1.459598,
+      -1.120159
+    ],
+    "BACK": [
+      0.50112,
+      1.108412,
+      -0.103002,
+      -1.107471,
+      0.114967,
+      2.210615,
+      -2.755396
+    ],
+    "CLOSER": [
+      0.721252,
+      0.607724,
+      -1.013466,
+      -2.724715,
+      1.455343,
+      2.631993,
+      -1.638893
+    ]
+  },
+  "start_configuration_source": "config views.start_configurations (refined by local IK on the measured targets)",
+  "physx_contact_positive_control": {
+    "status": "run",
+    "goal_q": [
+      1.12895439338886,
+      0.8833798775970543,
+      -0.7180384617974929,
+      -2.6982572362399906,
+      0.9559721521535938,
+      2.584727214987045,
+      -1.908223124061847
+    ],
+    "sphere_model_collisions": [
+      "table",
+      "mug"
+    ],
+    "sphere_model_min_clearance_m": -0.042892056873110165,
+    "physx_contact_reports": 256,
+    "physx_touching_contacts": 76,
+    "physx_scene_colliders": [
+      "Mug"
+    ],
+    "detected": true
+  },
+  "transitions_attempted": 30,
+  "transitions_successful": 30,
+  "ik_ok_views": 6,
+  "success_criteria": {
+    "planned_and_executed_paths_collision_free_sphere_model": true,
+    "physx_robot_scene_contacts_with_separation_le_m": 0.0,
+    "final_camera_position_tolerance_m": 0.005,
+    "final_camera_orientation_tolerance_deg": 1.0,
+    "joint_limits_tolerance_rad": 0.001
+  },
+  "scene": {
+    "robot_usd": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.1/Isaac/Robots_Multiphysics/FrankaRobotics/FrankaPanda/franka/franka.usda",
+    "mug_usd": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.1/Isaac/Props/YCB/Axis_Aligned/025_mug.usd",
+    "mug_world_bounds_m": [
+      [
+        -0.05849504340078582,
+        -0.04654417887603836,
+        0.30000000000000004
+      ],
+      [
+        0.05849504340078582,
+        0.04654417887603836,
+        0.38130299863287065
+      ]
+    ],
+    "robot_base_pose_world": [
+      [
+        0.7071067811865475,
+        -0.7071067811865477,
+        0.0,
+        -0.2969799935817717
+      ],
+      [
+        0.7071067811865477,
+        0.7071067811865475,
+        0.0,
+        -0.29697999358177163
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.24065002799034071
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "camera_prim": "/World/Panda/panda_hand/EyeInHandCamera",
+    "camera_intrinsics": {
+      "focal_length_mm": 20.0,
+      "horizontal_aperture_mm": 20.954999923706055,
+      "vertical_aperture_mm": 20.954999923706055,
+      "clipping_range_m": [
+        0.009999999776482582,
+        100.0
+      ],
+      "resolution_hw": [
+        256,
+        256
+      ]
+    },
+    "physics_dt_s": 0.008333333333333333,
+    "gravity_compensation": true,
+    "arm_drive_gains": [
+      [
+        [
+          22918.3125,
+          22918.3125,
+          22918.3125,
+          22918.3125,
+          22918.3125,
+          22918.3125,
+          22918.3125,
+          400.0,
+          0.0
+        ]
+      ],
+      [
+        [
+          4583.66259765625,
+          4583.66259765625,
+          4583.66259765625,
+          4583.66259765625,
+          4583.66259765625,
+          4583.66259765625,
+          4583.66259765625,
+          80.0,
+          0.0
+        ]
+      ]
+    ],
+    "dof_names": [
+      "panda_joint1",
+      "panda_joint2",
+      "panda_joint3",
+      "panda_joint4",
+      "panda_joint5",
+      "panda_joint6",
+      "panda_joint7",
+      "panda_finger_joint1",
+      "panda_finger_joint2"
+    ],
+    "contact_report_links": [
+      "/World/Panda/panda_link0",
+      "/World/Panda/panda_link1",
+      "/World/Panda/panda_link2",
+      "/World/Panda/panda_link3",
+      "/World/Panda/panda_link4",
+      "/World/Panda/panda_link5",
+      "/World/Panda/panda_link6",
+      "/World/Panda/panda_link7",
+      "/World/Panda/panda_hand",
+      "/World/Panda/panda_rightfinger",
+      "/World/Panda/panda_leftfinger"
+    ]
+  }
+}

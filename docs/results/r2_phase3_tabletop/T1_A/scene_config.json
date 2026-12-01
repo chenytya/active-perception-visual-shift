@@ -1,0 +1,206 @@
+{
+ "env_id": "T1_A",
+ "name": "Enlarged Pedestal",
+ "tabletop_size_xy_m": [
+  0.2,
+  0.2
+ ],
+ "table_top_height_m": 0.3,
+ "table_bounds_m": [
+  [
+   -0.1,
+   -0.1,
+   0.0
+  ],
+  [
+   0.1,
+   0.1,
+   0.3
+  ]
+ ],
+ "object_placement": "center",
+ "robot_base_position_m": [
+  -0.29698,
+  -0.29698,
+  0.24065
+ ],
+ "robot_base_yaw_deg": 45.0,
+ "camera_mount_hand_to_optical": [
+  [
+   0.0,
+   -6.123233995736766e-17,
+   1.0,
+   0.07
+  ],
+  [
+   1.0,
+   0.0,
+   0.0,
+   -0.035
+  ],
+  [
+   0.0,
+   1.0,
+   6.123233995736766e-17,
+   0.03
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "camera_intrinsics": {
+  "focal_length_mm": 20.0,
+  "horizontal_aperture_mm": 20.955,
+  "width": 512,
+  "height": 512
+ },
+ "view_radius_scale": 3.0,
+ "planning": {
+  "world_margin_m": 0.02,
+  "self_margin_m": 0.005,
+  "resolution_rad": 0.02,
+  "rrt_step_rad": 0.35,
+  "rrt_max_iterations": 6000,
+  "shortcut_iterations": 150,
+  "max_planning_time_s": 60.0,
+  "rng_seed": 0,
+  "velocity_scale": 0.5,
+  "acceleration_scale": 0.3
+ },
+ "ik": {
+  "global_random_seeds": 96,
+  "rng_seed": 0,
+  "max_optical_axis_error_deg": 1.0
+ },
+ "validation": {
+  "final_position_tolerance_m": 0.005,
+  "final_orientation_tolerance_deg": 1.0,
+  "physx_contact_separation_m": 0.0
+ },
+ "execution": {
+  "teleport_settle_steps": 90,
+  "settle_tolerance_rad": 0.002
+ },
+ "static_obstacles": [
+  {
+   "type": "FloorObstacle",
+   "name": "floor",
+   "height": 0.0
+  },
+  {
+   "type": "BoxObstacle",
+   "name": "table",
+   "center": [
+    0.0,
+    0.0,
+    0.15
+   ],
+   "half_extents": [
+    0.1,
+    0.1,
+    0.15
+   ],
+   "yaw_rad": 0.0
+  },
+  {
+   "type": "BoxObstacle",
+   "name": "robot_mount",
+   "center": [
+    -0.29698,
+    -0.29698,
+    0.120325
+   ],
+   "half_extents": [
+    0.12,
+    0.12,
+    0.120325
+   ],
+   "yaw_rad": 0.7853981633974483
+  }
+ ],
+ "geometry_consistency": {
+  "config_table_bounds_m": [
+   [
+    -0.1,
+    -0.1,
+    0.0
+   ],
+   [
+    0.1,
+    0.1,
+    0.3
+   ]
+  ],
+  "planner_table_bounds_m": [
+   [
+    -0.1,
+    -0.1,
+    0.0
+   ],
+   [
+    0.1,
+    0.1,
+    0.3
+   ]
+  ],
+  "planner_matches_config": true,
+  "simulator_table_bounds_m": [
+   [
+    -0.10000000149011612,
+    -0.10000000149011612,
+    -5.960464483090178e-09
+   ],
+   [
+    0.10000000149011612,
+    0.10000000149011612,
+    0.3000000059604645
+   ]
+  ],
+  "simulator_matches_config": true,
+  "consistent": true,
+  "simulator_table_has_physx_collider": true
+ },
+ "simulator_prim_bounds_m": {
+  "table": [
+   [
+    -0.10000000149011612,
+    -0.10000000149011612,
+    -5.960464483090178e-09
+   ],
+   [
+    0.10000000149011612,
+    0.10000000149011612,
+    0.3000000059604645
+   ]
+  ],
+  "robot_mount": [
+   [
+    -0.4666856236915551,
+    -0.4666856236915551,
+    9.059906019848185e-10
+   ],
+   [
+    -0.12727437630844496,
+    -0.12727437630844496,
+    0.24064999909400941
+   ]
+  ],
+  "floor": [
+   [
+    -3.0,
+    -3.0,
+    -0.019999999776482584
+   ],
+   [
+    3.0,
+    3.0,
+    -2.2351741811588166e-10
+   ]
+  ]
+ },
+ "simulator": null,
+ "note": "environment-level copy written with the first object; each object folder has its own scene_config.json"
+}

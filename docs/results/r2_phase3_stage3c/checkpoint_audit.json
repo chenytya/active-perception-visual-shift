@@ -1,0 +1,43 @@
+{
+ "created": "2026-11-25 12:43:20",
+ "source": "PR #17 (feature/r2-cost-rsi), round1_cost_model__robot_time, seed 11",
+ "path": "outputs/r2_cost_rsi/candidates/round1_cost_model__robot_time/models/seed_11/best.pt",
+ "expected_sha256": "44801dcd69e5e8b00ffc40b5803988507e2b9e45a526697b9f58bf7bfda62024",
+ "exists": true,
+ "sha256": "44801dcd69e5e8b00ffc40b5803988507e2b9e45a526697b9f58bf7bfda62024",
+ "teacher": {
+  "cost": "robot_time",
+  "weight": 0.010761554690532303,
+  "lookahead": 1
+ },
+ "training_config": {
+  "hidden_dim": 128,
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "batch_size": 256,
+  "epochs": 60,
+  "patience": 10,
+  "cpu_threads": 4,
+  "embedding_std_floor": 0.0001,
+  "belief_state": true
+ },
+ "original_bc_training_config_equal": true,
+ "reproduction_sha256": "1f435e31cc2cbf409c0b70104b8a350ddc1044eafc34bab8c54ba902d981ebc8",
+ "checks": {
+  "sha256_matches_config": true,
+  "same_parameter_names_and_shapes": true,
+  "weights_differ_from_original_bc": true,
+  "same_architecture": true,
+  "same_variant": true,
+  "same_belief_state": true,
+  "same_hidden_dim": true,
+  "same_action_names": true,
+  "same_seed": true,
+  "same_embedding_normalization": true,
+  "same_training_feature_bank": true,
+  "reproduction_weights_bit_identical": true
+ },
+ "robot_cost_bc": {
+  "usable": true
+ }
+}

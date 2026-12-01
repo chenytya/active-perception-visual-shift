@@ -1,0 +1,62 @@
+{
+ "selection_split": "val",
+ "no_test_selection": true,
+ "recipe_sha256": "17e50829cea4e9796aadd372d44f801c8149802936b16dfa74cbe4d67f859645",
+ "protocol": {
+  "stop_threshold": 0.7000000000000001,
+  "cost_weight": 0.05,
+  "max_views": 4,
+  "fusion": "mean",
+  "min_views": 2
+ },
+ "recognizer": {
+  "checkpoint_sha256": "38aa992ad20c7cb0495eb025c05762e542df45f3b4fe4f7b26cb960ec335a783",
+  "calibration_sha256": "49887a941cfa745720dc6eafbfc6c761166950db71f5ca76d40276afaa705da5"
+ },
+ "final_test_evaluated": false,
+ "final_test_instances": 30,
+ "teacher": {
+  "stop_threshold": 0.7000000000000001,
+  "cost_weight": 0.0,
+  "max_views": 4,
+  "fusion": "mean",
+  "min_views": 2
+ },
+ "protocol_selection": {
+  "fusion": "mean",
+  "min_views": 2
+ },
+ "stop_threshold": 0.7000000000000001,
+ "models": {
+  "bc_full:11": {
+   "path": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\diversity_v3_run_20261019\\bc\\models\\full\\seed_11\\best.pt",
+   "sha256": "6b976364cf35357aff8b11ea4c37c2559ad01a5724db554f7898a477cb3ac935"
+  },
+  "bc_full:23": {
+   "path": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\diversity_v3_run_20261019\\bc\\models\\full\\seed_23\\best.pt",
+   "sha256": "62904a1a0320ed187620b6a2bb6d3082b4b6a2032da7942d22a1590cb8401287"
+  },
+  "bc_full:37": {
+   "path": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\diversity_v3_run_20261019\\bc\\models\\full\\seed_37\\best.pt",
+   "sha256": "04902fafcd1a14aab8aed85d5bb7dea91d8daad0d5a273f1ff33c934e86ba89d"
+  },
+  "ppo:11": {
+   "path": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\diversity_v3_run_20261019\\ppo\\seed_11\\best.pt",
+   "sha256": "4027bfccfa92e3af06e048039b18afd72b997ada97b83a18bc90bb0e757710ec"
+  },
+  "ppo:23": {
+   "path": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\diversity_v3_run_20261019\\ppo\\seed_23\\best.pt",
+   "sha256": "0453a715b8ca8b2e1ba9e804a5c7d7896e4e383f2c48e036d8400edf808c4037"
+  },
+  "ppo:37": {
+   "path": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\diversity_v3_run_20261019\\ppo\\seed_37\\best.pt",
+   "sha256": "2f6938cefb726edd233c449cc4fe0a7266b85d53d6bc0afeb73ca9ad2f7584a5"
+  }
+ },
+ "ppo_best_updates": [
+  0,
+  0,
+  0
+ ],
+ "oracle_privileged_future_views": true
+}

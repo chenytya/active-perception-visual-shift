@@ -1,0 +1,63 @@
+{
+  "episode_logs": 720,
+  "episode_logs_expected": 720,
+  "episode_logs_checksum_mismatch": [],
+  "single_view_probability_rows": 1600,
+  "observations_in_logs": 1600,
+  "max_abs_difference_logged_fused_vs_mean_of_published_single_view": 0.0,
+  "stage2_provenance_fingerprint": "b2cb8b7f3e30c9171e51f258cfe0baca4984fd0dc05bcfb72021baa53a590beb",
+  "stage2_model_sha256": {
+    "recognizer": "a5c10115c2270f0e5e4cfe2c164d3c45d543e467ad8c3dbc6db53a9c78368a68",
+    "calibration": "e1fc0d1beef51e4e0ba466d459ba5d8f758861a36d1527e21021ed2e5b68a4c2",
+    "bc_full": "0bc9fd5ccc03a5f0c353585819fc6d43afe896a4ba6b92ac329b29d92e8bdd5a",
+    "ppo_bc_nostop": "7a410f9936cc83ed01ffa838ec0a5b7dc23c54b307c1025a7771e3d65434ede5"
+  },
+  "stage2_protocol": {
+    "methods": [
+      "front_only",
+      "random",
+      "fixed_sequence",
+      "bc_full",
+      "ppo_bc_nostop"
+    ],
+    "policy_seed": 11,
+    "base_seed": 20261007,
+    "start_count": 10,
+    "object_max_dimension_m": 0.11699,
+    "entropy_threshold": 0.7000000000000001,
+    "max_views": 4,
+    "min_views_before_confidence_stop": 2,
+    "fusion": "mean",
+    "render": {
+      "resolution": [
+        512,
+        512
+      ],
+      "anti_aliasing": 0,
+      "auto_exposure": false
+    }
+  },
+  "stage2_verification_passed": true,
+  "stage2_git_commits_in_logs": [
+    "6a9eeea1591cbeede3649eb9fee5bec4adc24352"
+  ],
+  "published_file_sha256": {
+    "episodes.csv": "a0a021de2107f27c7c3abdfa4b6085dea816322a88edf60769611e471a7f1e52",
+    "observations.csv": "b099689ec0192cbe1aeddf2d868cbb9c2db28f58f3795599d8e9fd110e7d5bb4",
+    "summary.csv": "0d9e8e9b7a317b877c91069a912c48687ed079f1a2976fbebce5fdec621562f5",
+    "requested_moves.csv": "8fc5b2deeca588d27b6fccd4d3b831f14a669ead21825c54bda12973be34c1e0"
+  },
+  "reproduction_quantities": 210,
+  "reproduction_mismatches": [],
+  "totals": {
+    "scheduled": 720,
+    "completed": 690,
+    "failed": 30,
+    "task_success": 661,
+    "observations": 1600,
+    "moves_attempted": 910,
+    "moves_executed": 880,
+    "moves_executed_ok": 880,
+    "physx_contacts": 0
+  }
+}

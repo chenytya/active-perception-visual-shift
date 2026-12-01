@@ -1,0 +1,73 @@
+# Methodology v3 (docs/methodology_v3.md): the standardized protocol for the final study.
+#   train           72 objects (12/class), Normal only: recognizer training and the policy-training pool
+#   recognizer_val  12 new objects (2/class), Normal only: recognizer early stopping / checkpoint selection
+#   calibration     12 new objects (2/class), Normal only: temperature scaling only
+#   policy_val      18 objects (3/class; prepared split label "val"), Normal only: BC checkpoint selection and
+#                   checkpoint/update selection within each PPO variant (all four variants are kept and benchmarked)
+#   evaluation      dev_test (12 v2 test objects) in Normal, low light and partial occlusion;
+#                   final_test (30 objects, already used three times) only via --stage final --allow-final-test
+prepared_dir: D:/robot_rl/YCB_Camera_Demo/prepared/resnet18_rgb224_v1
+device: cuda
+manifest: D:/robot_rl/YCB_Camera_Demo/assets/frozen_assets_methodology_v3.json
+supplement_sources:
+- D:/robot_rl/YCB_Camera_Demo/outputs/diversity_v3_trainval_20261019   # the 42 diversity-v3 train/val objects (Normal kept)
+development_source: D:/robot_rl/YCB_Camera_Demo/outputs/methodology_v3_development_balanced_20261020   # subtype-balanced roles
+final_test_source: D:/robot_rl/YCB_Camera_Demo/outputs/diversity_v3_final_test_20261019
+synthetic_shifts: false
+normal_only: true          # low light and occlusion never enter training or any selection
+fixed_protocol:            # mean fusion, 0.7 nats, two views before the automatic confidence stop
+  stop_threshold: 0.7000000000000001
+  fusion: mean
+  min_views: 2
+recognizer:
+  augmentation:            # no augmentation that simulates the evaluation shifts
+    brightness_probability: 0.0   # low-light / brightness shift: off
+    gamma_probability: 0.0        # gamma / exposure shift: off
+    erase_probability: 0.0        # random erasing (occlusion-like): off
+    flip_probability: 0.5         # horizontal flip: kept (geometric, not a target shift)
+low_light_scale: 0.35
+oof: {}                    # shared-embedding OOF heads of the production bank (kept for reference)
+oof_mode: strict           # BC and PPO train on strict out-of-fold Normal training features
+strict_oof:
+  seed: 20261008
+max_views: 4
+unified_oracle: true       # BC teacher = benchmark oracle = oracle diagnostics
+movement_cost_weight: 0.02 # one movement-cost coefficient everywhere (checked by the pipeline)
+oracle_cost_weight: 0.02
+teacher_cost_weight: 0.02
+utility_cost_weight: 0.02
+seeds: [11, 23, 37]
+bc:
+  variants: [full]
+  training:
+    belief_state: true     # 531-d state: embedding, fused class probabilities, entropy, current view, history
+shared_policy_normalization: true   # one embedding normalization for BC and all four PPO variants
+ppo_parallel_seeds: true
+ppo:                       # shared by all four variants
+  updates: 200
+  episodes_per_update: 256
+  ppo_epochs: 4
+  minibatch_size: 128
+  lr: 0.0003
+  gamma: 1.0
+  gae_lambda: 0.95
+  clip_range: 0.2
+  value_coef: 0.5
+  entropy_coef: 0.01
+  max_grad_norm: 0.5
+  target_kl: 0.02
+  cost_weight: 0.02
+  eval_interval: 10
+  cpu_threads: 4
+  belief_state: true
+ppo_variants:              # only init and allow_stop may differ
+  ppo_bc: {init: bc, allow_stop: true}
+  ppo_bc_nostop: {init: bc, allow_stop: false}
+  ppo_scratch: {init: random, allow_stop: true}
+  ppo_scratch_nostop: {init: random, allow_stop: false}
+limitations:
+- The development benchmark (v2 test objects) was evaluated in earlier experiments; it is a repeated benchmark.
+- The final test (30 objects) has been evaluated three times before this protocol; it is no longer untouched.
+- policy_val (18 objects, Normal only) is reused for every BC and PPO selection.
+- Seed dispersion is sample SD, not a confidence interval.
+- Front, coverage, fixed sequence and oracle have one deterministic seed; random and learned methods have three.

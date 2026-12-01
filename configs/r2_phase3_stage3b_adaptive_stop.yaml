@@ -1,0 +1,101 @@
+# R2 Phase 3, stage 3B: endpoint feasibility mask and adaptive stopping (docs/r2_phase3_stage3b_adaptive_stop.md).
+# No model is trained. The recognizer, mean fusion, the six views, the four-view budget, the frozen Full BC and
+# PPO-BC-NoSTOP checkpoints, the scenes, the planner, the collision margins and the execution checks are the
+# stage-2 ones (configs/r2_phase3_stage2_visual_shift.yaml, scripts/r2_robot_baselines.py).
+#
+# Everything in this file was fixed BEFORE the development pilot was run: grids, selection rule, screening
+# rule, reliability reference and comparison tolerances. The SHA-256 of this file is stored in the provenance of
+# every run.
+phase: r2_phase3_stage3b_adaptive_stop
+stage2_config: configs/r2_phase3_stage2_visual_shift.yaml
+conditions: [normal, low_light, partial_occlusion]
+
+protocol:
+  max_views: 4
+  fusion: mean
+  entropy_threshold: 0.7000000000000001     # the frozen automatic stop
+  min_views: 2                              # views required before an external stop may fire (frozen)
+
+risk_model:
+  # R3's logistic error-risk model, byte-identical copy of
+  # D:/robot_rl/YCB_Camera_Demo/outputs/r3_stopping_aws_20261107/risk/model.json. Its SHA-256 is the
+  # `risk_model_sha256` of docs/results/r3_stopping/selection_frozen.json on origin/feature/r3-stop-diagnostics.
+  # Fitted in R3 on strict out-of-fold states of the 72 training objects (free-camera renders). Not refitted here.
+  path: configs/r2_phase3_stage3b_r3_risk_model.json
+  sha256: eb14ccd8d12fca17d1e54e30b6797f92d3555934aa68f785c5f21b405b858922
+
+# ------------------------------------------------------------------ data roles (separated by object)
+roles:
+  risk_model_fit: train              # 72 objects, done in R3; no robot image
+  selection: policy_val              # 18 objects (3 per class): every threshold of this stage is selected here
+  exploratory_evaluation: dev_test   # 12 objects (2 per class): the stage-2 objects, already analyzed repeatedly
+  final_test: never_read
+
+development:
+  split: policy_val
+  starts: [0, 1, 2, 3]
+  # One move-only rollout to the budget per selector and scene, with the feasibility mask. Every stopping
+  # mechanism of this stage only decides WHEN to stop, so its episode is a prefix of that rollout
+  # (integration/adaptive_stop.replay_prefix). The grids below are evaluated on these rollouts without
+  # running the robot once per threshold.
+  rollouts: [bc_full, ppo_bc_nostop, fixed_sequence]
+  # Closed-loop check of the replay: the selected methods are run for real on these development starts and
+  # compared with the replay of the rollouts (differences can only come from rendering noise).
+  closed_loop_check_starts: [0]
+
+grids:
+  margin: [0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45, 0.50, 0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85, 0.90]   # R3's grid
+  risk_cost_per_s: [0.005, 0.01, 0.015, 0.02, 0.03, 0.04, 0.05, 0.075, 0.10, 0.15, 0.20, 0.30]   # error probability per planned second
+  r3_reference_margin_gate: 0.25     # R3's selected gate (for PPO); evaluated as a fixed reference whatever is selected
+
+reliability_reference:
+  # Proposed in stage 3A after the stage-2 results were known; prospective for this stage.
+  normal_task_success_min: 0.95
+  max_drop_below_normal: 0.05
+
+selection:
+  # Applied per candidate family to the development replay, per condition point estimates (72 scenes each).
+  # 1. Admissible parameters: Normal task success >= 0.95 and Low Light, Partial Occlusion each >= Normal - 0.05.
+  # 2. Among admissible parameters: lowest mean motion time per scheduled episode, pooled over the conditions.
+  #    Ties: higher pooled task success, then the more conservative parameter (larger margin, smaller risk-cost rate).
+  # 3. If no parameter is admissible: highest pooled task success (ties: lower motion time, then more conservative),
+  #    and the family is marked `targets_not_met_on_development`.
+  rule: lowest_cost_meeting_reliability_reference
+  families:
+    e1_gate:      {mover: bc_full,       external_rule: entropy,   learned_stop: gate, grid: margin}
+    e2_margin:    {mover: ppo_bc_nostop, external_rule: margin,    grid: margin}
+    e3_risk_cost: {mover: ppo_bc_nostop, external_rule: risk_cost, grid: risk_cost_per_s}
+  # E4 uses E3's parameter unchanged (same risk model, same rate). It is not selected separately.
+  # Stopping-eligibility ablation (reported separately, never merged into E2): the margin stop allowed after FRONT.
+  ablation_min_views_1: {mover: ppo_bc_nostop, external_rule: margin, grid: margin, min_views: 1}
+  shared_stop:
+    # Candidates: the frozen entropy stop, the E2 margin stop, the E3 risk-cost stop, each with its frozen
+    # parameter, applied unchanged to BC move-only, PPO-BC-NoSTOP and Fixed Sequence.
+    # Admissible: all three selectors meet the reliability reference on development.
+    # Choice: lowest mean (over the three selectors) of the pooled mean motion time. If none is admissible:
+    # highest mean pooled task success.
+    rule: lowest_mean_cost_all_selectors_meeting_reference
+
+screening:
+  # A candidate is run on the evaluation scenes only if, on development, it is not dominated by its matched
+  # control: pooled task success >= control - 0.02 AND (mean motion time <= 0.95 x control OR pooled task
+  # success >= control + 0.02). Controls and the shared-stop comparison are always run.
+  task_success_tolerance: 0.02
+  cost_ratio_max: 0.95
+
+evaluation:
+  split: dev_test
+  starts: [0, 1, 2, 3]
+  # Stability: the retained methods and controls are run a second time on these starts (all 144 scenes, a
+  # separate later session). The first run is the primary result; the second is reported next to it.
+  # (Set after the smoke test on two development objects showed that two renders of the same view can move a
+  # fused probability by more than 0.1; no development rollout or evaluation scene had been run yet.)
+  repeat_starts: [0, 1, 2, 3]
+
+comparison_tolerances:
+  # Fixed before the extended evaluation.
+  task_success_equivalence: 0.02        # |difference| up to this (about 3 of 144 episodes) is not called a difference
+  cost_claim: interval_excludes_zero    # a cost difference is stated only if its object-clustered 95% interval excludes 0
+  winner: none_if_intervals_overlap
+
+bootstrap: {samples: 2000, seed: 20261125, cluster: object}

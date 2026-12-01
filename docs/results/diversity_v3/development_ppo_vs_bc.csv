@@ -1,0 +1,4 @@
+condition,seeds,utility_difference_mean,utility_difference_sd,seeds_ppo_better,accuracy_difference_mean
+iid_normal,"[11, 23, 37]",0.0,0.0,0,0.0
+low_light,"[11, 23, 37]",0.0,0.0,0,0.0
+partial_occlusion,"[11, 23, 37]",0.0,0.0,0,0.0

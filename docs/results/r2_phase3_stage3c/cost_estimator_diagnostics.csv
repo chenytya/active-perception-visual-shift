@@ -1,0 +1,6 @@
+stage,executed_moves,mean_planned_s,mean_executed_sim_s,mean_executed_minus_planned_s,max_executed_minus_planned_s,spearman_planned_vs_executed,candidate_plans,candidate_plan_failures,cost_fallbacks,max_preview_vs_executed_plan_gap_s,training_object_matrix_spearman_vs_planned,training_object_matrix_mean_abs_error_s,training_object_matrix_p95_abs_error_s,pr17_r2_placement_matrix_spearman_vs_planned,pr17_r2_placement_matrix_mean_abs_error_s,pr17_r2_placement_matrix_p95_abs_error_s
+development_pilot,2804,1.67467,1.92696,0.252281,0.492046,0.965629,12852,0,0,0.000275262,0.968265,0.0613746,0.25574,0.960467,0.175558,0.476895
+development_extension,1677,1.65521,1.91067,0.255464,0.44204,0.963456,6180,0,0,0.000240411,0.966342,0.0645217,0.25576,0.958473,0.177202,0.383714
+development_c6,365,1.32153,1.5882,0.266669,0.442593,0.914141,304,0,0,3.72792e-05,0.926471,0.0403615,0.157993,0.908942,0.186617,0.430755
+evaluation,1676,1.67076,1.91147,0.240716,0.492045,0.948174,5157,0,0,7.75396e-05,0.955922,0.0565956,0.16817,0.947468,0.182412,0.377622
+evaluation_repeat,796,1.67724,1.91981,0.242566,0.492045,0.942185,2546,0,0,7.75396e-05,0.945496,0.0537853,0.12881,0.94204,0.182121,0.384121

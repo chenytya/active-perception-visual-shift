@@ -1,0 +1,157 @@
+{
+ "gate": {
+  "decision": "train",
+  "reason": "PPO reranking is not competitive with Fixed Sequence, development shows a plausible benefit of cost-awareness, and a clean cost matrix exists",
+  "decided": "2026-11-25 15:32:55",
+  "ppo_reranking_passes_relative_screening": true,
+  "competitive_with_fixed": false,
+  "selected_ppo": {
+   "method": "c5_ppo_w1.00",
+   "task_success": 0.8935185185185185,
+   "mean_motion_time_s": 2.740779320987654
+  },
+  "fixed": {
+   "task_success": 0.8981481481481481,
+   "mean_motion_time_s": 2.552932098765432
+  },
+  "original_ppo": {
+   "task_success": 0.8842592592592593,
+   "mean_motion_time_s": 2.9285879629629625
+  },
+  "ppo_weights_with_qualifying_cost_reduction": [
+   "c5_ppo_w1.00"
+  ],
+  "robot_cost_bc_passes_screening": true,
+  "plausible_benefit": true,
+  "matrix_ok": true,
+  "dev_test_runs_of_this_stage_before_decision": 0
+ },
+ "runs": {
+  "robot_cost_reward": {
+   "reward": "robot_cost",
+   "seed": 11,
+   "sha256": "cf69af216b3c4557ab6e01d532273844b755d7ee9c01f4ba47572fdf104b91b3",
+   "minutes": 22.216666666666665,
+   "selected_update": 150,
+   "weights_bit_identical_to_frozen_ppo_bc_nostop": false,
+   "bc_initialization_sha256": "0bc9fd5ccc03a5f0c353585819fc6d43afe896a4ba6b92ac329b29d92e8bdd5a",
+   "train_groups": 1440,
+   "val_groups": 180,
+   "config": {
+    "updates": 200,
+    "episodes_per_update": 256,
+    "ppo_epochs": 4,
+    "minibatch_size": 128,
+    "lr": 0.0003,
+    "gamma": 1.0,
+    "gae_lambda": 0.95,
+    "clip_range": 0.2,
+    "value_coef": 0.5,
+    "entropy_coef": 0.01,
+    "max_grad_norm": 0.5,
+    "target_kl": 0.02,
+    "cost_weight": 0.02,
+    "eval_interval": 10,
+    "cpu_threads": 4,
+    "init": "bc",
+    "allow_stop": false,
+    "belief_state": true
+   },
+   "protocol": {
+    "stop_threshold": 0.7000000000000001,
+    "cost_weight": 0.02,
+    "max_views": 4,
+    "fusion": "mean",
+    "min_views": 2
+   },
+   "identity": {
+    "stage": "r2_phase3_stage3c_ppo_robot_cost",
+    "bank_fingerprint": "8ae62e62a4b7d9abd7c8fa2a5cac150d2fcc06e4145f0fdd6d8b3ce5e8aece55",
+    "beta_robot_per_s": 0.010899282833415038,
+    "mean_normalized_euclidean": 1.377854032033977,
+    "mean_matrix_seconds": 2.5283388881509707,
+    "original_cost_weight": 0.02,
+    "cost_matrix_sha256": "e8d8523a7055263d3cd9cd2de7b1d82ea8781f8db5fa5b62371ef92957e0ab44",
+    "config_sha256": "e480a7bc67cd0afe3fa28ee41701ac8c2c129b4724c9e2e218e07e37e9c6d756"
+   },
+   "offline_policy_val_v3_entropy_stop": {
+    "bc_initialization": {
+     "update": 0,
+     "policy_val_scenes": 180,
+     "accuracy": 0.9,
+     "mean_views": 2.85,
+     "mean_normalized_euclidean_cost": 1.7652211106510813,
+     "mean_matrix_seconds": 3.415180600168483
+    },
+    "selected_checkpoint": {
+     "update": 150,
+     "policy_val_scenes": 180,
+     "accuracy": 0.9055555555555556,
+     "mean_views": 2.8555555555555556,
+     "mean_normalized_euclidean_cost": 1.6689798215745346,
+     "mean_matrix_seconds": 2.307864517927471
+    }
+   }
+  },
+  "original_reward_reproduction": {
+   "reward": "original",
+   "seed": 11,
+   "sha256": "cf3b4069804077b1d266fe87dbcf3f4470e24e331d77135580e0d9166f10f49b",
+   "minutes": 22.05,
+   "selected_update": 150,
+   "weights_bit_identical_to_frozen_ppo_bc_nostop": true,
+   "bc_initialization_sha256": "0bc9fd5ccc03a5f0c353585819fc6d43afe896a4ba6b92ac329b29d92e8bdd5a",
+   "train_groups": 1440,
+   "val_groups": 180,
+   "config": {
+    "updates": 200,
+    "episodes_per_update": 256,
+    "ppo_epochs": 4,
+    "minibatch_size": 128,
+    "lr": 0.0003,
+    "gamma": 1.0,
+    "gae_lambda": 0.95,
+    "clip_range": 0.2,
+    "value_coef": 0.5,
+    "entropy_coef": 0.01,
+    "max_grad_norm": 0.5,
+    "target_kl": 0.02,
+    "cost_weight": 0.02,
+    "eval_interval": 10,
+    "cpu_threads": 4,
+    "init": "bc",
+    "allow_stop": false,
+    "belief_state": true
+   },
+   "protocol": {
+    "stop_threshold": 0.7000000000000001,
+    "cost_weight": 0.02,
+    "max_views": 4,
+    "fusion": "mean",
+    "min_views": 2
+   },
+   "identity": {
+    "stage": "shift_v3_ppo",
+    "bank_fingerprint": "8ae62e62a4b7d9abd7c8fa2a5cac150d2fcc06e4145f0fdd6d8b3ce5e8aece55"
+   },
+   "offline_policy_val_v3_entropy_stop": {
+    "bc_initialization": {
+     "update": 0,
+     "policy_val_scenes": 180,
+     "accuracy": 0.9,
+     "mean_views": 2.85,
+     "mean_normalized_euclidean_cost": 1.7652211106510813,
+     "mean_matrix_seconds": 3.415180600168483
+    },
+    "selected_checkpoint": {
+     "update": 150,
+     "policy_val_scenes": 180,
+     "accuracy": 0.9166666666666666,
+     "mean_views": 2.85,
+     "mean_normalized_euclidean_cost": 1.6431780421729492,
+     "mean_matrix_seconds": 3.202553111548522
+    }
+   }
+  }
+ }
+}

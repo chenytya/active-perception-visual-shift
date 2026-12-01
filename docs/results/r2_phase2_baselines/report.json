@@ -1,0 +1,243 @@
+{
+  "completeness": {
+    "smoke_mug": {
+      "episodes": 5,
+      "expected": 5,
+      "active_policy_episodes": 4
+    },
+    "pilot": {
+      "episodes": 60,
+      "expected": 60,
+      "active_policy_episodes": 48
+    },
+    "extended": {
+      "episodes": 240,
+      "expected": 240,
+      "active_policy_episodes": 192
+    }
+  },
+  "execution": {
+    "episodes": 245,
+    "episode_moves": 349,
+    "failed_plans": 0,
+    "moves_with_contact_or_collision": 0,
+    "physx_contacts": 0,
+    "joint_limit_violations": 0,
+    "max_final_camera_position_error_m": 0.0002861872682390918,
+    "max_tracking_error_rad": 0.013502482442302566,
+    "min_planned_clearance_m": 0.02039889175372782,
+    "rrt_share": 0.332378223495702,
+    "objects_validated": 12,
+    "objects_reachable": 12,
+    "ik_fallbacks": 0
+  },
+  "paired_offline_vs_robot": [
+    {
+      "method": "front_only",
+      "pairs": 48,
+      "offline_accuracy": 0.9166666666666666,
+      "robot_accuracy": 0.9166666666666666,
+      "offline_views": 1.0,
+      "robot_views": 1.0,
+      "offline_final_entropy": 0.4542277447852368,
+      "robot_final_entropy": 0.6743503683930722,
+      "same_view_sequence_share": 1.0,
+      "both_correct": 40,
+      "offline_only_correct": 4,
+      "robot_only_correct": 4
+    },
+    {
+      "method": "random",
+      "pairs": 48,
+      "offline_accuracy": 0.9583333333333334,
+      "robot_accuracy": 0.9375,
+      "offline_views": 2.6041666666666665,
+      "robot_views": 3.2291666666666665,
+      "offline_final_entropy": 0.5330786786569791,
+      "robot_final_entropy": 0.8665825173020637,
+      "same_view_sequence_share": 0.5416666666666666,
+      "both_correct": 43,
+      "offline_only_correct": 3,
+      "robot_only_correct": 2
+    },
+    {
+      "method": "fixed_sequence",
+      "pairs": 48,
+      "offline_accuracy": 1.0,
+      "robot_accuracy": 1.0,
+      "offline_views": 2.3125,
+      "robot_views": 2.8333333333333335,
+      "offline_final_entropy": 0.40176365369378325,
+      "robot_final_entropy": 0.7516332315549586,
+      "same_view_sequence_share": 0.7083333333333334,
+      "both_correct": 48,
+      "offline_only_correct": 0,
+      "robot_only_correct": 0
+    },
+    {
+      "method": "bc_full",
+      "pairs": 48,
+      "offline_accuracy": 0.9375,
+      "robot_accuracy": 0.9375,
+      "offline_views": 2.0416666666666665,
+      "robot_views": 1.7291666666666667,
+      "offline_final_entropy": 0.4169829090517523,
+      "robot_final_entropy": 0.787440600383058,
+      "same_view_sequence_share": 0.14583333333333334,
+      "both_correct": 42,
+      "offline_only_correct": 3,
+      "robot_only_correct": 3
+    },
+    {
+      "method": "ppo_bc_nostop",
+      "pairs": 48,
+      "offline_accuracy": 0.9583333333333334,
+      "robot_accuracy": 1.0,
+      "offline_views": 2.3125,
+      "robot_views": 3.2916666666666665,
+      "offline_final_entropy": 0.410528283776807,
+      "robot_final_entropy": 0.8840729389671376,
+      "same_view_sequence_share": 0.25,
+      "both_correct": 46,
+      "offline_only_correct": 0,
+      "robot_only_correct": 2
+    }
+  ],
+  "manifests": {
+    "run_manifest_extended": {
+      "git_commit": "2fa408c80e4e63e6712197ef9d5c619b05a2d886",
+      "stage": "extended",
+      "created": "2026-11-22 11:36:01",
+      "methods": [
+        "front_only",
+        "random",
+        "fixed_sequence",
+        "bc_full",
+        "ppo_bc_nostop"
+      ],
+      "policy_seed": 11,
+      "base_seed": 20261007,
+      "start_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "object_max_dimension_m": 0.11699,
+      "recognizer": {
+        "path": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\methodology_v3_formal_20261020\\recognizer\\best.pt",
+        "sha256": "a5c10115c2270f0e5e4cfe2c164d3c45d543e467ad8c3dbc6db53a9c78368a68",
+        "calibration_sha256": "e1fc0d1beef51e4e0ba466d459ba5d8f758861a36d1527e21021ed2e5b68a4c2"
+      },
+      "policies": {
+        "bc_full": {
+          "path": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\methodology_v3_formal_20261020\\bc\\models\\full\\seed_11\\best.pt",
+          "sha256": "0bc9fd5ccc03a5f0c353585819fc6d43afe896a4ba6b92ac329b29d92e8bdd5a"
+        },
+        "ppo_bc_nostop": {
+          "path": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\methodology_v3_formal_20261020\\ppo\\ppo_bc_nostop\\seed_11\\best.pt",
+          "sha256": "7a410f9936cc83ed01ffa838ec0a5b7dc23c54b307c1025a7771e3d65434ede5"
+        }
+      },
+      "scene_config_sha256": "9a45ac3550cd865d298aacc0d3e2cfad9618824a879584df7c7471843bb073c3",
+      "asset_manifest_sha256": "3f12ffcda191da7552a06c4d36c88d2f0d7bd90808e6bc4daecbbc4ad7ada2ca",
+      "isaac_sim": "6.1.0",
+      "render": {
+        "resolution": [
+          512,
+          512
+        ],
+        "anti_aliasing": 0,
+        "auto_exposure": false
+      }
+    },
+    "run_manifest_pilot": {
+      "git_commit": "2fa408c80e4e63e6712197ef9d5c619b05a2d886",
+      "stage": "pilot",
+      "created": "2026-11-22 11:31:17",
+      "methods": [
+        "front_only",
+        "random",
+        "fixed_sequence",
+        "bc_full",
+        "ppo_bc_nostop"
+      ],
+      "policy_seed": 11,
+      "base_seed": 20261007,
+      "start_indices": [
+        0
+      ],
+      "object_max_dimension_m": 0.11699,
+      "recognizer": {
+        "path": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\methodology_v3_formal_20261020\\recognizer\\best.pt",
+        "sha256": "a5c10115c2270f0e5e4cfe2c164d3c45d543e467ad8c3dbc6db53a9c78368a68",
+        "calibration_sha256": "e1fc0d1beef51e4e0ba466d459ba5d8f758861a36d1527e21021ed2e5b68a4c2"
+      },
+      "policies": {
+        "bc_full": {
+          "path": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\methodology_v3_formal_20261020\\bc\\models\\full\\seed_11\\best.pt",
+          "sha256": "0bc9fd5ccc03a5f0c353585819fc6d43afe896a4ba6b92ac329b29d92e8bdd5a"
+        },
+        "ppo_bc_nostop": {
+          "path": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\methodology_v3_formal_20261020\\ppo\\ppo_bc_nostop\\seed_11\\best.pt",
+          "sha256": "7a410f9936cc83ed01ffa838ec0a5b7dc23c54b307c1025a7771e3d65434ede5"
+        }
+      },
+      "scene_config_sha256": "9a45ac3550cd865d298aacc0d3e2cfad9618824a879584df7c7471843bb073c3",
+      "asset_manifest_sha256": "3f12ffcda191da7552a06c4d36c88d2f0d7bd90808e6bc4daecbbc4ad7ada2ca",
+      "isaac_sim": "6.1.0",
+      "render": {
+        "resolution": [
+          512,
+          512
+        ],
+        "anti_aliasing": 0,
+        "auto_exposure": false
+      }
+    },
+    "run_manifest_smoke": {
+      "git_commit": "2fa408c80e4e63e6712197ef9d5c619b05a2d886",
+      "stage": "smoke",
+      "created": "2026-11-22 11:30:25",
+      "methods": [
+        "front_only",
+        "random",
+        "fixed_sequence",
+        "bc_full",
+        "ppo_bc_nostop"
+      ],
+      "policy_seed": 11,
+      "base_seed": 20261007,
+      "start_indices": [
+        0
+      ],
+      "object_max_dimension_m": 0.11699,
+      "recognizer": {
+        "path": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\methodology_v3_formal_20261020\\recognizer\\best.pt",
+        "sha256": "a5c10115c2270f0e5e4cfe2c164d3c45d543e467ad8c3dbc6db53a9c78368a68",
+        "calibration_sha256": "e1fc0d1beef51e4e0ba466d459ba5d8f758861a36d1527e21021ed2e5b68a4c2"
+      },
+      "policies": {
+        "bc_full": {
+          "path": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\methodology_v3_formal_20261020\\bc\\models\\full\\seed_11\\best.pt",
+          "sha256": "0bc9fd5ccc03a5f0c353585819fc6d43afe896a4ba6b92ac329b29d92e8bdd5a"
+        },
+        "ppo_bc_nostop": {
+          "path": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\methodology_v3_formal_20261020\\ppo\\ppo_bc_nostop\\seed_11\\best.pt",
+          "sha256": "7a410f9936cc83ed01ffa838ec0a5b7dc23c54b307c1025a7771e3d65434ede5"
+        }
+      },
+      "scene_config_sha256": "9a45ac3550cd865d298aacc0d3e2cfad9618824a879584df7c7471843bb073c3",
+      "asset_manifest_sha256": "3f12ffcda191da7552a06c4d36c88d2f0d7bd90808e6bc4daecbbc4ad7ada2ca",
+      "isaac_sim": "6.1.0",
+      "render": {
+        "resolution": [
+          512,
+          512
+        ],
+        "anti_aliasing": 0,
+        "auto_exposure": false
+      }
+    }
+  }
+}

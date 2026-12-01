@@ -1,0 +1,11 @@
+class_name,instance_id,start_index,method,views,predicted_class,final_confidence,final_entropy,p_true,front_prediction,ever_correct,termination_reason
+laptop,objaverse_2cda50e73f69438598eabf8259e27cb7,1,front_only,FRONT,camera,0.46429,1.0836,0.42834,camera,False,policy_stop
+laptop,objaverse_2cda50e73f69438598eabf8259e27cb7,1,random,FRONT-BACK-CLOSER-RIGHT,camera,0.42818,1.1865,0.4042,laptop,True,budget_exhausted
+laptop,objaverse_2cda50e73f69438598eabf8259e27cb7,3,bc_full,FRONT-LEFT,camera,0.42691,1.357,0.28747,laptop,True,policy_stop
+laptop,objaverse_2cda50e73f69438598eabf8259e27cb7,3,front_only,FRONT,mug,0.47494,1.4011,0.27524,mug,False,policy_stop
+laptop,objaverse_4dea8c988c6141acad8c2217ad739a02,0,bc_full,FRONT-LEFT,mug,0.54709,1.1594,0.30091,mug,False,policy_stop
+laptop,objaverse_4dea8c988c6141acad8c2217ad739a02,0,front_only,FRONT,mug,0.62041,1.1807,0.16921,mug,False,policy_stop
+laptop,objaverse_4dea8c988c6141acad8c2217ad739a02,1,bc_full,FRONT,mug,0.54889,1.2948,0.2033,mug,False,policy_stop
+laptop,objaverse_4dea8c988c6141acad8c2217ad739a02,1,front_only,FRONT,mug,0.56014,1.2835,0.20247,mug,False,policy_stop
+laptop,objaverse_4dea8c988c6141acad8c2217ad739a02,1,random,FRONT-CLOSER-RIGHT-BACK,mug,0.39405,1.4174,0.33507,mug,True,budget_exhausted
+laptop,objaverse_4dea8c988c6141acad8c2217ad739a02,3,random,FRONT-RIGHT-BACK-LEFT,mug,0.3815,1.3735,0.34685,laptop,True,budget_exhausted

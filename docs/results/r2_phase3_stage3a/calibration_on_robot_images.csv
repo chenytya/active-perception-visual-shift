@@ -1,0 +1,9 @@
+condition,belief,n,accuracy,mean_confidence,ece_10_bins,nll,brier
+normal,single view (all acquired images; scenes repeat across methods),505,0.8495049504950495,0.7828121051929965,0.06884331974652734,0.42875956217764416,0.21716838701301522
+normal,"final fused belief, completed episodes of the 4 multi-view methods",182,0.978021978021978,0.7786921523306723,0.19932982569130567,0.2933013474276922,
+low_light,single view (all acquired images; scenes repeat across methods),505,0.8930693069306931,0.7572127490940661,0.13699547300244322,0.470398862875268,0.2103762906681583
+low_light,"final fused belief, completed episodes of the 4 multi-view methods",183,1.0,0.7605625267623192,0.23943747323768075,0.30551921898520884,
+partial_occlusion,single view (all acquired images; scenes repeat across methods),590,0.7898305084745763,0.6983737265154467,0.10515135309453738,0.5605994663813935,0.294494904531486
+partial_occlusion,"final fused belief, completed episodes of the 4 multi-view methods",181,0.9613259668508287,0.6922359526788551,0.2722814305656303,0.41672931667930296,
+all,single view (all acquired images; scenes repeat across methods),1600,0.84125,0.743595656286925,0.09839495593681931,0.4905179311354642,0.24353878493910588
+all,"final fused belief, completed episodes of the 4 multi-view methods",546,0.9798534798534798,0.7439553508361897,0.23695608939687232,0.3383129461997931,

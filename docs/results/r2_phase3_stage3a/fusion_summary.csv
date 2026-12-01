@@ -1,0 +1,57 @@
+condition,scope,fusion,sequences,accuracy,accuracy_ci95,correct,nll,wrong_first_view,recovered_wrong_first_view,differs_from_mean_fusion,correct_where_mean_wrong,wrong_where_mean_correct
+normal,all multi-observation sequences,mean,160,0.975,"[0.9364134236589227, 1.0]",156,0.30613436797086024,11,8,0,0,0
+normal,all multi-observation sequences,geometric_mean,160,0.975,"[0.9364134236589227, 1.0]",156,0.22615970484172512,11,8,0,0,0
+normal,all multi-observation sequences,r1_conf_lin_beta8,160,0.95625,"[0.8670886075949367, 1.0]",153,0.1689046187097507,11,7,5,1,4
+normal,all multi-observation sequences,r1_conf_log_beta4,160,0.96875,"[0.9050632911392406, 1.0]",155,0.15751086502134465,11,7,3,1,2
+normal,all multi-observation sequences,entropy_weighted_mean,160,0.9625,"[0.89937106918239, 1.0]",154,0.26368493106888535,11,7,2,0,2
+normal,all multi-observation sequences,most_confident_view,160,0.95625,"[0.8809411500449236, 1.0]",153,0.15702519041360144,11,7,3,0,3
+normal,all multi-observation sequences,last_view_only,160,0.8375,"[0.6871073250055437, 0.9591836734693877]",134,0.4515115766000967,11,4,24,1,23
+normal,sequences with conflicting single-view predictions,mean,53,0.9245283018867925,"[0.8529411764705882, 1.0]",49,0.6680069456749609,11,8,0,0,0
+normal,sequences with conflicting single-view predictions,geometric_mean,53,0.9245283018867925,"[0.8529411764705882, 1.0]",49,0.5130709788495457,11,8,0,0,0
+normal,sequences with conflicting single-view predictions,r1_conf_lin_beta8,53,0.8679245283018868,"[0.7, 1.0]",46,0.39878042505213984,11,7,5,1,4
+normal,sequences with conflicting single-view predictions,r1_conf_log_beta4,53,0.9056603773584906,"[0.7857142857142857, 1.0]",48,0.3685451341843261,11,7,3,1,2
+normal,sequences with conflicting single-view predictions,entropy_weighted_mean,53,0.8867924528301887,"[0.7714285714285715, 1.0]",47,0.5762152639277153,11,7,2,0,2
+normal,sequences with conflicting single-view predictions,most_confident_view,53,0.8679245283018868,"[0.7285714285714285, 1.0]",46,0.37843871120816014,11,7,3,0,3
+normal,sequences with conflicting single-view predictions,last_view_only,53,0.5094339622641509,"[0.3448275862068966, 0.7894736842105263]",27,1.0075354062207489,11,4,24,1,23
+low_light,all multi-observation sequences,mean,145,1.0,"[1.0, 1.0]",145,0.33855412275790187,0,0,0,0,0
+low_light,all multi-observation sequences,geometric_mean,145,1.0,"[1.0, 1.0]",145,0.27858658313093654,0,0,0,0,0
+low_light,all multi-observation sequences,r1_conf_lin_beta8,145,0.9862068965517241,"[0.9591836734693877, 1.0]",143,0.14745552319435687,0,0,2,0,2
+low_light,all multi-observation sequences,r1_conf_log_beta4,145,0.993103448275862,"[0.9795918367346939, 1.0]",144,0.15532016442451022,0,0,1,0,1
+low_light,all multi-observation sequences,entropy_weighted_mean,145,1.0,"[1.0, 1.0]",145,0.2787514416462468,0,0,0,0,0
+low_light,all multi-observation sequences,most_confident_view,145,0.9862068965517241,"[0.9591836734693877, 1.0]",143,0.12708834537404876,0,0,2,0,2
+low_light,all multi-observation sequences,last_view_only,145,0.8482758620689655,"[0.7467510822510822, 0.9420669705469843]",123,0.6046450598249681,0,0,22,0,22
+low_light,sequences with conflicting single-view predictions,mean,45,1.0,"[1.0, 1.0]",45,0.6617061758878763,0,0,0,0,0
+low_light,sequences with conflicting single-view predictions,geometric_mean,45,1.0,"[1.0, 1.0]",45,0.6015629896703277,0,0,0,0,0
+low_light,sequences with conflicting single-view predictions,r1_conf_lin_beta8,45,0.9555555555555556,"[0.85, 1.0]",43,0.3062926482119019,0,0,2,0,2
+low_light,sequences with conflicting single-view predictions,r1_conf_log_beta4,45,0.9777777777777777,"[0.925, 1.0]",44,0.32586275774413986,0,0,1,0,1
+low_light,sequences with conflicting single-view predictions,entropy_weighted_mean,45,1.0,"[1.0, 1.0]",45,0.5453257690508314,0,0,0,0,0
+low_light,sequences with conflicting single-view predictions,most_confident_view,45,0.9555555555555556,"[0.85, 1.0]",43,0.26035151370245185,0,0,2,0,2
+low_light,sequences with conflicting single-view predictions,last_view_only,45,0.5111111111111111,"[0.3181818181818182, 0.6875]",23,1.3022573133911366,0,0,22,0,22
+partial_occlusion,all multi-observation sequences,mean,163,0.9754601226993865,"[0.9390243902439024, 1.0]",159,0.41082229979163803,45,41,0,0,0
+partial_occlusion,all multi-observation sequences,geometric_mean,163,0.9815950920245399,"[0.950920245398773, 1.0]",160,0.2912698837000758,45,42,1,1,0
+partial_occlusion,all multi-observation sequences,r1_conf_lin_beta8,163,0.9570552147239264,"[0.8910060975609757, 1.0]",156,0.18532398776844017,45,38,3,0,3
+partial_occlusion,all multi-observation sequences,r1_conf_log_beta4,163,0.9815950920245399,"[0.950920245398773, 1.0]",160,0.17427577742949357,45,42,1,1,0
+partial_occlusion,all multi-observation sequences,entropy_weighted_mean,163,0.9754601226993865,"[0.9390243902439024, 1.0]",159,0.3272593958673981,45,41,0,0,0
+partial_occlusion,all multi-observation sequences,most_confident_view,163,0.9570552147239264,"[0.8910060975609757, 1.0]",156,0.18379448381928076,45,38,3,0,3
+partial_occlusion,all multi-observation sequences,last_view_only,163,0.8711656441717791,"[0.7341772151898734, 0.9798724387750567]",142,0.4406592266877611,45,37,23,3,20
+partial_occlusion,sequences with conflicting single-view predictions,mean,79,0.9493670886075949,"[0.8979591836734694, 1.0]",75,0.6033247573454202,45,41,0,0,0
+partial_occlusion,sequences with conflicting single-view predictions,geometric_mean,79,0.9620253164556962,"[0.9176470588235294, 1.0]",76,0.4383591324419392,45,42,1,1,0
+partial_occlusion,sequences with conflicting single-view predictions,r1_conf_lin_beta8,79,0.9113924050632911,"[0.7951807228915663, 1.0]",72,0.27988858191384824,45,38,3,0,3
+partial_occlusion,sequences with conflicting single-view predictions,r1_conf_log_beta4,79,0.9620253164556962,"[0.9176470588235294, 1.0]",76,0.26525008889789436,45,42,1,1,0
+partial_occlusion,sequences with conflicting single-view predictions,entropy_weighted_mean,79,0.9493670886075949,"[0.8979591836734694, 1.0]",75,0.4772830504671879,45,41,0,0,0
+partial_occlusion,sequences with conflicting single-view predictions,most_confident_view,79,0.9113924050632911,"[0.7951807228915663, 1.0]",72,0.290598882574957,45,38,3,0,3
+partial_occlusion,sequences with conflicting single-view predictions,last_view_only,79,0.7341772151898734,"[0.5, 0.9583333333333334]",58,0.6569031562848927,45,37,23,3,20
+all,all multi-observation sequences,mean,468,0.9829059829059829,"[0.9607033941324405, 1.0]",460,0.35264077252408216,56,49,0,0,0
+all,all multi-observation sequences,geometric_mean,468,0.9850427350427351,"[0.9663822961617079, 1.0]",461,0.2650803384012269,56,50,1,1,0
+all,all multi-observation sequences,r1_conf_lin_beta8,468,0.9658119658119658,"[0.9055785178591886, 1.0]",452,0.16797777748503762,56,45,10,1,9
+all,all multi-observation sequences,r1_conf_log_beta4,468,0.9807692307692307,"[0.95, 1.0]",459,0.16267118368798414,56,49,5,2,3
+all,all multi-observation sequences,entropy_weighted_mean,468,0.9786324786324786,"[0.948051273051273, 1.0]",458,0.29049536225665246,56,48,2,0,2
+all,all multi-observation sequences,most_confident_view,468,0.9658119658119658,"[0.9107468171869794, 1.0]",452,0.1570733790768292,56,45,8,0,8
+all,all multi-observation sequences,last_view_only,468,0.8525641025641025,"[0.7405559781919614, 0.9521763833992095]",399,0.4951770082921814,56,41,69,4,65
+all,sequences with conflicting single-view predictions,mean,177,0.9548022598870056,"[0.9122710410387201, 1.0]",169,0.6375356037627999,56,49,0,0,0
+all,sequences with conflicting single-view predictions,geometric_mean,177,0.96045197740113,"[0.9270833333333334, 1.0]",170,0.502222982356519,56,50,1,1,0
+all,sequences with conflicting single-view predictions,r1_conf_lin_beta8,177,0.9096045197740112,"[0.7789473684210526, 1.0]",161,0.3222018625338588,56,45,10,1,9
+all,sequences with conflicting single-view predictions,r1_conf_log_beta4,177,0.9491525423728814,"[0.8855639833618791, 1.0]",168,0.3115902442553064,56,49,5,2,3
+all,sequences with conflicting single-view predictions,entropy_weighted_mean,177,0.943502824858757,"[0.8826222038111019, 1.0]",167,0.5242058168495151,56,48,2,0,2
+all,sequences with conflicting single-view predictions,most_confident_view,177,0.9096045197740112,"[0.7914338734136803, 1.0]",161,0.30921119510770867,56,45,8,0,8
+all,sequences with conflicting single-view predictions,last_view_only,177,0.6101694915254238,"[0.4401535840028889, 0.8416866438356163]",108,0.9259678247390246,56,41,69,4,65

@@ -1,0 +1,5 @@
+method,episodes,moves,moves_after_prediction_stable,share_of_moves_after_prediction_stable,sim_time_after_prediction_stable_s,share_of_sim_time_after_prediction_stable,corrected_vs_front_only,broken_vs_front_only,moves_over_4s,rrt_moves,top_moves
+random,48,107,93,0.86916,246.5,0.88539,2,1,16,40,"[[""FRONT->RIGHT"", 16], [""FRONT->TOP"", 9], [""FRONT->BACK"", 9], [""FRONT->LEFT"", 8]]"
+fixed_sequence,48,88,81,0.92045,124.33,0.92994,4,0,0,0,"[[""FRONT->CLOSER"", 48], [""CLOSER->TOP"", 21], [""TOP->BACK"", 19]]"
+bc_full,48,35,34,0.97143,90.575,0.95267,1,0,9,16,"[[""FRONT->LEFT"", 7], [""FRONT->BACK"", 7], [""FRONT->RIGHT"", 6], [""BACK->RIGHT"", 6]]"
+ppo_bc_nostop,48,110,105,0.95455,313.53,0.95884,4,0,33,56,"[[""FRONT->CLOSER"", 18], [""LEFT->CLOSER"", 14], [""FRONT->RIGHT"", 14], [""RIGHT->LEFT"", 12]]"

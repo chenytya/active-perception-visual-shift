@@ -1,0 +1,67 @@
+{
+ "created": "2026-11-23 22:20:32",
+ "output": "D:\\robot_rl\\active-perception-inspection\\outputs\\r2_phase3_stage2",
+ "fingerprint": "b2cb8b7f3e30c9171e51f258cfe0baca4984fd0dc05bcfb72021baa53a590beb",
+ "model_hashes": {
+  "recognizer": "a5c10115c2270f0e5e4cfe2c164d3c45d543e467ad8c3dbc6db53a9c78368a68",
+  "calibration": "e1fc0d1beef51e4e0ba466d459ba5d8f758861a36d1527e21021ed2e5b68a4c2",
+  "bc_full": "0bc9fd5ccc03a5f0c353585819fc6d43afe896a4ba6b92ac329b29d92e8bdd5a",
+  "ppo_bc_nostop": "7a410f9936cc83ed01ffa838ec0a5b7dc23c54b307c1025a7771e3d65434ede5"
+ },
+ "model_hashes_match_v3_freeze": true,
+ "temperature": 1.3302531720159052,
+ "schedule": {
+  "normal": {
+   "scheduled": 240,
+   "present": 60,
+   "missing": 180,
+   "unexpected": 0,
+   "completed": 57,
+   "failed": 3,
+   "failure_kinds": {
+    "infeasible_viewpoint": 3
+   }
+  },
+  "low_light": {
+   "scheduled": 240,
+   "present": 60,
+   "missing": 180,
+   "unexpected": 0,
+   "completed": 58,
+   "failed": 2,
+   "failure_kinds": {
+    "infeasible_viewpoint": 2
+   }
+  },
+  "partial_occlusion": {
+   "scheduled": 240,
+   "present": 60,
+   "missing": 180,
+   "unexpected": 0,
+   "completed": 57,
+   "failed": 3,
+   "failure_kinds": {
+    "infeasible_viewpoint": 3
+   }
+  }
+ },
+ "statistics": {
+  "episodes": 180,
+  "steps_replayed": 389,
+  "max_probability_diff": 0.0,
+  "action_mismatches": 0,
+  "prediction_mismatches": 0,
+  "termination_mismatches": 0,
+  "images_missing": 0,
+  "moves": 217,
+  "moves_failed": 8,
+  "physx_contacts": 0
+ },
+ "episode_logs_sha256": "ed360dbc726753d4ffd2fe9d3f4e3bb432a4402bc9f4f8fd1a146f69e0ef7a30",
+ "problems": [
+  "normal: 180 scheduled episode(s) missing, 0 unexpected",
+  "low_light: 180 scheduled episode(s) missing, 0 unexpected",
+  "partial_occlusion: 180 scheduled episode(s) missing, 0 unexpected"
+ ],
+ "passed": false
+}

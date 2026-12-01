@@ -1,0 +1,165 @@
+stage,method,label,condition,episodes,decisions,actions_changed,actions_changed_share,episodes_with_changed_action,episodes_with_changed_first_action,stop_comparable_decisions,stop_decisions_changed,continued_where_original_view_would_stop,stopped_where_original_view_would_continue,episodes_continued_only_by_cheaper_view,of_those_belief_already_correct,of_those_correct_at_end,of_those_wrong_then_recovered,of_those_correct_then_lost,episodes_with_extra_early_stop,of_those_belief_correct,mean_views,mean_one_step_planned_saving_s,mean_motion_time_s,wrong_risk_cost_stops,budget_exhausted_errors,cost_fallbacks
+development_pilot,c0_fixed,C0 Fixed Sequence,normal,36,87,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.66667,0,2.52755,1,3,0
+development_pilot,c0_fixed,C0 Fixed Sequence,low_light,36,85,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.63889,0,2.46736,0,2,0
+development_pilot,c0_fixed,C0 Fixed Sequence,partial_occlusion,36,92,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.80556,0,2.81366,0,4,0
+development_pilot,c0_fixed,C0 Fixed Sequence,pooled,108,264,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.7037,0,2.60285,1,9,0
+development_pilot,c1_bc,C1 BC move-only,normal,36,92,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,4.55185,0,6,0
+development_pilot,c1_bc,C1 BC move-only,low_light,36,86,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.58333,0,3.77315,1,5,0
+development_pilot,c1_bc,C1 BC move-only,partial_occlusion,36,93,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.97222,0,4.51019,2,8,0
+development_pilot,c1_bc,C1 BC move-only,pooled,108,271,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.85185,0,4.2784,3,19,0
+development_pilot,c2_bc_w0.05,C2 BC + reranking 0.05/s,normal,36,91,0,0,0,0,55,0,0,0,0,0,0,0,0,0,0,2.94444,0,4.3794,1,6,0
+development_pilot,c2_bc_w0.05,C2 BC + reranking 0.05/s,low_light,36,88,4,0.0454545,4,2,52,0,0,0,0,0,0,0,0,0,0,2.80556,0.201021,4.11991,0,4,0
+development_pilot,c2_bc_w0.05,C2 BC + reranking 0.05/s,partial_occlusion,36,90,1,0.0111111,1,1,54,0,0,0,0,0,0,0,0,0,0,2.86111,0.0600089,4.41968,2,5,0
+development_pilot,c2_bc_w0.05,C2 BC + reranking 0.05/s,pooled,108,269,5,0.0185874,5,3,161,0,0,0,0,0,0,0,0,0,0,2.87037,0.0870098,4.30633,3,15,0
+development_pilot,c2_bc_w0.10,C2 BC + reranking 0.1/s,normal,36,92,2,0.0217391,2,0,56,0,0,0,0,0,0,0,0,0,0,2.91667,0.0872986,4.23194,2,6,0
+development_pilot,c2_bc_w0.10,C2 BC + reranking 0.1/s,low_light,36,86,12,0.139535,9,4,50,2,2,0,2,1,1,0,0,0,0,2.63889,0.559575,3.51227,2,3,0
+development_pilot,c2_bc_w0.10,C2 BC + reranking 0.1/s,partial_occlusion,36,94,3,0.0319149,3,0,58,0,0,0,0,0,0,0,0,0,0,3.02778,0.0706947,4.66968,2,8,0
+development_pilot,c2_bc_w0.10,C2 BC + reranking 0.1/s,pooled,108,272,17,0.0625,14,4,164,2,2,0,2,1,1,0,0,0,0,2.86111,0.23919,4.13796,6,17,0
+development_pilot,c2_bc_w0.25,C2 BC + reranking 0.25/s,normal,36,91,8,0.0879121,7,2,55,1,1,0,1,1,1,0,0,0,0,2.94444,0.267454,4.00347,2,7,0
+development_pilot,c2_bc_w0.25,C2 BC + reranking 0.25/s,low_light,36,90,21,0.233333,16,9,54,3,3,0,3,2,3,1,0,0,0,2.88889,1.13115,3.80185,0,5,0
+development_pilot,c2_bc_w0.25,C2 BC + reranking 0.25/s,partial_occlusion,36,94,16,0.170213,11,4,58,1,1,0,1,0,0,0,0,0,0,3,0.639139,4.36505,1,8,0
+development_pilot,c2_bc_w0.25,C2 BC + reranking 0.25/s,pooled,108,275,45,0.163636,34,15,167,5,5,0,5,3,4,1,0,0,0,2.94444,0.679249,4.05679,3,20,0
+development_pilot,c2_bc_w0.50,C2 BC + reranking 0.5/s,normal,36,90,12,0.133333,10,4,54,2,2,0,2,2,2,0,0,0,0,2.86111,0.431775,3.69398,3,4,0
+development_pilot,c2_bc_w0.50,C2 BC + reranking 0.5/s,low_light,36,91,27,0.296703,22,9,55,5,5,0,5,4,5,1,0,0,0,2.94444,1.28855,3.79329,1,5,0
+development_pilot,c2_bc_w0.50,C2 BC + reranking 0.5/s,partial_occlusion,36,93,22,0.236559,17,5,57,1,1,0,1,0,0,0,0,0,0,3.05556,0.758603,4.24722,1,8,0
+development_pilot,c2_bc_w0.50,C2 BC + reranking 0.5/s,pooled,108,274,61,0.222628,49,18,166,8,8,0,8,6,7,1,0,0,0,2.9537,0.826308,3.9115,5,17,0
+development_pilot,c2_bc_w1.00,C2 BC + reranking 1/s,normal,36,88,18,0.204545,15,7,52,3,3,0,3,3,3,0,0,0,0,2.83333,0.666274,3.47986,2,6,0
+development_pilot,c2_bc_w1.00,C2 BC + reranking 1/s,low_light,36,86,37,0.430233,27,16,50,2,2,0,1,1,1,0,0,0,0,2.72222,1.72705,3.16759,0,5,0
+development_pilot,c2_bc_w1.00,C2 BC + reranking 1/s,partial_occlusion,36,93,23,0.247312,18,5,57,4,4,0,4,2,2,0,0,0,0,3,0.854104,3.95648,1,7,0
+development_pilot,c2_bc_w1.00,C2 BC + reranking 1/s,pooled,108,267,78,0.292135,60,28,159,9,9,0,8,6,6,0,0,0,0,2.85185,1.08248,3.53465,3,18,0
+development_pilot,c3_robot_cost_bc,C3 Robot-Cost BC,normal,36,89,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.80556,0,3.85185,3,5,0
+development_pilot,c3_robot_cost_bc,C3 Robot-Cost BC,low_light,36,88,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.83333,0,3.79931,0,5,0
+development_pilot,c3_robot_cost_bc,C3 Robot-Cost BC,partial_occlusion,36,89,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.91667,0,4.12685,2,3,0
+development_pilot,c3_robot_cost_bc,C3 Robot-Cost BC,pooled,108,266,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.85185,0,3.926,5,13,0
+development_pilot,c4_ppo,C4 PPO-BC-NoSTOP,normal,36,85,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.47222,0,2.78079,1,1,0
+development_pilot,c4_ppo,C4 PPO-BC-NoSTOP,low_light,36,81,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.44444,0,2.92685,0,2,0
+development_pilot,c4_ppo,C4 PPO-BC-NoSTOP,partial_occlusion,36,89,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.69444,0,3.45069,2,5,0
+development_pilot,c4_ppo,C4 PPO-BC-NoSTOP,pooled,108,255,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.53704,0,3.05278,3,8,0
+development_pilot,c5_ppo_w0.10,C5 PPO + reranking 0.1/s,normal,36,86,0,0,0,0,50,0,0,0,0,0,0,0,0,0,0,2.52778,0,3.09097,2,2,0
+development_pilot,c5_ppo_w0.10,C5 PPO + reranking 0.1/s,low_light,36,81,2,0.0246914,2,2,45,0,0,0,0,0,0,0,0,0,0,2.38889,0.117124,2.45764,1,1,0
+development_pilot,c5_ppo_w0.10,C5 PPO + reranking 0.1/s,partial_occlusion,36,87,3,0.0344828,3,0,51,0,0,0,0,0,0,0,0,0,0,2.69444,0.164445,3.31898,1,6,0
+development_pilot,c5_ppo_w0.10,C5 PPO + reranking 0.1/s,pooled,108,254,5,0.019685,5,2,146,0,0,0,0,0,0,0,0,0,0,2.53704,0.0938563,2.95586,4,9,0
+development_pilot,c5_ppo_w0.25,C5 PPO + reranking 0.25/s,normal,36,82,6,0.0731707,5,2,46,1,1,0,1,1,1,0,0,0,0,2.41667,0.24195,2.57639,2,3,0
+development_pilot,c5_ppo_w0.25,C5 PPO + reranking 0.25/s,low_light,36,83,6,0.0722892,6,2,47,2,2,0,2,2,2,0,0,0,0,2.44444,0.34292,2.61875,2,1,0
+development_pilot,c5_ppo_w0.25,C5 PPO + reranking 0.25/s,partial_occlusion,36,86,6,0.0697674,6,0,50,0,0,0,0,0,0,0,0,0,0,2.61111,0.301442,2.98449,2,5,0
+development_pilot,c5_ppo_w0.25,C5 PPO + reranking 0.25/s,pooled,108,251,18,0.0717131,17,4,143,3,3,0,3,3,3,0,0,0,0,2.49074,0.295437,2.72654,6,9,0
+development_pilot,c5_ppo_w0.50,C5 PPO + reranking 0.5/s,normal,36,83,8,0.0963855,8,4,47,0,0,0,0,0,0,0,0,0,0,2.44444,0.41158,2.60787,1,2,0
+development_pilot,c5_ppo_w0.50,C5 PPO + reranking 0.5/s,low_light,36,82,7,0.0853659,6,3,46,1,1,0,1,1,1,0,0,0,0,2.47222,0.448056,2.65972,0,1,0
+development_pilot,c5_ppo_w0.50,C5 PPO + reranking 0.5/s,partial_occlusion,36,85,4,0.0470588,4,1,49,2,2,0,2,0,1,1,0,0,0,2.61111,0.235257,2.94491,1,6,0
+development_pilot,c5_ppo_w0.50,C5 PPO + reranking 0.5/s,pooled,108,250,19,0.076,18,8,142,3,3,0,3,1,2,1,0,0,0,2.50926,0.364964,2.7375,2,9,0
+development_pilot,c5_ppo_w1.00,C5 PPO + reranking 1/s,normal,36,83,13,0.156627,13,6,47,2,2,0,2,2,2,0,0,0,0,2.41667,0.72398,2.20694,1,2,0
+development_pilot,c5_ppo_w1.00,C5 PPO + reranking 1/s,low_light,36,84,18,0.214286,17,4,48,5,5,0,5,5,5,0,0,0,0,2.52778,1.09801,2.51644,0,2,0
+development_pilot,c5_ppo_w1.00,C5 PPO + reranking 1/s,partial_occlusion,36,88,16,0.181818,15,5,52,2,2,0,2,2,2,0,0,0,0,2.72222,0.757817,3.14074,1,6,0
+development_pilot,c5_ppo_w1.00,C5 PPO + reranking 1/s,pooled,108,255,47,0.184314,45,15,147,9,9,0,9,9,9,0,0,0,0,2.55556,0.859937,2.62137,2,10,0
+development_pilot,c5_ppo_w2.00,C5 PPO + reranking 2/s,normal,36,83,25,0.301205,22,8,47,2,2,0,2,2,1,0,1,0,0,2.47222,1.33249,2.11944,1,3,0
+development_pilot,c5_ppo_w2.00,C5 PPO + reranking 2/s,low_light,36,85,25,0.294118,20,6,49,6,6,0,6,6,6,0,0,0,0,2.58333,1.4308,2.64329,0,3,0
+development_pilot,c5_ppo_w2.00,C5 PPO + reranking 2/s,partial_occlusion,36,90,29,0.322222,23,6,54,5,5,0,5,2,3,1,0,0,0,2.83333,1.37831,2.97523,0,7,0
+development_pilot,c5_ppo_w2.00,C5 PPO + reranking 2/s,pooled,108,258,79,0.306202,65,20,150,13,13,0,13,10,10,1,1,0,0,2.62963,1.38053,2.57932,1,13,0
+development_pilot,c7_cheapest,C7 Cheapest feasible view,normal,36,86,14,0.162791,14,0,50,2,2,0,2,2,2,0,0,0,0,2.66667,0.332789,2.31227,1,3,0
+development_pilot,c7_cheapest,C7 Cheapest feasible view,low_light,36,85,13,0.152941,13,0,49,4,4,0,4,4,4,0,0,0,0,2.72222,0.312944,2.39815,0,1,0
+development_pilot,c7_cheapest,C7 Cheapest feasible view,partial_occlusion,36,92,20,0.217391,20,0,56,10,10,0,10,10,10,0,0,0,0,3.05556,0.473695,3.09444,0,6,0
+development_pilot,c7_cheapest,C7 Cheapest feasible view,pooled,108,263,47,0.178707,47,0,155,16,16,0,16,16,16,0,0,0,0,2.81481,0.373142,2.60162,1,10,0
+development_216,c0_fixed,C0 Fixed Sequence,normal,72,171,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.55556,0,2.24954,4,3,0
+development_216,c0_fixed,C0 Fixed Sequence,low_light,72,169,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.59722,0,2.38889,1,5,0
+development_216,c0_fixed,C0 Fixed Sequence,partial_occlusion,72,186,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.88889,0,3.02037,0,9,0
+development_216,c0_fixed,C0 Fixed Sequence,pooled,216,526,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.68056,0,2.55293,5,17,0
+development_216,c1_bc,C1 BC move-only,normal,72,181,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.91667,0,4.29792,3,11,0
+development_216,c1_bc,C1 BC move-only,low_light,72,172,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.65278,0,3.93819,1,10,0
+development_216,c1_bc,C1 BC move-only,partial_occlusion,72,186,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,4.65741,4,18,0
+development_216,c1_bc,C1 BC move-only,pooled,216,539,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.85648,0,4.29784,8,39,0
+development_216,c2_bc_w0.05,C2 BC + reranking 0.05/s,normal,72,180,3,0.0166667,3,1,108,0,0,0,0,0,0,0,0,0,0,2.86111,0.0803185,4.18472,3,8,0
+development_216,c2_bc_w0.05,C2 BC + reranking 0.05/s,low_light,72,177,6,0.0338983,6,2,105,1,1,0,1,1,1,0,0,0,0,2.79167,0.158753,4.13935,1,8,0
+development_216,c2_bc_w0.05,C2 BC + reranking 0.05/s,partial_occlusion,72,181,5,0.0276243,5,1,109,0,0,0,0,0,0,0,0,0,0,2.875,0.124016,4.43461,6,11,0
+development_216,c2_bc_w0.05,C2 BC + reranking 0.05/s,pooled,216,538,14,0.0260223,14,4,322,1,1,0,1,1,1,0,0,0,0,2.84259,0.121029,4.25289,10,27,0
+development_216,c2_bc_w1.00,C2 BC + reranking 1/s,normal,72,174,39,0.224138,32,16,102,7,7,0,7,7,7,0,0,0,0,2.80556,0.790904,3.41794,5,8,0
+development_216,c2_bc_w1.00,C2 BC + reranking 1/s,low_light,72,178,69,0.38764,52,30,106,9,9,0,7,7,7,0,0,0,0,2.83333,1.70173,3.34838,0,9,0
+development_216,c2_bc_w1.00,C2 BC + reranking 1/s,partial_occlusion,72,185,58,0.313514,43,14,113,8,8,0,8,4,4,0,0,0,0,3.02778,1.09957,3.9706,2,14,0
+development_216,c2_bc_w1.00,C2 BC + reranking 1/s,pooled,216,537,166,0.309125,127,60,321,24,24,0,22,18,18,0,0,0,0,2.88889,1.1974,3.57897,7,31,0
+development_216,c3_robot_cost_bc,C3 Robot-Cost BC,normal,72,176,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.77778,0,3.75613,6,6,0
+development_216,c3_robot_cost_bc,C3 Robot-Cost BC,low_light,72,177,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.80556,0,3.64329,0,11,0
+development_216,c3_robot_cost_bc,C3 Robot-Cost BC,partial_occlusion,72,184,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3.02778,0,4.30891,2,11,0
+development_216,c3_robot_cost_bc,C3 Robot-Cost BC,pooled,216,537,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.87037,0,3.90278,8,28,0
+development_216,c4_ppo,C4 PPO-BC-NoSTOP,normal,72,167,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.40278,0,2.64016,5,2,0
+development_216,c4_ppo,C4 PPO-BC-NoSTOP,low_light,72,161,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.41667,0,2.79306,1,4,0
+development_216,c4_ppo,C4 PPO-BC-NoSTOP,partial_occlusion,72,176,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.65278,0,3.35255,5,8,0
+development_216,c4_ppo,C4 PPO-BC-NoSTOP,pooled,216,504,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.49074,0,2.92859,11,14,0
+development_216,c5_ppo_w0.50,C5 PPO + reranking 0.5/s,normal,72,167,18,0.107784,15,9,95,3,3,0,3,3,2,0,1,0,0,2.47222,0.483186,2.60382,4,3,0
+development_216,c5_ppo_w0.50,C5 PPO + reranking 0.5/s,low_light,72,162,19,0.117284,16,7,90,1,1,0,1,1,1,0,0,0,0,2.40278,0.637723,2.439,2,4,0
+development_216,c5_ppo_w0.50,C5 PPO + reranking 0.5/s,partial_occlusion,72,175,11,0.0628571,11,2,103,2,2,0,2,0,1,1,0,0,0,2.72222,0.297234,3.42604,3,10,0
+development_216,c5_ppo_w0.50,C5 PPO + reranking 0.5/s,pooled,216,504,48,0.0952381,42,18,288,6,6,0,6,4,4,1,1,0,0,2.53241,0.472714,2.82296,9,17,0
+development_216,c5_ppo_w1.00,C5 PPO + reranking 1/s,normal,72,167,25,0.149701,24,11,95,4,4,0,4,4,4,0,0,0,0,2.44444,0.707534,2.3875,3,3,0
+development_216,c5_ppo_w1.00,C5 PPO + reranking 1/s,low_light,72,165,42,0.254545,38,10,93,6,6,0,6,6,6,0,0,0,0,2.44444,1.18565,2.34363,0,3,0
+development_216,c5_ppo_w1.00,C5 PPO + reranking 1/s,partial_occlusion,72,179,29,0.162011,28,9,107,5,5,0,5,5,5,0,0,0,0,2.81944,0.704742,3.4912,2,12,0
+development_216,c5_ppo_w1.00,C5 PPO + reranking 1/s,pooled,216,511,96,0.187867,90,30,295,15,15,0,15,15,15,0,0,0,0,2.56944,0.865977,2.74078,5,18,0
+development_216,c6_ppo_robot_cost,C6 Robot-Cost PPO,normal,72,168,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.56944,0,2.43009,3,2,0
+development_216,c6_ppo_robot_cost,C6 Robot-Cost PPO,low_light,72,171,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.63889,0,2.52986,0,4,0
+development_216,c6_ppo_robot_cost,C6 Robot-Cost PPO,partial_occlusion,72,181,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.86111,0,3.09132,1,10,0
+development_216,c6_ppo_robot_cost,C6 Robot-Cost PPO,pooled,216,520,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.68981,0,2.68376,4,16,0
+development_216,c7_cheapest,C7 Cheapest feasible view,normal,72,169,25,0.147929,25,0,97,5,5,0,5,4,5,1,0,0,0,2.59722,0.296777,2.18322,3,3,0
+development_216,c7_cheapest,C7 Cheapest feasible view,low_light,72,170,26,0.152941,26,0,98,7,7,0,7,7,7,0,0,0,0,2.69444,0.310349,2.3588,1,1,0
+development_216,c7_cheapest,C7 Cheapest feasible view,partial_occlusion,72,189,45,0.238095,45,0,117,13,13,0,13,13,13,0,0,0,0,3.125,0.531281,3.21979,0,12,0
+development_216,c7_cheapest,C7 Cheapest feasible view,pooled,216,528,96,0.181818,96,0,312,25,25,0,25,24,25,1,0,0,0,2.80556,0.379469,2.58727,4,16,0
+evaluation,c0_fixed,C0 Fixed Sequence,normal,48,106,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.33333,0,1.77569,0,0,0
+evaluation,c0_fixed,C0 Fixed Sequence,low_light,48,105,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.29167,0,1.6901,0,0,0
+evaluation,c0_fixed,C0 Fixed Sequence,partial_occlusion,48,117,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.58333,0,2.30642,0,0,0
+evaluation,c0_fixed,C0 Fixed Sequence,pooled,144,328,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.40278,0,1.92407,0,0,0
+evaluation,c1_bc,C1 BC move-only,normal,48,113,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.5,0,3.48611,0,1,0
+evaluation,c1_bc,C1 BC move-only,low_light,48,111,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.4375,0,3.79149,0,0,0
+evaluation,c1_bc,C1 BC move-only,partial_occlusion,48,123,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.77083,0,3.80486,0,1,0
+evaluation,c1_bc,C1 BC move-only,pooled,144,347,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.56944,0,3.69416,0,2,0
+evaluation,c2_bc_w0.05,C2 BC + reranking 0.05/s,normal,48,112,1,0.00892857,1,0,64,0,0,0,0,0,0,0,0,0,0,2.5,0.0240492,3.49479,0,0,0
+evaluation,c2_bc_w0.05,C2 BC + reranking 0.05/s,low_light,48,110,8,0.0727273,8,3,62,1,1,0,1,1,1,0,0,0,0,2.39583,0.316022,3.53507,0,0,0
+evaluation,c2_bc_w0.05,C2 BC + reranking 0.05/s,partial_occlusion,48,124,6,0.0483871,6,3,76,0,0,0,0,0,0,0,0,0,0,2.75,0.173543,3.73889,0,0,0
+evaluation,c2_bc_w0.05,C2 BC + reranking 0.05/s,pooled,144,346,15,0.0433526,15,6,202,1,1,0,1,1,1,0,0,0,0,2.54861,0.171205,3.58958,0,0,0
+evaluation,c3_robot_cost_bc,C3 Robot-Cost BC,normal,48,110,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.4375,0,3.25816,0,2,0
+evaluation,c3_robot_cost_bc,C3 Robot-Cost BC,low_light,48,111,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.47917,0,3.29861,0,0,0
+evaluation,c3_robot_cost_bc,C3 Robot-Cost BC,partial_occlusion,48,121,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.66667,0,3.62587,0,1,0
+evaluation,c3_robot_cost_bc,C3 Robot-Cost BC,pooled,144,342,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.52778,0,3.39421,0,3,0
+evaluation,c4_ppo,C4 PPO-BC-NoSTOP,normal,48,104,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.22917,0,2.62205,0,0,0
+evaluation,c4_ppo,C4 PPO-BC-NoSTOP,low_light,48,101,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.125,0,2.43056,0,0,0
+evaluation,c4_ppo,C4 PPO-BC-NoSTOP,partial_occlusion,48,113,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.4375,0,2.99635,1,0,0
+evaluation,c4_ppo,C4 PPO-BC-NoSTOP,pooled,144,318,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.26389,0,2.68299,1,0,0
+evaluation,c5_ppo_w1.00,C5 PPO + reranking 1/s,normal,48,103,17,0.165049,16,9,55,1,1,0,1,1,1,0,0,0,0,2.1875,0.661175,2.07587,0,0,0
+evaluation,c5_ppo_w1.00,C5 PPO + reranking 1/s,low_light,48,100,22,0.22,18,11,52,1,1,0,1,1,1,0,0,0,0,2.14583,0.968596,1.82378,0,0,0
+evaluation,c5_ppo_w1.00,C5 PPO + reranking 1/s,partial_occlusion,48,118,28,0.237288,24,8,70,6,6,0,6,6,6,0,0,0,0,2.625,1.09637,2.96528,0,0,0
+evaluation,c5_ppo_w1.00,C5 PPO + reranking 1/s,pooled,144,321,67,0.208723,58,28,177,8,8,0,8,8,8,0,0,0,0,2.31944,0.908713,2.28831,0,0,0
+evaluation,c6_ppo_robot_cost,C6 Robot-Cost PPO,normal,48,105,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.3125,0,2.21562,1,2,0
+evaluation,c6_ppo_robot_cost,C6 Robot-Cost PPO,low_light,48,108,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.4375,0,2.63316,0,0,0
+evaluation,c6_ppo_robot_cost,C6 Robot-Cost PPO,partial_occlusion,48,120,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.8125,0,3.1941,0,1,0
+evaluation,c6_ppo_robot_cost,C6 Robot-Cost PPO,pooled,144,333,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.52083,0,2.68096,1,3,0
+evaluation,c7_cheapest,C7 Cheapest feasible view,normal,48,106,14,0.132075,14,0,58,2,2,0,2,2,2,0,0,0,0,2.375,0.248473,1.78802,0,0,0
+evaluation,c7_cheapest,C7 Cheapest feasible view,low_light,48,106,14,0.132075,14,0,58,0,0,0,0,0,0,0,0,0,0,2.33333,0.247343,1.7026,0,0,0
+evaluation,c7_cheapest,C7 Cheapest feasible view,partial_occlusion,48,118,24,0.20339,24,0,70,8,8,0,8,8,8,0,0,0,0,2.75,0.424508,2.48872,0,0,0
+evaluation,c7_cheapest,C7 Cheapest feasible view,pooled,144,330,52,0.157576,52,0,186,10,10,0,10,10,10,0,0,0,0,2.48611,0.306775,1.99311,0,0,0
+evaluation_repeat,c0_fixed,C0 Fixed Sequence,normal,24,54,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.29167,0,1.62951,0,0,0
+evaluation_repeat,c0_fixed,C0 Fixed Sequence,low_light,24,51,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.16667,0,1.42222,0,0,0
+evaluation_repeat,c0_fixed,C0 Fixed Sequence,partial_occlusion,24,56,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.375,0,1.8441,0,0,0
+evaluation_repeat,c0_fixed,C0 Fixed Sequence,pooled,72,161,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.27778,0,1.63194,0,0,0
+evaluation_repeat,c1_bc,C1 BC move-only,normal,24,56,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.45833,0,3.39618,0,1,0
+evaluation_repeat,c1_bc,C1 BC move-only,low_light,24,54,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.29167,0,3.68611,0,0,0
+evaluation_repeat,c1_bc,C1 BC move-only,partial_occlusion,24,62,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.70833,0,3.64236,0,0,0
+evaluation_repeat,c1_bc,C1 BC move-only,pooled,72,172,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.48611,0,3.57488,0,1,0
+evaluation_repeat,c2_bc_w0.05,C2 BC + reranking 0.05/s,normal,24,55,0,0,0,0,31,0,0,0,0,0,0,0,0,0,0,2.41667,0,3.33924,0,0,0
+evaluation_repeat,c2_bc_w0.05,C2 BC + reranking 0.05/s,low_light,24,56,5,0.0892857,4,3,32,0,0,0,0,0,0,0,0,0,0,2.45833,0.354724,3.88889,0,0,0
+evaluation_repeat,c2_bc_w0.05,C2 BC + reranking 0.05/s,partial_occlusion,24,62,2,0.0322581,2,1,38,0,0,0,0,0,0,0,0,0,0,2.75,0.12988,3.77535,0,1,0
+evaluation_repeat,c2_bc_w0.05,C2 BC + reranking 0.05/s,pooled,72,173,7,0.0404624,6,4,101,0,0,0,0,0,0,0,0,0,0,2.54167,0.161535,3.66782,0,1,0
+evaluation_repeat,c3_robot_cost_bc,C3 Robot-Cost BC,normal,24,54,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.41667,0,3.23333,0,0,0
+evaluation_repeat,c3_robot_cost_bc,C3 Robot-Cost BC,low_light,24,53,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.33333,0,3.01458,0,0,0
+evaluation_repeat,c3_robot_cost_bc,C3 Robot-Cost BC,partial_occlusion,24,60,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.625,0,3.44167,0,0,0
+evaluation_repeat,c3_robot_cost_bc,C3 Robot-Cost BC,pooled,72,167,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.45833,0,3.22986,0,0,0
+evaluation_repeat,c4_ppo,C4 PPO-BC-NoSTOP,normal,24,52,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.20833,0,2.54514,0,0,0
+evaluation_repeat,c4_ppo,C4 PPO-BC-NoSTOP,low_light,24,50,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.08333,0,2.26215,0,0,0
+evaluation_repeat,c4_ppo,C4 PPO-BC-NoSTOP,partial_occlusion,24,53,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.29167,0,2.62118,1,0,0
+evaluation_repeat,c4_ppo,C4 PPO-BC-NoSTOP,pooled,72,155,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.19444,0,2.47616,1,0,0
+evaluation_repeat,c5_ppo_w1.00,C5 PPO + reranking 1/s,normal,24,51,7,0.137255,7,4,27,0,0,0,0,0,0,0,0,0,0,2.16667,0.543225,2.08194,0,0,0
+evaluation_repeat,c5_ppo_w1.00,C5 PPO + reranking 1/s,low_light,24,50,10,0.2,8,5,26,1,1,0,1,1,1,0,0,0,0,2.125,0.921969,1.73785,0,0,0
+evaluation_repeat,c5_ppo_w1.00,C5 PPO + reranking 1/s,partial_occlusion,24,56,10,0.178571,9,3,32,4,4,0,4,3,4,1,0,0,0,2.41667,0.896843,2.3691,0,0,0
+evaluation_repeat,c5_ppo_w1.00,C5 PPO + reranking 1/s,pooled,72,157,27,0.171975,24,12,85,5,5,0,5,4,5,1,0,0,0,2.23611,0.787346,2.06296,0,0,0
+evaluation_repeat,c6_ppo_robot_cost,C6 Robot-Cost PPO,normal,24,53,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.33333,0,2.45903,0,0,0
+evaluation_repeat,c6_ppo_robot_cost,C6 Robot-Cost PPO,low_light,24,56,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.5,0,2.97049,0,0,0
+evaluation_repeat,c6_ppo_robot_cost,C6 Robot-Cost PPO,partial_occlusion,24,59,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.66667,0,3.01146,0,0,0
+evaluation_repeat,c6_ppo_robot_cost,C6 Robot-Cost PPO,pooled,72,168,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.5,0,2.81366,0,0,0
+evaluation_repeat,c7_cheapest,C7 Cheapest feasible view,normal,24,54,8,0.148148,8,0,30,2,2,0,2,2,2,0,0,0,0,2.41667,0.28381,1.85729,0,0,0
+evaluation_repeat,c7_cheapest,C7 Cheapest feasible view,low_light,24,51,5,0.0980392,5,0,27,0,0,0,0,0,0,0,0,0,0,2.16667,0.17084,1.38611,0,0,0
+evaluation_repeat,c7_cheapest,C7 Cheapest feasible view,partial_occlusion,24,56,10,0.178571,10,0,32,4,4,0,4,4,4,0,0,0,0,2.5,0.34879,2.05833,0,0,0
+evaluation_repeat,c7_cheapest,C7 Cheapest feasible view,pooled,72,161,23,0.142857,23,0,89,6,6,0,6,6,6,0,0,0,0,2.36111,0.267813,1.76725,0,0,0

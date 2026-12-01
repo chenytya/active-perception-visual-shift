@@ -1,0 +1,2 @@
+instance_id,class_name,view_id,missing_in,available_in,reason,images_not_used
+objaverse_da0ddb490f214ed9a5c4afddad1aea27,bowl,CLOSER,"[""T2""]","[""T0"", ""T1_B""]",view not reachable in this environment,2

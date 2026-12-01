@@ -1,0 +1,302 @@
+{
+  "policies": {
+    "fixed_sequence": "rule-based baseline",
+    "coverage": "rule-based baseline",
+    "bc_full:11": {
+      "path": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\methodology_v3_formal_20261020\\bc\\models\\full\\seed_11\\best.pt",
+      "sha256": "0bc9fd5ccc03a5f0c353585819fc6d43afe896a4ba6b92ac329b29d92e8bdd5a"
+    },
+    "ppo_bc:11": {
+      "path": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\methodology_v3_formal_20261020\\ppo\\ppo_bc\\seed_11\\best.pt",
+      "sha256": "b9b2db19ef3e2f7716d09ac88817e30df2891f143c5b1ef3819eb58c71449271"
+    },
+    "ppo_bc_nostop:11": {
+      "path": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\methodology_v3_formal_20261020\\ppo\\ppo_bc_nostop\\seed_11\\best.pt",
+      "sha256": "7a410f9936cc83ed01ffa838ec0a5b7dc23c54b307c1025a7771e3d65434ede5"
+    },
+    "ppo_scratch:11": {
+      "path": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\methodology_v3_formal_20261020\\ppo\\ppo_scratch\\seed_11\\best.pt",
+      "sha256": "f862e75709781320d6d95c7803ab666a77984a95b21969e45293bee62abb2f2f"
+    },
+    "ppo_scratch_nostop:11": {
+      "path": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\methodology_v3_formal_20261020\\ppo\\ppo_scratch_nostop\\seed_11\\best.pt",
+      "sha256": "8bf00d69755e185463fc23a2aa519a555e487144e76bea1e5864ec37f2ab3a1d"
+    }
+  },
+  "recognizer": {
+    "path": "D:\\robot_rl\\YCB_Camera_Demo\\outputs\\methodology_v3_formal_20261020\\recognizer\\best.pt",
+    "sha256": "a5c10115c2270f0e5e4cfe2c164d3c45d543e467ad8c3dbc6db53a9c78368a68"
+  },
+  "starts": 10,
+  "episodes": 70,
+  "summary": [
+    {
+      "policy": "fixed_sequence",
+      "episodes": 10,
+      "accuracy": 1.0,
+      "mean_views": 3.0,
+      "mean_cost_normalized": 1.7658553384857263,
+      "mean_robot_time_s": 2.995833333333333,
+      "mean_robot_joint_rad": 3.4922898869576713,
+      "unresolved_share": 0.5,
+      "terminations": "{\"budget_exhausted\": 5, \"confidence_threshold\": 5}",
+      "all_moves_successful": true,
+      "physx_contacts": 0
+    },
+    {
+      "policy": "coverage",
+      "episodes": 10,
+      "accuracy": 1.0,
+      "mean_views": 3.8,
+      "mean_cost_normalized": 5.072073098660014,
+      "mean_robot_time_s": 6.953333333333333,
+      "mean_robot_joint_rad": 8.085416832477442,
+      "unresolved_share": 0.9,
+      "terminations": "{\"budget_exhausted\": 9, \"confidence_threshold\": 1}",
+      "all_moves_successful": true,
+      "physx_contacts": 0
+    },
+    {
+      "policy": "bc_full:11",
+      "episodes": 10,
+      "accuracy": 1.0,
+      "mean_views": 1.1,
+      "mean_cost_normalized": 0.14138606966413753,
+      "mean_robot_time_s": 0.2525,
+      "mean_robot_joint_rad": 0.2242018873092695,
+      "unresolved_share": 0.9,
+      "terminations": "{\"policy_stop\": 10}",
+      "all_moves_successful": true,
+      "physx_contacts": 0
+    },
+    {
+      "policy": "ppo_bc:11",
+      "episodes": 10,
+      "accuracy": 1.0,
+      "mean_views": 1.8,
+      "mean_cost_normalized": 1.1310842496451325,
+      "mean_robot_time_s": 1.5666666666666667,
+      "mean_robot_joint_rad": 2.197909766471599,
+      "unresolved_share": 0.8,
+      "terminations": "{\"confidence_threshold\": 2, \"policy_stop\": 8}",
+      "all_moves_successful": true,
+      "physx_contacts": 0
+    },
+    {
+      "policy": "ppo_bc_nostop:11",
+      "episodes": 10,
+      "accuracy": 1.0,
+      "mean_views": 3.6,
+      "mean_cost_normalized": 4.056806495928866,
+      "mean_robot_time_s": 7.165000000000001,
+      "mean_robot_joint_rad": 9.455142387722832,
+      "unresolved_share": 0.8,
+      "terminations": "{\"budget_exhausted\": 8, \"confidence_threshold\": 2}",
+      "all_moves_successful": true,
+      "physx_contacts": 0
+    },
+    {
+      "policy": "ppo_scratch:11",
+      "episodes": 10,
+      "accuracy": 1.0,
+      "mean_views": 2.8,
+      "mean_cost_normalized": 2.5712399093079243,
+      "mean_robot_time_s": 3.8291666666666666,
+      "mean_robot_joint_rad": 4.966496714361126,
+      "unresolved_share": 0.7,
+      "terminations": "{\"budget_exhausted\": 4, \"confidence_threshold\": 3, \"policy_stop\": 3}",
+      "all_moves_successful": true,
+      "physx_contacts": 0
+    },
+    {
+      "policy": "ppo_scratch_nostop:11",
+      "episodes": 10,
+      "accuracy": 1.0,
+      "mean_views": 4.0,
+      "mean_cost_normalized": 4.414838600830297,
+      "mean_robot_time_s": 9.377500000000001,
+      "mean_robot_joint_rad": 10.123088019697686,
+      "unresolved_share": 0.9,
+      "terminations": "{\"budget_exhausted\": 10}",
+      "all_moves_successful": true,
+      "physx_contacts": 0
+    }
+  ],
+  "robot_scene": {
+    "robot_usd": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.1/Isaac/Robots_Multiphysics/FrankaRobotics/FrankaPanda/franka/franka.usda",
+    "mug_usd": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.1/Isaac/Props/YCB/Axis_Aligned/025_mug.usd",
+    "mug_world_bounds_m": [
+      [
+        -0.07361509573674052,
+        -0.07465262768109936,
+        0.3
+      ],
+      [
+        0.0736150957367453,
+        0.07465262768114121,
+        0.3813029986328706
+      ]
+    ],
+    "mug_yaw_deg": -131.48047986140887,
+    "mug_reference_bounds_m": [
+      [
+        -0.05849504340078582,
+        -0.04654417887603836,
+        0.30000000000000004
+      ],
+      [
+        0.05849504340078582,
+        0.04654417887603836,
+        0.38130299863287065
+      ]
+    ],
+    "robot_base_pose_world": [
+      [
+        0.7071067811865475,
+        -0.7071067811865477,
+        0.0,
+        -0.2969799935817717
+      ],
+      [
+        0.7071067811865477,
+        0.7071067811865475,
+        0.0,
+        -0.29697999358177163
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.24065002799034071
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "camera_prim": "/World/Panda/panda_hand/EyeInHandCamera",
+    "camera_intrinsics": {
+      "focal_length_mm": 20.0,
+      "horizontal_aperture_mm": 20.954999923706055,
+      "vertical_aperture_mm": 20.954999923706055,
+      "clipping_range_m": [
+        0.009999999776482582,
+        100.0
+      ],
+      "resolution_hw": [
+        512,
+        512
+      ]
+    },
+    "physics_dt_s": 0.008333333333333333,
+    "gravity_compensation": true,
+    "arm_drive_gains": [
+      [
+        [
+          22918.3125,
+          22918.3125,
+          22918.3125,
+          22918.3125,
+          22918.3125,
+          22918.3125,
+          22918.3125,
+          400.0,
+          0.0
+        ]
+      ],
+      [
+        [
+          4583.66259765625,
+          4583.66259765625,
+          4583.66259765625,
+          4583.66259765625,
+          4583.66259765625,
+          4583.66259765625,
+          4583.66259765625,
+          80.0,
+          0.0
+        ]
+      ]
+    ],
+    "dof_names": [
+      "panda_joint1",
+      "panda_joint2",
+      "panda_joint3",
+      "panda_joint4",
+      "panda_joint5",
+      "panda_joint6",
+      "panda_joint7",
+      "panda_finger_joint1",
+      "panda_finger_joint2"
+    ],
+    "contact_report_links": [
+      "/World/Panda/panda_link0",
+      "/World/Panda/panda_link1",
+      "/World/Panda/panda_link2",
+      "/World/Panda/panda_link3",
+      "/World/Panda/panda_link4",
+      "/World/Panda/panda_link5",
+      "/World/Panda/panda_link6",
+      "/World/Panda/panda_link7",
+      "/World/Panda/panda_hand",
+      "/World/Panda/panda_rightfinger",
+      "/World/Panda/panda_leftfinger"
+    ],
+    "view_center_m": [
+      0.0,
+      0.0,
+      0.34065149931643535
+    ],
+    "camera_radius_m": 0.3509702604047149,
+    "view_ik": {
+      "FRONT": {
+        "source": "local refinement of the documented configuration",
+        "position_error_m": 7.066726091469142e-06,
+        "orientation_error_deg": 0.00039800710305608144,
+        "change_from_documented_rad": 0.0,
+        "min_world_clearance_m": 0.10299999999999992
+      },
+      "LEFT": {
+        "source": "local refinement of the documented configuration",
+        "position_error_m": 6.008670476753328e-05,
+        "orientation_error_deg": 0.004760500684060646,
+        "change_from_documented_rad": 0.0,
+        "min_world_clearance_m": 0.10299999999999992
+      },
+      "RIGHT": {
+        "source": "local refinement of the documented configuration",
+        "position_error_m": 4.243792601716909e-05,
+        "orientation_error_deg": 0.001469747790789924,
+        "change_from_documented_rad": 0.0,
+        "min_world_clearance_m": 0.09176580201899151
+      },
+      "TOP": {
+        "source": "local refinement of the documented configuration",
+        "position_error_m": 6.061948005199603e-05,
+        "orientation_error_deg": 0.0021600332104990145,
+        "change_from_documented_rad": 0.0,
+        "min_world_clearance_m": 0.10299999999999992
+      },
+      "BACK": {
+        "source": "local refinement of the documented configuration",
+        "position_error_m": 4.870419359228335e-05,
+        "orientation_error_deg": 0.0019693767434972157,
+        "change_from_documented_rad": 0.0,
+        "min_world_clearance_m": 0.10299999999999992
+      },
+      "CLOSER": {
+        "source": "local refinement of the documented configuration",
+        "position_error_m": 6.60206587120226e-05,
+        "orientation_error_deg": 0.003700414415920078,
+        "change_from_documented_rad": 0.0,
+        "min_world_clearance_m": 0.05002203979978691
+      }
+    },
+    "observer": "franka_eye_in_hand"
+  },
+  "all_moves": 210,
+  "failed_moves": 0,
+  "physx_contacts_all_moves": 0
+}

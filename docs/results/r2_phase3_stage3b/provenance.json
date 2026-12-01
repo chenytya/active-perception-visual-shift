@@ -1,0 +1,216 @@
+{
+ "created": "2026-11-25 00:43:22",
+ "config_sha256": "c5e5fd843e964751057e55021adad5bc2593fac016a014f1a2849bd95fbd3795",
+ "selected_stop_config_sha256": "840b219d9ae6ff004d82925e7985b8f6666ce42f9775a7935aedca541417c579",
+ "risk_model_sha256": "eb14ccd8d12fca17d1e54e30b6797f92d3555934aa68f785c5f21b405b858922",
+ "models_sha256": {
+  "recognizer": "a5c10115c2270f0e5e4cfe2c164d3c45d543e467ad8c3dbc6db53a9c78368a68",
+  "calibration": "e1fc0d1beef51e4e0ba466d459ba5d8f758861a36d1527e21021ed2e5b68a4c2",
+  "bc_full": "0bc9fd5ccc03a5f0c353585819fc6d43afe896a4ba6b92ac329b29d92e8bdd5a",
+  "ppo_bc_nostop": "7a410f9936cc83ed01ffa838ec0a5b7dc23c54b307c1025a7771e3d65434ede5"
+ },
+ "stages": {
+  "dev": {
+   "fingerprint": "ecf31ce3f0f9411224a29c1e2516abf95805f23172418cac4a94067d04574952",
+   "created": "2026-11-24 20:04:08",
+   "git": {
+    "commit": "3961689152434b415a4de377641d2d3277836fba",
+    "tracked_files_modified": true,
+    "modified": [
+     "A  policy/stop_rules.py",
+     "A  tests/test_stop_rules.py"
+    ]
+   },
+   "stage2_fingerprint": "b2cb8b7f3e30c9171e51f258cfe0baca4984fd0dc05bcfb72021baa53a590beb",
+   "stage3b_files_sha256": {
+    "scripts/r2_phase3_stage3b_adaptive_stop.py": "e0a7ae813f17d50e4b0ff492faf20a35e2151f418a7d58fbe4281178535d3bb9",
+    "integration/adaptive_stop.py": "76635b56eb3780d99fd623d90f26efb2195e7b3ea5468d043cc162a86a46a91e",
+    "policy/stop_rules.py": "6e486f0c59210826e98cb4702e76788061efea55d061b7d6bf853f4e4aae9922",
+    "configs/r2_phase3_stage3b_adaptive_stop.yaml": "c5e5fd843e964751057e55021adad5bc2593fac016a014f1a2849bd95fbd3795",
+    "configs/r2_phase3_stage3b_r3_risk_model.json": "eb14ccd8d12fca17d1e54e30b6797f92d3555934aa68f785c5f21b405b858922"
+   },
+   "episodes": 648,
+   "run_errors": 0,
+   "runs": [
+    {
+     "conditions": [
+      "low_light"
+     ],
+     "started": "2026-11-24 20:04:45",
+     "finished": "2026-11-24 21:00:16",
+     "episodes_run": 216
+    },
+    {
+     "conditions": [
+      "normal"
+     ],
+     "started": "2026-11-24 20:04:19",
+     "finished": "2026-11-24 20:58:36",
+     "episodes_run": 216
+    },
+    {
+     "conditions": [
+      "partial_occlusion"
+     ],
+     "started": "2026-11-24 20:05:10",
+     "finished": "2026-11-24 21:00:26",
+     "episodes_run": 216
+    }
+   ],
+   "episode_fingerprints_match": true
+  },
+  "devcheck": {
+   "fingerprint": "4ea5dd318d00556cb64a922e105f524c8d0ab576463ac1337387273a89736ec1",
+   "created": "2026-11-24 23:36:21",
+   "git": {
+    "commit": "3961689152434b415a4de377641d2d3277836fba",
+    "tracked_files_modified": true,
+    "modified": [
+     "A  policy/stop_rules.py",
+     "A  tests/test_stop_rules.py"
+    ]
+   },
+   "stage2_fingerprint": "b2cb8b7f3e30c9171e51f258cfe0baca4984fd0dc05bcfb72021baa53a590beb",
+   "stage3b_files_sha256": {
+    "scripts/r2_phase3_stage3b_adaptive_stop.py": "2247c1cf9ff127a5c198c45d2a86d9d1924f338cbbd879e7ea42e87f4d30eaaa",
+    "integration/adaptive_stop.py": "76635b56eb3780d99fd623d90f26efb2195e7b3ea5468d043cc162a86a46a91e",
+    "policy/stop_rules.py": "6e486f0c59210826e98cb4702e76788061efea55d061b7d6bf853f4e4aae9922",
+    "configs/r2_phase3_stage3b_adaptive_stop.yaml": "c5e5fd843e964751057e55021adad5bc2593fac016a014f1a2849bd95fbd3795",
+    "configs/r2_phase3_stage3b_r3_risk_model.json": "eb14ccd8d12fca17d1e54e30b6797f92d3555934aa68f785c5f21b405b858922"
+   },
+   "episodes": 648,
+   "run_errors": 0,
+   "runs": [
+    {
+     "conditions": [
+      "low_light"
+     ],
+     "started": "2026-11-24 23:36:33",
+     "finished": "2026-11-25 00:04:18",
+     "episodes_run": 216
+    },
+    {
+     "conditions": [
+      "normal"
+     ],
+     "started": "2026-11-24 23:46:16",
+     "finished": "2026-11-25 00:16:45",
+     "episodes_run": 216
+    },
+    {
+     "conditions": [
+      "partial_occlusion"
+     ],
+     "started": "2026-11-25 00:20:33",
+     "finished": "2026-11-25 00:43:18",
+     "episodes_run": 216
+    }
+   ],
+   "episode_fingerprints_match": true
+  },
+  "eval": {
+   "fingerprint": "4abc3c8c51cdea417869846f7cdd275fc37844410940d062884e031eaeb44558",
+   "created": "2026-11-24 21:01:20",
+   "git": {
+    "commit": "3961689152434b415a4de377641d2d3277836fba",
+    "tracked_files_modified": true,
+    "modified": [
+     "A  policy/stop_rules.py",
+     "A  tests/test_stop_rules.py"
+    ]
+   },
+   "stage2_fingerprint": "b2cb8b7f3e30c9171e51f258cfe0baca4984fd0dc05bcfb72021baa53a590beb",
+   "stage3b_files_sha256": {
+    "scripts/r2_phase3_stage3b_adaptive_stop.py": "2247c1cf9ff127a5c198c45d2a86d9d1924f338cbbd879e7ea42e87f4d30eaaa",
+    "integration/adaptive_stop.py": "76635b56eb3780d99fd623d90f26efb2195e7b3ea5468d043cc162a86a46a91e",
+    "policy/stop_rules.py": "6e486f0c59210826e98cb4702e76788061efea55d061b7d6bf853f4e4aae9922",
+    "configs/r2_phase3_stage3b_adaptive_stop.yaml": "c5e5fd843e964751057e55021adad5bc2593fac016a014f1a2849bd95fbd3795",
+    "configs/r2_phase3_stage3b_r3_risk_model.json": "eb14ccd8d12fca17d1e54e30b6797f92d3555934aa68f785c5f21b405b858922"
+   },
+   "episodes": 1728,
+   "run_errors": 0,
+   "runs": [
+    {
+     "conditions": [
+      "low_light"
+     ],
+     "started": "2026-11-24 21:01:57",
+     "finished": "2026-11-24 22:10:54",
+     "episodes_run": 576
+    },
+    {
+     "conditions": [
+      "normal"
+     ],
+     "started": "2026-11-24 21:01:31",
+     "finished": "2026-11-24 22:17:33",
+     "episodes_run": 576
+    },
+    {
+     "conditions": [
+      "partial_occlusion"
+     ],
+     "started": "2026-11-24 21:02:22",
+     "finished": "2026-11-24 22:46:31",
+     "episodes_run": 576
+    }
+   ],
+   "episode_fingerprints_match": true
+  },
+  "repeat": {
+   "fingerprint": "2a711d9e13e34156ef7569e3d616e5ec719883781a03bc0a0f3b36a6934e7ae7",
+   "created": "2026-11-24 22:26:08",
+   "git": {
+    "commit": "3961689152434b415a4de377641d2d3277836fba",
+    "tracked_files_modified": true,
+    "modified": [
+     "A  policy/stop_rules.py",
+     "A  tests/test_stop_rules.py"
+    ]
+   },
+   "stage2_fingerprint": "b2cb8b7f3e30c9171e51f258cfe0baca4984fd0dc05bcfb72021baa53a590beb",
+   "stage3b_files_sha256": {
+    "scripts/r2_phase3_stage3b_adaptive_stop.py": "2247c1cf9ff127a5c198c45d2a86d9d1924f338cbbd879e7ea42e87f4d30eaaa",
+    "integration/adaptive_stop.py": "76635b56eb3780d99fd623d90f26efb2195e7b3ea5468d043cc162a86a46a91e",
+    "policy/stop_rules.py": "6e486f0c59210826e98cb4702e76788061efea55d061b7d6bf853f4e4aae9922",
+    "configs/r2_phase3_stage3b_adaptive_stop.yaml": "c5e5fd843e964751057e55021adad5bc2593fac016a014f1a2849bd95fbd3795",
+    "configs/r2_phase3_stage3b_r3_risk_model.json": "eb14ccd8d12fca17d1e54e30b6797f92d3555934aa68f785c5f21b405b858922"
+   },
+   "episodes": 1728,
+   "run_errors": 0,
+   "runs": [
+    {
+     "conditions": [
+      "low_light"
+     ],
+     "started": "2026-11-24 22:26:20",
+     "finished": "2026-11-24 23:36:07",
+     "episodes_run": 576
+    },
+    {
+     "conditions": [
+      "normal"
+     ],
+     "started": "2026-11-24 22:26:51",
+     "finished": "2026-11-24 23:45:11",
+     "episodes_run": 576
+    },
+    {
+     "conditions": [
+      "partial_occlusion"
+     ],
+     "started": "2026-11-24 22:37:47",
+     "finished": "2026-11-25 00:18:44",
+     "episodes_run": 576
+    }
+   ],
+   "episode_fingerprints_match": true
+  }
+ },
+ "bootstrap": {
+  "samples": 2000,
+  "seed": 20261125,
+  "cluster": "object"
+ },
+ "final_test_accessed": false
+}

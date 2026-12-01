@@ -1,0 +1,149 @@
+{
+ "split": "val",
+ "instances": [
+  {
+   "instance_id": "objaverse_1b36172e3e254b46a973f0132c4b2e08",
+   "uid": "1b36172e3e254b46a973f0132c4b2e08",
+   "class_name": "mug",
+   "family_id": "family_1b36172e3e25",
+   "origin": "diversity_v3",
+   "name": "Singapore Coffee Cup Polycam AI Photos"
+  },
+  {
+   "instance_id": "objaverse_922cd7d18c6748d49fe651ded8a04cf4",
+   "uid": "922cd7d18c6748d49fe651ded8a04cf4",
+   "class_name": "mug",
+   "family_id": "family_922cd7d18c67",
+   "origin": "v2",
+   "name": "Personal Mug With Logo/Crest"
+  },
+  {
+   "instance_id": "objaverse_ad2546804e8845b09e5db7c6db16b704",
+   "uid": "ad2546804e8845b09e5db7c6db16b704",
+   "class_name": "mug",
+   "family_id": "family_ad2546804e88",
+   "origin": "v2",
+   "name": "Mug"
+  },
+  {
+   "instance_id": "objaverse_1c2a9a7e360b4d2892654f3f8998ef85",
+   "uid": "1c2a9a7e360b4d2892654f3f8998ef85",
+   "class_name": "bottle",
+   "family_id": "family_1c2a9a7e360b",
+   "origin": "v2",
+   "name": "Nuka Cola Bottle"
+  },
+  {
+   "instance_id": "objaverse_2f6f4c5799c84ce1b05f6de2e04d5a21",
+   "uid": "2f6f4c5799c84ce1b05f6de2e04d5a21",
+   "class_name": "bottle",
+   "family_id": "family_2f6f4c5799c8",
+   "origin": "diversity_v3",
+   "name": "Low Polly Camping Canteen"
+  },
+  {
+   "instance_id": "objaverse_fb8ba6812b6847f8b7f26dc319c07f93",
+   "uid": "fb8ba6812b6847f8b7f26dc319c07f93",
+   "class_name": "bottle",
+   "family_id": "family_fb8ba6812b68",
+   "origin": "v2",
+   "name": "Wine Bottle"
+  },
+  {
+   "instance_id": "objaverse_2ecc060e9a3c4615971a07aa4ead359a",
+   "uid": "2ecc060e9a3c4615971a07aa4ead359a",
+   "class_name": "can",
+   "family_id": "family_2ecc060e9a3c",
+   "origin": "v2",
+   "name": "Peapsi Can (Veggie Tales)"
+  },
+  {
+   "instance_id": "objaverse_32c47e171fc54617aef4c5696f27a7a5",
+   "uid": "32c47e171fc54617aef4c5696f27a7a5",
+   "class_name": "can",
+   "family_id": "family_32c47e171fc5",
+   "origin": "v2",
+   "name": "Cola Can"
+  },
+  {
+   "instance_id": "objaverse_4c8af55af44c4e888fa9e3ca037f65e3",
+   "uid": "4c8af55af44c4e888fa9e3ca037f65e3",
+   "class_name": "can",
+   "family_id": "family_4c8af55af44c",
+   "origin": "diversity_v3",
+   "name": "Spray Paint Can"
+  },
+  {
+   "instance_id": "objaverse_68655c9cf95642efa50c98f895c7a449",
+   "uid": "68655c9cf95642efa50c98f895c7a449",
+   "class_name": "bowl",
+   "family_id": "family_68655c9cf956",
+   "origin": "v2",
+   "name": "Cherokee Complicated Stamped Pan (2176p14)"
+  },
+  {
+   "instance_id": "objaverse_ede795f1c6f74a99b6952183f340fcb8",
+   "uid": "ede795f1c6f74a99b6952183f340fcb8",
+   "class_name": "bowl",
+   "family_id": "family_ede795f1c6f7",
+   "origin": "diversity_v3",
+   "name": "TazonCilindrico"
+  },
+  {
+   "instance_id": "objaverse_efe008d8da0a4d58a158a191d713cbc4",
+   "uid": "efe008d8da0a4d58a158a191d713cbc4",
+   "class_name": "bowl",
+   "family_id": "family_efe008d8da0a",
+   "origin": "v2",
+   "name": "Olive Wood Bowl Comparative Test (Metascan)"
+  },
+  {
+   "instance_id": "objaverse_6869e7b449cf4196a03a22ef84d87bed",
+   "uid": "6869e7b449cf4196a03a22ef84d87bed",
+   "class_name": "camera",
+   "family_id": "family_6869e7b449cf",
+   "origin": "v2",
+   "name": "Leica M2 Summicron 35"
+  },
+  {
+   "instance_id": "objaverse_9aa8d6f4d32a4d61876408a27ea4acea",
+   "uid": "9aa8d6f4d32a4d61876408a27ea4acea",
+   "class_name": "camera",
+   "family_id": "family_9aa8d6f4d32a",
+   "origin": "diversity_v3",
+   "name": "Vintage Camera"
+  },
+  {
+   "instance_id": "objaverse_f49a08efb8a544efb98d4d806b0d1c27",
+   "uid": "f49a08efb8a544efb98d4d806b0d1c27",
+   "class_name": "camera",
+   "family_id": "family_f49a08efb8a5",
+   "origin": "v2",
+   "name": "Camera Modelling"
+  },
+  {
+   "instance_id": "objaverse_a5483e74a73143cdb3a453ebd167ce06",
+   "uid": "a5483e74a73143cdb3a453ebd167ce06",
+   "class_name": "laptop",
+   "family_id": "family_a5483e74a731",
+   "origin": "v2",
+   "name": "EnergyOS notebook"
+  },
+  {
+   "instance_id": "objaverse_c76723abab6e4e2696bf7e3e1a27e861",
+   "uid": "c76723abab6e4e2696bf7e3e1a27e861",
+   "class_name": "laptop",
+   "family_id": "family_c76723abab6e",
+   "origin": "diversity_v3",
+   "name": "laptop"
+  },
+  {
+   "instance_id": "objaverse_f2f85fc7c4df416e86fdb701901466d1",
+   "uid": "f2f85fc7c4df416e86fdb701901466d1",
+   "class_name": "laptop",
+   "family_id": "family_f2f85fc7c4df",
+   "origin": "v2",
+   "name": "Mac Book 1"
+  }
+ ]
+}

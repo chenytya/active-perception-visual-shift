@@ -1,0 +1,129 @@
+{
+ "created": "2026-11-25 22:53:46",
+ "config_sha256": "9d14c967c85647afe95ee11d5efb87c562ddf75433eb6d25c030bd5b64aae3aa",
+ "move_weight": 1.0,
+ "source": "stored stage-3C episodes (outputs/r2_phase3_stage3c); every state is used as logged, no trajectory is replayed",
+ "matrix": {
+  "sha256": "829f9cafef34389196752c5ebbfdeef6c147cda933783c49286440c72e8d4794",
+  "directed_pairs": 30,
+  "min_s": 0.728846,
+  "max_s": 4.6391
+ },
+ "stages": {
+  "pilot": {
+   "available": true,
+   "used_for_the_decision": true,
+   "split": [
+    "policy_val"
+   ],
+   "decisions": 1268,
+   "candidate_costs": 5424,
+   "matrix_entries_missing": 0,
+   "candidate_mean_abs_error_s": 0.10711504151622367,
+   "candidate_p95_abs_error_s": 0.3945618082047364,
+   "candidate_max_abs_error_s": 0.7553476399979413,
+   "candidate_mean_signed_error_s": -0.01215897058603561,
+   "same_choice": 1237,
+   "choice_agreement": 0.9755520504731862,
+   "same_order": 1195,
+   "order_agreement": 0.942429022082019,
+   "choice_differs_from_frozen_online": 217,
+   "choice_differs_from_frozen_matrix": 222,
+   "stop_eligible_decisions": 728,
+   "same_stop_decision": 724,
+   "stop_agreement": 0.9945054945054945,
+   "mean_planned_seconds_difference_when_choice_differs_s": 0.05747473682639906
+  },
+  "extend": {
+   "available": true,
+   "used_for_the_decision": true,
+   "split": [
+    "policy_val"
+   ],
+   "decisions": 510,
+   "candidate_costs": 2178,
+   "matrix_entries_missing": 0,
+   "candidate_mean_abs_error_s": 0.11287703290812119,
+   "candidate_p95_abs_error_s": 0.41912558834130015,
+   "candidate_max_abs_error_s": 0.7553445746074123,
+   "candidate_mean_signed_error_s": -0.013576521977192972,
+   "same_choice": 494,
+   "choice_agreement": 0.9686274509803922,
+   "same_order": 475,
+   "order_agreement": 0.9313725490196079,
+   "choice_differs_from_frozen_online": 102,
+   "choice_differs_from_frozen_matrix": 108,
+   "stop_eligible_decisions": 294,
+   "same_stop_decision": 291,
+   "stop_agreement": 0.9897959183673469,
+   "mean_planned_seconds_difference_when_choice_differs_s": -0.18293472207912698
+  },
+  "eval": {
+   "available": true,
+   "used_for_the_decision": false,
+   "split": [
+    "dev_test"
+   ],
+   "decisions": 321,
+   "candidate_costs": 1371,
+   "matrix_entries_missing": 0,
+   "candidate_mean_abs_error_s": 0.08967644687865838,
+   "candidate_p95_abs_error_s": 0.3509951906384876,
+   "candidate_max_abs_error_s": 0.7670329582278355,
+   "candidate_mean_signed_error_s": 0.022465321299434557,
+   "same_choice": 309,
+   "choice_agreement": 0.9626168224299065,
+   "same_order": 300,
+   "order_agreement": 0.9345794392523364,
+   "choice_differs_from_frozen_online": 67,
+   "choice_differs_from_frozen_matrix": 71,
+   "stop_eligible_decisions": 177,
+   "same_stop_decision": 176,
+   "stop_agreement": 0.9943502824858758,
+   "mean_planned_seconds_difference_when_choice_differs_s": -0.29212583016444127
+  },
+  "repeat": {
+   "available": true,
+   "used_for_the_decision": false,
+   "split": [
+    "dev_test"
+   ],
+   "decisions": 157,
+   "candidate_costs": 675,
+   "matrix_entries_missing": 0,
+   "candidate_mean_abs_error_s": 0.08731815014557957,
+   "candidate_p95_abs_error_s": 0.3509892724684735,
+   "candidate_max_abs_error_s": 0.7670329582278355,
+   "candidate_mean_signed_error_s": 0.019470621914356594,
+   "same_choice": 148,
+   "choice_agreement": 0.9426751592356688,
+   "same_order": 138,
+   "order_agreement": 0.8789808917197452,
+   "choice_differs_from_frozen_online": 27,
+   "choice_differs_from_frozen_matrix": 34,
+   "stop_eligible_decisions": 85,
+   "same_stop_decision": 83,
+   "stop_agreement": 0.9764705882352941,
+   "mean_planned_seconds_difference_when_choice_differs_s": -1.0806424413715383
+  }
+ },
+ "policy_val": {
+  "decisions": 1778,
+  "candidate_costs": 7602,
+  "matrix_entries_missing": 0,
+  "candidate_mean_abs_error_s": 0.10876587251484938,
+  "candidate_p95_abs_error_s": 0.3985882385686361,
+  "candidate_max_abs_error_s": 0.7553476399979413,
+  "candidate_mean_signed_error_s": -0.012565104094315107,
+  "same_choice": 1731,
+  "choice_agreement": 0.9735658042744657,
+  "same_order": 1670,
+  "order_agreement": 0.9392575928008999,
+  "choice_differs_from_frozen_online": 319,
+  "choice_differs_from_frozen_matrix": 330,
+  "stop_eligible_decisions": 1022,
+  "same_stop_decision": 1015,
+  "stop_agreement": 0.9931506849315068,
+  "mean_planned_seconds_difference_when_choice_differs_s": -0.024366781098886382
+ }
+}

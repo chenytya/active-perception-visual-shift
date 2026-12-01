@@ -1,0 +1,25 @@
+{
+ "instance_id": "objaverse_6702d5d92c9c416eac5cc99ee383ff46",
+ "status": "run",
+ "goal_q": [
+  0.91429567630664,
+  0.9403213807385419,
+  -1.1731480695344692,
+  -2.486235327927133,
+  1.8172015260621885,
+  2.0938708991130985,
+  -2.257194188040771
+ ],
+ "sphere_model_table_penetration_m": -0.03524815788023544,
+ "deepest_sphere_position_m": [
+  0.10203801842677823,
+  -0.10555184211976457,
+  0.2731756899321908
+ ],
+ "goal_outside_phase2_pedestal_footprint": true,
+ "physx_touching_contacts": 126,
+ "physx_scene_colliders": [
+  "/World/Table"
+ ],
+ "detected": true
+}

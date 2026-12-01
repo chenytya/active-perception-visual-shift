@@ -1,0 +1,25 @@
+{
+ "instance_id": "objaverse_6702d5d92c9c416eac5cc99ee383ff46",
+ "status": "run",
+ "goal_q": [
+  1.193258498993393,
+  1.7127999999999999,
+  -0.6640392490755854,
+  -2.0933375602091875,
+  0.546980554039215,
+  2.5512608770145424,
+  -2.8473
+ ],
+ "sphere_model_table_penetration_m": -0.08774383454248547,
+ "deepest_sphere_position_m": [
+  -0.03725616545751453,
+  -0.01451475950715337,
+  0.15085313945620493
+ ],
+ "goal_outside_phase2_pedestal_footprint": false,
+ "physx_touching_contacts": 86,
+ "physx_scene_colliders": [
+  "/World/Mug/Asset/root/GLTF_SceneRootNode/cup_0/Object_4/Object_0"
+ ],
+ "detected": false
+}

@@ -1,0 +1,60 @@
+condition,method,class_name,instance_id,start_index,views,termination_reason,motion_failure,predicted_class,final_entropy,first_view_correct,attribution,another_method_succeeded_on_this_scene
+normal,bc_full,laptop,objaverse_2cda50e73f69438598eabf8259e27cb7,1,"[""FRONT"", ""BACK""]",policy_stop,,camera,0.9310219525356687,True,premature_learned_stop,True
+normal,front_only,mug,objaverse_6702d5d92c9c416eac5cc99ee383ff46,3,"[""FRONT""]",policy_stop,,bowl,1.3886735178406935,False,single_view_recognition_error,True
+normal,bc_full,mug,objaverse_6734e6f2fc6e4f80a887e6cfc9c92cc4,2,"[""FRONT"", ""BACK"", ""RIGHT""]",policy_stop,,can,1.3074933581647368,False,premature_learned_stop,True
+normal,front_only,mug,objaverse_6734e6f2fc6e4f80a887e6cfc9c92cc4,2,"[""FRONT""]",policy_stop,,can,0.989710213967937,False,single_view_recognition_error,True
+normal,ppo_bc_nostop,mug,objaverse_6734e6f2fc6e4f80a887e6cfc9c92cc4,2,"[""FRONT"", ""RIGHT"", ""LEFT"", ""CLOSER""]",budget_exhausted,,can,1.4251102192023726,False,poor_viewpoint_choice,True
+normal,bc_full,mug,objaverse_6734e6f2fc6e4f80a887e6cfc9c92cc4,3,"[""FRONT"", ""BACK"", ""RIGHT""]",policy_stop,,can,1.3790521341664947,False,premature_learned_stop,True
+normal,front_only,mug,objaverse_6734e6f2fc6e4f80a887e6cfc9c92cc4,3,"[""FRONT""]",policy_stop,,can,1.2400956701317025,False,single_view_recognition_error,True
+normal,fixed_sequence,bowl,objaverse_da0ddb490f214ed9a5c4afddad1aea27,0,"[""FRONT""]",motion_failure,infeasible_viewpoint,bowl,0.4191155379890363,True,infeasible_viewpoint,True
+normal,ppo_bc_nostop,bowl,objaverse_da0ddb490f214ed9a5c4afddad1aea27,0,"[""FRONT""]",motion_failure,infeasible_viewpoint,bowl,0.3725809546132772,True,infeasible_viewpoint,True
+normal,random,bowl,objaverse_da0ddb490f214ed9a5c4afddad1aea27,0,"[""FRONT""]",motion_failure,infeasible_viewpoint,bowl,0.3544792162603667,True,infeasible_viewpoint,True
+normal,fixed_sequence,bowl,objaverse_da0ddb490f214ed9a5c4afddad1aea27,1,"[""FRONT""]",motion_failure,infeasible_viewpoint,bowl,0.33450006396295534,True,infeasible_viewpoint,True
+normal,ppo_bc_nostop,bowl,objaverse_da0ddb490f214ed9a5c4afddad1aea27,1,"[""FRONT""]",motion_failure,infeasible_viewpoint,bowl,0.21254127478990936,True,infeasible_viewpoint,True
+normal,fixed_sequence,bowl,objaverse_da0ddb490f214ed9a5c4afddad1aea27,2,"[""FRONT""]",motion_failure,infeasible_viewpoint,bowl,0.3489365345696787,True,infeasible_viewpoint,True
+normal,ppo_bc_nostop,bowl,objaverse_da0ddb490f214ed9a5c4afddad1aea27,2,"[""FRONT""]",motion_failure,infeasible_viewpoint,bowl,0.4560226169390563,True,infeasible_viewpoint,True
+normal,fixed_sequence,bowl,objaverse_da0ddb490f214ed9a5c4afddad1aea27,3,"[""FRONT""]",motion_failure,infeasible_viewpoint,bowl,0.5591556005353149,True,infeasible_viewpoint,True
+normal,ppo_bc_nostop,bowl,objaverse_da0ddb490f214ed9a5c4afddad1aea27,3,"[""FRONT""]",motion_failure,infeasible_viewpoint,bowl,0.5431355848547902,True,infeasible_viewpoint,True
+normal,random,bowl,objaverse_da0ddb490f214ed9a5c4afddad1aea27,3,"[""FRONT""]",motion_failure,infeasible_viewpoint,bowl,0.6057574182949775,True,infeasible_viewpoint,True
+low_light,front_only,mug,objaverse_6702d5d92c9c416eac5cc99ee383ff46,3,"[""FRONT""]",policy_stop,,bowl,1.1512179042503,False,single_view_recognition_error,True
+low_light,fixed_sequence,bowl,objaverse_da0ddb490f214ed9a5c4afddad1aea27,0,"[""FRONT""]",motion_failure,infeasible_viewpoint,bowl,0.3099461159679925,True,infeasible_viewpoint,True
+low_light,random,bowl,objaverse_da0ddb490f214ed9a5c4afddad1aea27,0,"[""FRONT""]",motion_failure,infeasible_viewpoint,bowl,0.3162881450349806,True,infeasible_viewpoint,True
+low_light,fixed_sequence,bowl,objaverse_da0ddb490f214ed9a5c4afddad1aea27,1,"[""FRONT""]",motion_failure,infeasible_viewpoint,bowl,0.34457352680325337,True,infeasible_viewpoint,True
+low_light,ppo_bc_nostop,bowl,objaverse_da0ddb490f214ed9a5c4afddad1aea27,1,"[""FRONT"", ""RIGHT""]",motion_failure,infeasible_viewpoint,bowl,0.7076895951320034,True,infeasible_viewpoint,True
+low_light,fixed_sequence,bowl,objaverse_da0ddb490f214ed9a5c4afddad1aea27,2,"[""FRONT""]",motion_failure,infeasible_viewpoint,bowl,0.4185859166427459,True,infeasible_viewpoint,True
+low_light,ppo_bc_nostop,bowl,objaverse_da0ddb490f214ed9a5c4afddad1aea27,2,"[""FRONT"", ""RIGHT""]",motion_failure,infeasible_viewpoint,bowl,0.7356222812236264,True,infeasible_viewpoint,True
+low_light,fixed_sequence,bowl,objaverse_da0ddb490f214ed9a5c4afddad1aea27,3,"[""FRONT""]",motion_failure,infeasible_viewpoint,bowl,0.5509970567578133,True,infeasible_viewpoint,True
+low_light,ppo_bc_nostop,bowl,objaverse_da0ddb490f214ed9a5c4afddad1aea27,3,"[""FRONT"", ""RIGHT""]",motion_failure,infeasible_viewpoint,bowl,0.7307131349657621,True,infeasible_viewpoint,True
+low_light,random,bowl,objaverse_da0ddb490f214ed9a5c4afddad1aea27,3,"[""FRONT""]",motion_failure,infeasible_viewpoint,bowl,0.5313337487652879,True,infeasible_viewpoint,True
+partial_occlusion,bc_full,laptop,objaverse_2cda50e73f69438598eabf8259e27cb7,1,"[""FRONT""]",policy_stop,,camera,0.8856371868102937,False,premature_learned_stop,True
+partial_occlusion,front_only,laptop,objaverse_2cda50e73f69438598eabf8259e27cb7,1,"[""FRONT""]",policy_stop,,camera,0.9217507415487036,False,single_view_recognition_error,True
+partial_occlusion,front_only,bottle,objaverse_328a3c9a6be7472eb217d755466c42c9,0,"[""FRONT""]",policy_stop,,can,1.0010054576400589,False,single_view_recognition_error,True
+partial_occlusion,random,laptop,objaverse_4dea8c988c6141acad8c2217ad739a02,1,"[""FRONT"", ""CLOSER"", ""RIGHT"", ""BACK""]",budget_exhausted,,mug,1.5897407379844315,False,poor_viewpoint_choice,True
+partial_occlusion,bc_full,laptop,objaverse_4dea8c988c6141acad8c2217ad739a02,2,"[""FRONT""]",policy_stop,,mug,1.4094021740457006,False,premature_learned_stop,True
+partial_occlusion,front_only,laptop,objaverse_4dea8c988c6141acad8c2217ad739a02,2,"[""FRONT""]",policy_stop,,camera,1.3060135313855123,False,single_view_recognition_error,True
+partial_occlusion,bc_full,laptop,objaverse_4dea8c988c6141acad8c2217ad739a02,3,"[""FRONT""]",policy_stop,,camera,1.0003484911054814,False,premature_learned_stop,True
+partial_occlusion,front_only,laptop,objaverse_4dea8c988c6141acad8c2217ad739a02,3,"[""FRONT""]",policy_stop,,camera,0.9742585449274538,False,single_view_recognition_error,True
+partial_occlusion,random,laptop,objaverse_4dea8c988c6141acad8c2217ad739a02,3,"[""FRONT"", ""RIGHT"", ""BACK"", ""LEFT""]",budget_exhausted,,camera,1.3646566426449394,False,poor_viewpoint_choice,True
+partial_occlusion,front_only,bowl,objaverse_4f6e6b0d481a48fab1cecd0700d9846c,0,"[""FRONT""]",policy_stop,,camera,1.4278385787590056,False,single_view_recognition_error,True
+partial_occlusion,front_only,bowl,objaverse_4f6e6b0d481a48fab1cecd0700d9846c,3,"[""FRONT""]",policy_stop,,camera,1.439110014690318,False,single_view_recognition_error,True
+partial_occlusion,random,bowl,objaverse_4f6e6b0d481a48fab1cecd0700d9846c,3,"[""FRONT"", ""TOP"", ""CLOSER""]",motion_failure,planning_failed,bowl,1.1648953363907857,False,planning_failure,True
+partial_occlusion,front_only,mug,objaverse_6702d5d92c9c416eac5cc99ee383ff46,2,"[""FRONT""]",policy_stop,,can,1.1699944444524581,False,single_view_recognition_error,True
+partial_occlusion,front_only,mug,objaverse_6702d5d92c9c416eac5cc99ee383ff46,3,"[""FRONT""]",policy_stop,,can,0.9272103069491419,False,single_view_recognition_error,True
+partial_occlusion,bc_full,mug,objaverse_6734e6f2fc6e4f80a887e6cfc9c92cc4,2,"[""FRONT"", ""BACK"", ""RIGHT""]",policy_stop,,can,1.3302603573574505,False,premature_learned_stop,True
+partial_occlusion,front_only,mug,objaverse_6734e6f2fc6e4f80a887e6cfc9c92cc4,2,"[""FRONT""]",policy_stop,,can,0.6639588696203567,False,single_view_recognition_error,True
+partial_occlusion,bc_full,mug,objaverse_6734e6f2fc6e4f80a887e6cfc9c92cc4,3,"[""FRONT"", ""BACK"", ""RIGHT""]",policy_stop,,can,1.3383915933220276,False,premature_learned_stop,True
+partial_occlusion,front_only,mug,objaverse_6734e6f2fc6e4f80a887e6cfc9c92cc4,3,"[""FRONT""]",policy_stop,,can,1.0224029522899916,False,single_view_recognition_error,True
+partial_occlusion,fixed_sequence,bowl,objaverse_da0ddb490f214ed9a5c4afddad1aea27,0,"[""FRONT""]",motion_failure,infeasible_viewpoint,camera,1.363524169824821,False,infeasible_viewpoint,True
+partial_occlusion,front_only,bowl,objaverse_da0ddb490f214ed9a5c4afddad1aea27,0,"[""FRONT""]",policy_stop,,camera,1.4249710046108133,False,single_view_recognition_error,True
+partial_occlusion,ppo_bc_nostop,bowl,objaverse_da0ddb490f214ed9a5c4afddad1aea27,0,"[""FRONT""]",motion_failure,infeasible_viewpoint,camera,1.39848576251378,False,infeasible_viewpoint,True
+partial_occlusion,random,bowl,objaverse_da0ddb490f214ed9a5c4afddad1aea27,0,"[""FRONT""]",motion_failure,infeasible_viewpoint,camera,1.4505301178230754,False,infeasible_viewpoint,True
+partial_occlusion,fixed_sequence,bowl,objaverse_da0ddb490f214ed9a5c4afddad1aea27,1,"[""FRONT""]",motion_failure,infeasible_viewpoint,bowl,1.5126458024674339,True,infeasible_viewpoint,True
+partial_occlusion,front_only,bowl,objaverse_da0ddb490f214ed9a5c4afddad1aea27,1,"[""FRONT""]",policy_stop,,camera,1.5800302723368977,False,single_view_recognition_error,True
+partial_occlusion,ppo_bc_nostop,bowl,objaverse_da0ddb490f214ed9a5c4afddad1aea27,1,"[""FRONT""]",motion_failure,infeasible_viewpoint,camera,1.5357601626953286,False,infeasible_viewpoint,True
+partial_occlusion,fixed_sequence,bowl,objaverse_da0ddb490f214ed9a5c4afddad1aea27,2,"[""FRONT""]",motion_failure,infeasible_viewpoint,bowl,1.620278890466988,True,infeasible_viewpoint,True
+partial_occlusion,front_only,bowl,objaverse_da0ddb490f214ed9a5c4afddad1aea27,2,"[""FRONT""]",policy_stop,,camera,1.656103871577054,False,single_view_recognition_error,True
+partial_occlusion,ppo_bc_nostop,bowl,objaverse_da0ddb490f214ed9a5c4afddad1aea27,2,"[""FRONT""]",motion_failure,infeasible_viewpoint,camera,1.5785353327944764,False,infeasible_viewpoint,True
+partial_occlusion,fixed_sequence,bowl,objaverse_da0ddb490f214ed9a5c4afddad1aea27,3,"[""FRONT""]",motion_failure,infeasible_viewpoint,camera,1.6333915687324823,False,infeasible_viewpoint,True
+partial_occlusion,front_only,bowl,objaverse_da0ddb490f214ed9a5c4afddad1aea27,3,"[""FRONT""]",policy_stop,,camera,1.60289029287078,False,single_view_recognition_error,True
+partial_occlusion,ppo_bc_nostop,bowl,objaverse_da0ddb490f214ed9a5c4afddad1aea27,3,"[""FRONT""]",motion_failure,infeasible_viewpoint,camera,1.637927901870153,False,infeasible_viewpoint,True
+partial_occlusion,random,bowl,objaverse_da0ddb490f214ed9a5c4afddad1aea27,3,"[""FRONT""]",motion_failure,infeasible_viewpoint,camera,1.6395519181112879,False,infeasible_viewpoint,True

@@ -21,6 +21,7 @@ class BehavioralCloningModel(nn.Module):
         hidden_dim: int = 32,
         use_probabilities: bool = False,
         probability_dim: int = 6,
+        ambiguity_mode: str = "none",
     ) -> None:
         super().__init__()
         if num_actions != len(ACTIONS):
@@ -31,12 +32,19 @@ class BehavioralCloningModel(nn.Module):
         self.use_history = use_history
         self.use_probabilities = use_probabilities
         self.num_actions = num_actions
+        if ambiguity_mode not in ("none", "pair", "constant"):
+            raise ValueError("ambiguity_mode must be none, pair or constant")
+        if ambiguity_mode != "none" and (not use_probabilities or probability_dim != 6):
+            raise ValueError("ambiguity conditioning requires the six-class belief state")
+        self.ambiguity_mode = ambiguity_mode
         input_dim = embedding_dim + current_view_dim + int(use_uncertainty)
         if use_history:
             input_dim += history_dim
         if use_probabilities:
             input_dim += probability_dim
         self.network = nn.Sequential(nn.Linear(input_dim, hidden_dim), nn.ReLU(), nn.Linear(hidden_dim, num_actions))
+        if ambiguity_mode != "none":
+            self.pair_branch = nn.Sequential(nn.Linear(15, hidden_dim), nn.ReLU(), nn.Linear(hidden_dim, num_actions))
 
     def forward(
         self,
@@ -69,6 +77,14 @@ class BehavioralCloningModel(nn.Module):
             if self.use_history:
                 features.append(history_mask)
         action_logits = self.network(torch.cat(features, dim=-1))
+        if self.ambiguity_mode != "none":
+            # Pair products are large when two observed hypotheses both retain mass.
+            # The constant branch has exactly the same capacity without pair evidence.
+            pairs = torch.stack([class_probabilities[:, i] * class_probabilities[:, j]
+                                 for i in range(6) for j in range(i + 1, 6)], dim=-1)
+            if self.ambiguity_mode == "constant":
+                pairs = torch.ones_like(pairs) / 15
+            action_logits = action_logits + self.pair_branch(pairs)
         if legal_action_mask.dtype != torch.bool or legal_action_mask.shape != action_logits.shape:
             raise ValueError("legal_action_mask must be boolean and match action_logits")
         if not legal_action_mask.any(dim=-1).all():

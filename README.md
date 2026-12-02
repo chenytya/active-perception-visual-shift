@@ -9,7 +9,7 @@ The project has two connected experimental settings:
 1. **Free-camera active perception:** compare random and fixed viewpoint sequences, behavioral cloning (BC), and proximal policy optimization (PPO) using a common perception stack and controlled object-level splits.
 2. **Robot closed-loop active perception (R2):** execute viewpoint decisions with a simulated Franka Panda eye-in-hand RGB camera, collision-checked motion, feasibility masks, adaptive stopping, and motion-cost-aware view selection.
 
-> **Release scope.** This is a curated snapshot of the Free-Camera Methodology v3 and R2 robot work, not an archive of every development experiment. Independent R1, R3, and R4 research branches are not included. One frozen risk-model artifact originating from R3 is included because the final R2 experiments depend on it. The included compact results can be inspected without rerunning Isaac Sim; full end-to-end reproduction requires additional assets and model checkpoints that are **not** in this repository.
+> **Release scope.** This is a curated snapshot of the Free-Camera Methodology v3 and R2 robot work, not an archive of every development experiment. Independent R1 and R3 training/diagnostic branches are not included. This branch additionally includes the R4 fixed-budget offline experiments, English report, and compact evidence; these are separate from the final R2 robot evaluation. One frozen risk-model artifact originating from R3 is included because the final R2 experiments depend on it. The included compact results can be inspected without rerunning Isaac Sim; full end-to-end reproduction requires additional assets and model checkpoints that are **not** in this repository.
 
 ## Overview
 
@@ -92,6 +92,19 @@ The implementation includes:
 
 **Evidence:** [Methodology v3 design](docs/methodology_v3.md) · [Free-camera results](docs/methodology_v3_result.md) · [Compact results and artifact guide](docs/results/methodology_v3/README.md)
 
+## R4 fixed-budget viewpoint selection
+
+This contribution studies entropy versus GT-aware teachers, explicit class-pair BC, an image-embedding input ablation, and matched hard/soft action targets. All R4 selectors use four observations with learned STOP disabled, mean fusion and the same normalized camera-travel cost. These are offline replay experiments on the repeated development benchmark, not the R2 robot protocol or a new final test.
+
+Removing the direct embedding improved the evaluated BC configuration; soft targets added small, condition-dependent gains. The validation-selected fixed sequence remained stronger. The experiments do not establish an ambiguity-aware selector advantage or statistical significance.
+
+- [English R4 experiment report](docs/r4_results.md)
+- [R4 implementation and execution guide](docs/r4_implementation.md)
+- [Initial runs and diagnostic evidence](docs/results/r4_followup_20261123/evidence.json)
+- [Matched hard/soft-label evidence](docs/results/r4_soft_targets_20261123/evidence.json)
+
+R4 uses CPU BC and externally supplied frozen feature banks; no GPU is required for the current cached replay workflow. Model weights and banks are not included. Run `python scripts/report_r4.py` to regenerate the English report from committed compact evidence without training.
+
 ## Repository guide
 
 | Path | Contents |
@@ -102,7 +115,7 @@ The implementation includes:
 | `policy/` | BC/PPO, offline policy state and training, OOF, fusion, STOP rules |
 | `simulation/` | Camera view protocols, dataset collection, offline PPO, Panda robot and visual shifts |
 | `integration/` | Closed-loop policy/recognizer coordination, adaptive stopping, cost-aware selection |
-| `scripts/` | Data construction, training/evaluation entry points, and R2 stage analyses |
+| `scripts/` | Data construction, training/evaluation entry points, and R2/R4 analyses |
 | `evaluation/` | Metrics, robustness and object-level reports, diagnostic ceilings |
 | `docs/results/methodology_v3/` | Compact free-camera evidence and frozen selections |
 | `docs/results/r2_phase3_stage3d/` | 54 development + 360 final robot episode rows, comparisons, figures and provenance |
@@ -146,7 +159,7 @@ The original experiment follows a frozen stage-3B → stage-3C → stage-3D conf
 
 **Frozen-model dependency:** R2 includes `configs/r2_phase3_stage3b_r3_risk_model.json`, the previously fitted nine-feature risk model used at deployment time. The independent R3 training/diagnostic stream is outside this curated release. Readers interested in retraining the risk model need that separate provenance and workflow.
 
-**Tests:** a basic static syntax/import-path audit of the curated draft checked 169 Python files and found no missing local module paths. Full unit tests, CUDA training, and Isaac Sim execution **have not been rerun on the curated snapshot**. A successful static audit is not an execution test.
+**Tests:** a basic static syntax/import-path audit of the curated draft checked 169 Python files and found no missing local module paths. Full unit tests, CUDA training, and Isaac Sim execution **have not been rerun on the curated snapshot**. A successful static audit is not an execution test. For this R4 addition, 62 targeted tests passed on Windows with CPU PyTorch, covering the new experiment code, BC training, policy masks, offline replay and the live policy interface. The full curated suite, CUDA training and Isaac Sim were not rerun as part of this contribution.
 
 For the exact original evidence, consult [`docs/results/methodology_v3/evidence.json`](docs/results/methodology_v3/evidence.json), [`docs/results/r2_phase3_stage3d/final_manifest.json`](docs/results/r2_phase3_stage3d/final_manifest.json), and the linked methodology/result documents. Original checksums are provenance for the original experiments; modifications during public packaging can produce different hashes.
 

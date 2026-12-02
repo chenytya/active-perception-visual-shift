@@ -28,7 +28,8 @@ from policy.behavioral_cloning import BehavioralCloningModel
 VARIANTS = {"vanilla": (False, False), "uncertainty": (True, False),
             "history": (False, True), "full": (True, True)}
 DEFAULT_CONFIG = dict(hidden_dim=128, lr=1e-3, weight_decay=1e-4, batch_size=256,
-                      epochs=60, patience=10, cpu_threads=4, embedding_std_floor=1e-4, belief_state=False)
+                      epochs=60, patience=10, cpu_threads=4, embedding_std_floor=1e-4, belief_state=False,
+                      ambiguity_mode="none", soft_target_temperature=None)
 FEATURES = ("embedding", "uncertainty", "current_view", "history_mask", "legal_action_mask")
 PROBABILITIES = "class_probabilities"
 
@@ -102,12 +103,13 @@ def _data_sha(data, belief=False):
     return digest.hexdigest()
 
 
-def _model(variant, hidden_dim, belief=False):
+def _model(variant, hidden_dim, belief=False, ambiguity_mode="none"):
     if variant not in VARIANTS:
         raise ValueError(f"Unknown BC variant: {variant}")
     uncertainty, history = VARIANTS[variant]
     return BehavioralCloningModel(512, 6, 6, use_uncertainty=uncertainty,
-                                 use_history=history, hidden_dim=hidden_dim, use_probabilities=belief)
+                                 use_history=history, hidden_dim=hidden_dim, use_probabilities=belief,
+                                 ambiguity_mode=ambiguity_mode)
 
 
 def _tensors(data, mean, std, belief=False):
@@ -130,7 +132,24 @@ def _logits(model, inputs):
     return model(*inputs)
 
 
-def _epoch(model, tensors, batch_size, *, optimizer=None, generator=None, scores=None):
+def soft_action_targets(scores, legal, temperature):
+    """Frozen Teacher-score distribution over legal actions; never a model input."""
+    if isinstance(temperature, bool) or not math.isfinite(temperature) or temperature <= 0:
+        raise ValueError("soft_target_temperature must be positive and finite")
+    if (scores.shape != legal.shape or legal.dtype != torch.bool or
+            not legal.any(dim=-1).all() or not torch.isfinite(scores[legal]).all()):
+        raise ValueError("Soft targets require finite scores for each legal action")
+    return torch.softmax((scores / temperature).masked_fill(~legal, -torch.inf), dim=-1)
+
+
+def soft_action_loss(logits, targets, legal):
+    # Mask log probabilities before multiplying: 0 * -inf would otherwise be NaN.
+    log_probabilities = nn.functional.log_softmax(logits, dim=-1).masked_fill(~legal, 0.0)
+    return -(targets * log_probabilities).sum(dim=-1).mean()
+
+
+def _epoch(model, tensors, batch_size, *, optimizer=None, generator=None, scores=None,
+           soft_temperature=None):
     training = optimizer is not None
     model.train(training)
     count = len(tensors[-1])
@@ -143,7 +162,14 @@ def _epoch(model, tensors, batch_size, *, optimizer=None, generator=None, scores
             if training:
                 optimizer.zero_grad(set_to_none=True)
             logits = _logits(model, batch[:-1])
-            loss = nn.functional.cross_entropy(logits, batch[-1])
+            if training and soft_temperature is not None:
+                if scores is None:
+                    raise ValueError("Soft training requires Teacher action scores")
+                values = torch.as_tensor(np.asarray(scores)[indices.numpy()], dtype=torch.float32)
+                targets = soft_action_targets(values, batch[4], soft_temperature)
+                loss = soft_action_loss(logits, targets, batch[4])
+            else:
+                loss = nn.functional.cross_entropy(logits, batch[-1])
             if not torch.isfinite(loss):
                 raise FloatingPointError("Non-finite BC loss")
             if training:
@@ -205,6 +231,14 @@ def train_bc(train, val, output_dir, *, variant, seed, config, identity, resume=
     if not isinstance(cfg["belief_state"], bool):
         raise ValueError("belief_state must be boolean")
     belief = cfg["belief_state"]
+    temperature = cfg["soft_target_temperature"]
+    if temperature is not None:
+        if isinstance(temperature, bool) or not math.isfinite(temperature) or temperature <= 0:
+            raise ValueError("soft_target_temperature must be positive and finite")
+        if "action_scores" not in train:
+            raise ValueError("Soft training requires Teacher action scores")
+    if cfg["ambiguity_mode"] not in ("none", "pair", "constant") or (cfg["ambiguity_mode"] != "none" and not belief):
+        raise ValueError("Invalid ambiguity mode for BC belief state")
     if normalization is not None:
         fixed_mean, fixed_std = (torch.as_tensor(v, dtype=torch.float32).detach().clone() for v in normalization)
         if fixed_mean.shape != (512,) or fixed_std.shape != (512,) or not (fixed_std > 0).all() \
@@ -279,7 +313,7 @@ def train_bc(train, val, output_dir, *, variant, seed, config, identity, resume=
 
     publish()
     try:
-        model = _model(variant, cfg["hidden_dim"], belief)
+        model = _model(variant, cfg["hidden_dim"], belief, cfg["ambiguity_mode"])
         optimizer = torch.optim.AdamW(model.parameters(), lr=cfg["lr"], weight_decay=cfg["weight_decay"])
         if normalization is not None:
             mean, std = fixed_mean, fixed_std
@@ -313,7 +347,9 @@ def train_bc(train, val, output_dir, *, variant, seed, config, identity, resume=
             begin = time.monotonic()
             publish(state="TRAINING", epoch=epoch + 1)
             generator.manual_seed(seed + epoch)
-            training = _epoch(model, train_tensors, cfg["batch_size"], optimizer=optimizer, generator=generator)
+            training = _epoch(model, train_tensors, cfg["batch_size"], optimizer=optimizer, generator=generator,
+                              scores=train.get("action_scores") if temperature is not None else None,
+                              soft_temperature=temperature)
             validation = _epoch(model, val_tensors, cfg["batch_size"], scores=val.get("action_scores"))
             improved = validation["loss"] < best_loss - 1e-8
             bad_epochs = 0 if improved else bad_epochs + 1
@@ -390,7 +426,8 @@ class LearnedBCPolicy:
         if (self.mean.shape != (512,) or self.std.shape != (512,) or not torch.isfinite(self.mean).all()
                 or not torch.isfinite(self.std).all() or not (self.std > 0).all()):
             raise ValueError("Invalid BC embedding normalization")
-        self.model = _model(self.variant, checkpoint["hidden_dim"], self.belief_state).to(self.device)
+        self.model = _model(self.variant, checkpoint["hidden_dim"], self.belief_state,
+                            checkpoint.get("config", {}).get("ambiguity_mode", "none")).to(self.device)
         self.model.load_state_dict(checkpoint["model_state"])
         self.model.eval()
 
